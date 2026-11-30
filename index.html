@@ -12,48 +12,56 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: #070d20;
-  color: white;
+  background: radial-gradient(circle at top, #172b50, #070b19 65%);
+  color: #fff;
   font-family: Arial, sans-serif;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 30px 20px;
+  text-align: center;
+  padding: 35px 20px;
 }
 .logo {
-  width: 210px;
-  max-width: 75%;
-  height: auto;
-  object-fit: contain;
-  margin-bottom: 25px;
-  filter: drop-shadow(0 0 15px #00d9ff);
+  width: 175px;
+  max-width: 65%;
+  margin: 15px auto 20px;
+  filter: drop-shadow(0 0 15px #00dfff);
 }
 h1 {
   font-size: 30px;
   letter-spacing: 3px;
-  margin: 0 0 10px;
+  margin: 10px 0;
 }
-p {
-  color: #aab8d5;
-  margin-bottom: 30px;
+.subtitle {
+  color: #a9bfdc;
+  font-size: 15px;
+  margin-bottom: 35px;
 }
 .menu {
-  width: 100%;
-  max-width: 360px;
+  max-width: 390px;
+  margin: auto;
+  display: grid;
+  gap: 16px;
 }
-.menu button {
-  width: 100%;
-  padding: 17px;
-  margin: 9px 0;
-  border: 1px solid #00cfff;
-  border-radius: 12px;
-  background: #101b35;
-  color: white;
-  font-size: 17px;
+.item {
+  background: linear-gradient(135deg, #152644, #0d172b);
+  border: 1px solid #087fbd;
+  border-radius: 16px;
+  padding: 21px 15px;
+  box-shadow: 0 5px 20px #0005;
+  text-align: left;
 }
-.menu button:active {
-  background: #173c58;
+.item h2 {
+  margin: 0 0 7px;
+  color: #42dfff;
+  font-size: 19px;
+}
+.item p {
+  margin: 0;
+  color: #b7c5dc;
+  font-size: 13px;
+}
+footer {
+  color: #71819e;
+  font-size: 12px;
+  margin-top: 40px;
 }
 </style>
 </head>
@@ -62,14 +70,28 @@ p {
 <img class="logo" src="masterlogo.jpg" alt="AKPROMEDIA Masterlogo">
 
 <h1>AKPRO CONNECT</h1>
-<p>Menschen verbinden. Zukunft gestalten.</p>
+<div class="subtitle">Menschen verbinden. Zukunft gestalten.</div>
 
 <div class="menu">
-  <button>KI-Chat</button>
-  <button>Real Chat</button>
-  <button>Community</button>
-  <button>Aktivitäten</button>
+  <div class="item">
+    <h2>KI-Chat</h2>
+    <p>Entdecke intelligente Gespräche.</p>
+  </div>
+  <div class="item">
+    <h2>Real Chat</h2>
+    <p>Triff echte Menschen und lerne sie kennen.</p>
+  </div>
+  <div class="item">
+    <h2>Community</h2>
+    <p>Vernetze dich und tausche dich aus.</p>
+  </div>
+  <div class="item">
+    <h2>Aktivitäten</h2>
+    <p>Gemeinsam Radfahren, Wandern und mehr.</p>
+  </div>
 </div>
+
+<footer>AKPROMEDIA · AKPRO CONNECT</footer>
 
 </body>
 </html>
