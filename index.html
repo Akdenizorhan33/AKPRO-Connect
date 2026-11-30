@@ -37,7 +37,7 @@ input,textarea{
  margin:12px auto;padding:12px;border-radius:9px;
  border:1px solid #315078;background:#0b1830;color:white;
 }
-textarea{min-height:90px;resize:vertical}
+textarea{min-height:90px}
 label{display:block;color:#20e5f5;margin-top:12px}
 .status{color:#4cf5a2}
 .interests{color:#20e5f5;background:#0b1830;padding:10px;border-radius:10px}
@@ -53,7 +53,7 @@ label{display:block;color:#20e5f5;margin-top:12px}
 
 <main id="home" class="page active">
 <h2>Willkommen bei AKPRO Connect</h2>
-<p>Deine Plattform für Begegnungen und Gemeinschaft.</p>
+<p>Menschen verbinden. Gemeinsam erleben.</p>
 <button onclick="openPage('ki')">KI-Chat</button>
 <button onclick="openPage('real')">Real Chat</button>
 <button onclick="openPage('community')">Community</button>
@@ -70,18 +70,29 @@ label{display:block;color:#20e5f5;margin-top:12px}
 <section id="real" class="page">
 <h2>Real Chat</h2>
 <p>Entdecke neue Kontakte.</p>
+<div id="myContact"></div>
+
 <div class="card">
-<h2>Alex</h2><p class="status">● Online</p>
+<h2>Alex</h2>
+<p class="status">● Online</p>
 <p>Musik · Sport · Reisen</p>
+<button onclick="message('Alex')">Nachricht senden</button>
 </div>
+
 <div class="card">
-<h2>Sarah</h2><p class="status">● Online</p>
+<h2>Sarah</h2>
+<p class="status">● Online</p>
 <p>Natur · Kochen · Tanzen</p>
+<button onclick="message('Sarah')">Nachricht senden</button>
 </div>
+
 <div class="card">
-<h2>Chris</h2><p>● Offline</p>
+<h2>Chris</h2>
+<p>● Offline</p>
 <p>Technik · Fahrrad · Gaming</p>
+<button onclick="message('Chris')">Nachricht senden</button>
 </div>
+
 <button onclick="goHome()">Zurück</button>
 </section>
 
@@ -90,17 +101,23 @@ label{display:block;color:#20e5f5;margin-top:12px}
 <div class="card">
 <img id="myPhoto" class="profile" src="" alt="Dein Profilbild">
 <label>Profilbild auswählen</label>
-<input type="file" accept="image/*" onchange="showPhoto(event)">
+<input id="photoFile" type="file" accept="image/*" onchange="showPhoto(event)">
+
 <label>Vorname</label>
 <input id="name" placeholder="Dein Vorname">
+
 <label>Alter</label>
 <input id="age" type="number" placeholder="Dein Alter">
+
 <label>Wohnort</label>
 <input id="city" placeholder="Dein Wohnort">
+
 <label>Über mich</label>
 <textarea id="about" placeholder="Erzähl etwas über dich ..."></textarea>
+
 <label>Meine Interessen</label>
 <input id="hobbies" placeholder="Sport, Musik, Reisen ...">
+
 <button onclick="saveProfile()">Profil speichern</button>
 <p id="saved"></p>
 </div>
@@ -120,26 +137,102 @@ label{display:block;color:#20e5f5;margin-top:12px}
 </section>
 
 <script>
+let photoData="";
+
 function openPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
+ if(id==='real')showMyContact();
+ if(id==='profil')loadProfile();
 }
+
 function goHome(){openPage('home');}
+
 function showPhoto(event){
  const file=event.target.files[0];
- if(file)document.getElementById('myPhoto').src=URL.createObjectURL(file);
+ if(!file)return;
+
+ if(file.size>1500000){
+  alert('Bitte wähle ein Bild unter 1,5 MB.');
+  event.target.value='';
+  return;
+ }
+
+ const reader=new FileReader();
+ reader.onload=function(){
+  photoData=reader.result;
+  document.getElementById('myPhoto').src=photoData;
+ };
+ reader.readAsDataURL(file);
 }
+
 function saveProfile(){
  const data={
- name:document.getElementById('name').value,
+ name:document.getElementById('name').value.trim(),
  age:document.getElementById('age').value,
- city:document.getElementById('city').value,
- about:document.getElementById('about').value,
- hobbies:document.getElementById('hobbies').value
+ city:document.getElementById('city').value.trim(),
+ about:document.getElementById('about').value.trim(),
+ hobbies:document.getElementById('hobbies').value.trim(),
+ photo:photoData
  };
- localStorage.setItem('akproProfile',JSON.stringify(data));
- document.getElementById('saved').textContent='Profil auf diesem Gerät gespeichert!';
+
+ if(!data.name){
+  alert('Bitte gib deinen Vornamen ein.');
+  return;
+ }
+
+ try{
+  localStorage.setItem('akproProfile',JSON.stringify(data));
+  document.getElementById('saved').textContent='Profil gespeichert!';
+ }catch(error){
+  alert('Speicher voll. Bitte verwende ein kleineres Bild.');
+ }
 }
+
+function loadProfile(){
+ const data=JSON.parse(localStorage.getItem('akproProfile')||'null');
+ if(!data)return;
+
+ document.getElementById('name').value=data.name||'';
+ document.getElementById('age').value=data.age||'';
+ document.getElementById('city').value=data.city||'';
+ document.getElementById('about').value=data.about||'';
+ document.getElementById('hobbies').value=data.hobbies||'';
+ photoData=data.photo||'';
+ document.getElementById('myPhoto').src=photoData;
+}
+
+function showMyContact(){
+ const data=JSON.parse(localStorage.getItem('akproProfile')||'null');
+ const area=document.getElementById('myContact');
+
+ if(!data){
+  area.innerHTML='<p>Erstelle zuerst dein eigenes Profil.</p>';
+  return;
+ }
+
+ area.innerHTML=`
+ <div class="card">
+ <img class="profile" src="${data.photo||''}" alt="Profilbild">
+ <h2>${safe(data.name)}</h2>
+ <p class="status">● Mein Profil</p>
+ <p>${safe(data.age)} Jahre · ${safe(data.city)}</p>
+ <p>${safe(data.about)}</p>
+ <p class="interests">${safe(data.hobbies)}</p>
+ </div>`;
+}
+
+function safe(value){
+ return String(value||'').replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+ });
+}
+
+function message(name){
+ alert('Der Nachrichtenbereich für '+name+' wird noch entwickelt.');
+}
+
+loadProfile();
 </script>
 </body>
 </html>
