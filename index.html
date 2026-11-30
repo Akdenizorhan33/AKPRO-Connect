@@ -8,14 +8,11 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:linear-gradient(140deg,#080d20,#111b38);
- color:white;
- font-family:Arial,sans-serif;
- text-align:center;
+ margin:0;background:linear-gradient(140deg,#080d20,#111b38);
+ color:white;font-family:Arial,sans-serif;text-align:center;
 }
-header{padding:25px 12px}
-.logo{width:140px;height:140px;object-fit:contain}
+header{padding:22px 12px}
+.logo{width:125px;height:125px;object-fit:contain}
 h1{color:#20e5f5;letter-spacing:3px}
 h2{color:#f05bcf}
 .page{display:none;padding:15px}
@@ -23,35 +20,27 @@ h2{color:#f05bcf}
 button{
  background:linear-gradient(90deg,#08cde9,#e94cbd);
  color:white;border:0;border-radius:12px;
- padding:13px 20px;margin:8px;
- font-size:15px;cursor:pointer;
+ padding:13px 20px;margin:8px;font-size:15px;cursor:pointer;
 }
 .card{
- background:#172442;
- border:1px solid #315078;
- border-radius:20px;
- padding:22px 15px;
- margin:20px auto;
- max-width:390px;
- box-shadow:0 5px 20px #0006;
+ background:#172442;border:1px solid #315078;
+ border-radius:20px;padding:20px 15px;
+ margin:18px auto;max-width:410px;
 }
 .profile{
- width:115px;height:115px;
- border-radius:50%;
- border:3px solid #20d9ed;
- object-fit:cover;
+ width:120px;height:120px;border-radius:50%;
+ border:3px solid #20d9ed;object-fit:cover;
  background:#26344f;
 }
-.name{font-size:23px;margin:12px 0 5px}
-.details{color:#c6d6ef;line-height:1.7}
-.status{color:#4cf5a2;font-weight:bold}
-.offline{color:#aab2c5}
-.interests{
- color:#20e5f5;
- background:#0b1830;
- padding:10px;border-radius:10px;
+input,textarea{
+ display:block;width:90%;max-width:330px;
+ margin:12px auto;padding:12px;border-radius:9px;
+ border:1px solid #315078;background:#0b1830;color:white;
 }
-input{display:block;margin:12px auto;color:white;max-width:230px}
+textarea{min-height:90px;resize:vertical}
+label{display:block;color:#20e5f5;margin-top:12px}
+.status{color:#4cf5a2}
+.interests{color:#20e5f5;background:#0b1830;padding:10px;border-radius:10px}
 </style>
 </head>
 <body>
@@ -69,6 +58,7 @@ input{display:block;margin:12px auto;color:white;max-width:230px}
 <button onclick="openPage('real')">Real Chat</button>
 <button onclick="openPage('community')">Community</button>
 <button onclick="openPage('aktiv')">Aktivitäten</button>
+<button onclick="openPage('profil')">Mein Profil</button>
 </main>
 
 <section id="ki" class="page">
@@ -79,44 +69,47 @@ input{display:block;margin:12px auto;color:white;max-width:230px}
 
 <section id="real" class="page">
 <h2>Real Chat</h2>
-<p>Finde Menschen mit gemeinsamen Interessen.</p>
-
+<p>Entdecke neue Kontakte.</p>
 <div class="card">
-<img class="profile" id="img1" src="" alt="Profilbild Alex">
-<div class="name">Alex</div>
-<p class="status">● Online</p>
-<p class="details">Alter: 28 Jahre<br>Wohnort: Köln</p>
-<p class="interests">Musik · Sport · Reisen</p>
-<input type="file" accept="image/*" onchange="preview(event,'img1')">
-<button onclick="message('Alex')">Nachricht senden</button>
+<h2>Alex</h2><p class="status">● Online</p>
+<p>Musik · Sport · Reisen</p>
 </div>
-
 <div class="card">
-<img class="profile" id="img2" src="" alt="Profilbild Sarah">
-<div class="name">Sarah</div>
-<p class="status">● Online</p>
-<p class="details">Alter: 26 Jahre<br>Wohnort: Bonn</p>
-<p class="interests">Natur · Kochen · Tanzen</p>
-<input type="file" accept="image/*" onchange="preview(event,'img2')">
-<button onclick="message('Sarah')">Nachricht senden</button>
+<h2>Sarah</h2><p class="status">● Online</p>
+<p>Natur · Kochen · Tanzen</p>
 </div>
-
 <div class="card">
-<img class="profile" id="img3" src="" alt="Profilbild Chris">
-<div class="name">Chris</div>
-<p class="offline">● Offline</p>
-<p class="details">Alter: 31 Jahre<br>Wohnort: Düsseldorf</p>
-<p class="interests">Technik · Fahrrad · Gaming</p>
-<input type="file" accept="image/*" onchange="preview(event,'img3')">
-<button onclick="message('Chris')">Nachricht senden</button>
+<h2>Chris</h2><p>● Offline</p>
+<p>Technik · Fahrrad · Gaming</p>
 </div>
+<button onclick="goHome()">Zurück</button>
+</section>
 
+<section id="profil" class="page">
+<h2>Mein Profil</h2>
+<div class="card">
+<img id="myPhoto" class="profile" src="" alt="Dein Profilbild">
+<label>Profilbild auswählen</label>
+<input type="file" accept="image/*" onchange="showPhoto(event)">
+<label>Vorname</label>
+<input id="name" placeholder="Dein Vorname">
+<label>Alter</label>
+<input id="age" type="number" placeholder="Dein Alter">
+<label>Wohnort</label>
+<input id="city" placeholder="Dein Wohnort">
+<label>Über mich</label>
+<textarea id="about" placeholder="Erzähl etwas über dich ..."></textarea>
+<label>Meine Interessen</label>
+<input id="hobbies" placeholder="Sport, Musik, Reisen ...">
+<button onclick="saveProfile()">Profil speichern</button>
+<p id="saved"></p>
+</div>
 <button onclick="goHome()">Zurück</button>
 </section>
 
 <section id="community" class="page">
 <h2>Community</h2>
-<p>Hier entsteht unser gemeinsamer Treffpunkt.</p>
+<p>Unser gemeinsamer Treffpunkt.</p>
 <button onclick="goHome()">Zurück</button>
 </section>
 
@@ -132,14 +125,21 @@ function openPage(id){
  document.getElementById(id).classList.add('active');
 }
 function goHome(){openPage('home');}
-function preview(event,id){
+function showPhoto(event){
  const file=event.target.files[0];
- if(file)document.getElementById(id).src=URL.createObjectURL(file);
+ if(file)document.getElementById('myPhoto').src=URL.createObjectURL(file);
 }
-function message(name){
- alert('Der Nachrichtenbereich für '+name+' wird noch entwickelt.');
+function saveProfile(){
+ const data={
+ name:document.getElementById('name').value,
+ age:document.getElementById('age').value,
+ city:document.getElementById('city').value,
+ about:document.getElementById('about').value,
+ hobbies:document.getElementById('hobbies').value
+ };
+ localStorage.setItem('akproProfile',JSON.stringify(data));
+ document.getElementById('saved').textContent='Profil auf diesem Gerät gespeichert!';
 }
 </script>
-
 </body>
 </html>
