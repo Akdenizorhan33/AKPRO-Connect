@@ -3,142 +3,104 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AKPRO Connect</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;padding:25px 18px;
- min-height:100vh;
- background:radial-gradient(circle at top,#172b50,#070b19 70%);
- color:white;font-family:Arial,sans-serif;text-align:center
-}
-.logo{width:145px;max-width:60%;margin:10px auto;filter:drop-shadow(0 0 12px #00dfff)}
-h1{font-size:26px;letter-spacing:3px}
-.subtitle{color:#a9bfdc;margin-bottom:28px}
-.menu,.profiles{max-width:390px;margin:auto;display:grid;gap:15px}
-.item,.profile{
- width:100%;padding:20px;text-align:left;
- border:1px solid #087fbd;border-radius:16px;
- background:linear-gradient(135deg,#152644,#0d172b);
- color:white
-}
-.item{cursor:pointer}
-.item h2{color:#42dfff;margin:0 0 7px;font-size:19px}
-.item p,.profile p{color:#b7c5dc;margin:0;font-size:13px}
-.page{display:none;max-width:430px;margin:25px auto;text-align:left}
-.page.active{display:block}
-.back,.message{
- padding:12px 18px;border:1px solid #00cfff;
- border-radius:10px;background:#142744;color:white;
- cursor:pointer;margin-bottom:18px
-}
-.profile{text-align:center;padding:18px}
-.photo{
- width:105px;height:105px;border-radius:50%;
- object-fit:cover;background:#243b5e;
- border:2px solid #42dfff;margin:5px auto 12px;
- display:block
-}
-.status{color:#5af0b0;font-size:12px;margin:8px}
-.profile h3{margin:8px 0;color:#42dfff}
-.upload{font-size:12px;color:#b7c5dc;display:block;margin:14px auto}
-.message{margin:12px 0 0}
-footer{color:#71819e;margin-top:35px;font-size:12px}
+body{margin:0;background:#080d20;color:white;font-family:Arial,sans-serif;text-align:center}
+header{padding:30px 15px}
+.logo{width:145px;height:145px;object-fit:contain}
+h1{color:#19e5f5}
+h2{color:#f05bcf}
+button{background:linear-gradient(90deg,#09cde9,#e84cbd);color:white;border:0;border-radius:12px;padding:14px 22px;margin:8px;font-size:16px;cursor:pointer}
+.page{display:none;padding:20px}
+.active{display:block}
+.card{background:#141d38;border:1px solid #263d66;border-radius:18px;padding:20px;margin:18px auto;max-width:380px}
+.profile{width:110px;height:110px;border-radius:50%;object-fit:cover;background:#26344f}
+.status{color:#4cf5a2}
+input{display:block;margin:12px auto;color:white;max-width:230px}
 </style>
 </head>
 <body>
 
-<div id="home">
+<header>
 <img class="logo" src="masterlogo.jpg" alt="AKPROMEDIA Masterlogo">
 <h1>AKPRO CONNECT</h1>
-<div class="subtitle">Menschen verbinden. Zukunft gestalten.</div>
-<div class="menu">
-<button class="item" onclick="openPage('ki')"><h2>KI-Chat</h2><p>Intelligente Gespräche entdecken.</p></button>
-<button class="item" onclick="openPage('real')"><h2>Real Chat</h2><p>Echte Menschen kennenlernen.</p></button>
-<button class="item" onclick="openPage('community')"><h2>Community</h2><p>Gemeinsam austauschen.</p></button>
-<button class="item" onclick="openPage('aktiv')"><h2>Aktivitäten</h2><p>Radfahren, Wandern und mehr.</p></button>
-</div>
-</div>
+<p>Menschen verbinden. Gemeinsam erleben.</p>
+</header>
 
-<div id="ki" class="page">
-<button class="back" onclick="goHome()">← Zurück</button>
+<main id="home" class="page active">
+<h2>Willkommen bei AKPRO Connect</h2>
+<button onclick="openPage('ki')">KI-Chat</button>
+<button onclick="openPage('real')">Real Chat</button>
+<button onclick="openPage('community')">Community</button>
+<button onclick="openPage('aktiv')">Aktivitäten</button>
+</main>
+
+<section id="ki" class="page">
 <h2>KI-Chat</h2>
-<p>Hier entsteht unser KI-Gesprächsbereich.</p>
-</div>
+<p>Unser KI-Bereich entsteht.</p>
+<button onclick="goHome()">Zurück</button>
+</section>
 
-<div id="real" class="page">
-<button class="back" onclick="goHome()">← Zurück</button>
+<section id="real" class="page">
 <h2>Real Chat</h2>
-<p>Entdecke unsere Mitglieder.</p>
-<div class="profiles">
+<p>Entdecke neue Kontakte.</p>
 
-<div class="profile">
-<img class="photo" id="photo1" alt="Profilbild">
-<h3>Alex</h3>
-<div class="status">● Online</div>
-<p>Sport · Musik · Reisen</p>
-<label class="upload">Profilfoto auswählen
-<input type="file" accept="image/*" onchange="preview(this,'photo1')">
-</label>
-<button class="message" onclick="alert('Der persönliche Chat folgt im nächsten Entwicklungsschritt.')">Nachricht senden</button>
+<div class="card">
+<img class="profile" id="img1" src="" alt="Profilbild Alex">
+<h2>Alex</h2>
+<p class="status">● Online</p>
+<p>Interessen: Musik, Sport, Reisen</p>
+<input type="file" accept="image/*" onchange="preview(event,'img1')">
+<button onclick="message('Alex')">Nachricht senden</button>
 </div>
 
-<div class="profile">
-<img class="photo" id="photo2" alt="Profilbild">
-<h3>Sarah</h3>
-<div class="status">● Online</div>
-<p>Wandern · Natur · Kochen</p>
-<label class="upload">Profilfoto auswählen
-<input type="file" accept="image/*" onchange="preview(this,'photo2')">
-</label>
-<button class="message" onclick="alert('Der persönliche Chat folgt im nächsten Entwicklungsschritt.')">Nachricht senden</button>
+<div class="card">
+<img class="profile" id="img2" src="" alt="Profilbild Sarah">
+<h2>Sarah</h2>
+<p class="status">● Online</p>
+<p>Interessen: Natur, Kochen, Tanzen</p>
+<input type="file" accept="image/*" onchange="preview(event,'img2')">
+<button onclick="message('Sarah')">Nachricht senden</button>
 </div>
 
-<div class="profile">
-<img class="photo" id="photo3" alt="Profilbild">
-<h3>Chris</h3>
-<div class="status">● Offline</div>
-<p>Radfahren · Technik · Kino</p>
-<label class="upload">Profilfoto auswählen
-<input type="file" accept="image/*" onchange="preview(this,'photo3')">
-</label>
-<button class="message" onclick="alert('Der persönliche Chat folgt im nächsten Entwicklungsschritt.')">Nachricht senden</button>
+<div class="card">
+<img class="profile" id="img3" src="" alt="Profilbild Chris">
+<h2>Chris</h2>
+<p>● Offline</p>
+<p>Interessen: Technik, Fahrrad, Gaming</p>
+<input type="file" accept="image/*" onchange="preview(event,'img3')">
+<button onclick="message('Chris')">Nachricht senden</button>
 </div>
 
-</div>
-</div>
+<button onclick="goHome()">Zurück</button>
+</section>
 
-<div id="community" class="page">
-<button class="back" onclick="goHome()">← Zurück</button>
+<section id="community" class="page">
 <h2>Community</h2>
-<p>Hier entsteht unsere Gemeinschaft.</p>
-</div>
+<p>Hier entsteht unser gemeinsamer Treffpunkt.</p>
+<button onclick="goHome()">Zurück</button>
+</section>
 
-<div id="aktiv" class="page">
-<button class="back" onclick="goHome()">← Zurück</button>
+<section id="aktiv" class="page">
 <h2>Aktivitäten</h2>
-<p>Gemeinsam aktiv werden.</p>
-</div>
-
-<footer>AKPROMEDIA · AKPRO CONNECT</footer>
+<p>Radfahren, Schwimmen, Wandern und mehr.</p>
+<button onclick="goHome()">Zurück</button>
+</section>
 
 <script>
 function openPage(id){
- document.getElementById('home').style.display='none';
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
 }
-function goHome(){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById('home').style.display='block';
+function goHome(){openPage('home');}
+function preview(event,id){
+const file=event.target.files[0];
+if(file)document.getElementById(id).src=URL.createObjectURL(file);
 }
-function preview(input,id){
- if(input.files && input.files[0]){
-  const reader=new FileReader();
-  reader.onload=e=>document.getElementById(id).src=e.target.result;
-  reader.readAsDataURL(input.files[0]);
- }
+function message(name){
+alert('Der Nachrichtenbereich für '+name+' wird noch entwickelt.');
 }
 </script>
 </body>
