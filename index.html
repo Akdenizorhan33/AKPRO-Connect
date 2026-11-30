@@ -2,29 +2,88 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AKPRO Connect</title>
-  <style>
-    body {
-      margin: 0;
-      background: #080d20;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-    h1 {
-      color: #00e5ff;
-      margin-top: 100px;
-    }
-    p {
-      color: #ff35b8;
-      font-size: 18px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKPRO Connect</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080d20;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+header {
+  padding: 45px 15px 25px;
+}
+.logo {
+  font-size: 55px;
+  font-weight: bold;
+  color: #00eaff;
+  text-shadow: 0 0 18px #00eaff;
+}
+h1 {
+  font-size: 29px;
+  margin: 8px;
+}
+.subtitle {
+  color: #b7c5df;
+}
+main {
+  max-width: 430px;
+  margin: auto;
+  padding: 20px;
+}
+.category {
+  display: block;
+  width: 100%;
+  padding: 20px;
+  margin: 14px 0;
+  border: 1px solid #00d9ff;
+  border-radius: 14px;
+  background: #111b35;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+.category:hover {
+  background: #202c50;
+  border-color: #ff36bd;
+}
+footer {
+  color: #8290ad;
+  padding: 30px;
+  font-size: 13px;
+}
+</style>
 </head>
 <body>
+
+<header>
+  <div class="logo">Ⓐ</div>
   <h1>AKPRO CONNECT</h1>
-  <p>Connect. Discover. Communicate.</p>
+  <p class="subtitle">Connect. Discover. Communicate.</p>
+</header>
+
+<main>
+  <button class="category" onclick="openCategory('KI-Chat')">🤖 KI-Chat</button>
+  <button class="category" onclick="openCategory('Real Chat')">💬 Real Chat</button>
+  <button class="category" onclick="openCategory('Community')">🌐 Community</button>
+  <button class="category" onclick="openCategory('Aktivitäten')">🚴 Aktivitäten</button>
+  <p id="message" class="subtitle">Willkommen bei AKPRO Connect!</p>
+</main>
+
+<footer>
+  AKPROMEDIA © 2026
+</footer>
+
+<script>
+function openCategory(name) {
+  document.getElementById("message").textContent =
+    name + " – Bereich wird vorbereitet.";
+}
+</script>
+
 </body>
 </html>
