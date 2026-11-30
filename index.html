@@ -7,17 +7,50 @@
 <title>AKPRO Connect</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d20;color:white;font-family:Arial,sans-serif;text-align:center}
-header{padding:30px 15px}
-.logo{width:145px;height:145px;object-fit:contain}
-h1{color:#19e5f5}
+body{
+ margin:0;
+ background:linear-gradient(140deg,#080d20,#111b38);
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+header{padding:25px 12px}
+.logo{width:140px;height:140px;object-fit:contain}
+h1{color:#20e5f5;letter-spacing:3px}
 h2{color:#f05bcf}
-button{background:linear-gradient(90deg,#09cde9,#e84cbd);color:white;border:0;border-radius:12px;padding:14px 22px;margin:8px;font-size:16px;cursor:pointer}
-.page{display:none;padding:20px}
+.page{display:none;padding:15px}
 .active{display:block}
-.card{background:#141d38;border:1px solid #263d66;border-radius:18px;padding:20px;margin:18px auto;max-width:380px}
-.profile{width:110px;height:110px;border-radius:50%;object-fit:cover;background:#26344f}
-.status{color:#4cf5a2}
+button{
+ background:linear-gradient(90deg,#08cde9,#e94cbd);
+ color:white;border:0;border-radius:12px;
+ padding:13px 20px;margin:8px;
+ font-size:15px;cursor:pointer;
+}
+.card{
+ background:#172442;
+ border:1px solid #315078;
+ border-radius:20px;
+ padding:22px 15px;
+ margin:20px auto;
+ max-width:390px;
+ box-shadow:0 5px 20px #0006;
+}
+.profile{
+ width:115px;height:115px;
+ border-radius:50%;
+ border:3px solid #20d9ed;
+ object-fit:cover;
+ background:#26344f;
+}
+.name{font-size:23px;margin:12px 0 5px}
+.details{color:#c6d6ef;line-height:1.7}
+.status{color:#4cf5a2;font-weight:bold}
+.offline{color:#aab2c5}
+.interests{
+ color:#20e5f5;
+ background:#0b1830;
+ padding:10px;border-radius:10px;
+}
 input{display:block;margin:12px auto;color:white;max-width:230px}
 </style>
 </head>
@@ -31,6 +64,7 @@ input{display:block;margin:12px auto;color:white;max-width:230px}
 
 <main id="home" class="page active">
 <h2>Willkommen bei AKPRO Connect</h2>
+<p>Deine Plattform für Begegnungen und Gemeinschaft.</p>
 <button onclick="openPage('ki')">KI-Chat</button>
 <button onclick="openPage('real')">Real Chat</button>
 <button onclick="openPage('community')">Community</button>
@@ -45,31 +79,34 @@ input{display:block;margin:12px auto;color:white;max-width:230px}
 
 <section id="real" class="page">
 <h2>Real Chat</h2>
-<p>Entdecke neue Kontakte.</p>
+<p>Finde Menschen mit gemeinsamen Interessen.</p>
 
 <div class="card">
 <img class="profile" id="img1" src="" alt="Profilbild Alex">
-<h2>Alex</h2>
+<div class="name">Alex</div>
 <p class="status">● Online</p>
-<p>Interessen: Musik, Sport, Reisen</p>
+<p class="details">Alter: 28 Jahre<br>Wohnort: Köln</p>
+<p class="interests">Musik · Sport · Reisen</p>
 <input type="file" accept="image/*" onchange="preview(event,'img1')">
 <button onclick="message('Alex')">Nachricht senden</button>
 </div>
 
 <div class="card">
 <img class="profile" id="img2" src="" alt="Profilbild Sarah">
-<h2>Sarah</h2>
+<div class="name">Sarah</div>
 <p class="status">● Online</p>
-<p>Interessen: Natur, Kochen, Tanzen</p>
+<p class="details">Alter: 26 Jahre<br>Wohnort: Bonn</p>
+<p class="interests">Natur · Kochen · Tanzen</p>
 <input type="file" accept="image/*" onchange="preview(event,'img2')">
 <button onclick="message('Sarah')">Nachricht senden</button>
 </div>
 
 <div class="card">
 <img class="profile" id="img3" src="" alt="Profilbild Chris">
-<h2>Chris</h2>
-<p>● Offline</p>
-<p>Interessen: Technik, Fahrrad, Gaming</p>
+<div class="name">Chris</div>
+<p class="offline">● Offline</p>
+<p class="details">Alter: 31 Jahre<br>Wohnort: Düsseldorf</p>
+<p class="interests">Technik · Fahrrad · Gaming</p>
 <input type="file" accept="image/*" onchange="preview(event,'img3')">
 <button onclick="message('Chris')">Nachricht senden</button>
 </div>
@@ -85,23 +122,24 @@ input{display:block;margin:12px auto;color:white;max-width:230px}
 
 <section id="aktiv" class="page">
 <h2>Aktivitäten</h2>
-<p>Radfahren, Schwimmen, Wandern und mehr.</p>
+<p>Radfahren · Schwimmen · Wandern</p>
 <button onclick="goHome()">Zurück</button>
 </section>
 
 <script>
 function openPage(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
 }
 function goHome(){openPage('home');}
 function preview(event,id){
-const file=event.target.files[0];
-if(file)document.getElementById(id).src=URL.createObjectURL(file);
+ const file=event.target.files[0];
+ if(file)document.getElementById(id).src=URL.createObjectURL(file);
 }
 function message(name){
-alert('Der Nachrichtenbereich für '+name+' wird noch entwickelt.');
+ alert('Der Nachrichtenbereich für '+name+' wird noch entwickelt.');
 }
 </script>
+
 </body>
 </html>
