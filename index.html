@@ -3,696 +3,467 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d20">
 <title>AKPRO Connect</title>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
+:root{--bg:#080d20;--panel:#111b34;--cyan:#00e5ff;--pink:#ff36b8;--white:#f4f7ff;--muted:#a5b2ca}
 *{box-sizing:border-box}
-
-body{
- margin:0;
- min-height:100vh;
- background:linear-gradient(145deg,#080d20,#111b38,#10132b);
- color:white;
- font-family:Arial,sans-serif;
- text-align:center;
-}
-
-header{padding:22px 12px 12px}
-
-.logo{
- width:115px;
- height:115px;
- object-fit:contain;
-}
-
-h1{
- color:#20e5f5;
- letter-spacing:3px;
- font-size:27px;
-}
-
-h2{color:#f05bcf}
-
-p{line-height:1.5}
-
-.page{
- display:none;
- padding:15px;
- max-width:650px;
- margin:auto;
-}
-
-.page.active{display:block}
-
-.card{
- background:linear-gradient(145deg,#172442,#101b35);
- border:1px solid #315078;
- border-radius:20px;
- padding:22px 15px;
- margin:18px auto;
- max-width:430px;
- box-shadow:0 8px 25px #0005;
-}
-
-button{
- background:linear-gradient(90deg,#08cde9,#e94cbd);
- color:white;
- border:0;
- border-radius:12px;
- padding:14px 20px;
- margin:8px;
- font-size:15px;
- font-weight:bold;
- cursor:pointer;
- min-width:130px;
-}
-
-button:active{transform:scale(.97)}
-
-button.secondary{
- background:#263754;
- border:1px solid #20d9ed;
-}
-
-input,textarea{
- display:block;
- width:92%;
- max-width:340px;
- margin:12px auto;
- padding:13px;
- border-radius:9px;
- border:1px solid #315078;
- background:#0b1830;
- color:white;
- font-size:15px;
-}
-
-input::placeholder,textarea::placeholder{
- color:#9aabc4;
-}
-
-textarea{min-height:100px}
-
-label{
- display:block;
- color:#20e5f5;
- margin-top:14px;
-}
-
-.profile{
- width:125px;
- height:125px;
- border-radius:50%;
- border:3px solid #20d9ed;
- object-fit:cover;
- background:#26344f;
-}
-
-.status{color:#4cf5a2}
-.interests{
- color:#20e5f5;
- background:#0b1830;
- padding:10px;
- border-radius:10px;
-}
-
-.small{font-size:13px;color:#b8c8df}
-#auth-message,#saved{color:#20e5f5;overflow-wrap:anywhere}
-
-.back{
- display:block;
- width:90%;
- max-width:330px;
- margin:22px auto;
- background:#263754;
- border:1px solid #20d9ed;
-}
-
-.menu{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:8px;
- max-width:430px;
- margin:20px auto;
-}
-
-.menu button{
- width:100%;
- min-width:0;
- min-height:65px;
- margin:0;
-}
-
-.divider{
- border:0;
- border-top:1px solid #315078;
- margin:22px 0;
-}
-
-footer{
- color:#8498b5;
- padding:25px;
- font-size:12px;
-}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#080d20;border-bottom:1px solid #293957;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:21px;font-weight:bold}.brand span{color:var(--cyan)}
+main{max-width:760px;margin:auto;padding:18px 14px 80px}
+.page{display:none}.page.active{display:block}
+h1{font-size:29px}h2{font-size:23px}
+p{color:var(--muted);line-height:1.5}
+button{border:0;border-radius:11px;padding:12px 16px;background:linear-gradient(100deg,#087eaa,#a51a87);color:white;font-weight:bold;font-size:14px;cursor:pointer;margin:4px 2px}
+button.secondary{background:#263653}
+button.outline{background:transparent;border:1px solid var(--cyan);color:var(--cyan)}
+input,textarea,select{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #344565;border-radius:10px;background:#0b1429;color:white;font-size:15px}
+textarea{min-height:90px}
+label{font-size:13px;color:#c2cee0}
+.panel,.tile,.member{background:var(--panel);border:1px solid #293957;border-radius:15px;padding:17px;margin:12px 0}
+.hero{text-align:center;padding:30px 10px}
+.logo{width:125px;height:125px;object-fit:contain;border-radius:20px}
+.cyan{color:var(--cyan)}.pink{color:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{text-align:center;padding:18px 10px;margin:0}
+.tile .symbol{font-size:30px}
+.tile button{width:100%}
+.member{display:flex;align-items:center;gap:12px}
+.avatar{width:48px;height:48px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--pink));color:#081020;font-weight:bold;font-size:20px}
+.member-info{flex:1;min-width:0}
+.member-info p{font-size:13px;margin:4px 0}
+.notice{padding:12px;border-left:3px solid var(--pink);background:#25152d;border-radius:8px;color:#ead6e8;font-size:13px}
+.chatbox{height:260px;overflow:auto;background:#091226;border:1px solid #293957;border-radius:12px;padding:12px;margin:12px 0}
+.bubble{padding:10px;background:#19304c;border-radius:12px;margin:8px 0;max-width:85%}
+.bubble.mine{margin-left:auto;background:#164e65}
+.row{display:flex;gap:8px}.row button{white-space:nowrap}
+.row input{min-width:0}
+footer{text-align:center;color:#71809a;font-size:12px;padding:25px}
+@media(max-width:420px){h1{font-size:25px}.tile{padding:14px 7px}}
 </style>
 </head>
-
 <body>
 
 <header>
-<img class="logo" src="masterlogo.jpg" alt="AKPROMEDIA Masterlogo">
-<h1>AKPRO CONNECT</h1>
-<p>Menschen verbinden. Gemeinsam erleben.</p>
+  <div class="brand">AKPRO <span>CONNECT</span></div>
+  <button class="secondary" id="accountButton" onclick="accountAction()">Anmelden</button>
 </header>
 
-<!-- ANMELDUNG -->
-<main id="auth" class="page active">
+<main>
 
- <div class="card">
-  <h2>Willkommen bei AKPRO Connect</h2>
-
-  <h3>Konto erstellen</h3>
-
-  <form id="register-form">
-   <input id="reg-username"
-    placeholder="Benutzername" required>
-
-   <input id="reg-email"
-    type="email" placeholder="E-Mail-Adresse" required>
-
-   <input id="reg-password"
-    type="password"
-    placeholder="Passwort (mindestens 8 Zeichen)"
-    minlength="8" required>
-
-   <button type="submit">Jetzt registrieren</button>
-  </form>
-
-  <hr class="divider">
-
-  <h3>Du hast schon ein Konto?</h3>
-
-  <form id="login-form">
-   <input id="login-email"
-    type="email" placeholder="E-Mail-Adresse" required>
-
-   <input id="login-password"
-    type="password" placeholder="Passwort" required>
-
-   <button type="submit">Anmelden</button>
-  </form>
-
-  <p id="auth-message" aria-live="polite"></p>
-
-  <p class="small">
-   Bei der Registrierung erhältst du eine E-Mail
-   zur Bestätigung deiner Adresse.
-  </p>
- </div>
-</main>
-
-<!-- STARTSEITE -->
-<main id="home" class="page">
-
- <div class="card">
-  <h2>Willkommen!</h2>
-  <p>Schön, dass du bei AKPRO Connect bist.</p>
-  <p id="user-status" class="small"></p>
-
-  <div class="menu">
-   <button onclick="openPage('ki')">KI-Chat</button>
-   <button onclick="openPage('real')">Real Chat</button>
-   <button onclick="openPage('community')">Community</button>
-   <button onclick="openPage('aktiv')">Aktivitäten</button>
+<section id="home" class="page active">
+  <div class="hero">
+    <img src="masterlogo.jpg" class="logo" alt="AKPROMEDIA" onerror="this.hidden=true">
+    <h1>Willkommen bei <span class="cyan">AKPRO</span></h1>
+    <h1 class="pink">CONNECT</h1>
+    <p>Menschen verbinden. Interessen teilen. Gemeinsam entdecken.</p>
+    <button onclick="showPage('register')">Jetzt registrieren</button>
+    <button class="outline" onclick="showPage('login')">Login</button>
   </div>
+  <div class="grid">
+    <div class="tile"><div class="symbol">🤖</div><h3>KI-Chat</h3><p>Unterhalte dich mit KI.</p><button onclick="showPage('ai')">Öffnen</button></div>
+    <div class="tile"><div class="symbol">💬</div><h3>Real Chat</h3><p>Mitglieder entdecken.</p><button onclick="showPage('members')">Öffnen</button></div>
+    <div class="tile"><div class="symbol">🌍</div><h3>Community</h3><p>Gemeinsam austauschen.</p><button onclick="showPage('community')">Öffnen</button></div>
+    <div class="tile"><div class="symbol">🚴</div><h3>Aktivitäten</h3><p>Sport und Freizeit.</p><button onclick="showPage('activities')">Öffnen</button></div>
+  </div>
+</section>
 
-  <button onclick="openPage('profil')">Mein Profil</button>
-  <button class="secondary" id="logout-button">Abmelden</button>
- </div>
+<section id="register" class="page">
+  <h2>Account erstellen</h2>
+  <div class="panel">
+    <label>Benutzername</label>
+    <input id="regName" placeholder="Dein Benutzername">
+    <label>E-Mail-Adresse</label>
+    <input id="regEmail" type="email" placeholder="Deine E-Mail">
+    <label>Passwort</label>
+    <input id="regPassword" type="password" placeholder="Mindestens 6 Zeichen">
+    <button onclick="registerUser()">Registrieren</button>
+    <p id="regMessage"></p>
+    <button class="secondary" onclick="showPage('login')">Ich habe bereits einen Account</button>
+  </div>
+</section>
+
+<section id="login" class="page">
+  <h2>Login</h2>
+  <div class="panel">
+    <label>E-Mail-Adresse</label>
+    <input id="loginEmail" type="email" placeholder="Deine E-Mail">
+    <label>Passwort</label>
+    <input id="loginPassword" type="password" placeholder="Dein Passwort">
+    <button onclick="loginUser()">Anmelden</button>
+    <p id="loginMessage"></p>
+    <button class="secondary" onclick="showPage('register')">Neuen Account erstellen</button>
+  </div>
+</section>
+
+<section id="dashboard" class="page">
+  <h2>Dein Bereich</h2>
+  <div class="panel">
+    <h3>Willkommen bei AKPRO Connect!</h3>
+    <p id="welcomeText">Du bist angemeldet.</p>
+    <button onclick="showPage('profile')">Mein Profil</button>
+    <button onclick="showPage('members')">Mitglieder entdecken</button>
+  </div>
+  <div class="grid">
+    <div class="tile"><div class="symbol">🤖</div><h3>KI-Chat</h3><button onclick="showPage('ai')">Öffnen</button></div>
+    <div class="tile"><div class="symbol">💬</div><h3>Real Chat</h3><button onclick="showPage('members')">Öffnen</button></div>
+    <div class="tile"><div class="symbol">🌍</div><h3>Community</h3><button onclick="showPage('community')">Öffnen</button></div>
+    <div class="tile"><div class="symbol">🚴</div><h3>Aktivitäten</h3><button onclick="showPage('activities')">Öffnen</button></div>
+  </div>
+</section>
+
+<section id="profile" class="page">
+  <h2>Mein Profil</h2>
+  <div class="panel">
+    <label>Benutzername</label>
+    <input id="profileName" placeholder="Dein Name">
+    <label>Über mich</label>
+    <textarea id="profileAbout" placeholder="Erzähl etwas über dich"></textarea>
+    <label>Meine Interessen</label>
+    <input id="profileInterests" placeholder="Sport, Musik, Reisen ...">
+    <label>Online-Status</label>
+    <select id="profileStatus"><option>Online</option><option>Beschäftigt</option><option>Offline</option></select>
+    <button onclick="saveProfile()">Profil speichern</button>
+    <p id="profileMessage"></p>
+  </div>
+</section>
+
+<section id="members" class="page">
+  <h2>Mitglieder entdecken</h2>
+  <p>Hier erscheinen Mitglieder, sobald Profile in der Datenbank vorhanden sind.</p>
+  <div id="memberList"></div>
+  <div class="notice">Die Beispielprofile sind nur Platzhalter. Es werden keine echten Mitglieder vorgetäuscht.</div>
+</section>
+
+<section id="chat" class="page">
+  <h2 id="chatTitle">Nachrichten</h2>
+  <div class="notice">Dies ist zunächst ein lokaler Demo-Chat. Nachrichten werden noch nicht an andere Nutzer übertragen.</div>
+  <div class="chatbox" id="chatMessages"></div>
+  <div class="row">
+    <input id="chatInput" placeholder="Nachricht schreiben">
+    <button onclick="sendDemoMessage()">Senden</button>
+  </div>
+</section>
+
+<section id="ai" class="page">
+  <h2>KI-Chat</h2>
+  <div class="panel">
+    <p>Willkommen im AKPRO KI-Bereich.</p>
+    <div class="notice">Die KI-Verbindung ist noch nicht eingerichtet. Hier werden keine Antworten simuliert.</div>
+    <textarea id="aiQuestion" placeholder="Was möchtest du die KI fragen?"></textarea>
+    <button onclick="showAiNotice()">Nachricht vorbereiten</button>
+    <p id="aiMessage"></p>
+  </div>
+</section>
+
+<section id="community" class="page">
+  <h2>Community</h2>
+  <div class="panel">
+    <h3>Gemeinsam mehr erleben</h3>
+    <p>Hier entsteht der Community-Bereich von AKPRO Connect.</p>
+    <p>Teile später Beiträge, Ideen und Erlebnisse mit anderen Mitgliedern.</p>
+  </div>
+</section>
+
+<section id="activities" class="page">
+  <h2>Aktivitäten</h2>
+  <div class="grid">
+    <div class="tile"><div class="symbol">🚴</div><h3>Radfahren</h3><p>Gemeinsam unterwegs.</p></div>
+    <div class="tile"><div class="symbol">🏊</div><h3>Schwimmen</h3><p>Sport und Bewegung.</p></div>
+    <div class="tile"><div class="symbol">🥾</div><h3>Wandern</h3><p>Die Natur entdecken.</p></div>
+    <div class="tile"><div class="symbol">🏃</div><h3>Laufen</h3><p>Gemeinsam fit bleiben.</p></div>
+  </div>
+</section>
+
+<div style="margin-top:25px">
+  <button class="secondary" onclick="goBack()">← Zurück</button>
+  <button class="secondary" onclick="goHome()">Startseite</button>
+  <button class="secondary" id="logoutButton" onclick="logoutUser()" style="display:none">Abmelden</button>
+</div>
+
 </main>
 
-<!-- KI CHAT -->
-<section id="ki" class="page">
- <div class="card">
-  <h2>KI-Chat</h2>
-  <p>Willkommen im KI-Bereich von AKPRO Connect.</p>
-  <p>Unser KI-Chat wird weiterentwickelt.</p>
- </div>
- <button class="back" onclick="goHome()">← Zurück zur Startseite</button>
-</section>
+<footer>AKPROMEDIA · AKPRO CONNECT</footer>
 
-<!-- REAL CHAT -->
-<section id="real" class="page">
+<script>
+"use strict";
 
- <h2>Real Chat</h2>
- <p>Entdecke neue Kontakte.</p>
+const SUPABASE_URL = "https://fhcwqnhhspejylolovty.supabase.co";
+const SUPABASE_KEY = "sb_publishable_gE1wJssno6h7g62EdpB3AA_KcmUTmmJ";
 
- <div id="myContact"></div>
-
- <div class="card">
-  <h2>Alex</h2>
-  <p class="status">● Online</p>
-  <p>Musik · Sport · Reisen</p>
-  <button onclick="message('Alex')">Nachricht senden</button>
- </div>
-
- <div class="card">
-  <h2>Sarah</h2>
-  <p class="status">● Online</p>
-  <p>Natur · Kochen · Tanzen</p>
-  <button onclick="message('Sarah')">Nachricht senden</button>
- </div>
-
- <div class="card">
-  <h2>Chris</h2>
-  <p>● Offline</p>
-  <p>Technik · Fahrrad · Gaming</p>
-  <button onclick="message('Chris')">Nachricht senden</button>
- </div>
-
- <button class="back" onclick="goHome()">← Zurück zur Startseite</button>
-</section>
-
-<!-- PROFIL -->
-<section id="profil" class="page">
-
- <h2>Mein Profil</h2>
-
- <div class="card">
-
-  <img id="myPhoto" class="profile"
-   src="" alt="Dein Profilbild">
-
-  <label>Profilbild auswählen</label>
-  <input id="photoFile" type="file" accept="image/*">
-
-  <label>Vorname</label>
-  <input id="name" placeholder="Dein Vorname">
-
-  <label>Alter</label>
-  <input id="age" type="number" placeholder="Dein Alter">
-
-  <label>Wohnort</label>
-  <input id="city" placeholder="Dein Wohnort">
-
-  <label>Über mich</label>
-  <textarea id="about"
-   placeholder="Erzähl etwas über dich ..."></textarea>
-
-  <label>Meine Interessen</label>
-  <input id="hobbies"
-   placeholder="Sport, Musik, Reisen ...">
-
-  <button onclick="saveProfile()">Profil speichern</button>
-
-  <p id="saved"></p>
- </div>
-
- <button class="back" onclick="goHome()">← Zurück zur Startseite</button>
-</section>
-
-<!-- COMMUNITY -->
-<section id="community" class="page">
-
- <div class="card">
-  <h2>Community</h2>
-  <p>Unser gemeinsamer Treffpunkt.</p>
-  <p>Hier entsteht unsere AKPRO-Community.</p>
- </div>
-
- <button class="back" onclick="goHome()">← Zurück zur Startseite</button>
-</section>
-
-<!-- AKTIVITÄTEN -->
-<section id="aktiv" class="page">
-
- <div class="card">
-  <h2>Aktivitäten</h2>
-  <p>Gemeinsam aktiv werden!</p>
-  <p>🚴 Radfahren</p>
-  <p>🏊 Schwimmen</p>
-  <p>🥾 Wandern</p>
- </div>
-
- <button class="back" onclick="goHome()">← Zurück zur Startseite</button>
-</section>
-
-<footer>
- AKPROMEDIA · AKPRO CONNECT
-</footer>
-
-<script type="module">
-
-import { createClient } from
-"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
-// SUPABASE VERBINDUNG
-const SUPABASE_URL =
-"https://fhcwqnhhspejylolovty.supabase.co";
-
-const SUPABASE_PUBLISHABLE_KEY =
-"sb_publishable_gE1wJssno6h7g62EdpB3AA_KcmUTmmJ";
-
-const supabase = createClient(
- SUPABASE_URL,
- SUPABASE_PUBLISHABLE_KEY
-);
-
+let db = null;
 let currentUser = null;
-let photoData = "";
+let previousPage = "home";
 
-const messageBox =
-document.getElementById("auth-message");
-
-// NAVIGATION
-function openPage(id){
-
- const page = document.getElementById(id);
-
- if(!page){
-  console.error("Seite nicht gefunden:",id);
-  return;
- }
-
- // Nicht angemeldete Benutzer bleiben im Login
- if(id !== "auth" && !currentUser){
-  id = "auth";
- }
-
- document.querySelectorAll(".page").forEach(p=>{
-  p.classList.remove("active");
- });
-
- document.getElementById(id).classList.add("active");
-
- window.scrollTo({top:0,behavior:"smooth"});
-
- if(id==="real") showMyContact();
- if(id==="profil") loadProfile();
-}
-
-function goHome(){
-
- if(currentUser){
-  openPage("home");
- }else{
-  openPage("auth");
- }
-}
-
-function showMessage(text){
- messageBox.textContent = text;
-}
-
-window.openPage = openPage;
-window.goHome = goHome;
-
-// REGISTRIERUNG
-document.getElementById("register-form")
-.addEventListener("submit",async event=>{
-
- event.preventDefault();
-
- const username =
- document.getElementById("reg-username").value.trim();
-
- const email =
- document.getElementById("reg-email").value.trim();
-
- const password =
- document.getElementById("reg-password").value;
-
- showMessage("Registrierung wird verarbeitet ...");
-
- const {data,error} = await supabase.auth.signUp({
-  email,
-  password,
-  options:{
-   data:{username}
+try {
+  if (window.supabase && window.supabase.createClient) {
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   }
- });
+} catch (error) {
+  console.error("Supabase konnte nicht gestartet werden:", error);
+}
 
- if(error){
-  showMessage("Fehler: "+error.message);
-  return;
- }
+function showPage(id) {
+  const page = document.getElementById(id);
+  if (!page) return;
 
- if(data.session){
-  showMessage("Registrierung erfolgreich!");
-  currentUser = data.user;
-  openPage("home");
- }else{
-  showMessage(
-   "Bitte bestätige deine E-Mail-Adresse. Danach kannst du dich anmelden."
-  );
- }
-});
-
-// ANMELDUNG
-document.getElementById("login-form")
-.addEventListener("submit",async event=>{
-
- event.preventDefault();
-
- const email =
- document.getElementById("login-email").value.trim();
-
- const password =
- document.getElementById("login-password").value;
-
- showMessage("Anmeldung läuft ...");
-
- const {data,error} =
- await supabase.auth.signInWithPassword({
-  email,
-  password
- });
-
- if(error){
-  showMessage("Anmeldung fehlgeschlagen: "+error.message);
-  return;
- }
-
- currentUser = data.user;
-
- document.getElementById("user-status").textContent =
- "Angemeldet als "+currentUser.email;
-
- openPage("home");
-});
-
-// ABMELDUNG
-document.getElementById("logout-button")
-.addEventListener("click",async()=>{
-
- const {error} = await supabase.auth.signOut();
-
- if(error){
-  alert(error.message);
-  return;
- }
-
- currentUser = null;
- openPage("auth");
- showMessage("Du wurdest abgemeldet.");
-});
-
-// AUTH STATUS
-supabase.auth.onAuthStateChange((event,session)=>{
-
- currentUser = session?.user || null;
-
- if(currentUser){
-  document.getElementById("user-status").textContent =
-   "Angemeldet als "+currentUser.email;
-
-  if(event==="SIGNED_IN"){
-   openPage("home");
+  if (["dashboard","profile","members","chat"].includes(id) && !currentUser) {
+    alert("Bitte melde dich zuerst an.");
+    previousPage = id;
+    showPage("login");
+    return;
   }
- }else{
-  openPage("auth");
- }
 
-});
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  page.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
 
-// PROFILBILD
-function showPhoto(event){
-
- const file = event.target.files[0];
-
- if(!file)return;
-
- if(file.size > 1500000){
-  alert("Bitte wähle ein Bild unter 1,5 MB.");
-  event.target.value="";
-  return;
- }
-
- const reader = new FileReader();
-
- reader.onload = ()=>{
-  photoData = reader.result;
-  document.getElementById("myPhoto").src = photoData;
- };
-
- reader.readAsDataURL(file);
+  if (id === "profile") loadProfile();
+  if (id === "members") loadMembers();
+  updateHeader();
 }
 
-document.getElementById("photoFile")
-.addEventListener("change",showPhoto);
-
-// PROFIL SPEICHERN
-function saveProfile(){
-
- const data = {
-  name:document.getElementById("name").value.trim(),
-  age:document.getElementById("age").value,
-  city:document.getElementById("city").value.trim(),
-  about:document.getElementById("about").value.trim(),
-  hobbies:document.getElementById("hobbies").value.trim(),
-  photo:photoData
- };
-
- if(!data.name){
-  alert("Bitte gib deinen Vornamen ein.");
-  return;
- }
-
- try{
-
-  localStorage.setItem(
-   "akproProfile",
-   JSON.stringify(data)
-  );
-
-  document.getElementById("saved").textContent =
-   "✓ Profil erfolgreich gespeichert!";
-
- }catch(error){
-
-  alert("Speicher voll. Bitte verwende ein kleineres Bild.");
-
- }
-
+function goHome() {
+  showPage(currentUser ? "dashboard" : "home");
 }
 
-window.saveProfile = saveProfile;
-
-// PROFIL LADEN
-function loadProfile(){
-
- let data;
-
- try{
-  data = JSON.parse(
-   localStorage.getItem("akproProfile") || "null"
-  );
- }catch(error){
-  data = null;
- }
-
- if(!data)return;
-
- document.getElementById("name").value = data.name || "";
- document.getElementById("age").value = data.age || "";
- document.getElementById("city").value = data.city || "";
- document.getElementById("about").value = data.about || "";
- document.getElementById("hobbies").value = data.hobbies || "";
-
- photoData = data.photo || "";
-
- document.getElementById("myPhoto").src = photoData;
+function goBack() {
+  goHome();
 }
 
-// EIGENES PROFIL ANZEIGEN
-function showMyContact(){
-
- let data;
-
- try{
-  data = JSON.parse(
-   localStorage.getItem("akproProfile") || "null"
-  );
- }catch(error){
-  data = null;
- }
-
- const area = document.getElementById("myContact");
-
- if(!data){
-  area.innerHTML =
-   "<p>Erstelle zuerst dein eigenes Profil.</p>";
-  return;
- }
-
- area.innerHTML = `
- <div class="card">
-  <img class="profile"
-   src="${safe(data.photo||"")}"
-   alt="Profilbild">
-
-  <h2>${safe(data.name)}</h2>
-  <p class="status">● Mein Profil</p>
-  <p>${safe(data.age)} Jahre · ${safe(data.city)}</p>
-  <p>${safe(data.about)}</p>
-  <p class="interests">${safe(data.hobbies)}</p>
- </div>
- `;
+function accountAction() {
+  showPage(currentUser ? "dashboard" : "login");
 }
 
-// SICHERE TEXTDARSTELLUNG
-function safe(value){
-
- return String(value||"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- })[c]);
-
+function updateHeader() {
+  document.getElementById("accountButton").textContent =
+    currentUser ? "Mein Bereich" : "Anmelden";
+  document.getElementById("logoutButton").style.display =
+    currentUser ? "inline-block" : "none";
 }
 
-// NACHRICHTEN
-function message(name){
+async function registerUser() {
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value;
+  const message = document.getElementById("regMessage");
 
- alert(
-  "Der Nachrichtenbereich für "+name+
-  " wird noch entwickelt."
- );
+  if (!name || !email || password.length < 6) {
+    message.textContent = "Bitte alle Felder ausfüllen. Passwort mindestens 6 Zeichen.";
+    return;
+  }
+  if (!db) {
+    message.textContent = "Datenbankverbindung nicht verfügbar. Bitte Internetverbindung prüfen.";
+    return;
+  }
+
+  message.textContent = "Registrierung läuft ...";
+
+  try {
+    const {data,error} = await db.auth.signUp({
+      email,
+      password,
+      options:{data:{username:name}}
+    });
+    if (error) throw error;
+
+    if (data.session) {
+      currentUser = data.user;
+      await saveProfileData(name,"","","Online");
+      message.textContent = "Registrierung erfolgreich!";
+      showPage("dashboard");
+    } else {
+      message.textContent = "Registrierung gestartet. Bitte bestätige deine E-Mail-Adresse und melde dich danach an.";
+    }
+  } catch (error) {
+    message.textContent = "Fehler: " + error.message;
+  }
 }
 
-window.message = message;
+async function loginUser() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const message = document.getElementById("loginMessage");
 
-// STARTZUSTAND
-loadProfile();
+  if (!email || !password) {
+    message.textContent = "Bitte E-Mail und Passwort eingeben.";
+    return;
+  }
+  if (!db) {
+    message.textContent = "Datenbankverbindung nicht verfügbar.";
+    return;
+  }
 
-const {data:{session},error} =
-await supabase.auth.getSession();
+  message.textContent = "Anmeldung läuft ...";
 
-if(error){
- console.error("Session-Fehler:",error.message);
+  try {
+    const {data,error} = await db.auth.signInWithPassword({email,password});
+    if (error) throw error;
+    currentUser = data.user;
+    showPage("dashboard");
+  } catch (error) {
+    message.textContent = "Login fehlgeschlagen: " + error.message;
+  }
 }
 
-if(session){
-
- currentUser = session.user;
-
- document.getElementById("user-status").textContent =
-  "Angemeldet als "+currentUser.email;
-
- openPage("home");
-
-}else{
-
- currentUser = null;
- openPage("auth");
-
+async function logoutUser() {
+  if (db) {
+    const {error} = await db.auth.signOut();
+    if (error) {
+      alert("Abmeldung fehlgeschlagen: " + error.message);
+      return;
+    }
+  }
+  currentUser = null;
+  updateHeader();
+  showPage("home");
 }
 
+function profileStorageKey() {
+  return currentUser ? "akpro_profile_" + currentUser.id : "";
+}
+
+async function saveProfileData(name,about,interests,status) {
+  if (!currentUser) return;
+  const profile = {name,about,interests,status};
+  localStorage.setItem(profileStorageKey(),JSON.stringify(profile));
+}
+
+function loadProfile() {
+  if (!currentUser) return;
+  const saved = localStorage.getItem(profileStorageKey());
+  let profile = {};
+  try { profile = saved ? JSON.parse(saved) : {}; } catch(e) {}
+
+  document.getElementById("profileName").value =
+    profile.name || currentUser.user_metadata?.username || "";
+  document.getElementById("profileAbout").value = profile.about || "";
+  document.getElementById("profileInterests").value = profile.interests || "";
+  document.getElementById("profileStatus").value = profile.status || "Online";
+}
+
+async function saveProfile() {
+  if (!currentUser) return;
+  const name = document.getElementById("profileName").value.trim();
+  const about = document.getElementById("profileAbout").value.trim();
+  const interests = document.getElementById("profileInterests").value.trim();
+  const status = document.getElementById("profileStatus").value;
+
+  await saveProfileData(name,about,interests,status);
+  document.getElementById("profileMessage").textContent =
+    "Profil wurde auf diesem Gerät gespeichert.";
+}
+
+async function loadMembers() {
+  const list = document.getElementById("memberList");
+  list.innerHTML = "<p>Mitglieder werden geladen ...</p>";
+
+  if (!db) {
+    list.innerHTML = "<p>Keine Datenbankverbindung.</p>";
+    return;
+  }
+
+  try {
+    const {data,error} = await db.from("profiles").select("id,username").limit(30);
+    if (error) throw error;
+
+    const members = (data || []).filter(member => member.id !== currentUser.id);
+    if (!members.length) {
+      list.innerHTML = "<p>Noch keine weiteren Mitglieder gefunden.</p>";
+      return;
+    }
+
+    list.innerHTML = "";
+    members.forEach(member => {
+      const item = document.createElement("div");
+      item.className = "member";
+
+      const avatar = document.createElement("div");
+      avatar.className = "avatar";
+      avatar.textContent = (member.username || "?").charAt(0).toUpperCase();
+
+      const info = document.createElement("div");
+      info.className = "member-info";
+      const title = document.createElement("strong");
+      title.textContent = member.username || "Mitglied";
+      const subtitle = document.createElement("p");
+      subtitle.textContent = "AKPRO Connect Mitglied";
+      info.append(title,subtitle);
+
+      const button = document.createElement("button");
+      button.textContent = "Chat";
+      button.onclick = () => openChat(member.username || "Mitglied");
+
+      item.append(avatar,info,button);
+      list.appendChild(item);
+    });
+  } catch (error) {
+    list.innerHTML = "<p>Mitglieder konnten nicht geladen werden: " +
+      escapeText(error.message) + "</p>";
+  }
+}
+
+function escapeText(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function openChat(name) {
+  showPage("chat");
+  document.getElementById("chatTitle").textContent = "Chat mit " + name;
+  document.getElementById("chatMessages").innerHTML =
+    '<div class="bubble">Der Chat ist vorbereitet. Die echte Nachrichtenübertragung wird noch eingerichtet.</div>';
+}
+
+function sendDemoMessage() {
+  const input = document.getElementById("chatInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble mine";
+  bubble.textContent = text;
+  document.getElementById("chatMessages").appendChild(bubble);
+  input.value = "";
+  document.getElementById("chatMessages").scrollTop =
+    document.getElementById("chatMessages").scrollHeight;
+}
+
+function showAiNotice() {
+  const question = document.getElementById("aiQuestion").value.trim();
+  document.getElementById("aiMessage").textContent = question
+    ? "Deine Frage ist vorbereitet. Eine KI-Schnittstelle muss noch verbunden werden."
+    : "Bitte gib zuerst eine Frage ein.";
+}
+
+async function initializeApp() {
+  if (db) {
+    try {
+      const {data} = await db.auth.getSession();
+      currentUser = data.session ? data.session.user : null;
+
+      db.auth.onAuthStateChange((_event,session) => {
+        currentUser = session ? session.user : null;
+        updateHeader();
+        if (!currentUser && ["dashboard","profile","members","chat"].some(id =>
+          document.getElementById(id).classList.contains("active"))) {
+          showPage("home");
+        }
+      });
+    } catch (error) {
+      console.error("Session konnte nicht geladen werden:",error);
+    }
+  }
+
+  updateHeader();
+  if (currentUser) showPage("dashboard");
+}
+
+initializeApp();
 </script>
-
 </body>
 </html>
