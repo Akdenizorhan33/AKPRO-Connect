@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -7,67 +6,165 @@
 <meta name="theme-color" content="#080d20">
 <title>AKPRO Connect</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--bg:#080d20;--panel:#111b34;--cyan:#00e5ff;--pink:#ff36b8;--white:#f4f7ff;--muted:#a5b2ca}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#080d20;border-bottom:1px solid #293957;padding:14px;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:21px;font-weight:bold}.brand span{color:var(--cyan)}
-main{max-width:760px;margin:auto;padding:18px 14px 80px}
-.page{display:none}.page.active{display:block}
-h1{font-size:29px}h2{font-size:23px}
-p{color:var(--muted);line-height:1.5}
-button{border:0;border-radius:11px;padding:12px 16px;background:linear-gradient(100deg,#087eaa,#a51a87);color:white;font-weight:bold;font-size:14px;cursor:pointer;margin:4px 2px}
-button.secondary{background:#263653}
-button.outline{background:transparent;border:1px solid var(--cyan);color:var(--cyan)}
-input,textarea,select{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #344565;border-radius:10px;background:#0b1429;color:white;font-size:15px}
-textarea{min-height:90px}
-label{font-size:13px;color:#c2cee0}
-.panel,.tile,.member{background:var(--panel);border:1px solid #293957;border-radius:15px;padding:17px;margin:12px 0}
-.hero{text-align:center;padding:30px 10px}
-.logo{width:125px;height:125px;object-fit:contain;border-radius:20px}
-.cyan{color:var(--cyan)}.pink{color:var(--pink)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile{text-align:center;padding:18px 10px;margin:0}
-.tile .symbol{font-size:30px}
-.tile button{width:100%}
-.member{display:flex;align-items:center;gap:12px}
-.avatar{width:48px;height:48px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--pink));color:#081020;font-weight:bold;font-size:20px}
-.member-info{flex:1;min-width:0}
-.member-info p{font-size:13px;margin:4px 0}
-.notice{padding:12px;border-left:3px solid var(--pink);background:#25152d;border-radius:8px;color:#ead6e8;font-size:13px}
-.chatbox{height:260px;overflow:auto;background:#091226;border:1px solid #293957;border-radius:12px;padding:12px;margin:12px 0}
-.bubble{padding:10px;background:#19304c;border-radius:12px;margin:8px 0;max-width:85%}
-.bubble.mine{margin-left:auto;background:#164e65}
-.row{display:flex;gap:8px}.row button{white-space:nowrap}
-.row input{min-width:0}
-footer{text-align:center;color:#71809a;font-size:12px;padding:25px}
-@media(max-width:420px){h1{font-size:25px}.tile{padding:14px 7px}}
+:root {
+  --bg:#080d20;
+  --panel:#111b34;
+  --cyan:#00e5ff;
+  --pink:#ff36b8;
+  --white:#f4f7ff;
+  --muted:#a5b2ca;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+}
+header {
+  background:#080d20;
+  border-bottom:1px solid #293957;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.brand { font-size:21px;font-weight:bold; }
+.brand span { color:var(--cyan); }
+main { max-width:760px;margin:auto;padding:18px 14px 60px; }
+.page { display:none; }
+.page.active { display:block; }
+.hero { text-align:center;padding:35px 10px; }
+.logo { width:125px;height:125px;object-fit:contain; }
+h1 { font-size:30px; }
+h2 { font-size:24px; }
+p { color:var(--muted);line-height:1.5; }
+.cyan { color:var(--cyan); }
+.pink { color:var(--pink); }
+.panel,.tile,.member {
+  background:var(--panel);
+  border:1px solid #293957;
+  border-radius:15px;
+  padding:17px;
+  margin:12px 0;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.tile { text-align:center;margin:0;padding:16px 9px; }
+.symbol { font-size:30px; }
+button {
+  border:0;
+  border-radius:11px;
+  padding:12px 16px;
+  background:linear-gradient(100deg,#087eaa,#a51a87);
+  color:white;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+  margin:4px 2px;
+}
+button.secondary { background:#263653; }
+button.outline {
+  background:transparent;
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+}
+input,textarea,select {
+  width:100%;
+  padding:13px;
+  margin:7px 0 14px;
+  border:1px solid #344565;
+  border-radius:10px;
+  background:#0b1429;
+  color:white;
+  font-size:15px;
+}
+textarea { min-height:90px; }
+label { font-size:13px;color:#c2cee0; }
+.notice {
+  padding:12px;
+  border-left:3px solid var(--pink);
+  background:#25152d;
+  border-radius:8px;
+  color:#ead6e8;
+  font-size:13px;
+}
+.member { display:flex;align-items:center;gap:12px; }
+.avatar {
+  width:48px;height:48px;
+  flex-shrink:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--cyan),var(--pink));
+  color:#081020;
+  font-weight:bold;
+  font-size:20px;
+}
+.member-info { flex:1;min-width:0; }
+.member-info p { font-size:13px;margin:4px 0; }
+footer {
+  text-align:center;
+  color:#71809a;
+  font-size:12px;
+  padding:25px;
+}
+@media(max-width:420px) {
+  h1 { font-size:25px; }
+}
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="brand">AKPRO <span>CONNECT</span></div>
-  <button class="secondary" id="accountButton" onclick="accountAction()">Anmelden</button>
+  <button class="secondary" id="accountButton"
+    onclick="accountAction()">Anmelden</button>
 </header>
 
 <main>
 
 <section id="home" class="page active">
   <div class="hero">
-    <img src="masterlogo.jpg" class="logo" alt="AKPROMEDIA" onerror="this.hidden=true">
+    <img src="masterlogo.jpg" class="logo"
+      alt="AKPROMEDIA" onerror="this.hidden=true">
     <h1>Willkommen bei <span class="cyan">AKPRO</span></h1>
     <h1 class="pink">CONNECT</h1>
     <p>Menschen verbinden. Interessen teilen. Gemeinsam entdecken.</p>
     <button onclick="showPage('register')">Jetzt registrieren</button>
     <button class="outline" onclick="showPage('login')">Login</button>
   </div>
+
   <div class="grid">
-    <div class="tile"><div class="symbol">🤖</div><h3>KI-Chat</h3><p>Unterhalte dich mit KI.</p><button onclick="showPage('ai')">Öffnen</button></div>
-    <div class="tile"><div class="symbol">💬</div><h3>Real Chat</h3><p>Mitglieder entdecken.</p><button onclick="showPage('members')">Öffnen</button></div>
-    <div class="tile"><div class="symbol">🌍</div><h3>Community</h3><p>Gemeinsam austauschen.</p><button onclick="showPage('community')">Öffnen</button></div>
-    <div class="tile"><div class="symbol">🚴</div><h3>Aktivitäten</h3><p>Sport und Freizeit.</p><button onclick="showPage('activities')">Öffnen</button></div>
+    <div class="tile">
+      <div class="symbol">🤖</div>
+      <h3>KI-Bereich</h3>
+      <button onclick="showPage('ai')">Öffnen</button>
+    </div>
+    <div class="tile">
+      <div class="symbol">💬</div>
+      <h3>Mitglieder</h3>
+      <button onclick="showPage('members')">Entdecken</button>
+    </div>
+    <div class="tile">
+      <div class="symbol">🌍</div>
+      <h3>Community</h3>
+      <button onclick="showPage('community')">Öffnen</button>
+    </div>
+    <div class="tile">
+      <div class="symbol">🚴</div>
+      <h3>Aktivitäten</h3>
+      <button onclick="showPage('activities')">Öffnen</button>
+    </div>
   </div>
 </section>
 
@@ -76,13 +173,19 @@ footer{text-align:center;color:#71809a;font-size:12px;padding:25px}
   <div class="panel">
     <label>Benutzername</label>
     <input id="regName" placeholder="Dein Benutzername">
+
     <label>E-Mail-Adresse</label>
     <input id="regEmail" type="email" placeholder="Deine E-Mail">
+
     <label>Passwort</label>
-    <input id="regPassword" type="password" placeholder="Mindestens 6 Zeichen">
+    <input id="regPassword" type="password"
+      placeholder="Mindestens 6 Zeichen">
+
     <button onclick="registerUser()">Registrieren</button>
     <p id="regMessage"></p>
-    <button class="secondary" onclick="showPage('login')">Ich habe bereits einen Account</button>
+    <button class="secondary" onclick="showPage('login')">
+      Ich habe bereits einen Account
+    </button>
   </div>
 </section>
 
@@ -91,11 +194,15 @@ footer{text-align:center;color:#71809a;font-size:12px;padding:25px}
   <div class="panel">
     <label>E-Mail-Adresse</label>
     <input id="loginEmail" type="email" placeholder="Deine E-Mail">
+
     <label>Passwort</label>
     <input id="loginPassword" type="password" placeholder="Dein Passwort">
+
     <button onclick="loginUser()">Anmelden</button>
     <p id="loginMessage"></p>
-    <button class="secondary" onclick="showPage('register')">Neuen Account erstellen</button>
+    <button class="secondary" onclick="showPage('register')">
+      Neuen Account erstellen
+    </button>
   </div>
 </section>
 
@@ -107,11 +214,28 @@ footer{text-align:center;color:#71809a;font-size:12px;padding:25px}
     <button onclick="showPage('profile')">Mein Profil</button>
     <button onclick="showPage('members')">Mitglieder entdecken</button>
   </div>
+
   <div class="grid">
-    <div class="tile"><div class="symbol">🤖</div><h3>KI-Chat</h3><button onclick="showPage('ai')">Öffnen</button></div>
-    <div class="tile"><div class="symbol">💬</div><h3>Real Chat</h3><button onclick="showPage('members')">Öffnen</button></div>
-    <div class="tile"><div class="symbol">🌍</div><h3>Community</h3><button onclick="showPage('community')">Öffnen</button></div>
-    <div class="tile"><div class="symbol">🚴</div><h3>Aktivitäten</h3><button onclick="showPage('activities')">Öffnen</button></div>
+    <div class="tile">
+      <div class="symbol">🤖</div>
+      <h3>KI-Bereich</h3>
+      <button onclick="showPage('ai')">Öffnen</button>
+    </div>
+    <div class="tile">
+      <div class="symbol">💬</div>
+      <h3>Mitglieder</h3>
+      <button onclick="showPage('members')">Öffnen</button>
+    </div>
+    <div class="tile">
+      <div class="symbol">🌍</div>
+      <h3>Community</h3>
+      <button onclick="showPage('community')">Öffnen</button>
+    </div>
+    <div class="tile">
+      <div class="symbol">🚴</div>
+      <h3>Aktivitäten</h3>
+      <button onclick="showPage('activities')">Öffnen</button>
+    </div>
   </div>
 </section>
 
@@ -120,12 +244,13 @@ footer{text-align:center;color:#71809a;font-size:12px;padding:25px}
   <div class="panel">
     <label>Benutzername</label>
     <input id="profileName" placeholder="Dein Name">
+
     <label>Über mich</label>
     <textarea id="profileAbout" placeholder="Erzähl etwas über dich"></textarea>
+
     <label>Meine Interessen</label>
     <input id="profileInterests" placeholder="Sport, Musik, Reisen ...">
-    <label>Online-Status</label>
-    <select id="profileStatus"><option>Online</option><option>Beschäftigt</option><option>Offline</option></select>
+
     <button onclick="saveProfile()">Profil speichern</button>
     <p id="profileMessage"></p>
   </div>
@@ -133,29 +258,25 @@ footer{text-align:center;color:#71809a;font-size:12px;padding:25px}
 
 <section id="members" class="page">
   <h2>Mitglieder entdecken</h2>
-  <p>Hier erscheinen Mitglieder, sobald Profile in der Datenbank vorhanden sind.</p>
+  <p>Hier erscheinen registrierte Mitglieder.</p>
   <div id="memberList"></div>
-  <div class="notice">Die Beispielprofile sind nur Platzhalter. Es werden keine echten Mitglieder vorgetäuscht.</div>
 </section>
 
 <section id="chat" class="page">
   <h2 id="chatTitle">Nachrichten</h2>
-  <div class="notice">Dies ist zunächst ein lokaler Demo-Chat. Nachrichten werden noch nicht an andere Nutzer übertragen.</div>
-  <div class="chatbox" id="chatMessages"></div>
-  <div class="row">
-    <input id="chatInput" placeholder="Nachricht schreiben">
-    <button onclick="sendDemoMessage()">Senden</button>
+  <div class="notice">
+    Der echte Nachrichtenaustausch wird später eingerichtet.
+    Dieser Bereich ist noch kein Live-Chat.
   </div>
 </section>
 
 <section id="ai" class="page">
-  <h2>KI-Chat</h2>
+  <h2>AKPRO KI-Bereich</h2>
   <div class="panel">
-    <p>Willkommen im AKPRO KI-Bereich.</p>
-    <div class="notice">Die KI-Verbindung ist noch nicht eingerichtet. Hier werden keine Antworten simuliert.</div>
-    <textarea id="aiQuestion" placeholder="Was möchtest du die KI fragen?"></textarea>
-    <button onclick="showAiNotice()">Nachricht vorbereiten</button>
-    <p id="aiMessage"></p>
+    <p>Willkommen im KI-Bereich.</p>
+    <div class="notice">
+      Die KI-Verbindung wird in einem späteren Schritt eingerichtet.
+    </div>
   </div>
 </section>
 
@@ -164,24 +285,24 @@ footer{text-align:center;color:#71809a;font-size:12px;padding:25px}
   <div class="panel">
     <h3>Gemeinsam mehr erleben</h3>
     <p>Hier entsteht der Community-Bereich von AKPRO Connect.</p>
-    <p>Teile später Beiträge, Ideen und Erlebnisse mit anderen Mitgliedern.</p>
   </div>
 </section>
 
 <section id="activities" class="page">
   <h2>Aktivitäten</h2>
   <div class="grid">
-    <div class="tile"><div class="symbol">🚴</div><h3>Radfahren</h3><p>Gemeinsam unterwegs.</p></div>
-    <div class="tile"><div class="symbol">🏊</div><h3>Schwimmen</h3><p>Sport und Bewegung.</p></div>
-    <div class="tile"><div class="symbol">🥾</div><h3>Wandern</h3><p>Die Natur entdecken.</p></div>
-    <div class="tile"><div class="symbol">🏃</div><h3>Laufen</h3><p>Gemeinsam fit bleiben.</p></div>
+    <div class="tile"><div class="symbol">🚴</div><h3>Radfahren</h3></div>
+    <div class="tile"><div class="symbol">🏊</div><h3>Schwimmen</h3></div>
+    <div class="tile"><div class="symbol">🥾</div><h3>Wandern</h3></div>
+    <div class="tile"><div class="symbol">🏃</div><h3>Laufen</h3></div>
   </div>
 </section>
 
 <div style="margin-top:25px">
   <button class="secondary" onclick="goBack()">← Zurück</button>
   <button class="secondary" onclick="goHome()">Startseite</button>
-  <button class="secondary" id="logoutButton" onclick="logoutUser()" style="display:none">Abmelden</button>
+  <button class="secondary" id="logoutButton"
+    onclick="logoutUser()" style="display:none">Abmelden</button>
 </div>
 
 </main>
@@ -191,38 +312,46 @@ footer{text-align:center;color:#71809a;font-size:12px;padding:25px}
 <script>
 "use strict";
 
-const SUPABASE_URL = "https://fhcwqnhhspejylolovty.supabase.co";
-const SUPABASE_KEY = "sb_publishable_gE1wJssno6h7g62EdpB3AA_KcmUTmmJ";
+/* Supabase-Verbindung */
+const SUPABASE_URL =
+  "https://fhcwqnhhspejylolovty.supabase.co";
+
+/* Hier später den geprüften Publishable Key einsetzen */
+const SUPABASE_KEY = "HIER_DEIN_SUPABASE_PUBLISHABLE_KEY";
 
 let db = null;
 let currentUser = null;
-let previousPage = "home";
 
-try {
-  if (window.supabase && window.supabase.createClient) {
-    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  }
-} catch (error) {
-  console.error("Supabase konnte nicht gestartet werden:", error);
+if (window.supabase &&
+    SUPABASE_KEY !== "HIER_DEIN_SUPABASE_PUBLISHABLE_KEY") {
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 }
 
+/* Navigation */
 function showPage(id) {
   const page = document.getElementById(id);
   if (!page) return;
 
-  if (["dashboard","profile","members","chat"].includes(id) && !currentUser) {
+  const protectedPages = [
+    "dashboard", "profile", "members", "chat"
+  ];
+
+  if (protectedPages.includes(id) && !currentUser) {
     alert("Bitte melde dich zuerst an.");
-    previousPage = id;
     showPage("login");
     return;
   }
 
-  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active");
+  });
+
   page.classList.add("active");
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo(0, 0);
 
   if (id === "profile") loadProfile();
   if (id === "members") loadMembers();
+
   updateHeader();
 }
 
@@ -241,10 +370,17 @@ function accountAction() {
 function updateHeader() {
   document.getElementById("accountButton").textContent =
     currentUser ? "Mein Bereich" : "Anmelden";
+
   document.getElementById("logoutButton").style.display =
     currentUser ? "inline-block" : "none";
+
+  document.getElementById("welcomeText").textContent =
+    currentUser
+      ? "Angemeldet als " + currentUser.email
+      : "Du bist angemeldet.";
 }
 
+/* Registrierung */
 async function registerUser() {
   const name = document.getElementById("regName").value.trim();
   const email = document.getElementById("regEmail").value.trim();
@@ -252,37 +388,45 @@ async function registerUser() {
   const message = document.getElementById("regMessage");
 
   if (!name || !email || password.length < 6) {
-    message.textContent = "Bitte alle Felder ausfüllen. Passwort mindestens 6 Zeichen.";
+    message.textContent =
+      "Bitte alle Felder ausfüllen. Passwort mindestens 6 Zeichen.";
     return;
   }
+
   if (!db) {
-    message.textContent = "Datenbankverbindung nicht verfügbar. Bitte Internetverbindung prüfen.";
+    message.textContent =
+      "Supabase-Schlüssel fehlt noch. Noch nicht verbunden.";
     return;
   }
 
   message.textContent = "Registrierung läuft ...";
 
   try {
-    const {data,error} = await db.auth.signUp({
+    const { data, error } = await db.auth.signUp({
       email,
       password,
-      options:{data:{username:name}}
+      options: {
+        data: { username: name }
+      }
     });
+
     if (error) throw error;
 
     if (data.session) {
       currentUser = data.user;
-      await saveProfileData(name,"","","Online");
-      message.textContent = "Registrierung erfolgreich!";
+      await ensureProfile(name);
       showPage("dashboard");
     } else {
-      message.textContent = "Registrierung gestartet. Bitte bestätige deine E-Mail-Adresse und melde dich danach an.";
+      message.textContent =
+        "Bitte bestätige zuerst deine E-Mail-Adresse. Danach kannst du dich anmelden.";
     }
+
   } catch (error) {
     message.textContent = "Fehler: " + error.message;
   }
 }
 
+/* Login */
 async function loginUser() {
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
@@ -292,178 +436,211 @@ async function loginUser() {
     message.textContent = "Bitte E-Mail und Passwort eingeben.";
     return;
   }
+
   if (!db) {
-    message.textContent = "Datenbankverbindung nicht verfügbar.";
+    message.textContent = "Supabase-Schlüssel fehlt noch.";
     return;
   }
 
   message.textContent = "Anmeldung läuft ...";
 
   try {
-    const {data,error} = await db.auth.signInWithPassword({email,password});
+    const { data, error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
     if (error) throw error;
+
     currentUser = data.user;
+    await ensureProfile(
+      currentUser.user_metadata?.username || "Mitglied"
+    );
     showPage("dashboard");
+
   } catch (error) {
     message.textContent = "Login fehlgeschlagen: " + error.message;
   }
 }
 
+/* Profil-Grundeintrag in Supabase */
+async function ensureProfile(username) {
+  if (!currentUser || !db) return;
+
+  const { error } = await db.from("profiles").upsert({
+    id: currentUser.id,
+    username: username
+  }, { onConflict: "id" });
+
+  if (error) {
+    console.error("Profil konnte nicht gespeichert werden:", error.message);
+  }
+}
+
+/* Abmelden */
 async function logoutUser() {
   if (db) {
-    const {error} = await db.auth.signOut();
+    const { error } = await db.auth.signOut();
     if (error) {
       alert("Abmeldung fehlgeschlagen: " + error.message);
       return;
     }
   }
+
   currentUser = null;
   updateHeader();
   showPage("home");
 }
 
-function profileStorageKey() {
+/* Profil */
+function profileKey() {
   return currentUser ? "akpro_profile_" + currentUser.id : "";
-}
-
-async function saveProfileData(name,about,interests,status) {
-  if (!currentUser) return;
-  const profile = {name,about,interests,status};
-  localStorage.setItem(profileStorageKey(),JSON.stringify(profile));
 }
 
 function loadProfile() {
   if (!currentUser) return;
-  const saved = localStorage.getItem(profileStorageKey());
+
   let profile = {};
-  try { profile = saved ? JSON.parse(saved) : {}; } catch(e) {}
+
+  try {
+    profile = JSON.parse(localStorage.getItem(profileKey()) || "{}");
+  } catch (e) {}
 
   document.getElementById("profileName").value =
     profile.name || currentUser.user_metadata?.username || "";
-  document.getElementById("profileAbout").value = profile.about || "";
-  document.getElementById("profileInterests").value = profile.interests || "";
-  document.getElementById("profileStatus").value = profile.status || "Online";
+
+  document.getElementById("profileAbout").value =
+    profile.about || "";
+
+  document.getElementById("profileInterests").value =
+    profile.interests || "";
 }
 
 async function saveProfile() {
   if (!currentUser) return;
+
   const name = document.getElementById("profileName").value.trim();
   const about = document.getElementById("profileAbout").value.trim();
-  const interests = document.getElementById("profileInterests").value.trim();
-  const status = document.getElementById("profileStatus").value;
+  const interests =
+    document.getElementById("profileInterests").value.trim();
 
-  await saveProfileData(name,about,interests,status);
+  if (!name) {
+    document.getElementById("profileMessage").textContent =
+      "Bitte einen Benutzernamen eingeben.";
+    return;
+  }
+
+  localStorage.setItem(profileKey(), JSON.stringify({
+    name, about, interests
+  }));
+
+  if (db) {
+    const { error } = await db.from("profiles").upsert({
+      id: currentUser.id,
+      username: name
+    }, { onConflict: "id" });
+
+    if (error) {
+      document.getElementById("profileMessage").textContent =
+        "Profil lokal gespeichert. Datenbankfehler: " + error.message;
+      return;
+    }
+  }
+
   document.getElementById("profileMessage").textContent =
-    "Profil wurde auf diesem Gerät gespeichert.";
+    "Profil gespeichert.";
 }
 
+/* Mitgliederliste */
 async function loadMembers() {
   const list = document.getElementById("memberList");
-  list.innerHTML = "<p>Mitglieder werden geladen ...</p>";
+  list.textContent = "Mitglieder werden geladen ...";
 
   if (!db) {
-    list.innerHTML = "<p>Keine Datenbankverbindung.</p>";
+    list.textContent = "Datenbankverbindung fehlt.";
     return;
   }
 
   try {
-    const {data,error} = await db.from("profiles").select("id,username").limit(30);
+    const { data, error } = await db
+      .from("profiles")
+      .select("id,username")
+      .limit(30);
+
     if (error) throw error;
 
-    const members = (data || []).filter(member => member.id !== currentUser.id);
+    list.innerHTML = "";
+
+    const members = (data || []).filter(member =>
+      member.id !== currentUser.id
+    );
+
     if (!members.length) {
-      list.innerHTML = "<p>Noch keine weiteren Mitglieder gefunden.</p>";
+      list.textContent = "Noch keine weiteren Mitglieder vorhanden.";
       return;
     }
 
-    list.innerHTML = "";
     members.forEach(member => {
       const item = document.createElement("div");
       item.className = "member";
 
       const avatar = document.createElement("div");
       avatar.className = "avatar";
-      avatar.textContent = (member.username || "?").charAt(0).toUpperCase();
+      avatar.textContent =
+        (member.username || "?").charAt(0).toUpperCase();
 
       const info = document.createElement("div");
       info.className = "member-info";
+
       const title = document.createElement("strong");
       title.textContent = member.username || "Mitglied";
+
       const subtitle = document.createElement("p");
       subtitle.textContent = "AKPRO Connect Mitglied";
-      info.append(title,subtitle);
 
-      const button = document.createElement("button");
-      button.textContent = "Chat";
-      button.onclick = () => openChat(member.username || "Mitglied");
-
-      item.append(avatar,info,button);
+      info.append(title, subtitle);
+      item.append(avatar, info);
       list.appendChild(item);
     });
+
   } catch (error) {
-    list.innerHTML = "<p>Mitglieder konnten nicht geladen werden: " +
-      escapeText(error.message) + "</p>";
+    list.textContent =
+      "Mitglieder konnten nicht geladen werden: " + error.message;
   }
 }
 
-function escapeText(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[char]);
-}
-
-function openChat(name) {
-  showPage("chat");
-  document.getElementById("chatTitle").textContent = "Chat mit " + name;
-  document.getElementById("chatMessages").innerHTML =
-    '<div class="bubble">Der Chat ist vorbereitet. Die echte Nachrichtenübertragung wird noch eingerichtet.</div>';
-}
-
-function sendDemoMessage() {
-  const input = document.getElementById("chatInput");
-  const text = input.value.trim();
-  if (!text) return;
-
-  const bubble = document.createElement("div");
-  bubble.className = "bubble mine";
-  bubble.textContent = text;
-  document.getElementById("chatMessages").appendChild(bubble);
-  input.value = "";
-  document.getElementById("chatMessages").scrollTop =
-    document.getElementById("chatMessages").scrollHeight;
-}
-
-function showAiNotice() {
-  const question = document.getElementById("aiQuestion").value.trim();
-  document.getElementById("aiMessage").textContent = question
-    ? "Deine Frage ist vorbereitet. Eine KI-Schnittstelle muss noch verbunden werden."
-    : "Bitte gib zuerst eine Frage ein.";
-}
-
+/* Start */
 async function initializeApp() {
-  if (db) {
-    try {
-      const {data} = await db.auth.getSession();
-      currentUser = data.session ? data.session.user : null;
-
-      db.auth.onAuthStateChange((_event,session) => {
-        currentUser = session ? session.user : null;
-        updateHeader();
-        if (!currentUser && ["dashboard","profile","members","chat"].some(id =>
-          document.getElementById(id).classList.contains("active"))) {
-          showPage("home");
-        }
-      });
-    } catch (error) {
-      console.error("Session konnte nicht geladen werden:",error);
-    }
+  if (!db) {
+    updateHeader();
+    return;
   }
 
-  updateHeader();
-  if (currentUser) showPage("dashboard");
+  try {
+    const { data } = await db.auth.getSession();
+    currentUser = data.session ? data.session.user : null;
+
+    db.auth.onAuthStateChange((_event, session) => {
+      currentUser = session ? session.user : null;
+      updateHeader();
+    });
+
+    updateHeader();
+
+    if (currentUser) {
+      await ensureProfile(
+        currentUser.user_metadata?.username || "Mitglied"
+      );
+      showPage("dashboard");
+    }
+
+  } catch (error) {
+    console.error("Startfehler:", error);
+  }
 }
 
 initializeApp();
 </script>
+
 </body>
-</html>
+  </html>
