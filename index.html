@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -316,18 +317,22 @@ footer {
 const SUPABASE_URL =
   "https://fhcwqnhhspejylolovty.supabase.co";
 
-/* Hier später den geprüften Publishable Key einsetzen */
-const SUPABASE_KEY = "HIER_DEIN_SUPABASE_PUBLISHABLE_KEY";
+const SUPABASE_KEY =
+  "sb_publishable_GE1WGSSNO6H7G62EDPB3AA_KCCMUTMM";
 
 let db = null;
 let currentUser = null;
 
-if (window.supabase &&
-    SUPABASE_KEY !== "HIER_DEIN_SUPABASE_PUBLISHABLE_KEY") {
-  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+if (window.supabase) {
+  db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
 }
 
 /* Navigation */
+let previousPage = "home";
+
 function showPage(id) {
   const page = document.getElementById(id);
   if (!page) return;
@@ -340,6 +345,11 @@ function showPage(id) {
     alert("Bitte melde dich zuerst an.");
     showPage("login");
     return;
+  }
+
+  const active = document.querySelector(".page.active");
+  if (active && active.id !== id) {
+    previousPage = active.id;
   }
 
   document.querySelectorAll(".page").forEach(p => {
@@ -360,7 +370,11 @@ function goHome() {
 }
 
 function goBack() {
-  goHome();
+  if (previousPage === "login" || previousPage === "register") {
+    showPage("home");
+  } else {
+    showPage(previousPage || "home");
+  }
 }
 
 function accountAction() {
@@ -394,8 +408,7 @@ async function registerUser() {
   }
 
   if (!db) {
-    message.textContent =
-      "Supabase-Schlüssel fehlt noch. Noch nicht verbunden.";
+    message.textContent = "Supabase ist nicht verfügbar.";
     return;
   }
 
@@ -438,7 +451,7 @@ async function loginUser() {
   }
 
   if (!db) {
-    message.textContent = "Supabase-Schlüssel fehlt noch.";
+    message.textContent = "Supabase ist nicht verfügbar.";
     return;
   }
 
@@ -453,9 +466,11 @@ async function loginUser() {
     if (error) throw error;
 
     currentUser = data.user;
+
     await ensureProfile(
       currentUser.user_metadata?.username || "Mitglied"
     );
+
     showPage("dashboard");
 
   } catch (error) {
@@ -481,6 +496,7 @@ async function ensureProfile(username) {
 async function logoutUser() {
   if (db) {
     const { error } = await db.auth.signOut();
+
     if (error) {
       alert("Abmeldung fehlgeschlagen: " + error.message);
       return;
@@ -503,7 +519,9 @@ function loadProfile() {
   let profile = {};
 
   try {
-    profile = JSON.parse(localStorage.getItem(profileKey()) || "{}");
+    profile = JSON.parse(
+      localStorage.getItem(profileKey()) || "{}"
+    );
   } catch (e) {}
 
   document.getElementById("profileName").value =
@@ -530,21 +548,39 @@ async function saveProfile() {
     return;
   }
 
+  const metadata = {
+    ...currentUser.user_metadata,
+    username: name,
+    about: about,
+    interests: interests
+  };
+
+  const { error: metadataError } =
+    await db.auth.updateUser({ data: metadata });
+
+  if (metadataError) {
+    document.getElementById("profileMessage").textContent =
+      "Profil konnte nicht gespeichert werden: " +
+      metadataError.message;
+    return;
+  }
+
+  currentUser.user_metadata = metadata;
+
   localStorage.setItem(profileKey(), JSON.stringify({
     name, about, interests
   }));
 
-  if (db) {
-    const { error } = await db.from("profiles").upsert({
-      id: currentUser.id,
-      username: name
-    }, { onConflict: "id" });
+  const { error } = await db.from("profiles").upsert({
+    id: currentUser.id,
+    username: name
+  }, { onConflict: "id" });
 
-    if (error) {
-      document.getElementById("profileMessage").textContent =
-        "Profil lokal gespeichert. Datenbankfehler: " + error.message;
-      return;
-    }
+  if (error) {
+    document.getElementById("profileMessage").textContent =
+      "Profilangaben teilweise gespeichert. Datenbankfehler: " +
+      error.message;
+    return;
   }
 
   document.getElementById("profileMessage").textContent =
@@ -617,7 +653,9 @@ async function initializeApp() {
   }
 
   try {
-    const { data } = await db.auth.getSession();
+    const { data, error } = await db.auth.getSession();
+    if (error) throw error;
+
     currentUser = data.session ? data.session.user : null;
 
     db.auth.onAuthStateChange((_event, session) => {
@@ -644,3 +682,4 @@ initializeApp();
 
 </body>
   </html>
+  
