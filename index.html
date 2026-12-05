@@ -312,9 +312,12 @@ footer {
 <script>
 "use strict";
 
-/* Supabase-Verbindung */
-const SUPABASE_URL = "https://fhcwqnhhspejylolovty.supabase.co";
-const SUPABASE_KEY = "sb_publishable_gE1wJssno6h7g62EdpB3AA_KcmUTmmJ";";";
+/* SUPABASE-VERBINDUNG */
+const SUPABASE_URL =
+"https://fhcwqnhhspejylolovty.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_gE1wJssno6h7g62EdpB3AA_KcmUTmmJ";
 
 let db = null;
 let currentUser = null;
@@ -326,7 +329,7 @@ if (window.supabase) {
   );
 }
 
-/* Navigation */
+/* NAVIGATION */
 let previousPage = "home";
 
 function showPage(id) {
@@ -344,6 +347,7 @@ function showPage(id) {
   }
 
   const active = document.querySelector(".page.active");
+
   if (active && active.id !== id) {
     previousPage = active.id;
   }
@@ -366,7 +370,13 @@ function goHome() {
 }
 
 function goBack() {
-  if (previousPage === "login" || previousPage === "register") {
+  const active = document.querySelector(".page.active");
+
+  if (
+    !active ||
+    active.id === "login" ||
+    active.id === "register"
+  ) {
     showPage("home");
   } else {
     showPage(previousPage || "home");
@@ -377,25 +387,48 @@ function accountAction() {
   showPage(currentUser ? "dashboard" : "login");
 }
 
+/* HEADER-KORREKTUR */
 function updateHeader() {
-  document.getElementById("accountButton").textContent =
-    currentUser ? "Mein Bereich" : "Anmelden";
+  const accountButton =
+    document.getElementById("accountButton");
 
-  document.getElementById("logoutButton").style.display =
-    currentUser ? "inline-block" : "none";
+  const logoutButton =
+    document.getElementById("logoutButton");
 
-  document.getElementById("welcomeText").textContent =
-    currentUser
-      ? "Angemeldet als " + currentUser.email
-      : "Du bist angemeldet.";
+  const welcomeText =
+    document.getElementById("welcomeText");
+
+  if (accountButton) {
+    accountButton.textContent =
+      currentUser ? "Mein Bereich" : "Anmelden";
+  }
+
+  if (logoutButton) {
+    logoutButton.style.display =
+      currentUser ? "inline-block" : "none";
+  }
+
+  if (welcomeText) {
+    welcomeText.textContent =
+      currentUser
+        ? "Angemeldet als " + currentUser.email
+        : "Du bist angemeldet.";
+  }
 }
 
-/* Registrierung */
+/* REGISTRIERUNG */
 async function registerUser() {
-  const name = document.getElementById("regName").value.trim();
-  const email = document.getElementById("regEmail").value.trim();
-  const password = document.getElementById("regPassword").value;
-  const message = document.getElementById("regMessage");
+  const name =
+    document.getElementById("regName").value.trim();
+
+  const email =
+    document.getElementById("regEmail").value.trim();
+
+  const password =
+    document.getElementById("regPassword").value;
+
+  const message =
+    document.getElementById("regMessage");
 
   if (!name || !email || password.length < 6) {
     message.textContent =
@@ -404,7 +437,8 @@ async function registerUser() {
   }
 
   if (!db) {
-    message.textContent = "Supabase ist nicht verfügbar.";
+    message.textContent =
+      "Supabase ist nicht verfügbar.";
     return;
   }
 
@@ -415,7 +449,9 @@ async function registerUser() {
       email,
       password,
       options: {
-        data: { username: name }
+        data: { username: name },
+        emailRedirectTo:
+"https://akdenizorhan33.github.io/AKPRO-Connect/"
       }
     });
 
@@ -427,37 +463,46 @@ async function registerUser() {
       showPage("dashboard");
     } else {
       message.textContent =
-        "Bitte bestätige zuerst deine E-Mail-Adresse. Danach kannst du dich anmelden.";
+        "Registrierung erfolgreich. Bitte bestätige deine E-Mail-Adresse. Danach kannst du dich anmelden.";
     }
 
   } catch (error) {
-    message.textContent = "Fehler: " + error.message;
+    message.textContent =
+      "Registrierungsfehler: " + error.message;
   }
 }
 
-/* Login */
+/* LOGIN */
 async function loginUser() {
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  const message = document.getElementById("loginMessage");
+  const email =
+    document.getElementById("loginEmail").value.trim();
+
+  const password =
+    document.getElementById("loginPassword").value;
+
+  const message =
+    document.getElementById("loginMessage");
 
   if (!email || !password) {
-    message.textContent = "Bitte E-Mail und Passwort eingeben.";
+    message.textContent =
+      "Bitte E-Mail und Passwort eingeben.";
     return;
   }
 
   if (!db) {
-    message.textContent = "Supabase ist nicht verfügbar.";
+    message.textContent =
+      "Supabase ist nicht verfügbar.";
     return;
   }
 
   message.textContent = "Anmeldung läuft ...";
 
   try {
-    const { data, error } = await db.auth.signInWithPassword({
-      email,
-      password
-    });
+    const { data, error } =
+      await db.auth.signInWithPassword({
+        email,
+        password
+      });
 
     if (error) throw error;
 
@@ -470,156 +515,169 @@ async function loginUser() {
     showPage("dashboard");
 
   } catch (error) {
-    message.textContent = "Login fehlgeschlagen: " + error.message;
+    message.textContent =
+      "Login fehlgeschlagen: " + error.message;
   }
 }
 
-/* Profil-Grundeintrag in Supabase */
+/* PROFIL IN SUPABASE ANLEGEN */
 async function ensureProfile(username) {
   if (!currentUser || !db) return;
 
-  const { error } = await db.from("profiles").upsert({
-    id: currentUser.id,
-    username: username
-  }, { onConflict: "id" });
+  const { error } = await db
+    .from("profiles")
+    .upsert(
+      {
+        id: currentUser.id,
+        username: username
+      },
+      { onConflict: "id" }
+    );
 
   if (error) {
-    console.error("Profil konnte nicht gespeichert werden:", error.message);
+    console.error("Profil konnte nicht angelegt werden:", error.message);
   }
 }
 
-/* Abmelden */
-async function logoutUser() {
-  if (db) {
-    const { error } = await db.auth.signOut();
+/* PROFIL LADEN */
+async function loadProfile() {
+  if (!currentUser || !db) return;
 
-    if (error) {
-      alert("Abmeldung fehlgeschlagen: " + error.message);
-      return;
-    }
+  const nameField =
+    document.getElementById("profileName");
+
+  const aboutField =
+    document.getElementById("profileAbout");
+
+  const interestsField =
+    document.getElementById("profileInterests");
+
+  const { data, error } = await db
+    .from("profiles")
+    .select("username")
+    .eq("id", currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error(error.message);
   }
 
-  currentUser = null;
-  updateHeader();
-  showPage("home");
+  nameField.value =
+    data?.username ||
+    currentUser.user_metadata?.username ||
+    "";
+
+  aboutField.value =
+    localStorage.getItem("akpro_about_" + currentUser.id) || "";
+
+  interestsField.value =
+    localStorage.getItem("akpro_interests_" + currentUser.id) || "";
 }
 
-/* Profil */
-function profileKey() {
-  return currentUser ? "akpro_profile_" + currentUser.id : "";
-}
-
-function loadProfile() {
-  if (!currentUser) return;
-
-  let profile = {};
-
-  try {
-    profile = JSON.parse(
-      localStorage.getItem(profileKey()) || "{}"
-    );
-  } catch (e) {}
-
-  document.getElementById("profileName").value =
-    profile.name || currentUser.user_metadata?.username || "";
-
-  document.getElementById("profileAbout").value =
-    profile.about || "";
-
-  document.getElementById("profileInterests").value =
-    profile.interests || "";
-}
-
+/* PROFIL SPEICHERN */
 async function saveProfile() {
-  if (!currentUser) return;
+  if (!currentUser || !db) return;
 
-  const name = document.getElementById("profileName").value.trim();
-  const about = document.getElementById("profileAbout").value.trim();
+  const name =
+    document.getElementById("profileName").value.trim();
+
+  const about =
+    document.getElementById("profileAbout").value.trim();
+
   const interests =
     document.getElementById("profileInterests").value.trim();
 
+  const message =
+    document.getElementById("profileMessage");
+
   if (!name) {
-    document.getElementById("profileMessage").textContent =
-      "Bitte einen Benutzernamen eingeben.";
+    message.textContent =
+      "Bitte gib einen Benutzernamen ein.";
     return;
   }
 
-  const metadata = {
-    ...currentUser.user_metadata,
-    username: name,
-    about: about,
-    interests: interests
-  };
+  message.textContent = "Profil wird gespeichert ...";
 
-  const { error: metadataError } =
-    await db.auth.updateUser({ data: metadata });
+  try {
+    const { error } = await db
+      .from("profiles")
+      .upsert(
+        {
+          id: currentUser.id,
+          username: name
+        },
+        { onConflict: "id" }
+      );
 
-  if (metadataError) {
-    document.getElementById("profileMessage").textContent =
-      "Profil konnte nicht gespeichert werden: " +
-      metadataError.message;
-    return;
+    if (error) throw error;
+
+    const { error: metadataError } =
+      await db.auth.updateUser({
+        data: { username: name }
+      });
+
+    if (metadataError) throw metadataError;
+
+    currentUser = {
+      ...currentUser,
+      user_metadata: {
+        ...currentUser.user_metadata,
+        username: name
+      }
+    };
+
+    localStorage.setItem(
+      "akpro_about_" + currentUser.id,
+      about
+    );
+
+    localStorage.setItem(
+      "akpro_interests_" + currentUser.id,
+      interests
+    );
+
+    message.textContent =
+      "Dein Profil wurde gespeichert.";
+
+  } catch (error) {
+    message.textContent =
+      "Fehler beim Speichern: " + error.message;
   }
-
-  currentUser.user_metadata = metadata;
-
-  localStorage.setItem(profileKey(), JSON.stringify({
-    name, about, interests
-  }));
-
-  const { error } = await db.from("profiles").upsert({
-    id: currentUser.id,
-    username: name
-  }, { onConflict: "id" });
-
-  if (error) {
-    document.getElementById("profileMessage").textContent =
-      "Profilangaben teilweise gespeichert. Datenbankfehler: " +
-      error.message;
-    return;
-  }
-
-  document.getElementById("profileMessage").textContent =
-    "Profil gespeichert.";
 }
 
-/* Mitgliederliste */
+/* MITGLIEDER LADEN */
 async function loadMembers() {
-  const list = document.getElementById("memberList");
-  list.textContent = "Mitglieder werden geladen ...";
+  const list =
+    document.getElementById("memberList");
 
-  if (!db) {
-    list.textContent = "Datenbankverbindung fehlt.";
-    return;
-  }
+  if (!currentUser || !db) return;
+
+  list.innerHTML = "<p>Mitglieder werden geladen ...</p>";
 
   try {
     const { data, error } = await db
       .from("profiles")
-      .select("id,username")
-      .limit(30);
+      .select("id, username, created_at")
+      .order("created_at", { ascending: false });
 
     if (error) throw error;
 
     list.innerHTML = "";
 
-    const members = (data || []).filter(member =>
-      member.id !== currentUser.id
-    );
-
-    if (!members.length) {
-      list.textContent = "Noch keine weiteren Mitglieder vorhanden.";
+    if (!data || data.length === 0) {
+      list.innerHTML =
+        "<p>Noch keine Mitglieder vorhanden.</p>";
       return;
     }
 
-    members.forEach(member => {
-      const item = document.createElement("div");
-      item.className = "member";
+    data.forEach(member => {
+      const card = document.createElement("div");
+      card.className = "member";
 
       const avatar = document.createElement("div");
       avatar.className = "avatar";
       avatar.textContent =
-        (member.username || "?").charAt(0).toUpperCase();
+        (member.username || "M").charAt(0).toUpperCase();
 
       const info = document.createElement("div");
       info.className = "member-info";
@@ -627,55 +685,78 @@ async function loadMembers() {
       const title = document.createElement("strong");
       title.textContent = member.username || "Mitglied";
 
-      const subtitle = document.createElement("p");
-      subtitle.textContent = "AKPRO Connect Mitglied";
+      const description = document.createElement("p");
+      description.textContent =
+        member.id === currentUser.id
+          ? "Das bist du."
+          : "AKPRO Connect Mitglied";
 
-      info.append(title, subtitle);
-      item.append(avatar, info);
-      list.appendChild(item);
+      info.appendChild(title);
+      info.appendChild(description);
+
+      card.appendChild(avatar);
+      card.appendChild(info);
+
+      list.appendChild(card);
     });
 
   } catch (error) {
-    list.textContent =
-      "Mitglieder konnten nicht geladen werden: " + error.message;
+    list.innerHTML =
+      "<p>Mitglieder konnten nicht geladen werden: " +
+      error.message + "</p>";
   }
 }
 
-/* Start */
-async function initializeApp() {
-  if (!db) {
-    updateHeader();
+/* LOGOUT */
+async function logoutUser() {
+  if (!db) return;
+
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    alert("Abmeldung fehlgeschlagen: " + error.message);
     return;
   }
 
+  currentUser = null;
+  updateHeader();
+  showPage("home");
+}
+
+/* VORHANDENE ANMELDUNG WIEDERHERSTELLEN */
+async function restoreSession() {
+  if (!db) return;
+
   try {
     const { data, error } = await db.auth.getSession();
+
     if (error) throw error;
 
-    currentUser = data.session ? data.session.user : null;
-
-    db.auth.onAuthStateChange((_event, session) => {
-      currentUser = session ? session.user : null;
-      updateHeader();
-    });
+    currentUser = data.session?.user || null;
 
     updateHeader();
 
     if (currentUser) {
-      await ensureProfile(
-        currentUser.user_metadata?.username || "Mitglied"
-      );
       showPage("dashboard");
     }
-
   } catch (error) {
-    console.error("Startfehler:", error);
+    console.error(
+      "Sitzung konnte nicht geladen werden:",
+      error.message
+    );
   }
 }
 
-initializeApp();
+/* ÄNDERUNGEN AM LOGIN-STATUS ERKENNEN */
+if (db) {
+  db.auth.onAuthStateChange((event, session) => {
+    currentUser = session?.user || null;
+    updateHeader();
+  });
+
+  restoreSession();
+}
 </script>
 
 </body>
-  </html>
-  
+</html>
