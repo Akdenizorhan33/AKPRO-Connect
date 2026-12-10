@@ -540,6 +540,7 @@ async function ensureProfile(username) {
 }
 
 /* PROFIL LADEN */
+
 async function loadProfile() {
   if (!currentUser || !db) return;
 
@@ -554,7 +555,7 @@ async function loadProfile() {
 
   const { data, error } = await db
     .from("profiles")
-    .select("username")
+    .select("username, about, interests")
     .eq("id", currentUser.id)
     .maybeSingle();
 
@@ -567,11 +568,9 @@ async function loadProfile() {
     currentUser.user_metadata?.username ||
     "";
 
-  aboutField.value =
-    localStorage.getItem("akpro_about_" + currentUser.id) || "";
+  aboutField.value = data?.about || "";
 
-  interestsField.value =
-    localStorage.getItem("akpro_interests_" + currentUser.id) || "";
+  interestsField.value = data?.interests || "";
 }
 
 /* PROFIL SPEICHERN */
