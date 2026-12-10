@@ -604,7 +604,9 @@ async function saveProfile() {
       .upsert(
         {
           id: currentUser.id,
-          username: name
+          username: name,
+          about: about,
+          interests: interests
         },
         { onConflict: "id" }
       );
@@ -626,16 +628,6 @@ async function saveProfile() {
       }
     };
 
-    localStorage.setItem(
-      "akpro_about_" + currentUser.id,
-      about
-    );
-
-    localStorage.setItem(
-      "akpro_interests_" + currentUser.id,
-      interests
-    );
-
     message.textContent =
       "Dein Profil wurde gespeichert.";
 
@@ -644,6 +636,7 @@ async function saveProfile() {
       "Fehler beim Speichern: " + error.message;
   }
 }
+
 
 /* MITGLIEDER LADEN */
 async function loadMembers() {
