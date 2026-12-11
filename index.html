@@ -206,31 +206,48 @@ footer {
   </div>
 </section>
 
+
 <section id="dashboard" class="page">
-  <h2>Dein Bereich</h2>
-  <div class="panel">
-    <h3>Willkommen bei AKPRO Connect!</h3>
-    <p id="welcomeText">Du bist angemeldet.</p>
-    <button onclick="showPage('profile')">Mein Profil</button>
-    <button onclick="showPage('members')">Mitglieder entdecken</button>
+  <div class="hero">
+    <h1><span class="cyan">AKPRO</span></h1>
+    <h1 class="pink">CONNECT</h1>
+    <p id="welcomeText">Willkommen bei AKPRO Connect!</p>
+    <p>Menschen verbinden. Gemeinsam entdecken.</p>
   </div>
+
+  <div class="panel" style="text-align:center;padding:25px 15px">
+    <div class="symbol">🤖</div>
+    <h2 class="cyan">KI-CHAT</h2>
+    <p>Entdecke unsere virtuellen Charaktere.</p>
+    <button onclick="showPage('ai')">
+      KI-CHAT öffnen
+    </button>
+  </div>
+
+  <div class="panel" style="text-align:center;padding:25px 15px">
+    <div class="symbol">💬</div>
+    <h2 class="pink">REAL CHAT</h2>
+    <p>Triff echte Mitglieder und entdecke ihre Profile.</p>
+    <button onclick="showPage('members')">
+      REAL CHAT öffnen
+    </button>
+  </div>
+
+  <h3 class="cyan">Weitere Bereiche</h3>
 
   <div class="grid">
     <div class="tile">
-      <div class="symbol">🤖</div>
-      <h3>KI-Bereich</h3>
-      <button onclick="showPage('ai')">Öffnen</button>
+      <div class="symbol">👤</div>
+      <h3>Mein Profil</h3>
+      <button onclick="showPage('profile')">Öffnen</button>
     </div>
-    <div class="tile">
-      <div class="symbol">💬</div>
-      <h3>Mitglieder</h3>
-      <button onclick="showPage('members')">Öffnen</button>
-    </div>
+
     <div class="tile">
       <div class="symbol">🌍</div>
       <h3>Community</h3>
       <button onclick="showPage('community')">Öffnen</button>
     </div>
+
     <div class="tile">
       <div class="symbol">🚴</div>
       <h3>Aktivitäten</h3>
@@ -238,6 +255,7 @@ footer {
     </div>
   </div>
 </section>
+
 
 <section id="profile" class="page">
   <h2>Mein Profil</h2>
