@@ -426,10 +426,16 @@ function updateHeader() {
   }
 
   if (welcomeText) {
-    welcomeText.textContent =
-      currentUser
-        ? "Angemeldet als " + currentUser.email
-        : "Du bist angemeldet.";
+    const username =
+      currentUser?.user_metadata?.username || "Mitglied";
+
+    welcomeText.textContent = currentUser
+      ? "Willkommen, " + username + "!"
+      : "Du bist angemeldet.";
+  }
+}
+
+  
   }
 }
 
