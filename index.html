@@ -208,51 +208,50 @@ footer {
 
 
 <section id="dashboard" class="page">
+
   <div class="hero">
     <h1><span class="cyan">AKPRO</span></h1>
     <h1 class="pink">CONNECT</h1>
+
     <p id="welcomeText">Willkommen bei AKPRO Connect!</p>
-    <p>Menschen verbinden. Gemeinsam entdecken.</p>
-  </div>
 
-  <div class="panel" style="text-align:center;padding:25px 15px">
-    <div class="symbol">🤖</div>
-    <h2 class="cyan">KI-CHAT</h2>
-    <p>Entdecke unsere virtuellen Charaktere.</p>
-    <button onclick="showPage('ai')">
-      KI-CHAT öffnen
+    <p>Menschen verbinden. Interessen teilen. Gemeinsam entdecken.</p>
+
+    <button class="outline" onclick="showPage('profile')">
+      👤 Mein Profil
     </button>
   </div>
-
-  <div class="panel" style="text-align:center;padding:25px 15px">
-    <div class="symbol">💬</div>
-    <h2 class="pink">REAL CHAT</h2>
-    <p>Triff echte Mitglieder und entdecke ihre Profile.</p>
-    <button onclick="showPage('members')">
-      REAL CHAT öffnen
-    </button>
-  </div>
-
-  <h3 class="cyan">Weitere Bereiche</h3>
 
   <div class="grid">
-    <div class="tile">
-      <div class="symbol">👤</div>
-      <h3>Mein Profil</h3>
-      <button onclick="showPage('profile')">Öffnen</button>
+
+    <div class="tile" style="min-height:165px;display:flex;flex-direction:column;justify-content:center">
+      <div class="symbol">🤖</div>
+      <h3 class="cyan">KI-CHAT</h3>
+      <p>Virtuelle Charaktere kennenlernen.</p>
+      <button onclick="showPage('ai')">Öffnen</button>
     </div>
 
-    <div class="tile">
+    <div class="tile" style="min-height:165px;display:flex;flex-direction:column;justify-content:center">
+      <div class="symbol">💬</div>
+      <h3 class="pink">REAL CHAT</h3>
+      <p>Echte Mitglieder entdecken.</p>
+      <button onclick="showPage('members')">Öffnen</button>
+    </div>
+
+    <div class="tile" style="min-height:165px;display:flex;flex-direction:column;justify-content:center">
       <div class="symbol">🌍</div>
-      <h3>Community</h3>
+      <h3 class="cyan">COMMUNITY</h3>
+      <p>Gruppen und Interessen teilen.</p>
       <button onclick="showPage('community')">Öffnen</button>
     </div>
 
-    <div class="tile">
+    <div class="tile" style="min-height:165px;display:flex;flex-direction:column;justify-content:center">
       <div class="symbol">🚴</div>
-      <h3>Aktivitäten</h3>
+      <h3 class="pink">AKTIVITÄTEN</h3>
+      <p>Gemeinsam etwas unternehmen.</p>
       <button onclick="showPage('activities')">Öffnen</button>
     </div>
+
   </div>
 </section>
 
