@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -720,3 +719,822 @@ footer{
     <div class="tile"><div class="symbol">🚴</div><h3>Radfahren</h3></div>
     <div class="tile"><div class="symbol">🏊</div><h3>Schwimmen</h3></div>
     <div class="tile"><div class="symbol">🥾</div><h3>Wandern</h3></div>
+    <div class="tile"><div class="symbol">🏃</div><h3>Laufen</h3></div>
+  </div>
+</section>
+
+<div class="bottom-nav">
+  <button class="secondary" onclick="goBack()">← Zurück</button>
+  <button class="secondary" onclick="goHome()">Startseite</button>
+  <button class="secondary" id="logoutButton"
+    onclick="logoutUser()" style="display:none">Abmelden</button>
+</div>
+
+</main>
+
+<footer>AKPROMEDIA · AKPRO CONNECT</footer>
+
+<script>
+"use strict";
+
+/* SUPABASE-VERBINDUNG */
+const SUPABASE_URL =
+"https://fhcwqnhhspejylolovty.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_gE1wJssno6h7g62EdpB3AA_KcmUTmmJ";
+
+let db = null;
+let currentUser = null;
+let activeChatUser = null;
+let previousPage = "home";
+
+if (window.supabase) {
+  db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+}
+
+/* NAVIGATION */
+function showPage(id) {
+  const page = document.getElementById(id);
+  if (!page) return;
+
+  const protectedPages = [
+    "dashboard", "profile", "members", "chat", "wallet"
+  ];
+
+  if (protectedPages.includes(id) && !currentUser) {
+    alert("Bitte melde dich zuerst an.");
+    showPage("login");
+    return;
+  }
+
+  const active = document.querySelector(".page.active");
+
+  if (active && active.id !== id) {
+    previousPage = active.id;
+  }
+
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.remove("active");
+  });
+
+  page.classList.add("active");
+  window.scrollTo(0, 0);
+
+  if (id === "profile") loadProfile();
+  if (id === "members") loadMembers();
+  if (id === "wallet") loadCoinBalance();
+
+  updateHeader();
+}
+
+function goHome() {
+  showPage(currentUser ? "dashboard" : "home");
+}
+
+function goBack() {
+  const active = document.querySelector(".page.active");
+
+  if (
+    !active ||
+    active.id === "login" ||
+    active.id === "register"
+  ) {
+    showPage("home");
+  } else {
+    showPage(previousPage || "home");
+  }
+}
+
+function accountAction() {
+  showPage(currentUser ? "dashboard" : "login");
+}
+
+/* HEADER */
+function updateHeader() {
+  const accountButton =
+    document.getElementById("accountButton");
+
+  const logoutButton =
+    document.getElementById("logoutButton");
+
+  const welcomeText =
+    document.getElementById("welcomeText");
+
+  if (accountButton) {
+    accountButton.textContent =
+      currentUser ? "Mein Bereich" : "Anmelden";
+  }
+
+  if (logoutButton) {
+    logoutButton.style.display =
+      currentUser ? "inline-block" : "none";
+  }
+
+  if (welcomeText) {
+    const username =
+      currentUser?.user_metadata?.username || "Mitglied";
+
+    welcomeText.textContent = currentUser
+      ? "Willkommen, " + username + "!"
+      : "Willkommen bei AKPRO Connect!";
+  }
+}
+
+/* REGISTRIERUNG */
+async function registerUser() {
+  const name =
+    document.getElementById("regName").value.trim();
+
+  const email =
+    document.getElementById("regEmail").value.trim();
+
+  const password =
+    document.getElementById("regPassword").value;
+
+  const message =
+    document.getElementById("regMessage");
+
+  if (!name || !email || password.length < 6) {
+    message.textContent =
+      "Bitte alle Felder ausfüllen. Passwort mindestens 6 Zeichen.";
+    return;
+  }
+
+  if (!db) {
+    message.textContent =
+      "Supabase ist nicht verfügbar.";
+    return;
+  }
+
+  message.textContent = "Registrierung läuft ...";
+
+  try {
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { username: name },
+        emailRedirectTo:
+          "https://akdenizorhan33.github.io/AKPRO-Connect/"
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      currentUser = data.user;
+      await ensureProfile(name);
+      showPage("dashboard");
+    } else {
+      message.textContent =
+        "Registrierung erfolgreich. Bitte bestätige deine E-Mail-Adresse. Danach kannst du dich anmelden.";
+    }
+
+  } catch (error) {
+    message.textContent =
+      "Registrierungsfehler: " + error.message;
+  }
+}
+
+/* LOGIN */
+async function loginUser() {
+  const email =
+    document.getElementById("loginEmail").value.trim();
+
+  const password =
+    document.getElementById("loginPassword").value;
+
+  const message =
+    document.getElementById("loginMessage");
+
+  if (!email || !password) {
+    message.textContent =
+      "Bitte E-Mail und Passwort eingeben.";
+    return;
+  }
+
+  if (!db) {
+    message.textContent =
+      "Supabase ist nicht verfügbar.";
+    return;
+  }
+
+  message.textContent = "Anmeldung läuft ...";
+
+  try {
+    const { data, error } =
+      await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    currentUser = data.user;
+
+    await ensureProfile(
+      currentUser.user_metadata?.username || "Mitglied"
+    );
+
+    showPage("dashboard");
+
+  } catch (error) {
+    message.textContent =
+      "Login fehlgeschlagen: " + error.message;
+  }
+}
+
+/* PROFIL ANLEGEN */
+async function ensureProfile(username) {
+  if (!currentUser || !db) return;
+
+  const { error } = await db
+    .from("profiles")
+    .upsert(
+      {
+        id: currentUser.id,
+        username: username
+      },
+      { onConflict: "id" }
+    );
+
+  if (error) {
+    console.error(
+      "Profil konnte nicht angelegt werden:",
+      error.message
+    );
+  }
+}
+
+/* PROFIL LADEN */
+async function loadProfile() {
+  if (!currentUser || !db) return;
+
+  const nameField =
+    document.getElementById("profileName");
+
+  const aboutField =
+    document.getElementById("profileAbout");
+
+  const interestsField =
+    document.getElementById("profileInterests");
+
+  const avatar =
+    document.getElementById("profileAvatar");
+
+  const { data, error } = await db
+    .from("profiles")
+    .select("username, about, interests, avatar_url")
+    .eq("id", currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+
+  nameField.value =
+    data?.username ||
+    currentUser.user_metadata?.username ||
+    "";
+
+  aboutField.value = data?.about || "";
+  interestsField.value = data?.interests || "";
+
+  if (data?.avatar_url) {
+    avatar.src = data.avatar_url;
+    avatar.style.display = "block";
+  } else {
+    avatar.removeAttribute("src");
+    avatar.style.display = "none";
+  }
+}
+
+/* PROFIL SPEICHERN */
+async function saveProfile() {
+  if (!currentUser || !db) return;
+
+  const name =
+    document.getElementById("profileName").value.trim();
+
+  const about =
+    document.getElementById("profileAbout").value.trim();
+
+  const interests =
+    document.getElementById("profileInterests").value.trim();
+
+  const message =
+    document.getElementById("profileMessage");
+
+  if (!name) {
+    message.textContent =
+      "Bitte gib einen Benutzernamen ein.";
+    return;
+  }
+
+  message.textContent = "Profil wird gespeichert ...";
+
+  try {
+    const { error } = await db
+      .from("profiles")
+      .upsert(
+        {
+          id: currentUser.id,
+          username: name,
+          about: about,
+          interests: interests
+        },
+        { onConflict: "id" }
+      );
+
+    if (error) throw error;
+
+    const { error: metadataError } =
+      await db.auth.updateUser({
+        data: { username: name }
+      });
+
+    if (metadataError) throw metadataError;
+
+    currentUser = {
+      ...currentUser,
+      user_metadata: {
+        ...currentUser.user_metadata,
+        username: name
+      }
+    };
+
+    message.textContent =
+      "Dein Profil wurde gespeichert.";
+
+    updateHeader();
+
+  } catch (error) {
+    message.textContent =
+      "Fehler beim Speichern: " + error.message;
+  }
+}
+
+/* PROFILBILD HOCHLADEN */
+async function uploadProfileImage() {
+  if (!currentUser || !db) return;
+
+  const fileInput =
+    document.getElementById("profileImage");
+
+  const message =
+    document.getElementById("profileMessage");
+
+  const avatar =
+    document.getElementById("profileAvatar");
+
+  const file = fileInput.files[0];
+
+  if (!file) {
+    message.textContent =
+      "Bitte wähle zuerst ein Bild aus.";
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    message.textContent =
+      "Bitte wähle eine Bilddatei.";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    message.textContent =
+      "Das Bild darf höchstens 5 MB groß sein.";
+    return;
+  }
+
+  message.textContent = "Bild wird hochgeladen ...";
+
+  try {
+    const fileName =
+      file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+    const filePath =
+      currentUser.id + "/" + Date.now() + "-" + fileName;
+
+    const { error: uploadError } = await db.storage
+      .from("profile-images")
+      .upload(filePath, file, {
+        contentType: file.type,
+        upsert: false
+      });
+
+    if (uploadError) throw uploadError;
+
+    const { data } = db.storage
+      .from("profile-images")
+      .getPublicUrl(filePath);
+
+    const imageUrl = data.publicUrl;
+
+    const { error: updateError } = await db
+      .from("profiles")
+      .update({ avatar_url: imageUrl })
+      .eq("id", currentUser.id);
+
+    if (updateError) throw updateError;
+
+    avatar.src = imageUrl;
+    avatar.style.display = "block";
+
+    message.textContent =
+      "Dein Profilbild wurde hochgeladen!";
+
+  } catch (error) {
+    message.textContent =
+      "Upload-Fehler: " + error.message;
+  }
+}
+
+/* MITGLIEDER LADEN */
+async function loadMembers() {
+  const list =
+    document.getElementById("memberList");
+
+  if (!list || !currentUser || !db) return;
+
+  list.innerHTML =
+    "<p>Mitglieder werden geladen ...</p>";
+
+  try {
+    const { data, error } = await db
+      .from("profiles")
+      .select("id, username, created_at, avatar_url")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    list.innerHTML = "";
+
+    if (!data || data.length === 0) {
+      list.innerHTML =
+        "<p>Noch keine Mitglieder vorhanden.</p>";
+      return;
+    }
+
+    data.forEach(member => {
+      const card = document.createElement("div");
+      card.className = "member";
+
+      const avatar = document.createElement("div");
+      avatar.className = "avatar";
+
+      if (member.avatar_url) {
+        const image = document.createElement("img");
+        image.src = member.avatar_url;
+        image.alt = "Profilbild";
+        image.style.width = "100%";
+        image.style.height = "100%";
+        image.style.objectFit = "cover";
+        image.style.borderRadius = "50%";
+        avatar.appendChild(image);
+      } else {
+        avatar.textContent =
+          (member.username || "M").charAt(0).toUpperCase();
+      }
+
+      const info = document.createElement("div");
+      info.className = "member-info";
+
+      const title = document.createElement("strong");
+      title.textContent = member.username || "Mitglied";
+      info.appendChild(title);
+
+      const description = document.createElement("p");
+
+      if (member.id === currentUser.id) {
+        description.textContent = "Das bist du.";
+        info.appendChild(description);
+      } else {
+        description.textContent = "AKPRO Connect Mitglied";
+        info.appendChild(description);
+
+        const button = document.createElement("button");
+        button.textContent = "Nachricht schreiben";
+
+        button.addEventListener("click", () => {
+          openChat(
+            member.id,
+            member.username || "Mitglied"
+          );
+        });
+
+        info.appendChild(button);
+      }
+
+      card.appendChild(avatar);
+      card.appendChild(info);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    list.innerHTML =
+      "<p>Mitglieder konnten nicht geladen werden: " +
+      error.message + "</p>";
+  }
+}
+
+/* CHAT ÖFFNEN */
+async function openChat(userId, username) {
+  if (!currentUser || !db) {
+    alert("Bitte melde dich zuerst an.");
+    return;
+  }
+
+  activeChatUser = {
+    id: userId,
+    username: username
+  };
+
+  document.getElementById("chatTitle").textContent =
+    "Chat mit " + username;
+
+  document.getElementById("chatMessages").innerHTML =
+    "<p>Nachrichten werden geladen ...</p>";
+
+  document.getElementById("giftShop").style.display = "none";
+
+  showPage("chat");
+
+  if (window.akproChatSubscription) {
+    await db.removeChannel(window.akproChatSubscription);
+    window.akproChatSubscription = null;
+  }
+
+  await loadMessages();
+
+  window.akproChatSubscription = db
+    .channel("akpro-chat-" + currentUser.id + "-" + userId)
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "messages"
+      },
+      (payload) => {
+        const newMessage = payload.new;
+
+        if (!currentUser || !activeChatUser) return;
+
+        const belongsToOpenChat =
+          (newMessage.sender_id === currentUser.id &&
+           newMessage.recipient_id === activeChatUser.id) ||
+          (newMessage.sender_id === activeChatUser.id &&
+           newMessage.recipient_id === currentUser.id);
+
+        if (
+          belongsToOpenChat &&
+          newMessage.sender_id !== currentUser.id
+        ) {
+          loadMessages();
+        }
+      }
+    )
+    .subscribe();
+}
+
+/* NACHRICHTEN LADEN */
+async function loadMessages() {
+  const box =
+    document.getElementById("chatMessages");
+
+  if (!currentUser || !activeChatUser || !db) return;
+
+  const chatUserId = activeChatUser.id;
+  const chatUsername = activeChatUser.username;
+
+  box.innerHTML =
+    "<p>Nachrichten werden geladen ...</p>";
+
+  try {
+    const { data, error } = await db
+      .from("messages")
+      .select("id, sender_id, recipient_id, content, created_at")
+      .or(
+        "and(sender_id.eq." + currentUser.id +
+        ",recipient_id.eq." + chatUserId +
+        "),and(sender_id.eq." + chatUserId +
+        ",recipient_id.eq." + currentUser.id + ")"
+      )
+      .order("created_at", { ascending: true });
+
+    if (error) throw error;
+
+    if (
+      !activeChatUser ||
+      activeChatUser.id !== chatUserId
+    ) return;
+
+    box.innerHTML = "";
+
+    if (!data || data.length === 0) {
+      box.innerHTML =
+        "<p>Noch keine Nachrichten. Schreib den ersten Gruß!</p>";
+      return;
+    }
+
+    data.forEach(message => {
+      const item = document.createElement("p");
+
+      item.textContent =
+        (message.sender_id === currentUser.id
+          ? "Du: "
+          : chatUsername + ": ") +
+        message.content;
+
+      box.appendChild(item);
+    });
+
+    box.scrollTop = box.scrollHeight;
+
+  } catch (error) {
+    box.textContent =
+      "Fehler beim Laden: " + error.message;
+  }
+}
+
+/* NACHRICHT SENDEN */
+async function sendMessage() {
+  const input =
+    document.getElementById("chatInput");
+
+  const message =
+    document.getElementById("chatMessage");
+
+  const content = input.value.trim();
+
+  if (!currentUser || !activeChatUser || !content || !db) {
+    if (!activeChatUser) {
+      message.textContent =
+        "Bitte wähle zuerst ein Mitglied aus.";
+    }
+    return;
+  }
+
+  message.textContent = "Nachricht wird gesendet ...";
+
+  try {
+    const { error } = await db
+      .from("messages")
+      .insert({
+        sender_id: currentUser.id,
+        recipient_id: activeChatUser.id,
+        content: content
+      });
+
+    if (error) throw error;
+
+    input.value = "";
+    message.textContent = "Nachricht gesendet! ❤️";
+
+    await loadMessages();
+
+  } catch (error) {
+    message.textContent =
+      "Fehler: " + error.message;
+  }
+}
+
+/* COIN-GUTHABEN LADEN */
+async function loadCoinBalance() {
+  if (!currentUser || !db) return;
+
+  const balanceField =
+    document.getElementById("coinBalance");
+
+  if (!balanceField) return;
+
+  const { data, error } = await db
+    .from("coin_wallets")
+    .select("balance")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Coin-Guthaben:", error.message);
+    balanceField.textContent = "Fehler";
+    return;
+  }
+
+  balanceField.textContent = data?.balance ?? 0;
+}
+
+/* GESCHENKESHOP ÖFFNEN */
+function openGiftShop() {
+  if (!activeChatUser) {
+    alert("Bitte zuerst ein Mitglied auswählen.");
+    return;
+  }
+
+  const shop = document.getElementById("giftShop");
+
+  if (shop) {
+    shop.style.display =
+      shop.style.display === "none" ? "block" : "none";
+  }
+}
+
+/* GESCHENKESHOP SCHLIESSEN */
+function closeGiftShop() {
+  const shop = document.getElementById("giftShop");
+
+  if (shop) {
+    shop.style.display = "none";
+  }
+}
+
+/* GESCHENK AUSWÄHLEN */
+function selectGift(name, price) {
+  if (!activeChatUser) {
+    alert("Bitte zuerst ein Mitglied auswählen.");
+    return;
+  }
+
+  const confirmed = confirm(
+    name + " für " + price +
+    " Coins an " +
+    (activeChatUser.username || "Mitglied") +
+    " auswählen?"
+  );
+
+  if (!confirmed) return;
+
+  alert(
+    "Geschenk ausgewählt! Der echte Versand mit Coin-Abbuchung wird im nächsten Schritt eingerichtet."
+  );
+}
+
+/* LOGOUT */
+async function logoutUser() {
+  if (!db) return;
+
+  try {
+    if (window.akproChatSubscription) {
+      await db.removeChannel(window.akproChatSubscription);
+      window.akproChatSubscription = null;
+    }
+
+    const { error } = await db.auth.signOut();
+
+    if (error) throw error;
+
+    currentUser = null;
+    activeChatUser = null;
+
+    updateHeader();
+    showPage("home");
+
+  } catch (error) {
+    alert("Abmeldung fehlgeschlagen: " + error.message);
+  }
+}
+
+/* VORHANDENE ANMELDUNG WIEDERHERSTELLEN */
+async function restoreSession() {
+  if (!db) return;
+
+  try {
+    const { data, error } =
+      await db.auth.getSession();
+
+    if (error) throw error;
+
+    currentUser = data.session?.user || null;
+
+    updateHeader();
+
+    if (currentUser) {
+      showPage("dashboard");
+    }
+
+  } catch (error) {
+    console.error(
+      "Sitzung konnte nicht geladen werden:",
+      error.message
+    );
+  }
+}
+
+/* ÄNDERUNGEN AM LOGIN-STATUS ERKENNEN */
+if (db) {
+  db.auth.onAuthStateChange((event, session) => {
+    currentUser = session?.user || null;
+    updateHeader();
+  });
+
+  restoreSession();
+}
+</script>
+
+</body>
+</html>
