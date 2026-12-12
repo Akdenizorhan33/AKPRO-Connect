@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -104,6 +105,7 @@ label { font-size:13px;color:#c2cee0; }
   border-radius:50%;
   display:grid;
   place-items:center;
+  overflow:hidden;
   background:linear-gradient(135deg,var(--cyan),var(--pink));
   color:#081020;
   font-weight:bold;
@@ -206,24 +208,18 @@ footer {
   </div>
 </section>
 
-
 <section id="dashboard" class="page">
-
   <div class="hero">
     <h1><span class="cyan">AKPRO</span></h1>
     <h1 class="pink">CONNECT</h1>
-
     <p id="welcomeText">Willkommen bei AKPRO Connect!</p>
-
     <p>Menschen verbinden. Interessen teilen. Gemeinsam entdecken.</p>
-
     <button class="outline" onclick="showPage('profile')">
       👤 Mein Profil
     </button>
   </div>
 
   <div class="grid">
-
     <div class="tile" style="min-height:165px;display:flex;flex-direction:column;justify-content:center">
       <div class="symbol">🤖</div>
       <h3 class="cyan">KI-CHAT</h3>
@@ -251,23 +247,17 @@ footer {
       <p>Gemeinsam etwas unternehmen.</p>
       <button onclick="showPage('activities')">Öffnen</button>
     </div>
-
   </div>
 </section>
-
-
 
 <section id="profile" class="page">
   <h2>Mein Profil</h2>
   <div class="panel">
-
     <label>Mein Profilbild</label>
     <img id="profileAvatar"
-         style="width:120px;height:120px;border-radius:50%;object-fit:cover;display:none;">
+      style="width:120px;height:120px;border-radius:50%;object-fit:cover;display:none;">
 
-    <input id="profileImage"
-           type="file"
-           accept="image/*">
+    <input id="profileImage" type="file" accept="image/*">
 
     <button onclick="uploadProfileImage()">
       Profilbild hochladen
@@ -286,34 +276,33 @@ footer {
 
     <button onclick="saveProfile()">Profil speichern</button>
     <p id="profileMessage"></p>
-
   </div>
+</section>
+
+<section id="members" class="page">
+  <h2>Mitglieder entdecken</h2>
+  <p>Hier findest du registrierte AKPRO-Connect-Mitglieder.</p>
+  <div id="memberList"></div>
 </section>
 
 <section id="chat" class="page">
   <h2 id="chatTitle">Nachrichten</h2>
-
   <div class="panel">
     <div id="chatMessages"
-         style="min-height:220px;max-height:350px;overflow-y:auto;padding:10px;">
+      style="min-height:220px;max-height:350px;overflow-y:auto;padding:10px;">
       <p>Wähle ein Mitglied aus, um den Chat zu öffnen.</p>
     </div>
 
     <div style="display:flex;gap:8px;margin-top:12px;">
-      <input
-        id="chatInput"
-        type="text"
+      <input id="chatInput" type="text"
         placeholder="Deine Nachricht ..."
-        style="flex:1;min-width:0;"
-      >
+        style="flex:1;min-width:0;">
       <button onclick="sendMessage()">Senden</button>
     </div>
 
     <p id="chatMessage"></p>
   </div>
 </section>
-
-
 
 <section id="ai" class="page">
   <h2>AKPRO KI-Bereich</h2>
@@ -362,11 +351,12 @@ const SUPABASE_URL =
 "https://fhcwqnhhspejylolovty.supabase.co";
 
 const SUPABASE_KEY =
-  "sb_publishable_gE1wJssno6h7g62EdpB3AA_KcmUTmmJ";
+"sb_publishable_gE1wJssno6h7g62EdpB3AA_KcmUTmmJ";
 
 let db = null;
 let currentUser = null;
-let activeChatuser = null;
+let activeChatUser = null;
+
 if (window.supabase) {
   db = window.supabase.createClient(
     SUPABASE_URL,
@@ -432,7 +422,7 @@ function accountAction() {
   showPage(currentUser ? "dashboard" : "login");
 }
 
-/* HEADER-KORREKTUR */
+/* HEADER */
 function updateHeader() {
   const accountButton =
     document.getElementById("accountButton");
@@ -459,8 +449,7 @@ function updateHeader() {
 
     welcomeText.textContent = currentUser
       ? "Willkommen, " + username + "!"
-      : "Du bist angemeldet.";
-  
+      : "Willkommen bei AKPRO Connect!";
   }
 }
 
@@ -499,7 +488,7 @@ async function registerUser() {
       options: {
         data: { username: name },
         emailRedirectTo:
-"https://akdenizorhan33.github.io/AKPRO-Connect/"
+          "https://akdenizorhan33.github.io/AKPRO-Connect/"
       }
     });
 
@@ -568,7 +557,7 @@ async function loginUser() {
   }
 }
 
-/* PROFIL IN SUPABASE ANLEGEN */
+/* PROFIL ANLEGEN */
 async function ensureProfile(username) {
   if (!currentUser || !db) return;
 
@@ -583,13 +572,14 @@ async function ensureProfile(username) {
     );
 
   if (error) {
-    console.error("Profil konnte nicht angelegt werden:", error.message);
+    console.error(
+      "Profil konnte nicht angelegt werden:",
+      error.message
+    );
   }
 }
 
 /* PROFIL LADEN */
-
-
 async function loadProfile() {
   if (!currentUser || !db) return;
 
@@ -622,7 +612,6 @@ async function loadProfile() {
     "";
 
   aboutField.value = data?.about || "";
-
   interestsField.value = data?.interests || "";
 
   if (data?.avatar_url) {
@@ -633,7 +622,6 @@ async function loadProfile() {
     avatar.style.display = "none";
   }
 }
-
 
 /* PROFIL SPEICHERN */
 async function saveProfile() {
@@ -692,41 +680,55 @@ async function saveProfile() {
     message.textContent =
       "Dein Profil wurde gespeichert.";
 
+    updateHeader();
+
   } catch (error) {
     message.textContent =
       "Fehler beim Speichern: " + error.message;
   }
 }
 
+/* PROFILBILD HOCHLADEN */
 async function uploadProfileImage() {
   if (!currentUser || !db) return;
 
-  const fileInput = document.getElementById("profileImage");
-  const message = document.getElementById("profileMessage");
-  const avatar = document.getElementById("profileAvatar");
+  const fileInput =
+    document.getElementById("profileImage");
+
+  const message =
+    document.getElementById("profileMessage");
+
+  const avatar =
+    document.getElementById("profileAvatar");
 
   const file = fileInput.files[0];
 
   if (!file) {
-    message.textContent = "Bitte wähle zuerst ein Bild aus.";
+    message.textContent =
+      "Bitte wähle zuerst ein Bild aus.";
     return;
   }
 
   if (!file.type.startsWith("image/")) {
-    message.textContent = "Bitte wähle eine Bilddatei.";
+    message.textContent =
+      "Bitte wähle eine Bilddatei.";
     return;
   }
 
   if (file.size > 5 * 1024 * 1024) {
-    message.textContent = "Das Bild darf höchstens 5 MB groß sein.";
+    message.textContent =
+      "Das Bild darf höchstens 5 MB groß sein.";
     return;
   }
 
   message.textContent = "Bild wird hochgeladen ...";
 
   try {
-    const fileName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const filePath = currentUser.id + "/" + Date.now() + "-" + fileName;
+    const fileName =
+      file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+    const filePath =
+      currentUser.id + "/" + Date.now() + "-" + fileName;
 
     const { error: uploadError } = await db.storage
       .from("profile-images")
@@ -753,23 +755,24 @@ async function uploadProfileImage() {
     avatar.src = imageUrl;
     avatar.style.display = "block";
 
-    message.textContent = "Dein Profilbild wurde hochgeladen!";
+    message.textContent =
+      "Dein Profilbild wurde hochgeladen!";
 
   } catch (error) {
-    message.textContent = "Upload-Fehler: " + error.message;
+    message.textContent =
+      "Upload-Fehler: " + error.message;
   }
 }
 
-
 /* MITGLIEDER LADEN */
-
-
 async function loadMembers() {
-  const list = document.getElementById("memberList");
+  const list =
+    document.getElementById("memberList");
 
-  if (!currentUser || !db) return;
+  if (!list || !currentUser || !db) return;
 
-  list.innerHTML = "<p>Mitglieder werden geladen ...</p>";
+  list.innerHTML =
+    "<p>Mitglieder werden geladen ...</p>";
 
   try {
     const { data, error } = await db
@@ -782,65 +785,10 @@ async function loadMembers() {
     list.innerHTML = "";
 
     if (!data || data.length === 0) {
-      list.innerHTML = "<p>Noch keine Mitglieder vorhanden.</p>";
+      list.innerHTML =
+        "<p>Noch keine Mitglieder vorhanden.</p>";
       return;
     }
-async function openChat(userId, username) {
-  activeChatUser = {
-    id: userId,
-    username: username
-  };
-
-  document.getElementById("chatTitle").textContent =
-    "Chat mit " + username;
-
-  showPage("chat");
-
-  await loadMessages();
-}
-    async function loadMessages() {
-  const box = document.getElementById("chatMessages");
-
-  if (!currentUser || !activeChatUser || !db) return;
-
-  box.innerHTML = "<p>Nachrichten werden geladen ...</p>";
-
-  try {
-    const { data, error } = await db
-      .from("messages")
-      .select("id, sender_id, recipient_id, content, created_at")
-      .or(
-        "and(sender_id.eq." + currentUser.id +
-        ",recipient_id.eq." + activeChatUser.id +
-        "),and(sender_id.eq." + activeChatUser.id +
-        ",recipient_id.eq." + currentUser.id + ")"
-      )
-      .order("created_at", { ascending: true });
-
-    if (error) throw error;
-
-    box.innerHTML = "";
-
-    if (!data || data.length === 0) {
-      box.innerHTML = "<p>Noch keine Nachrichten. Schreib den ersten Gruß!</p>";
-      return;
-    }
-
-    data.forEach(message => {
-      const item = document.createElement("p");
-      item.textContent =
-        (message.sender_id === currentUser.id ? "Du: " : activeChatUser.username + ": ") +
-        message.content;
-
-      box.appendChild(item);
-    });
-
-    box.scrollTop = box.scrollHeight;
-
-  } catch (error) {
-    box.textContent = "Fehler beim Laden: " + error.message;
-  }
-        } 
 
     data.forEach(member => {
       const card = document.createElement("div");
@@ -874,6 +822,7 @@ async function openChat(userId, username) {
 
       if (member.id === currentUser.id) {
         description.textContent = "Das bist du.";
+        info.appendChild(description);
       } else {
         description.textContent = "AKPRO Connect Mitglied";
         info.appendChild(description);
@@ -882,7 +831,10 @@ async function openChat(userId, username) {
         button.textContent = "Nachricht schreiben";
 
         button.addEventListener("click", () => {
-          openChat(member.id, member.username || "Mitglied");
+          openChat(
+            member.id,
+            member.username || "Mitglied"
+          );
         });
 
         info.appendChild(button);
@@ -900,6 +852,118 @@ async function openChat(userId, username) {
   }
 }
 
+/* CHAT ÖFFNEN */
+async function openChat(userId, username) {
+  activeChatUser = {
+    id: userId,
+    username: username
+  };
+
+  document.getElementById("chatTitle").textContent =
+    "Chat mit " + username;
+
+  document.getElementById("chatMessages").innerHTML =
+    "<p>Nachrichten werden geladen ...</p>";
+
+  showPage("chat");
+
+  await loadMessages();
+}
+
+/* NACHRICHTEN LADEN */
+async function loadMessages() {
+  const box =
+    document.getElementById("chatMessages");
+
+  if (!currentUser || !activeChatUser || !db) return;
+
+  box.innerHTML =
+    "<p>Nachrichten werden geladen ...</p>";
+
+  try {
+    const { data, error } = await db
+      .from("messages")
+      .select("id, sender_id, recipient_id, content, created_at")
+      .or(
+        "and(sender_id.eq." + currentUser.id +
+        ",recipient_id.eq." + activeChatUser.id +
+        "),and(sender_id.eq." + activeChatUser.id +
+        ",recipient_id.eq." + currentUser.id + ")"
+      )
+      .order("created_at", { ascending: true });
+
+    if (error) throw error;
+
+    box.innerHTML = "";
+
+    if (!data || data.length === 0) {
+      box.innerHTML =
+        "<p>Noch keine Nachrichten. Schreib den ersten Gruß!</p>";
+      return;
+    }
+
+    data.forEach(message => {
+      const item = document.createElement("p");
+
+      item.textContent =
+        (message.sender_id === currentUser.id
+          ? "Du: "
+          : activeChatUser.username + ": ") +
+        message.content;
+
+      box.appendChild(item);
+    });
+
+    box.scrollTop = box.scrollHeight;
+
+  } catch (error) {
+    box.textContent =
+      "Fehler beim Laden: " + error.message;
+  }
+}
+
+/* NACHRICHT SENDEN */
+async function sendMessage() {
+  const input =
+    document.getElementById("chatInput");
+
+  const message =
+    document.getElementById("chatMessage");
+
+  const content = input.value.trim();
+
+  if (!currentUser || !activeChatUser || !content || !db) {
+    if (!activeChatUser) {
+      message.textContent =
+        "Bitte wähle zuerst ein Mitglied aus.";
+    }
+    return;
+  }
+
+  message.textContent = "Nachricht wird gesendet ...";
+
+  try {
+    const { error } = await db
+      .from("messages")
+      .insert({
+        sender_id: currentUser.id,
+        recipient_id: activeChatUser.id,
+        content: content
+      });
+
+    if (error) throw error;
+
+    input.value = "";
+    message.textContent = "Nachricht gesendet! ❤️";
+
+    await loadMessages();
+
+  } catch (error) {
+    message.textContent =
+      "Fehler: " + error.message;
+  }
+}
+
 /* LOGOUT */
 async function logoutUser() {
   if (!db) return;
@@ -912,6 +976,7 @@ async function logoutUser() {
   }
 
   currentUser = null;
+  activeChatUser = null;
   updateHeader();
   showPage("home");
 }
@@ -921,7 +986,8 @@ async function restoreSession() {
   if (!db) return;
 
   try {
-    const { data, error } = await db.auth.getSession();
+    const { data, error } =
+      await db.auth.getSession();
 
     if (error) throw error;
 
@@ -932,6 +998,7 @@ async function restoreSession() {
     if (currentUser) {
       showPage("dashboard");
     }
+
   } catch (error) {
     console.error(
       "Sitzung konnte nicht geladen werden:",
