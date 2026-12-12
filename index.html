@@ -785,7 +785,19 @@ async function loadMembers() {
       list.innerHTML = "<p>Noch keine Mitglieder vorhanden.</p>";
       return;
     }
+async function openChat(userId, username) {
+  activeChatUser = {
+    id: userId,
+    username: username
+  };
 
+  document.getElementById("chatTitle").textContent =
+    "Chat mit " + username;
+
+  showPage("chat");
+
+  await loadMessages();
+}
     data.forEach(member => {
       const card = document.createElement("div");
       card.className = "member";
