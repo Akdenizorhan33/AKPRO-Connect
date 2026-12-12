@@ -798,6 +798,50 @@ async function openChat(userId, username) {
 
   await loadMessages();
 }
+    async function loadMessages() {
+  const box = document.getElementById("chatMessages");
+
+  if (!currentUser || !activeChatUser || !db) return;
+
+  box.innerHTML = "<p>Nachrichten werden geladen ...</p>";
+
+  try {
+    const { data, error } = await db
+      .from("messages")
+      .select("id, sender_id, recipient_id, content, created_at")
+      .or(
+        "and(sender_id.eq." + currentUser.id +
+        ",recipient_id.eq." + activeChatUser.id +
+        "),and(sender_id.eq." + activeChatUser.id +
+        ",recipient_id.eq." + currentUser.id + ")"
+      )
+      .order("created_at", { ascending: true });
+
+    if (error) throw error;
+
+    box.innerHTML = "";
+
+    if (!data || data.length === 0) {
+      box.innerHTML = "<p>Noch keine Nachrichten. Schreib den ersten Gruß!</p>";
+      return;
+    }
+
+    data.forEach(message => {
+      const item = document.createElement("p");
+      item.textContent =
+        (message.sender_id === currentUser.id ? "Du: " : activeChatUser.username + ": ") +
+        message.content;
+
+      box.appendChild(item);
+    });
+
+    box.scrollTop = box.scrollHeight;
+
+  } catch (error) {
+    box.textContent = "Fehler beim Laden: " + error.message;
+  }
+}
+
     data.forEach(member => {
       const card = document.createElement("div");
       card.className = "member";
