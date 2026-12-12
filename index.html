@@ -752,6 +752,7 @@ async function uploadProfileImage() {
 
 
 /* MITGLIEDER LADEN */
+
 async function loadMembers() {
   const list =
     document.getElementById("memberList");
@@ -763,7 +764,7 @@ async function loadMembers() {
   try {
     const { data, error } = await db
       .from("profiles")
-      .select("id, username, created_at")
+      .select("id, username, created_at, avatar_url")
       .order("created_at", { ascending: false });
 
     if (error) throw error;
@@ -782,8 +783,20 @@ async function loadMembers() {
 
       const avatar = document.createElement("div");
       avatar.className = "avatar";
-      avatar.textContent =
-        (member.username || "M").charAt(0).toUpperCase();
+
+      if (member.avatar_url) {
+        const image = document.createElement("img");
+        image.src = member.avatar_url;
+        image.alt = "Profilbild von " + (member.username || "Mitglied");
+        image.style.width = "100%";
+        image.style.height = "100%";
+        image.style.objectFit = "cover";
+        image.style.borderRadius = "50%";
+        avatar.appendChild(image);
+      } else {
+        avatar.textContent =
+          (member.username || "M").charAt(0).toUpperCase();
+      }
 
       const info = document.createElement("div");
       info.className = "member-info";
