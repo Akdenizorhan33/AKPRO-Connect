@@ -1027,6 +1027,28 @@ async function sendMessage() {
       "Fehler: " + error.message;
   }
 }
+  async function loadCoinBalance() {
+  if (!currentUser || !db) return;
+
+  const balanceField =
+    document.getElementById("coinBalance");
+
+  if (!balanceField) return;
+
+  const { data, error } = await db
+    .from("coin_wallets")
+    .select("balance")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Coin-Guthaben:", error.message);
+    balanceField.textContent = "Fehler";
+    return;
+  }
+
+  balanceField.textContent = data?.balance ?? 0;
+  }
 
 /* LOGOUT */
 async function logoutUser() {
