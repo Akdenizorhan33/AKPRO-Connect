@@ -579,6 +579,7 @@ async function ensureProfile(username) {
 
 /* PROFIL LADEN */
 
+
 async function loadProfile() {
   if (!currentUser || !db) return;
 
@@ -591,14 +592,18 @@ async function loadProfile() {
   const interestsField =
     document.getElementById("profileInterests");
 
+  const avatar =
+    document.getElementById("profileAvatar");
+
   const { data, error } = await db
     .from("profiles")
-    .select("username, about, interests")
+    .select("username, about, interests, avatar_url")
     .eq("id", currentUser.id)
     .maybeSingle();
 
   if (error) {
     console.error(error.message);
+    return;
   }
 
   nameField.value =
@@ -609,7 +614,16 @@ async function loadProfile() {
   aboutField.value = data?.about || "";
 
   interestsField.value = data?.interests || "";
+
+  if (data?.avatar_url) {
+    avatar.src = data.avatar_url;
+    avatar.style.display = "block";
+  } else {
+    avatar.removeAttribute("src");
+    avatar.style.display = "none";
+  }
 }
+
 
 /* PROFIL SPEICHERN */
 async function saveProfile() {
