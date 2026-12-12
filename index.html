@@ -674,6 +674,68 @@ async function saveProfile() {
   }
 }
 
+async function uploadProfileImage() {
+  if (!currentUser || !db) return;
+
+  const fileInput = document.getElementById("profileImage");
+  const message = document.getElementById("profileMessage");
+  const avatar = document.getElementById("profileAvatar");
+
+  const file = fileInput.files[0];
+
+  if (!file) {
+    message.textContent = "Bitte wähle zuerst ein Bild aus.";
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    message.textContent = "Bitte wähle eine Bilddatei.";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    message.textContent = "Das Bild darf höchstens 5 MB groß sein.";
+    return;
+  }
+
+  message.textContent = "Bild wird hochgeladen ...";
+
+  try {
+    const fileName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const filePath = currentUser.id + "/" + Date.now() + "-" + fileName;
+
+    const { error: uploadError } = await db.storage
+      .from("profile-images")
+      .upload(filePath, file, {
+        contentType: file.type,
+        upsert: false
+      });
+
+    if (uploadError) throw uploadError;
+
+    const { data } = db.storage
+      .from("profile-images")
+      .getPublicUrl(filePath);
+
+    const imageUrl = data.publicUrl;
+
+    const { error: updateError } = await db
+      .from("profiles")
+      .update({ avatar_url: imageUrl })
+      .eq("id", currentUser.id);
+
+    if (updateError) throw updateError;
+
+    avatar.src = imageUrl;
+    avatar.style.display = "block";
+
+    message.textContent = "Dein Profilbild wurde hochgeladen!";
+
+  } catch (error) {
+    message.textContent = "Upload-Fehler: " + error.message;
+  }
+}
+
 
 /* MITGLIEDER LADEN */
 async function loadMembers() {
