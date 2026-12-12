@@ -852,6 +852,8 @@ async function loadMembers() {
 }
 
 /* CHAT ÖFFNEN */
+
+
 async function openChat(userId, username) {
   activeChatUser = {
     id: userId,
@@ -866,7 +868,39 @@ async function openChat(userId, username) {
 
   showPage("chat");
 
+  if (window.akproChatSubscription) {
+    await db.removeChannel(window.akproChatSubscription);
+    window.akproChatSubscription = null;
+  }
+
   await loadMessages();
+
+  window.akproChatSubscription = db
+    .channel("akpro-chat-" + currentUser.id + "-" + userId)
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "messages"
+      },
+      (payload) => {
+        const newMessage = payload.new;
+
+        if (!currentUser || !activeChatUser) return;
+
+        const belongsToOpenChat =
+          (newMessage.sender_id === currentUser.id &&
+           newMessage.recipient_id === activeChatUser.id) ||
+          (newMessage.sender_id === activeChatUser.id &&
+           newMessage.recipient_id === currentUser.id);
+
+        if (belongsToOpenChat) {
+          loadMessages();
+        }
+      }
+    )
+    .subscribe();
 }
 
 /* NACHRICHTEN LADEN */
