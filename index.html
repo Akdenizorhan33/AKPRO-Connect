@@ -249,23 +249,6 @@ label{
 .member-info{flex:1;min-width:0}
 .member-info p{font-size:13px;margin:4px 0}
 .member-info button{margin-top:8px}
-.gift-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:11px;
-  margin-top:16px;
-}
-.gift-card{
-  background:#0b1528;
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:15px 10px;
-  text-align:center;
-}
-.gift-icon{font-size:34px}
-.gift-card h4{margin:8px 0 3px}
-.gift-card p{margin:3px 0 10px;font-size:13px}
-.gift-card button{width:100%;padding:10px 5px}
 .balance-card{
   padding:25px;
   border-radius:20px;
@@ -289,12 +272,127 @@ label{
 }
 .chat-compose{
   display:flex;
-  align-items:center;
+  align-items:flex-end;
   gap:8px;
   margin-top:12px;
 }
-.chat-compose input{margin:0;min-width:0;flex:1}
-.chat-compose button{white-space:nowrap}
+.chat-compose textarea{
+  margin:0;
+  min-width:0;
+  flex:1;
+  min-height:44px;
+  max-height:110px;
+  height:44px;
+  resize:none;
+  padding:12px 14px;
+  line-height:20px;
+  overflow-y:auto;
+}
+.chat-compose button{white-space:nowrap;min-height:44px}
+.chat-hint{
+  font-size:11px;
+  margin:6px 2px 0;
+  color:#8292aa;
+}
+
+/* KOMPAKTER GESCHENKE-SHOP */
+.gift-shop{
+  display:none;
+  margin-top:12px;
+  padding:12px;
+  border:1px solid rgba(101,223,242,.18);
+  border-radius:15px;
+  background:linear-gradient(145deg,#14233b,#0d192d);
+  animation:giftAppear .22s ease;
+}
+.gift-shop.open{display:block}
+@keyframes giftAppear{
+  from{opacity:0;transform:translateY(-5px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.gift-shop-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:9px;
+}
+.gift-shop-heading strong{
+  color:var(--cyan);
+  font-size:13px;
+  letter-spacing:.5px;
+}
+.gift-shop-heading button{
+  padding:5px 9px;
+  min-height:28px;
+  font-size:11px;
+}
+.gift-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:7px;
+}
+.gift-card{
+  min-width:0;
+  padding:9px 3px 8px;
+  text-align:center;
+  border:1px solid rgba(160,190,225,.12);
+  border-radius:11px;
+  background:rgba(5,14,29,.55);
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.gift-card:hover{
+  border-color:rgba(101,223,242,.5);
+  background:rgba(101,223,242,.07);
+  transform:translateY(-2px);
+}
+.gift-icon{
+  display:block;
+  font-size:25px;
+  line-height:1.3;
+  animation:giftFloat 2.8s ease-in-out infinite;
+  transform-origin:center;
+}
+.gift-card:nth-child(2) .gift-icon{animation-delay:.25s}
+.gift-card:nth-child(3) .gift-icon{animation-delay:.5s}
+.gift-card:nth-child(4) .gift-icon{animation-delay:.75s}
+.gift-card:nth-child(5) .gift-icon{animation-delay:1s}
+.gift-card:nth-child(6) .gift-icon{animation-delay:1.25s}
+@keyframes giftFloat{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-4px) scale(1.06)}
+}
+.gift-card h4{
+  margin:5px 0 2px;
+  font-size:11px;
+  line-height:1.2;
+  color:#edf4fc;
+}
+.gift-card p{
+  margin:2px 0 7px;
+  font-size:10px;
+  line-height:1.2;
+  color:var(--gold);
+}
+.gift-card button{
+  width:calc(100% - 4px);
+  padding:6px 2px;
+  border-radius:7px;
+  font-size:10px;
+  min-height:27px;
+}
+.gift-card.selected{
+  border-color:var(--cyan);
+  box-shadow:0 0 12px rgba(101,223,242,.13);
+}
+.gift-card.selected .gift-icon{
+  animation:giftSelected .45s ease;
+}
+@keyframes giftSelected{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.35) rotate(8deg)}
+  100%{transform:scale(1)}
+}
 .bottom-nav{
   display:flex;
   flex-wrap:wrap;
@@ -311,7 +409,7 @@ footer{
   padding:26px 15px;
   border-top:1px solid var(--line);
 }
-@media(max-width:520px){
+@media(max-width:600px){
   header{min-height:62px;padding:10px 13px}
   .brand{font-size:16px;letter-spacing:1px}
   .brand-mark{width:34px;height:34px}
@@ -325,10 +423,27 @@ footer{
   .symbol{width:48px;height:48px;font-size:24px}
   .panel{padding:17px}
   .bottom-nav button{font-size:12px;padding:11px 10px}
+  .gift-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gift-card{padding:9px 5px}
+  .gift-icon{font-size:27px}
+  .gift-card h4{font-size:12px}
+  .gift-card p{font-size:11px}
+  .gift-card button{font-size:11px}
 }
 @media(max-width:360px){
-  .chat-compose{flex-wrap:wrap}
-  .chat-compose input{flex-basis:100%}
+  .chat-compose{gap:5px}
+  .chat-compose button{padding:10px 11px;font-size:12px}
+  .gift-grid{gap:5px}
+  .gift-card{padding:8px 2px}
+  .gift-card h4{font-size:10px}
+  .gift-card p{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+  }
 }
 </style>
 </head>
@@ -523,26 +638,58 @@ footer{
     <div id="chatMessages" class="chat-box">
       <p>Wähle ein Mitglied aus, um den Chat zu öffnen.</p>
     </div>
+
     <div class="chat-compose">
-      <input id="chatInput" type="text" placeholder="Deine Nachricht ...">
-      <button class="secondary" onclick="openGiftShop()">🎁</button>
+      <textarea id="chatInput" rows="1" placeholder="Deine Nachricht ..."></textarea>
+      <button class="secondary" onclick="openGiftShop()" aria-label="Geschenke öffnen" title="Geschenke">🎁</button>
       <button onclick="sendMessage()">Senden</button>
     </div>
+    <p class="chat-hint">Enter = Senden · Shift + Enter = neue Zeile</p>
     <p id="chatMessage"></p>
 
-    <div id="giftShop" class="panel" style="display:none;margin-top:18px">
-      <div class="eyebrow">Eine kleine Aufmerksamkeit</div>
-      <h3 class="cyan">🎁 AKPRO Geschenkeshop</h3>
-      <p>Wähle ein virtuelles Geschenk für dein Chatmitglied.</p>
-      <div class="gift-grid">
-        <div class="gift-card"><div class="gift-icon">❤️</div><h4>Herz</h4><p>5 Coins</p><button onclick="selectGift('Herz',5)">Auswählen</button></div>
-        <div class="gift-card"><div class="gift-icon">🌹</div><h4>Rose</h4><p>10 Coins</p><button onclick="selectGift('Rose',10)">Auswählen</button></div>
-        <div class="gift-card"><div class="gift-icon">💐</div><h4>Blumenstrauß</h4><p>50 Coins</p><button onclick="selectGift('Blumenstrauß',50)">Auswählen</button></div>
-        <div class="gift-card"><div class="gift-icon">💎</div><h4>Diamant</h4><p>100 Coins</p><button onclick="selectGift('Diamant',100)">Auswählen</button></div>
-        <div class="gift-card"><div class="gift-icon">👑</div><h4>Krone</h4><p>500 Coins</p><button onclick="selectGift('Krone',500)">Auswählen</button></div>
-        <div class="gift-card"><div class="gift-icon">🏎️</div><h4>Luxusauto</h4><p>1.000 Coins</p><button onclick="selectGift('Luxusauto',1000)">Auswählen</button></div>
+    <div id="giftShop" class="gift-shop">
+      <div class="gift-shop-heading">
+        <strong>🎁 Kleine Aufmerksamkeit</strong>
+        <button class="secondary" onclick="closeGiftShop()" aria-label="Geschenke schließen">✕</button>
       </div>
-      <button class="secondary" onclick="closeGiftShop()">Geschenkeshop schließen</button>
+      <div class="gift-grid">
+        <div class="gift-card">
+          <span class="gift-icon">❤️</span>
+          <h4>Herz</h4>
+          <p>5 Coins</p>
+          <button onclick="selectGift('Herz',5)">Wählen</button>
+        </div>
+        <div class="gift-card">
+          <span class="gift-icon">🌹</span>
+          <h4>Rose</h4>
+          <p>10 Coins</p>
+          <button onclick="selectGift('Rose',10)">Wählen</button>
+        </div>
+        <div class="gift-card">
+          <span class="gift-icon">💐</span>
+          <h4>Blumen</h4>
+          <p>50 Coins</p>
+          <button onclick="selectGift('Blumenstrauß',50)">Wählen</button>
+        </div>
+        <div class="gift-card">
+          <span class="gift-icon">💎</span>
+          <h4>Diamant</h4>
+          <p>100 Coins</p>
+          <button onclick="selectGift('Diamant',100)">Wählen</button>
+        </div>
+        <div class="gift-card">
+          <span class="gift-icon">👑</span>
+          <h4>Krone</h4>
+          <p>500 Coins</p>
+          <button onclick="selectGift('Krone',500)">Wählen</button>
+        </div>
+        <div class="gift-card">
+          <span class="gift-icon">🏎️</span>
+          <h4>Auto</h4>
+          <p>1.000 Coins</p>
+          <button onclick="selectGift('Luxusauto',1000)">Wählen</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -573,546 +720,3 @@ footer{
     <div class="tile"><div class="symbol">🚴</div><h3>Radfahren</h3></div>
     <div class="tile"><div class="symbol">🏊</div><h3>Schwimmen</h3></div>
     <div class="tile"><div class="symbol">🥾</div><h3>Wandern</h3></div>
-    <div class="tile"><div class="symbol">🏃</div><h3>Laufen</h3></div>
-  </div>
-</section>
-
-<nav class="bottom-nav">
-  <button class="secondary" onclick="goBack()">← Zurück</button>
-  <button class="secondary" onclick="goHome()">Startseite</button>
-  <button class="secondary" id="logoutButton" onclick="logoutUser()" style="display:none">Abmelden</button>
-</nav>
-</main>
-
-<footer>AKPROMEDIA <span class="cyan">·</span> AKPRO CONNECT</footer>
-
-<script>
-"use strict";
-
-/* SUPABASE-VERBINDUNG */
-const SUPABASE_URL = "https://fhcwqnhhspejylolovty.supabase.co";
-const SUPABASE_KEY = "sb_publishable_gE1wJssno6h7g62EdpB3AA_KcmUTmmJ";
-
-let db = null;
-let currentUser = null;
-let activeChatUser = null;
-let previousPage = "home";
-
-if (window.supabase) {
-  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-}
-
-/* NAVIGATION */
-function showPage(id) {
-  const page = document.getElementById(id);
-  if (!page) return;
-
-  const protectedPages = ["dashboard","profile","members","chat","wallet"];
-
-  if (protectedPages.includes(id) && !currentUser) {
-    alert("Bitte melde dich zuerst an.");
-    showPage("login");
-    return;
-  }
-
-  const active = document.querySelector(".page.active");
-  if (active && active.id !== id) previousPage = active.id;
-
-  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-  page.classList.add("active");
-  window.scrollTo(0,0);
-
-  if (id === "profile") loadProfile();
-  if (id === "members") loadMembers();
-  if (id === "wallet") loadCoinBalance();
-
-  updateHeader();
-}
-
-function goHome() {
-  showPage(currentUser ? "dashboard" : "home");
-}
-
-function goBack() {
-  const active = document.querySelector(".page.active");
-  if (!active || active.id === "login" || active.id === "register") {
-    showPage("home");
-  } else {
-    showPage(previousPage || "home");
-  }
-}
-
-function accountAction() {
-  showPage(currentUser ? "dashboard" : "login");
-}
-
-/* HEADER */
-function updateHeader() {
-  const accountButton = document.getElementById("accountButton");
-  const logoutButton = document.getElementById("logoutButton");
-  const welcomeText = document.getElementById("welcomeText");
-
-  if (accountButton) accountButton.textContent = currentUser ? "Mein Bereich" : "Anmelden";
-  if (logoutButton) logoutButton.style.display = currentUser ? "inline-block" : "none";
-
-  if (welcomeText) {
-    const username = currentUser?.user_metadata?.username || "Mitglied";
-    welcomeText.textContent = currentUser ? "Willkommen, " + username + "!" : "Willkommen bei AKPRO Connect!";
-  }
-}
-
-/* REGISTRIERUNG */
-async function registerUser() {
-  const name = document.getElementById("regName").value.trim();
-  const email = document.getElementById("regEmail").value.trim();
-  const password = document.getElementById("regPassword").value;
-  const message = document.getElementById("regMessage");
-
-  if (!name || !email || password.length < 6) {
-    message.textContent = "Bitte alle Felder ausfüllen. Passwort mindestens 6 Zeichen.";
-    return;
-  }
-  if (!db) {
-    message.textContent = "Supabase ist nicht verfügbar.";
-    return;
-  }
-
-  message.textContent = "Registrierung läuft ...";
-  try {
-    const { data, error } = await db.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { username: name },
-        emailRedirectTo: "https://akdenizorhan33.github.io/AKPRO-Connect/"
-      }
-    });
-    if (error) throw error;
-
-    if (data.session) {
-      currentUser = data.user;
-      await ensureProfile(name);
-      showPage("dashboard");
-    } else {
-      message.textContent = "Registrierung erfolgreich. Bitte bestätige deine E-Mail-Adresse. Danach kannst du dich anmelden.";
-    }
-  } catch (error) {
-    message.textContent = "Registrierungsfehler: " + error.message;
-  }
-}
-
-/* LOGIN */
-async function loginUser() {
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  const message = document.getElementById("loginMessage");
-
-  if (!email || !password) {
-    message.textContent = "Bitte E-Mail und Passwort eingeben.";
-    return;
-  }
-  if (!db) {
-    message.textContent = "Supabase ist nicht verfügbar.";
-    return;
-  }
-
-  message.textContent = "Anmeldung läuft ...";
-  try {
-    const { data, error } = await db.auth.signInWithPassword({email,password});
-    if (error) throw error;
-
-    currentUser = data.user;
-    await ensureProfile(currentUser.user_metadata?.username || "Mitglied");
-    showPage("dashboard");
-  } catch (error) {
-    message.textContent = "Login fehlgeschlagen: " + error.message;
-  }
-}
-
-/* PROFIL ANLEGEN */
-async function ensureProfile(username) {
-  if (!currentUser || !db) return;
-  const { error } = await db.from("profiles").upsert(
-    {id:currentUser.id,username:username},
-    {onConflict:"id"}
-  );
-  if (error) console.error("Profil konnte nicht angelegt werden:",error.message);
-}
-
-/* PROFIL LADEN */
-async function loadProfile() {
-  if (!currentUser || !db) return;
-
-  const nameField = document.getElementById("profileName");
-  const aboutField = document.getElementById("profileAbout");
-  const interestsField = document.getElementById("profileInterests");
-  const avatar = document.getElementById("profileAvatar");
-
-  const {data,error} = await db.from("profiles")
-    .select("username, about, interests, avatar_url")
-    .eq("id",currentUser.id).maybeSingle();
-
-  if (error) {
-    console.error(error.message);
-    return;
-  }
-
-  nameField.value = data?.username || currentUser.user_metadata?.username || "";
-  aboutField.value = data?.about || "";
-  interestsField.value = data?.interests || "";
-
-  if (data?.avatar_url) {
-    avatar.src = data.avatar_url;
-    avatar.style.display = "block";
-  } else {
-    avatar.removeAttribute("src");
-    avatar.style.display = "none";
-  }
-}
-
-/* PROFIL SPEICHERN */
-async function saveProfile() {
-  if (!currentUser || !db) return;
-
-  const name = document.getElementById("profileName").value.trim();
-  const about = document.getElementById("profileAbout").value.trim();
-  const interests = document.getElementById("profileInterests").value.trim();
-  const message = document.getElementById("profileMessage");
-
-  if (!name) {
-    message.textContent = "Bitte gib einen Benutzernamen ein.";
-    return;
-  }
-
-  message.textContent = "Profil wird gespeichert ...";
-  try {
-    const {error} = await db.from("profiles").upsert(
-      {id:currentUser.id,username:name,about:about,interests:interests},
-      {onConflict:"id"}
-    );
-    if (error) throw error;
-
-    const {error:metadataError} = await db.auth.updateUser({data:{username:name}});
-    if (metadataError) throw metadataError;
-
-    currentUser = {
-      ...currentUser,
-      user_metadata:{...currentUser.user_metadata,username:name}
-    };
-    message.textContent = "Dein Profil wurde gespeichert.";
-    updateHeader();
-  } catch (error) {
-    message.textContent = "Fehler beim Speichern: " + error.message;
-  }
-}
-
-/* PROFILBILD HOCHLADEN */
-async function uploadProfileImage() {
-  if (!currentUser || !db) return;
-
-  const fileInput = document.getElementById("profileImage");
-  const message = document.getElementById("profileMessage");
-  const avatar = document.getElementById("profileAvatar");
-  const file = fileInput.files[0];
-
-  if (!file) {
-    message.textContent = "Bitte wähle zuerst ein Bild aus.";
-    return;
-  }
-  if (!file.type.startsWith("image/")) {
-    message.textContent = "Bitte wähle eine Bilddatei.";
-    return;
-  }
-  if (file.size > 5 * 1024 * 1024) {
-    message.textContent = "Das Bild darf höchstens 5 MB groß sein.";
-    return;
-  }
-
-  message.textContent = "Bild wird hochgeladen ...";
-  try {
-    const fileName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-    const filePath = currentUser.id + "/" + Date.now() + "-" + fileName;
-
-    const {error:uploadError} = await db.storage.from("profile-images")
-      .upload(filePath,file,{contentType:file.type,upsert:false});
-    if (uploadError) throw uploadError;
-
-    const {data} = db.storage.from("profile-images").getPublicUrl(filePath);
-    const imageUrl = data.publicUrl;
-
-    const {error:updateError} = await db.from("profiles")
-      .update({avatar_url:imageUrl}).eq("id",currentUser.id);
-    if (updateError) throw updateError;
-
-    avatar.src = imageUrl;
-    avatar.style.display = "block";
-    message.textContent = "Dein Profilbild wurde hochgeladen!";
-  } catch (error) {
-    message.textContent = "Upload-Fehler: " + error.message;
-  }
-}
-
-/* MITGLIEDER LADEN */
-async function loadMembers() {
-  const list = document.getElementById("memberList");
-  if (!list || !currentUser || !db) return;
-
-  list.innerHTML = "<p>Mitglieder werden geladen ...</p>";
-  try {
-    const {data,error} = await db.from("profiles")
-      .select("id, username, created_at, avatar_url")
-      .order("created_at",{ascending:false});
-    if (error) throw error;
-
-    list.innerHTML = "";
-    if (!data || data.length === 0) {
-      list.innerHTML = "<p>Noch keine Mitglieder vorhanden.</p>";
-      return;
-    }
-
-    data.forEach(member => {
-      const card = document.createElement("div");
-      card.className = "member";
-
-      const avatar = document.createElement("div");
-      avatar.className = "avatar";
-
-      if (member.avatar_url) {
-        const image = document.createElement("img");
-        image.src = member.avatar_url;
-        image.alt = "Profilbild";
-        image.style.width = "100%";
-        image.style.height = "100%";
-        image.style.objectFit = "cover";
-        image.style.borderRadius = "50%";
-        avatar.appendChild(image);
-      } else {
-        avatar.textContent = (member.username || "M").charAt(0).toUpperCase();
-      }
-
-      const info = document.createElement("div");
-      info.className = "member-info";
-
-      const title = document.createElement("strong");
-      title.textContent = member.username || "Mitglied";
-      info.appendChild(title);
-
-      const description = document.createElement("p");
-      if (member.id === currentUser.id) {
-        description.textContent = "Das bist du.";
-        info.appendChild(description);
-      } else {
-        description.textContent = "AKPRO Connect Mitglied";
-        info.appendChild(description);
-
-        const button = document.createElement("button");
-        button.textContent = "Nachricht schreiben";
-        button.addEventListener("click",() => openChat(member.id,member.username || "Mitglied"));
-        info.appendChild(button);
-      }
-
-      card.appendChild(avatar);
-      card.appendChild(info);
-      list.appendChild(card);
-    });
-  } catch (error) {
-    list.innerHTML = "<p>Mitglieder konnten nicht geladen werden: " + error.message + "</p>";
-  }
-}
-
-/* CHAT ÖFFNEN */
-async function openChat(userId,username) {
-  if (!currentUser || !db) {
-    alert("Bitte melde dich zuerst an.");
-    return;
-  }
-
-  activeChatUser = {id:userId,username:username};
-  document.getElementById("chatTitle").textContent = "Chat mit " + username;
-  document.getElementById("chatMessages").innerHTML = "<p>Nachrichten werden geladen ...</p>";
-  document.getElementById("giftShop").style.display = "none";
-
-  showPage("chat");
-
-  if (window.akproChatSubscription) {
-    await db.removeChannel(window.akproChatSubscription);
-    window.akproChatSubscription = null;
-  }
-
-  await loadMessages();
-
-  window.akproChatSubscription = db
-    .channel("akpro-chat-" + currentUser.id + "-" + userId)
-    .on("postgres_changes",{
-      event:"INSERT",schema:"public",table:"messages"
-    },payload => {
-      const newMessage = payload.new;
-      if (!currentUser || !activeChatUser) return;
-
-      const belongsToOpenChat =
-        (newMessage.sender_id === currentUser.id && newMessage.recipient_id === activeChatUser.id) ||
-        (newMessage.sender_id === activeChatUser.id && newMessage.recipient_id === currentUser.id);
-
-      if (belongsToOpenChat && newMessage.sender_id !== currentUser.id) loadMessages();
-    }).subscribe();
-}
-
-/* NACHRICHTEN LADEN */
-async function loadMessages() {
-  const box = document.getElementById("chatMessages");
-  if (!currentUser || !activeChatUser || !db) return;
-
-  const chatUserId = activeChatUser.id;
-  const chatUsername = activeChatUser.username;
-  box.innerHTML = "<p>Nachrichten werden geladen ...</p>";
-
-  try {
-    const {data,error} = await db.from("messages")
-      .select("id, sender_id, recipient_id, content, created_at")
-      .or(
-        "and(sender_id.eq." + currentUser.id + ",recipient_id.eq." + chatUserId +
-        "),and(sender_id.eq." + chatUserId + ",recipient_id.eq." + currentUser.id + ")"
-      ).order("created_at",{ascending:true});
-
-    if (error) throw error;
-    if (!activeChatUser || activeChatUser.id !== chatUserId) return;
-
-    box.innerHTML = "";
-    if (!data || data.length === 0) {
-      box.innerHTML = "<p>Noch keine Nachrichten. Schreib den ersten Gruß!</p>";
-      return;
-    }
-
-    data.forEach(message => {
-      const item = document.createElement("p");
-      item.textContent = (message.sender_id === currentUser.id ? "Du: " : chatUsername + ": ") + message.content;
-      box.appendChild(item);
-    });
-    box.scrollTop = box.scrollHeight;
-  } catch (error) {
-    box.textContent = "Fehler beim Laden: " + error.message;
-  }
-}
-
-/* NACHRICHT SENDEN */
-async function sendMessage() {
-  const input = document.getElementById("chatInput");
-  const message = document.getElementById("chatMessage");
-  const content = input.value.trim();
-
-  if (!currentUser || !activeChatUser || !content || !db) {
-    if (!activeChatUser) message.textContent = "Bitte wähle zuerst ein Mitglied aus.";
-    return;
-  }
-
-  message.textContent = "Nachricht wird gesendet ...";
-  try {
-    const {error} = await db.from("messages").insert({
-      sender_id:currentUser.id,
-      recipient_id:activeChatUser.id,
-      content:content
-    });
-    if (error) throw error;
-
-    input.value = "";
-    message.textContent = "Nachricht gesendet! ❤️";
-    await loadMessages();
-  } catch (error) {
-    message.textContent = "Fehler: " + error.message;
-  }
-}
-
-/* COIN-GUTHABEN LADEN */
-async function loadCoinBalance() {
-  if (!currentUser || !db) return;
-  const balanceField = document.getElementById("coinBalance");
-  if (!balanceField) return;
-
-  const {data,error} = await db.from("coin_wallets")
-    .select("balance").eq("user_id",currentUser.id).maybeSingle();
-
-  if (error) {
-    console.error("Coin-Guthaben:",error.message);
-    balanceField.textContent = "Fehler";
-    return;
-  }
-  balanceField.textContent = data?.balance ?? 0;
-}
-
-/* GESCHENKESHOP ÖFFNEN */
-function openGiftShop() {
-  if (!activeChatUser) {
-    alert("Bitte zuerst ein Mitglied auswählen.");
-    return;
-  }
-  const shop = document.getElementById("giftShop");
-  if (shop) shop.style.display = shop.style.display === "none" ? "block" : "none";
-}
-
-/* GESCHENKESHOP SCHLIESSEN */
-function closeGiftShop() {
-  const shop = document.getElementById("giftShop");
-  if (shop) shop.style.display = "none";
-}
-
-/* GESCHENK AUSWÄHLEN */
-function selectGift(name,price) {
-  if (!activeChatUser) {
-    alert("Bitte zuerst ein Mitglied auswählen.");
-    return;
-  }
-  const confirmed = confirm(
-    name + " für " + price + " Coins an " +
-    (activeChatUser.username || "Mitglied") + " auswählen?"
-  );
-  if (!confirmed) return;
-
-  alert("Geschenk ausgewählt! Der echte Versand mit Coin-Abbuchung wird in einem späteren Schritt sicher eingerichtet.");
-}
-
-/* LOGOUT */
-async function logoutUser() {
-  if (!db) return;
-  try {
-    if (window.akproChatSubscription) {
-      await db.removeChannel(window.akproChatSubscription);
-      window.akproChatSubscription = null;
-    }
-    const {error} = await db.auth.signOut();
-    if (error) throw error;
-
-    currentUser = null;
-    activeChatUser = null;
-    updateHeader();
-    showPage("home");
-  } catch (error) {
-    alert("Abmeldung fehlgeschlagen: " + error.message);
-  }
-}
-
-/* VORHANDENE ANMELDUNG WIEDERHERSTELLEN */
-async function restoreSession() {
-  if (!db) return;
-  try {
-    const {data,error} = await db.auth.getSession();
-    if (error) throw error;
-
-    currentUser = data.session?.user || null;
-    updateHeader();
-    if (currentUser) showPage("dashboard");
-  } catch (error) {
-    console.error("Sitzung konnte nicht geladen werden:",error.message);
-  }
-}
-
-/* ÄNDERUNGEN AM LOGIN-STATUS ERKENNEN */
-if (db) {
-  db.auth.onAuthStateChange((event,session) => {
-    currentUser = session?.user || null;
-    updateHeader();
-  });
-  restoreSession();
-}
-</script>
-</body>
-</html>
