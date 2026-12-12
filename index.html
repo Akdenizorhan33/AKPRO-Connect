@@ -1050,7 +1050,37 @@ async function sendMessage() {
 
   balanceField.textContent = data?.balance ?? 0;
   }
+function openGiftShop() {
+  if (!activeChatUser) {
+    alert("Bitte zuerst ein Mitglied auswählen.");
+    return;
+  }
 
+  const shop = document.getElementById("giftShop");
+
+  if (shop) {
+    shop.style.display =
+      shop.style.display === "none" ? "block" : "none";
+  }
+}
+
+function selectGift(name, price) {
+  if (!activeChatUser) {
+    alert("Bitte zuerst ein Mitglied auswählen.");
+    return;
+  }
+
+  const confirmed = confirm(
+    name + " für " + price +
+    " Coins an " +
+    (activeChatUser.username || "Mitglied") +
+    " auswählen?"
+  );
+
+  if (!confirmed) return;
+
+  alert("Geschenk ausgewählt! Der echte Versand wird im nächsten Schritt eingerichtet.");
+}
 /* LOGOUT */
 async function logoutUser() {
   if (!db) return;
