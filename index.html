@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -112,6 +113,25 @@ label { font-size:13px;color:#c2cee0; }
 }
 .member-info { flex:1;min-width:0; }
 .member-info p { font-size:13px;margin:4px 0; }
+
+.gift-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:12px;
+}
+.gift-card {
+  background:#0b1429;
+  border:1px solid #344565;
+  border-radius:12px;
+  padding:12px 8px;
+  text-align:center;
+}
+.gift-icon { font-size:32px; }
+.gift-card h4 { margin:7px 0 3px; }
+.gift-card p { margin:3px 0 8px;font-size:13px; }
+.gift-card button { width:100%;padding:10px 5px; }
+
 footer {
   text-align:center;
   color:#71809a;
@@ -247,14 +267,16 @@ footer {
       <button onclick="showPage('activities')">Öffnen</button>
     </div>
   </div>
+
   <div class="tile" style="min-height:165px;display:flex;flex-direction:column;justify-content:center">
-  <div class="symbol">🪙</div>
-  <h3 class="cyan">AKPRO COINS</h3>
-  <p>Coins, Geschenke und Guthaben.</p>
-  <button onclick="showPage('wallet')">Öffnen</button>
+    <div class="symbol">🪙</div>
+    <h3 class="cyan">AKPRO COINS</h3>
+    <p>Coins, Geschenke und Guthaben.</p>
+    <button onclick="showPage('wallet')">Öffnen</button>
   </div>
 </section>
-  <section id="wallet" class="page">
+
+<section id="wallet" class="page">
   <h2 class="cyan">🪙 AKPRO COINS</h2>
 
   <div class="panel">
@@ -328,10 +350,64 @@ footer {
         placeholder="Deine Nachricht ..."
         style="flex:1;min-width:0;">
       <button onclick="openGiftShop()">🎁</button>
-<button onclick="sendMessage()">Senden</button>
+      <button onclick="sendMessage()">Senden</button>
     </div>
 
     <p id="chatMessage"></p>
+
+    <!-- GESCHENKESHOP DIREKT IM CHAT -->
+    <div id="giftShop" class="panel" style="display:none;margin-top:15px;">
+      <h3 class="cyan">🎁 AKPRO Geschenkeshop</h3>
+      <p>Wähle ein virtuelles Geschenk für dein Chatmitglied.</p>
+
+      <div class="gift-grid">
+        <div class="gift-card">
+          <div class="gift-icon">❤️</div>
+          <h4>Herz</h4>
+          <p>5 Coins</p>
+          <button onclick="selectGift('Herz',5)">Auswählen</button>
+        </div>
+
+        <div class="gift-card">
+          <div class="gift-icon">🌹</div>
+          <h4>Rose</h4>
+          <p>10 Coins</p>
+          <button onclick="selectGift('Rose',10)">Auswählen</button>
+        </div>
+
+        <div class="gift-card">
+          <div class="gift-icon">💐</div>
+          <h4>Blumenstrauß</h4>
+          <p>50 Coins</p>
+          <button onclick="selectGift('Blumenstrauß',50)">Auswählen</button>
+        </div>
+
+        <div class="gift-card">
+          <div class="gift-icon">💎</div>
+          <h4>Diamant</h4>
+          <p>100 Coins</p>
+          <button onclick="selectGift('Diamant',100)">Auswählen</button>
+        </div>
+
+        <div class="gift-card">
+          <div class="gift-icon">👑</div>
+          <h4>Krone</h4>
+          <p>500 Coins</p>
+          <button onclick="selectGift('Krone',500)">Auswählen</button>
+        </div>
+
+        <div class="gift-card">
+          <div class="gift-icon">🏎️</div>
+          <h4>Luxusauto</h4>
+          <p>1.000 Coins</p>
+          <button onclick="selectGift('Luxusauto',1000)">Auswählen</button>
+        </div>
+      </div>
+
+      <button class="secondary" onclick="closeGiftShop()">
+        Geschenkeshop schließen
+      </button>
+    </div>
   </div>
 </section>
 
@@ -387,6 +463,7 @@ const SUPABASE_KEY =
 let db = null;
 let currentUser = null;
 let activeChatUser = null;
+let previousPage = "home";
 
 if (window.supabase) {
   db = window.supabase.createClient(
@@ -396,14 +473,12 @@ if (window.supabase) {
 }
 
 /* NAVIGATION */
-let previousPage = "home";
-
 function showPage(id) {
   const page = document.getElementById(id);
   if (!page) return;
 
   const protectedPages = [
-    "dashboard", "profile", "members", "chat"
+    "dashboard", "profile", "members", "chat", "wallet"
   ];
 
   if (protectedPages.includes(id) && !currentUser) {
@@ -427,7 +502,8 @@ function showPage(id) {
 
   if (id === "profile") loadProfile();
   if (id === "members") loadMembers();
-  if (id==="wallet") loadcoinBalance();
+  if (id === "wallet") loadCoinBalance();
+
   updateHeader();
 }
 
@@ -884,9 +960,12 @@ async function loadMembers() {
 }
 
 /* CHAT ÖFFNEN */
-
-
 async function openChat(userId, username) {
+  if (!currentUser || !db) {
+    alert("Bitte melde dich zuerst an.");
+    return;
+  }
+
   activeChatUser = {
     id: userId,
     username: username
@@ -897,6 +976,8 @@ async function openChat(userId, username) {
 
   document.getElementById("chatMessages").innerHTML =
     "<p>Nachrichten werden geladen ...</p>";
+
+  document.getElementById("giftShop").style.display = "none";
 
   showPage("chat");
 
@@ -927,7 +1008,10 @@ async function openChat(userId, username) {
           (newMessage.sender_id === activeChatUser.id &&
            newMessage.recipient_id === currentUser.id);
 
-        if (belongsToOpenChat) {
+        if (
+          belongsToOpenChat &&
+          newMessage.sender_id !== currentUser.id
+        ) {
           loadMessages();
         }
       }
@@ -942,6 +1026,9 @@ async function loadMessages() {
 
   if (!currentUser || !activeChatUser || !db) return;
 
+  const chatUserId = activeChatUser.id;
+  const chatUsername = activeChatUser.username;
+
   box.innerHTML =
     "<p>Nachrichten werden geladen ...</p>";
 
@@ -951,13 +1038,18 @@ async function loadMessages() {
       .select("id, sender_id, recipient_id, content, created_at")
       .or(
         "and(sender_id.eq." + currentUser.id +
-        ",recipient_id.eq." + activeChatUser.id +
-        "),and(sender_id.eq." + activeChatUser.id +
+        ",recipient_id.eq." + chatUserId +
+        "),and(sender_id.eq." + chatUserId +
         ",recipient_id.eq." + currentUser.id + ")"
       )
       .order("created_at", { ascending: true });
 
     if (error) throw error;
+
+    if (
+      !activeChatUser ||
+      activeChatUser.id !== chatUserId
+    ) return;
 
     box.innerHTML = "";
 
@@ -973,7 +1065,7 @@ async function loadMessages() {
       item.textContent =
         (message.sender_id === currentUser.id
           ? "Du: "
-          : activeChatUser.username + ": ") +
+          : chatUsername + ": ") +
         message.content;
 
       box.appendChild(item);
@@ -1028,7 +1120,9 @@ async function sendMessage() {
       "Fehler: " + error.message;
   }
 }
-  async function loadCoinBalance() {
+
+/* COIN-GUTHABEN LADEN */
+async function loadCoinBalance() {
   if (!currentUser || !db) return;
 
   const balanceField =
@@ -1049,7 +1143,9 @@ async function sendMessage() {
   }
 
   balanceField.textContent = data?.balance ?? 0;
-  }
+}
+
+/* GESCHENKESHOP ÖFFNEN */
 function openGiftShop() {
   if (!activeChatUser) {
     alert("Bitte zuerst ein Mitglied auswählen.");
@@ -1064,6 +1160,16 @@ function openGiftShop() {
   }
 }
 
+/* GESCHENKESHOP SCHLIESSEN */
+function closeGiftShop() {
+  const shop = document.getElementById("giftShop");
+
+  if (shop) {
+    shop.style.display = "none";
+  }
+}
+
+/* GESCHENK AUSWÄHLEN */
 function selectGift(name, price) {
   if (!activeChatUser) {
     alert("Bitte zuerst ein Mitglied auswählen.");
@@ -1079,23 +1185,34 @@ function selectGift(name, price) {
 
   if (!confirmed) return;
 
-  alert("Geschenk ausgewählt! Der echte Versand wird im nächsten Schritt eingerichtet.");
+  alert(
+    "Geschenk ausgewählt! Der echte Versand mit Coin-Abbuchung wird im nächsten Schritt eingerichtet."
+  );
 }
+
 /* LOGOUT */
 async function logoutUser() {
   if (!db) return;
 
-  const { error } = await db.auth.signOut();
+  try {
+    if (window.akproChatSubscription) {
+      await db.removeChannel(window.akproChatSubscription);
+      window.akproChatSubscription = null;
+    }
 
-  if (error) {
+    const { error } = await db.auth.signOut();
+
+    if (error) throw error;
+
+    currentUser = null;
+    activeChatUser = null;
+
+    updateHeader();
+    showPage("home");
+
+  } catch (error) {
     alert("Abmeldung fehlgeschlagen: " + error.message);
-    return;
   }
-
-  currentUser = null;
-  activeChatUser = null;
-  updateHeader();
-  showPage("home");
 }
 
 /* VORHANDENE ANMELDUNG WIEDERHERSTELLEN */
