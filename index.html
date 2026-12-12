@@ -256,22 +256,40 @@ footer {
 </section>
 
 
+
 <section id="profile" class="page">
   <h2>Mein Profil</h2>
   <div class="panel">
+
+    <label>Mein Profilbild</label>
+    <img id="profileAvatar"
+         style="width:120px;height:120px;border-radius:50%;object-fit:cover;display:none;">
+
+    <input id="profileImage"
+           type="file"
+           accept="image/*">
+
+    <button onclick="uploadProfileImage()">
+      Profilbild hochladen
+    </button>
+
     <label>Benutzername</label>
     <input id="profileName" placeholder="Dein Name">
 
     <label>Über mich</label>
-    <textarea id="profileAbout" placeholder="Erzähl etwas über dich"></textarea>
+    <textarea id="profileAbout"
+      placeholder="Erzähl etwas über dich"></textarea>
 
     <label>Meine Interessen</label>
-    <input id="profileInterests" placeholder="Sport, Musik, Reisen ...">
+    <input id="profileInterests"
+      placeholder="Sport, Musik, Reisen ...">
 
     <button onclick="saveProfile()">Profil speichern</button>
     <p id="profileMessage"></p>
+
   </div>
 </section>
+
 
 <section id="members" class="page">
   <h2>Mitglieder entdecken</h2>
