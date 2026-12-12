@@ -763,9 +763,9 @@ async function uploadProfileImage() {
 
 /* MITGLIEDER LADEN */
 
+
 async function loadMembers() {
-  const list =
-    document.getElementById("memberList");
+  const list = document.getElementById("memberList");
 
   if (!currentUser || !db) return;
 
@@ -782,8 +782,7 @@ async function loadMembers() {
     list.innerHTML = "";
 
     if (!data || data.length === 0) {
-      list.innerHTML =
-        "<p>Noch keine Mitglieder vorhanden.</p>";
+      list.innerHTML = "<p>Noch keine Mitglieder vorhanden.</p>";
       return;
     }
 
@@ -797,7 +796,7 @@ async function loadMembers() {
       if (member.avatar_url) {
         const image = document.createElement("img");
         image.src = member.avatar_url;
-        image.alt = "Profilbild von " + (member.username || "Mitglied");
+        image.alt = "Profilbild";
         image.style.width = "100%";
         image.style.height = "100%";
         image.style.objectFit = "cover";
@@ -813,19 +812,28 @@ async function loadMembers() {
 
       const title = document.createElement("strong");
       title.textContent = member.username || "Mitglied";
+      info.appendChild(title);
 
       const description = document.createElement("p");
-      description.textContent =
-        member.id === currentUser.id
-          ? "Das bist du."
-          : "AKPRO Connect Mitglied";
 
-      info.appendChild(title);
-      info.appendChild(description);
+      if (member.id === currentUser.id) {
+        description.textContent = "Das bist du.";
+      } else {
+        description.textContent = "AKPRO Connect Mitglied";
+        info.appendChild(description);
+
+        const button = document.createElement("button");
+        button.textContent = "Nachricht schreiben";
+
+        button.addEventListener("click", () => {
+          openChat(member.id, member.username || "Mitglied");
+        });
+
+        info.appendChild(button);
+      }
 
       card.appendChild(avatar);
       card.appendChild(info);
-
       list.appendChild(card);
     });
 
