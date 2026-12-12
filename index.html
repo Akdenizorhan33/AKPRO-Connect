@@ -290,20 +290,30 @@ footer {
   </div>
 </section>
 
-
-<section id="members" class="page">
-  <h2>Mitglieder entdecken</h2>
-  <p>Hier erscheinen registrierte Mitglieder.</p>
-  <div id="memberList"></div>
-</section>
-
 <section id="chat" class="page">
   <h2 id="chatTitle">Nachrichten</h2>
-  <div class="notice">
-    Der echte Nachrichtenaustausch wird später eingerichtet.
-    Dieser Bereich ist noch kein Live-Chat.
+
+  <div class="panel">
+    <div id="chatMessages"
+         style="min-height:220px;max-height:350px;overflow-y:auto;padding:10px;">
+      <p>Wähle ein Mitglied aus, um den Chat zu öffnen.</p>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <input
+        id="chatInput"
+        type="text"
+        placeholder="Deine Nachricht ..."
+        style="flex:1;min-width:0;"
+      >
+      <button onclick="sendMessage()">Senden</button>
+    </div>
+
+    <p id="chatMessage"></p>
   </div>
 </section>
+
+
 
 <section id="ai" class="page">
   <h2>AKPRO KI-Bereich</h2>
