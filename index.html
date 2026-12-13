@@ -454,8 +454,27 @@ footer{
     <div>AKPRO <span>CONNECT</span></div>
   </div>
   <div class="header-actions">
-    <button class="secondary" id="accountButton" onclick="accountAction()">Anmelden</button>
-  </div>
+  <button class="secondary" id="accountButton"
+    onclick="accountAction()">Anmelden</button>
+
+  <button class="menu-toggle secondary"
+    onclick="toggleMainMenu()"
+    aria-label="Menü öffnen"
+    aria-expanded="false"
+    id="menuToggle">⋮</button>
+</div>
+
+<nav id="mainMenu" class="main-menu">
+  <button onclick="menuNavigate('home')">🏠 Startseite</button>
+  <button onclick="menuNavigate('dashboard')">👤 Mein Bereich</button>
+  <button onclick="menuNavigate('profile')">📝 Mein Profil</button>
+  <button onclick="menuNavigate('ai')">🤖 KI-Chat</button>
+  <button onclick="menuNavigate('members')">💬 Real Chat</button>
+  <button onclick="menuNavigate('wallet')">🪙 AKPRO Coins</button>
+  <button onclick="menuNavigate('community')">🌍 Community</button>
+  <button onclick="menuNavigate('activities')">🚴 Aktivitäten</button>
+  <button id="menuLogout" onclick="logoutUser()">Abmelden</button>
+</nav>
 </header>
 
 <main>
