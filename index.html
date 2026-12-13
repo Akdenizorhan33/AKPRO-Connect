@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -34,17 +35,18 @@ body{
 }
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
+
 header{
   position:sticky;
   top:0;
-  z-index:20;
-  min-height:70px;
-  padding:12px clamp(15px,4vw,34px);
+  z-index:100;
+  min-height:66px;
+  padding:10px clamp(13px,4vw,34px);
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:12px;
-  background:rgba(9,15,32,.92);
+  background:rgba(9,15,32,.96);
   backdrop-filter:blur(18px);
   border-bottom:1px solid var(--line);
 }
@@ -52,9 +54,10 @@ header{
   display:flex;
   align-items:center;
   gap:10px;
-  font-size:19px;
+  font-size:18px;
   font-weight:800;
-  letter-spacing:1.5px;
+  letter-spacing:1.4px;
+  white-space:nowrap;
 }
 .brand-mark{
   width:38px;height:38px;
@@ -67,7 +70,91 @@ header{
   box-shadow:0 5px 20px rgba(101,223,242,.16);
 }
 .brand span{color:var(--cyan)}
-.header-actions{display:flex;align-items:center;gap:8px}
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-shrink:0;
+}
+.header-actions button{
+  min-height:39px;
+}
+.menu-toggle{
+  width:42px;
+  height:39px;
+  padding:0;
+  font-size:25px;
+  line-height:1;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(101,223,242,.25)!important;
+  color:var(--cyan)!important;
+  background:#14243c!important;
+}
+.menu-toggle.active{
+  background:rgba(101,223,242,.15)!important;
+  border-color:var(--cyan)!important;
+}
+
+/* DREI-PUNKTE-MENÜ */
+.main-menu{
+  position:absolute;
+  top:calc(100% + 9px);
+  right:clamp(12px,4vw,34px);
+  width:min(290px,calc(100vw - 24px));
+  padding:9px;
+  display:none;
+  flex-direction:column;
+  gap:4px;
+  background:linear-gradient(145deg,#172943,#0e192d);
+  border:1px solid rgba(101,223,242,.24);
+  border-radius:16px;
+  box-shadow:0 18px 45px rgba(0,0,0,.48);
+  animation:menuAppear .18s ease;
+}
+.main-menu.open{display:flex}
+@keyframes menuAppear{
+  from{opacity:0;transform:translateY(-7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.main-menu button{
+  width:100%;
+  min-height:43px;
+  padding:11px 13px;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  text-align:left;
+  color:#eaf2fc;
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:650;
+}
+.main-menu button:hover{
+  color:var(--cyan);
+  background:rgba(101,223,242,.08);
+  border-color:rgba(101,223,242,.13);
+  transform:none;
+}
+.main-menu .menu-divider{
+  height:1px;
+  margin:5px 4px;
+  background:var(--line);
+}
+.main-menu button.menu-logout{
+  color:var(--pink);
+}
+.menu-overlay{
+  position:fixed;
+  inset:66px 0 0;
+  z-index:90;
+  display:none;
+  background:rgba(0,0,0,.12);
+}
+.menu-overlay.open{display:block}
+
 main{
   width:min(100% - 28px,1040px);
   margin:0 auto;
@@ -294,7 +381,7 @@ label{
   color:#8292aa;
 }
 
-/* KOMPAKTER GESCHENKE-SHOP */
+/* GESCHENKE-SHOP */
 .gift-shop{
   display:none;
   margin-top:12px;
@@ -408,10 +495,19 @@ footer{
   padding:26px 15px;
   border-top:1px solid var(--line);
 }
+
 @media(max-width:600px){
-  header{min-height:62px;padding:10px 13px}
-  .brand{font-size:16px;letter-spacing:1px}
-  .brand-mark{width:34px;height:34px}
+  header{min-height:62px;padding:9px 12px}
+  .brand{font-size:15px;letter-spacing:.8px;gap:7px}
+  .brand-mark{width:33px;height:33px;border-radius:10px}
+  .header-actions{gap:6px}
+  .header-actions #accountButton{
+    padding:9px 11px;
+    font-size:11px;
+  }
+  .menu-toggle{width:38px;height:37px;font-size:24px}
+  .main-menu{right:10px;top:calc(100% + 7px)}
+  .menu-overlay{inset:62px 0 0}
   main{width:calc(100% - 22px);padding-top:17px}
   .hero{padding:34px 14px;border-radius:20px}
   .logo{width:94px;height:94px}
@@ -430,6 +526,9 @@ footer{
   .gift-card button{font-size:11px}
 }
 @media(max-width:360px){
+  .brand{font-size:13px}
+  .brand-mark{width:30px;height:30px}
+  .header-actions #accountButton{padding:8px 9px;font-size:10px}
   .chat-compose{gap:5px}
   .chat-compose button{padding:10px 11px;font-size:12px}
   .gift-grid{gap:5px}
@@ -448,31 +547,44 @@ footer{
 </head>
 
 <body>
+
 <header>
   <div class="brand">
     <div class="brand-mark">A</div>
     <div>AKPRO <span>CONNECT</span></div>
   </div>
 
-  <button class="menu-toggle secondary"
-    onclick="toggleMainMenu()"
-    aria-label="Menü öffnen"
-    aria-expanded="false"
-    id="menuToggle">⋮</button>
-</div>
+  <div class="header-actions">
+    <button class="secondary" id="accountButton"
+      onclick="accountAction()">Anmelden</button>
 
-<nav id="mainMenu" class="main-menu">
-  <button onclick="menuNavigate('home')">🏠 Startseite</button>
-  <button onclick="menuNavigate('dashboard')">👤 Mein Bereich</button>
-  <button onclick="menuNavigate('profile')">📝 Mein Profil</button>
-  <button onclick="menuNavigate('ai')">🤖 KI-Chat</button>
-  <button onclick="menuNavigate('members')">💬 Real Chat</button>
-  <button onclick="menuNavigate('wallet')">🪙 AKPRO Coins</button>
-  <button onclick="menuNavigate('community')">🌍 Community</button>
-  <button onclick="menuNavigate('activities')">🚴 Aktivitäten</button>
-  <button id="menuLogout" onclick="logoutUser()">Abmelden</button>
-</nav>
+    <button class="menu-toggle secondary"
+      id="menuToggle"
+      onclick="toggleMainMenu()"
+      aria-label="Menü öffnen"
+      aria-expanded="false"
+      aria-controls="mainMenu">⋮</button>
+  </div>
+
+  <nav id="mainMenu" class="main-menu" aria-label="Hauptmenü">
+    <button onclick="menuNavigate('home')">🏠 <span>Startseite</span></button>
+    <button onclick="menuNavigate('dashboard')">👤 <span>Mein Bereich</span></button>
+    <button onclick="menuNavigate('profile')">📝 <span>Mein Profil</span></button>
+    <div class="menu-divider"></div>
+    <button onclick="menuNavigate('ai')">🤖 <span>KI-Chat</span></button>
+    <button onclick="menuNavigate('members')">💬 <span>Real Chat & Mitglieder</span></button>
+    <button onclick="menuNavigate('wallet')">🪙 <span>AKPRO Coins / Wallet</span></button>
+    <div class="menu-divider"></div>
+    <button onclick="menuNavigate('community')">🌍 <span>Community</span></button>
+    <button onclick="menuNavigate('activities')">🚴 <span>Aktivitäten</span></button>
+    <div class="menu-divider"></div>
+    <button class="menu-logout" id="menuLogout"
+      onclick="logoutUser()">↪ <span>Abmelden</span></button>
+  </nav>
 </header>
+
+<div id="menuOverlay" class="menu-overlay"
+  onclick="closeMainMenu()"></div>
 
 <main>
 
@@ -772,6 +884,50 @@ if (window.supabase) {
   );
 }
 
+/* DREI-PUNKTE-MENÜ */
+function toggleMainMenu(){
+  const menu = document.getElementById("mainMenu");
+  const toggle = document.getElementById("menuToggle");
+  const overlay = document.getElementById("menuOverlay");
+
+  if(!menu || !toggle) return;
+
+  const opening = !menu.classList.contains("open");
+
+  menu.classList.toggle("open",opening);
+  toggle.classList.toggle("active",opening);
+  toggle.setAttribute("aria-expanded",String(opening));
+  toggle.setAttribute("aria-label",opening ? "Menü schließen" : "Menü öffnen");
+
+  if(overlay) overlay.classList.toggle("open",opening);
+}
+
+function closeMainMenu(){
+  const menu = document.getElementById("mainMenu");
+  const toggle = document.getElementById("menuToggle");
+  const overlay = document.getElementById("menuOverlay");
+
+  if(menu) menu.classList.remove("open");
+  if(toggle){
+    toggle.classList.remove("active");
+    toggle.setAttribute("aria-expanded","false");
+    toggle.setAttribute("aria-label","Menü öffnen");
+  }
+  if(overlay) overlay.classList.remove("open");
+}
+
+function menuNavigate(id){
+  closeMainMenu();
+  showPage(id);
+}
+
+/* MENÜ MIT ESC SCHLIESSEN */
+document.addEventListener("keydown",function(event){
+  if(event.key === "Escape"){
+    closeMainMenu();
+  }
+});
+
 /* NAVIGATION */
 function showPage(id) {
   const page = document.getElementById(id);
@@ -837,6 +993,9 @@ function updateHeader() {
   const logoutButton =
     document.getElementById("logoutButton");
 
+  const menuLogout =
+    document.getElementById("menuLogout");
+
   const welcomeText =
     document.getElementById("welcomeText");
 
@@ -848,6 +1007,11 @@ function updateHeader() {
   if (logoutButton) {
     logoutButton.style.display =
       currentUser ? "inline-block" : "none";
+  }
+
+  if(menuLogout){
+    menuLogout.style.display =
+      currentUser ? "flex" : "none";
   }
 
   if (welcomeText) {
@@ -1277,8 +1441,7 @@ async function openChat(userId, username) {
   document.getElementById("chatMessages").innerHTML =
     "<p>Nachrichten werden geladen ...</p>";
 
-  document.getElementById("giftShop").style.display = "none";
-
+  closeGiftShop();
   showPage("chat");
 
   if (window.akproChatSubscription) {
@@ -1421,6 +1584,19 @@ async function sendMessage() {
   }
 }
 
+/* ENTER SENDEN, SHIFT+ENTER ZEILENUMBRUCH */
+document.addEventListener("DOMContentLoaded",function(){
+  const input = document.getElementById("chatInput");
+  if(!input) return;
+
+  input.addEventListener("keydown",function(event){
+    if(event.key === "Enter" && !event.shiftKey){
+      event.preventDefault();
+      sendMessage();
+    }
+  });
+});
+
 /* COIN-GUTHABEN LADEN */
 async function loadCoinBalance() {
   if (!currentUser || !db) return;
@@ -1455,18 +1631,14 @@ function openGiftShop() {
   const shop = document.getElementById("giftShop");
 
   if (shop) {
-    shop.style.display =
-      shop.style.display === "none" ? "block" : "none";
+    shop.classList.toggle("open");
   }
 }
 
 /* GESCHENKESHOP SCHLIESSEN */
 function closeGiftShop() {
   const shop = document.getElementById("giftShop");
-
-  if (shop) {
-    shop.style.display = "none";
-  }
+  if (shop) shop.classList.remove("open");
 }
 
 /* GESCHENK AUSWÄHLEN */
@@ -1486,7 +1658,7 @@ function selectGift(name, price) {
   if (!confirmed) return;
 
   alert(
-    "Geschenk ausgewählt! Der echte Versand mit Coin-Abbuchung wird im nächsten Schritt eingerichtet."
+    "Geschenk ausgewählt! Der echte Versand mit Coin-Abbuchung wird in einem späteren Schritt eingerichtet."
   );
 }
 
@@ -1507,6 +1679,7 @@ async function logoutUser() {
     currentUser = null;
     activeChatUser = null;
 
+    closeMainMenu();
     updateHeader();
     showPage("home");
 
@@ -1550,6 +1723,9 @@ if (db) {
 
   restoreSession();
 }
+
+/* STARTZUSTAND */
+updateHeader();
 </script>
 
 </body>
