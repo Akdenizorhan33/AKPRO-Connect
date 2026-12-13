@@ -350,19 +350,37 @@ label{
 .member-info{flex:1;min-width:0}
 .member-info p{font-size:13px;margin:4px 0}
 .member-info button{margin-top:8px}
+
+/* KOMPAKTE COIN-KARTEN */
 .balance-card{
-  padding:25px;
-  border-radius:20px;
+  padding:18px;
+  border-radius:18px;
   background:linear-gradient(125deg,rgba(32,57,84,.92),rgba(15,29,51,.94));
   border:1px solid rgba(101,223,242,.25);
   backdrop-filter:blur(7px);
   -webkit-backdrop-filter:blur(7px);
 }
+.balance-card .symbol{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  font-size:18px;
+  margin-bottom:6px;
+}
+.balance-card h3{
+  font-size:15px;
+  margin:5px 0;
+}
+.balance-card p{
+  font-size:13px;
+  margin:5px 0 12px;
+}
 .balance-number{
-  font-size:38px;
+  font-size:27px;
+  line-height:1.2;
   font-weight:800;
   color:var(--gold);
-  margin:7px 0;
+  margin:5px 0;
 }
 .chat-box{
   min-height:220px;
@@ -545,6 +563,16 @@ footer{
   .gift-card h4{font-size:12px}
   .gift-card p{font-size:11px}
   .gift-card button{font-size:11px}
+
+  /* COINS AUCH AUF DEM HANDY KOMPAKT */
+  .balance-card{padding:15px}
+  .balance-card .symbol{
+    width:30px;
+    height:30px;
+    font-size:16px;
+    border-radius:9px;
+  }
+  .balance-number{font-size:25px}
 }
 @media(max-width:360px){
   .brand{font-size:13px}
