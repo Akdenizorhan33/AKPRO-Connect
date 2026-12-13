@@ -539,13 +539,112 @@ footer::before{
     scroll-behavior:auto!important;
   }
 }
+
+
+/* AKPRO CONNECT — PREMIUM MOBILE FINISH */
+.brand-logo{
+  display:block;object-fit:contain;padding:3px;
+  background:linear-gradient(145deg,rgba(17,29,49,.95),rgba(7,15,29,.95));
+  border:1px solid rgba(151,190,218,.28);
+  box-shadow:0 0 18px rgba(101,223,242,.12),inset 0 0 12px rgba(255,255,255,.035);
+}
+.hero{
+  padding-top:34px;padding-bottom:34px;
+  border-color:rgba(120,190,218,.2);
+  background:
+    radial-gradient(ellipse at 50% 4%,rgba(101,223,242,.14),transparent 48%),
+    radial-gradient(ellipse at 85% 90%,rgba(233,154,203,.08),transparent 42%),
+    linear-gradient(145deg,rgba(20,35,59,.96),rgba(9,18,34,.97));
+}
+.hero-logo{width:100px;height:100px;object-fit:contain;margin:0 auto 12px;}
+.hero-visual{
+  position:absolute;right:clamp(12px,5vw,48px);top:22px;
+  width:58px;height:58px;border-radius:50%;
+  display:grid;place-items:center;
+  border:1px solid rgba(233,154,203,.3);
+  background:radial-gradient(circle,rgba(233,154,203,.16),rgba(10,18,34,.08) 70%);
+  box-shadow:0 0 24px rgba(233,154,203,.12),inset 0 0 16px rgba(233,154,203,.08);
+}
+.hero-heart{position:absolute;color:#ff9bd8;font-size:37px;line-height:1;text-shadow:0 0 8px rgba(255,115,195,.8),0 0 20px rgba(255,115,195,.5);transform:translateY(-1px)}
+.hero-person{position:absolute;right:7px;bottom:5px;color:#d9f6ff;font-size:18px;text-shadow:0 0 10px rgba(101,223,242,.8);transform:rotate(180deg);opacity:.9}
+.brand{gap:9px;font-size:17px;letter-spacing:1.15px}
+.brand-mark{width:38px;height:38px;border-radius:11px}
+main{width:min(100% - 30px,980px);padding-top:22px}
+.section-heading{margin:24px 4px 11px}
+.grid{gap:11px}
+.tile{min-height:148px;padding:17px 12px;border-radius:16px;background:linear-gradient(145deg,rgba(23,39,64,.96),rgba(12,23,41,.98));}
+.symbol{width:47px;height:47px;border-radius:14px;font-size:23px;margin-bottom:7px}
+.tile p{margin:1px 0 10px}
+.tile button{padding:9px 14px;font-size:12px}
+.panel{padding:19px;border-radius:17px}
+.personal-hero{padding:14px 16px;margin-bottom:18px;border-radius:16px}
+.personal-mark{width:48px;height:48px;flex-basis:48px;border-radius:14px}
+.coins-heading{margin-top:20px}
+.balance-card-compact{
+  display:flex;align-items:center;gap:14px;
+  min-height:86px;padding:14px 17px;border-radius:16px;
+  background:linear-gradient(110deg,rgba(26,48,73,.98),rgba(15,28,48,.98));
+}
+.balance-copy{flex:1;min-width:0}
+.balance-copy .eyebrow{font-size:9px;letter-spacing:1.4px}
+.balance-copy h3{margin:3px 0;font-size:16px}
+.balance-copy p{margin:0;font-size:11px;line-height:1.35}
+.coin-orb{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:50%;font-size:22px;background:radial-gradient(circle at 35% 30%,rgba(255,226,160,.28),rgba(232,201,140,.07));border:1px solid rgba(232,201,140,.28);box-shadow:0 0 18px rgba(232,201,140,.1)}
+.balance-card-compact button{padding:10px 12px;font-size:11px;white-space:nowrap}
+.quick-menu{border-color:rgba(101,223,242,.3);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.quick-menu button{min-height:39px}
+.member{padding:12px 14px;border-radius:15px}
+.avatar{width:46px;height:46px;border-radius:14px}
+.gift-shop{border-color:rgba(101,223,242,.25)}
+.gift-card{border-color:rgba(150,185,215,.16)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-width:600px){
+  header{min-height:56px;padding:7px 10px;gap:7px}
+  .brand{font-size:13px;letter-spacing:.55px;gap:7px}
+  .brand-mark{width:32px;height:32px;border-radius:9px}
+  .header-actions{gap:5px}
+  .header-actions #accountButton{padding:9px 10px;font-size:11px}
+  main{width:calc(100% - 20px);padding-top:14px}
+  .hero{padding:30px 12px 27px;border-radius:18px}
+  .hero-logo{width:82px;height:82px}
+  .hero-visual{width:45px;height:45px;right:12px;top:12px}
+  .hero-heart{font-size:30px}.hero-person{font-size:14px;right:5px;bottom:3px}
+  .hero h1{font-size:clamp(25px,7vw,34px);letter-spacing:1.3px}
+  .hero-subtitle{font-size:13px;margin:10px auto 18px}
+  .grid{gap:8px}
+  .tile{min-height:136px;padding:13px 7px;border-radius:14px}
+  .tile h3{font-size:12px;letter-spacing:.3px}
+  .tile p{font-size:11px;line-height:1.35;margin-bottom:8px}
+  .tile button{padding:8px 10px;font-size:11px}
+  .symbol{width:42px;height:42px;font-size:21px}
+  .personal-hero{gap:8px;padding:12px 10px}
+  .personal-mark{width:40px;height:40px;flex-basis:40px;font-size:22px}
+  .personal-copy .eyebrow{font-size:8px}
+  .personal-copy h2{font-size:16px}
+  .personal-copy p{font-size:10px}
+  .personal-profile{padding:7px 8px;font-size:9px}
+  .balance-card-compact{gap:8px;min-height:76px;padding:11px 10px}
+  .balance-copy h3{font-size:14px}
+  .balance-copy p{font-size:10px}
+  .coin-orb{width:35px;height:35px;flex-basis:35px;font-size:18px}
+  .balance-card-compact button{padding:9px 9px;font-size:10px}
+  .gift-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:360px){
+  .brand{font-size:12px}.brand-mark{width:29px;height:29px}
+  .header-actions #accountButton{padding:8px 8px;font-size:10px}
+  .balance-card-compact{flex-wrap:wrap}
+  .balance-copy{flex-basis:calc(100% - 48px)}
+  .balance-card-compact button{margin-left:auto}
+}
+
 </style>
 </head>
 
 <body>
 <header>
   <div class="brand">
-    <div class="brand-mark">A</div>
+    <img class="brand-mark brand-logo" src="./masterlogo.jpg" alt="AKPROMEDIA" onerror="this.style.display='none'">
     <div>AKPRO <span>CONNECT</span></div>
   </div>
   <div class="header-actions">
@@ -577,6 +676,11 @@ footer::before{
 
 <section id="home" class="page active">
   <div class="hero">
+    <div class="hero-visual" aria-hidden="true">
+      <span class="hero-heart">♡</span>
+      <span class="hero-person">♙</span>
+    </div>
+    <img class="logo hero-logo" src="./masterlogo.jpg" alt="AKPROMEDIA Masterlogo" onerror="this.style.display='none'">
     <div class="eyebrow">Willkommen in einer neuen Community</div>
     <h1>AKPRO <span class="cyan">CONNECT</span></h1>
     <p class="hero-subtitle">Menschen verbinden. Interessen teilen. Gemeinsam entdecken.</p>
@@ -692,11 +796,14 @@ footer::before{
     <div class="eyebrow">Dein virtuelles Guthaben</div>
     <h2>AKPRO <span class="gold">COINS</span></h2>
   </div>
-  <div class="balance-card">
-    <div class="symbol">🪙</div>
-    <h3>Dein Coin-Guthaben</h3>
-    <p>Behalte deine AKPRO Coins im Blick und nutze sie später für virtuelle Geschenke.</p>
-    <button onclick="showPage('wallet')">Coin-Wallet öffnen</button>
+  <div class="balance-card balance-card-compact">
+    <div class="balance-copy">
+      <div class="eyebrow">Virtuelles Guthaben</div>
+      <h3>AKPRO Coins</h3>
+      <p>Deine Coins für virtuelle Geschenke.</p>
+    </div>
+    <div class="coin-orb" aria-hidden="true">🪙</div>
+    <button onclick="showPage('wallet')">Wallet öffnen</button>
   </div>
 </section>
 
@@ -900,6 +1007,18 @@ function menuGo(id) {
   }
   showPage(id);
 }
+
+/* Menü auf dem Handy zuverlässig schließen */
+document.addEventListener("click", (event) => {
+  const wrap = document.querySelector(".menu-wrap");
+  if (wrap && !wrap.contains(event.target)) closeMenu();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeMenu();
+    closeGiftShop();
+  }
+});
 
 /* NAVIGATION */
 function showPage(id) {
@@ -1407,7 +1526,7 @@ async function openChat(userId, username) {
   document.getElementById("chatMessages").innerHTML =
     "<p>Nachrichten werden geladen ...</p>";
 
-  document.getElementById("giftShop").style.display = "none";
+  closeGiftShop();
 
   showPage("chat");
 
@@ -1585,18 +1704,14 @@ function openGiftShop() {
   const shop = document.getElementById("giftShop");
 
   if (shop) {
-    shop.style.display =
-      shop.style.display === "none" ? "block" : "none";
+    shop.classList.toggle("open");
   }
 }
 
 /* GESCHENKESHOP SCHLIESSEN */
 function closeGiftShop() {
   const shop = document.getElementById("giftShop");
-
-  if (shop) {
-    shop.style.display = "none";
-  }
+  if (shop) shop.classList.remove("open");
 }
 
 /* GESCHENK AUSWÄHLEN */
@@ -1615,6 +1730,7 @@ function selectGift(name, price) {
 
   if (!confirmed) return;
 
+  closeGiftShop();
   alert(
     "Geschenk ausgewählt! Der echte Versand mit Coin-Abbuchung wird im nächsten Schritt eingerichtet."
   );
