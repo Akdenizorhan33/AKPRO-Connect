@@ -28,10 +28,7 @@ body{
   margin:0;
   color:var(--white);
   background:
-    linear-gradient(
-      rgba(5,11,25,.66),
-      rgba(5,11,25,.82)
-    ),
+    linear-gradient(rgba(5,11,25,.66),rgba(5,11,25,.82)),
     url("akpro-background.png") center center / cover fixed no-repeat,
     var(--bg);
   font-family:Inter,Segoe UI,Arial,sans-serif;
@@ -100,7 +97,7 @@ header{
   border-color:var(--cyan)!important;
 }
 
-/* HAUPTMENÜ */
+/* VERBESSERTES HAUPTMENÜ */
 .main-menu{
   position:absolute;
   top:calc(100% + 9px);
@@ -146,6 +143,9 @@ header{
   transform:none;
   outline:none;
 }
+.main-menu button:focus-visible{
+  box-shadow:0 0 0 2px rgba(101,223,242,.25);
+}
 .main-menu .menu-divider{
   height:1px;
   margin:5px 4px;
@@ -158,6 +158,7 @@ header{
   z-index:90;
   display:none;
   background:rgba(0,0,0,.20);
+  backdrop-filter:blur(1px);
 }
 .menu-overlay.open{display:block}
 
@@ -353,7 +354,7 @@ label{
 
 /* KOMPAKTE COIN-KARTEN */
 .balance-card{
-  padding:18px;
+  padding:16px 18px;
   border-radius:18px;
   background:linear-gradient(125deg,rgba(32,57,84,.92),rgba(15,29,51,.94));
   border:1px solid rgba(101,223,242,.25);
@@ -361,26 +362,26 @@ label{
   -webkit-backdrop-filter:blur(7px);
 }
 .balance-card .symbol{
-  width:34px;
-  height:34px;
-  border-radius:10px;
-  font-size:18px;
-  margin-bottom:6px;
+  width:32px;
+  height:32px;
+  border-radius:9px;
+  font-size:17px;
+  margin-bottom:4px;
 }
 .balance-card h3{
   font-size:15px;
-  margin:5px 0;
+  margin:4px 0;
 }
 .balance-card p{
-  font-size:13px;
-  margin:5px 0 12px;
+  font-size:12px;
+  margin:4px 0 9px;
 }
 .balance-number{
-  font-size:27px;
+  font-size:25px;
   line-height:1.2;
   font-weight:800;
   color:var(--gold);
-  margin:5px 0;
+  margin:4px 0;
 }
 .chat-box{
   min-height:220px;
@@ -563,16 +564,14 @@ footer{
   .gift-card h4{font-size:12px}
   .gift-card p{font-size:11px}
   .gift-card button{font-size:11px}
-
-  /* COINS AUCH AUF DEM HANDY KOMPAKT */
-  .balance-card{padding:15px}
+  .balance-card{padding:14px}
   .balance-card .symbol{
-    width:30px;
-    height:30px;
-    font-size:16px;
-    border-radius:9px;
+    width:29px;
+    height:29px;
+    font-size:15px;
+    border-radius:8px;
   }
-  .balance-number{font-size:25px}
+  .balance-number{font-size:23px}
 }
 @media(max-width:360px){
   .brand{font-size:13px}
@@ -969,9 +968,20 @@ function menuNavigate(id){
   showPage(id);
 }
 
-/* MENÜ MIT ESC SCHLIESSEN */
+/* MENÜ MIT ESC UND KLICK AUSSERHALB SCHLIESSEN */
 document.addEventListener("keydown",function(event){
   if(event.key === "Escape"){
+    closeMainMenu();
+  }
+});
+
+document.addEventListener("click",function(event){
+  const menu = document.getElementById("mainMenu");
+  const toggle = document.getElementById("menuToggle");
+
+  if(!menu || !toggle || !menu.classList.contains("open")) return;
+
+  if(!menu.contains(event.target) && !toggle.contains(event.target)){
     closeMainMenu();
   }
 });
