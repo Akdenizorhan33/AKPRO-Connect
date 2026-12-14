@@ -2102,9 +2102,43 @@ const akproSeedPosts = [
 ];
 function akproEscape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function loadFeedPosts(){
-  try{const saved=JSON.parse(localStorage.getItem(AKPRO_FEED_KEY)||"null");akproFeedPosts=Array.isArray(saved)?saved:akproSeedPosts.map(p=>({...p,comments:[...p.comments]}));}
-  catch(e){akproFeedPosts=akproSeedPosts.map(p=>({...p,comments:[...p.comments]}));}
+  async function loadFeedPosts(){
+  if(!db){
+    akproFeedPosts=akproSeedPosts.map(p=>({...p,comments:[...p.comments]}));
+    renderFeed();
+    return;
+  }
+
+  const {data,error}=await db
+    .from("feed_posts")
+    .select("id,created_at,user_id,username,text,media_url,media_type,likes_count,comments_count")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    console.error("Feed laden:",error);
+    alert("Feed konnte nicht aus Supabase geladen werden.");
+    return;
+  }
+
+  akproFeedPosts=(data||[]).map(row=>({
+    id:String(row.id),
+    user:row.username||"AKPRO Mitglied",
+    initial:(row.username||"A").slice(0,1).toUpperCase(),
+    time:new Date(row.created_at).toLocaleString("de-DE"),
+    text:row.text||"",
+    likes:Number(row.likes_count)||0,
+    liked:false,
+    comments:[],
+    mediaUrl:row.media_url,
+    mediaType:row.media_type
+  }));
+
+  if(!akproFeedPosts.length){
+    akproFeedPosts=akproSeedPosts.map(p=>({...p,comments:[...p.comments]}));
+  }
+
   renderFeed();
+}
 }
 function saveFeedPosts(){try{localStorage.setItem(AKPRO_FEED_KEY,JSON.stringify(akproFeedPosts));}catch(e){alert("Der Browser-Speicher ist voll. Bitte entferne ein großes Bild oder Video.");}}
 function renderFeed(){
