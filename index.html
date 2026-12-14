@@ -676,48 +676,267 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <main>
 
 <section id="home" class="page active">
-  <div class="hero">
-    <div class="hero-visual" aria-hidden="true">
-      <span class="hero-heart">♡</span>
-      <span class="hero-person">♙</span>
+
+  <style>
+    #home {
+      background: #070e1c;
+      color: #fff;
+      padding-bottom: 90px;
+    }
+
+    #home .connect-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: #0b1830;
+      border-bottom: 1px solid #163653;
+    }
+
+    #home .connect-brand {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #00e5ff;
+    }
+
+    #home .connect-brand small {
+      display: block;
+      font-size: 9px;
+      color: #c4d2e5;
+      letter-spacing: 3px;
+      font-weight: 500;
+    }
+
+    #home .connect-live {
+      color: #ff4d9d;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    #home .connect-feed {
+      max-width: 520px;
+      margin: 12px auto;
+      padding: 0 10px;
+    }
+
+    #home .connect-video {
+      position: relative;
+      height: min(72vh, 680px);
+      min-height: 430px;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid #17627b;
+      background:
+        radial-gradient(ellipse at 50% 35%, #24466a 0%, transparent 45%),
+        linear-gradient(160deg, #142d4b, #080d1b 65%, #30143b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    #home .connect-video-center {
+      padding: 25px;
+    }
+
+    #home .connect-play {
+      font-size: 68px;
+      color: #00e5ff;
+      text-shadow: 0 0 25px #00e5ff;
+    }
+
+    #home .connect-video-center h2 {
+      font-size: 23px;
+      margin: 12px 0;
+    }
+
+    #home .connect-video-center p {
+      color: #b6c8df;
+      font-size: 13px;
+    }
+
+    #home .connect-video-info {
+      position: absolute;
+      bottom: 18px;
+      left: 15px;
+      right: 80px;
+      text-align: left;
+      text-shadow: 0 2px 6px #000;
+    }
+
+    #home .connect-video-info strong {
+      font-size: 16px;
+    }
+
+    #home .connect-video-info p {
+      font-size: 13px;
+      margin: 6px 0;
+    }
+
+    #home .connect-actions {
+      position: absolute;
+      right: 10px;
+      bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+      align-items: center;
+    }
+
+    #home .connect-action {
+      text-align: center;
+      font-size: 23px;
+      line-height: 1.2;
+      text-shadow: 0 2px 5px #000;
+    }
+
+    #home .connect-action small {
+      display: block;
+      color: #fff;
+      font-size: 10px;
+      margin-top: 3px;
+    }
+
+    #home .connect-account {
+      text-align: center;
+      margin: 12px 0;
+      font-size: 12px;
+      color: #a9bdd5;
+    }
+
+    #home .connect-account button {
+      background: transparent;
+      color: #00e5ff;
+      border: 1px solid #17627b;
+      border-radius: 20px;
+      padding: 7px 13px;
+      margin: 4px;
+    }
+
+    #home .connect-bottom {
+      position: fixed;
+      z-index: 999;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 9px 3px calc(9px + env(safe-area-inset-bottom));
+      background: rgba(7, 15, 30, .97);
+      border-top: 1px solid #17627b;
+      box-shadow: 0 -5px 20px rgba(0,0,0,.4);
+    }
+
+    #home .connect-bottom button {
+      background: transparent;
+      border: 0;
+      color: #d6e5f5;
+      padding: 4px 5px;
+      font-size: 20px;
+      min-width: 48px;
+    }
+
+    #home .connect-bottom button span {
+      display: block;
+      font-size: 10px;
+      margin-top: 3px;
+    }
+
+    #home .connect-bottom button.active {
+      color: #00e5ff;
+    }
+
+    #home .connect-bottom button.upload {
+      color: #ff55ad;
+      font-size: 27px;
+    }
+  </style>
+
+  <div class="connect-top">
+    <div class="connect-brand">
+      CONNECT
+      <small>by AKPROMEDIA</small>
     </div>
-    <img class="logo hero-logo" src="./masterlogo.jpg" alt="AKPROMEDIA Masterlogo" onerror="this.style.display='none'">
-    <div class="eyebrow">Willkommen in einer neuen Community</div>
-    <h1>AKPRO <span class="cyan">CONNECT</span></h1>
-    <p class="hero-subtitle">Menschen verbinden. Interessen teilen. Gemeinsam entdecken.</p>
-    <button onclick="showPage('register')">Account erstellen</button>
-    <button class="outline" onclick="showPage('login')">Login</button>
+    <div class="connect-live">● CONNECT</div>
   </div>
-  <div class="section-heading">
-    <div class="eyebrow">Entdecken</div>
-    <h2>Was möchtest du erleben?</h2>
+
+  <div class="connect-feed">
+
+    <div class="connect-video">
+
+      <div class="connect-video-center">
+        <div class="connect-play">▶</div>
+        <h2>Willkommen bei CONNECT</h2>
+        <p>Entdecke Videos aus unserer Community.</p>
+        <p style="color:#00e5ff;">
+          Deine Videos. Deine Menschen. Deine Welt.
+        </p>
+      </div>
+
+      <div class="connect-video-info">
+        <strong>@CONNECT</strong>
+        <p>Willkommen auf unserer neuen Social-Media-Plattform!</p>
+        <p>🎵 AKPROMEDIA</p>
+      </div>
+
+      <div class="connect-actions">
+        <div class="connect-action">❤️<small>Gefällt mir</small></div>
+        <div class="connect-action">💬<small>Kommentare</small></div>
+        <div class="connect-action">↗️<small>Teilen</small></div>
+        <div class="connect-action">🎁<small>Geschenke</small></div>
+      </div>
+
+    </div>
+
+    <div class="connect-account">
+      Du bist noch nicht angemeldet?
+      <br>
+      <button type="button" onclick="showPage('register')">
+        Account erstellen
+      </button>
+      <button type="button" onclick="showPage('login')">
+        Login
+      </button>
+    </div>
+
   </div>
-  <div class="grid">
-    <div class="tile">
-      <div class="symbol">🤖</div>
-      <h3 class="cyan">KI-BEREICH</h3>
-      <p>Virtuelle Charaktere entdecken.</p>
-      <button onclick="showPage('ai')">Bereich öffnen</button>
-    </div>
-    <div class="tile">
-      <div class="symbol">💬</div>
-      <h3 class="pink">MITGLIEDER</h3>
-      <p>Echte Menschen kennenlernen.</p>
-      <button onclick="showPage('login')">Entdecken</button>
-    </div>
-    <div class="tile">
-      <div class="symbol">🌍</div>
-      <h3 class="cyan">COMMUNITY</h3>
-      <p>Interessen und Ideen teilen.</p>
-      <button onclick="showPage('community')">Bereich öffnen</button>
-    </div>
-    <div class="tile">
-      <div class="symbol">🚴</div>
-      <h3 class="pink">AKTIVITÄTEN</h3>
-      <p>Gemeinsam aktiv werden.</p>
-      <button onclick="showPage('activities')">Entdecken</button>
-    </div>
-  </div>
+
+  <nav class="connect-bottom">
+
+    <button type="button" class="active"
+      onclick="showPage('home')">
+      ⌂
+      <span>Home</span>
+    </button>
+
+    <button type="button"
+      onclick="showPage('community')">
+      🔍
+      <span>Entdecken</span>
+    </button>
+
+    <button type="button" class="upload"
+      onclick="showPage('videos')">
+      ＋
+      <span>Upload</span>
+    </button>
+
+    <button type="button"
+      onclick="showPage('members')">
+      💬
+      <span>Chats</span>
+    </button>
+
+    <button type="button"
+      onclick="showPage('profile')">
+      👤
+      <span>Profil</span>
+    </button>
+
+  </nav>
+
 </section>
 
 <section id="register" class="page">
