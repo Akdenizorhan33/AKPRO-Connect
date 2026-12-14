@@ -653,6 +653,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
         onclick="toggleMenu()" aria-label="Menü öffnen" aria-expanded="false">☰</button>
       <nav class="quick-menu" id="quickMenu" aria-label="Hauptmenü">
         <button type="button" onclick="menuGo('home')">⌂ &nbsp;Startseite</button>
+        <button type="button" onclick="menuGo('videos')">▶️ &nbsp;AKPRO Videos</button>
         <div class="menu-divider"></div>
         <div class="menu-caption">Chats</div>
         <button type="button" onclick="menuGo('ai')">🤖 &nbsp;KI-Chat</button>
@@ -749,7 +750,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
     <button class="secondary" onclick="showPage('register')">Neuen Account erstellen</button>
   </div>
 </section>
+<section id="videos" class="page">
+  <div style="max-width:600px;margin:20px auto;padding:15px;color:white;">
+    <h2 style="color:#00e5ff;">▶ AKPRO Videos</h2>
+    <p>Entdecke Videos aus unserer AKPRO-Community.</p>
 
+    <div style="background:#101a30;border:1px solid #00e5ff;border-radius:16px;padding:25px;text-align:center;min-height:350px;display:flex;flex-direction:column;justify-content:center;">
+      <div style="font-size:55px;">▶️</div>
+      <h3>Dein AKPRO Video-Feed</h3>
+      <p>Hier erscheinen bald die Videos unserer Mitglieder.</p>
+    </div>
+  </div>
+</section>
 <section id="dashboard" class="page">
   <div class="personal-hero">
     <div class="personal-mark" aria-hidden="true">A</div>
