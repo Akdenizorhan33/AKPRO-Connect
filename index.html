@@ -680,180 +680,179 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   <style>
     #home {
       background: #070e1c;
-      color: #fff;
+      color: #ffffff;
+      min-height: 100vh;
       padding-bottom: 90px;
     }
 
     #home .connect-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 16px;
-      background: #0b1830;
-      border-bottom: 1px solid #163653;
-    }
-
-    #home .connect-brand {
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: 2px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0b1426;
+      border-bottom: 1px solid #00d9ff;
+      padding: 14px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 3px;
       color: #00e5ff;
     }
 
-    #home .connect-brand small {
-      display: block;
-      font-size: 9px;
-      color: #c4d2e5;
-      letter-spacing: 3px;
-      font-weight: 500;
-    }
-
-    #home .connect-live {
-      color: #ff4d9d;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
     #home .connect-feed {
-      max-width: 520px;
-      margin: 12px auto;
-      padding: 0 10px;
+      max-width: 600px;
+      margin: 15px auto;
+      padding: 10px;
     }
 
     #home .connect-video {
       position: relative;
-      height: min(72vh, 680px);
-      min-height: 430px;
+      min-height: 65vh;
+      background: linear-gradient(145deg, #142641, #080d18 65%, #30132d);
+      border: 1px solid #00d9ff;
+      border-radius: 18px;
       overflow: hidden;
-      border-radius: 20px;
-      border: 1px solid #17627b;
-      background:
-        radial-gradient(ellipse at 50% 35%, #24466a 0%, transparent 45%),
-        linear-gradient(160deg, #142d4b, #080d1b 65%, #30143b);
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: center;
+      align-items: center;
       text-align: center;
+      padding: 20px;
     }
 
-    #home .connect-video-center {
-      padding: 25px;
-    }
-
-    #home .connect-play {
-      font-size: 68px;
+    #home .video-symbol {
+      font-size: 75px;
       color: #00e5ff;
       text-shadow: 0 0 25px #00e5ff;
     }
 
-    #home .connect-video-center h2 {
-      font-size: 23px;
-      margin: 12px 0;
+    #home .connect-video h2 {
+      color: #00e5ff;
     }
 
-    #home .connect-video-center p {
-      color: #b6c8df;
-      font-size: 13px;
-    }
-
-    #home .connect-video-info {
-      position: absolute;
-      bottom: 18px;
-      left: 15px;
-      right: 80px;
-      text-align: left;
-      text-shadow: 0 2px 6px #000;
-    }
-
-    #home .connect-video-info strong {
-      font-size: 16px;
-    }
-
-    #home .connect-video-info p {
-      font-size: 13px;
-      margin: 6px 0;
+    #home .connect-video p {
+      color: #d5deed;
     }
 
     #home .connect-actions {
       position: absolute;
-      right: 10px;
-      bottom: 22px;
+      right: 12px;
+      bottom: 25px;
       display: flex;
       flex-direction: column;
-      gap: 17px;
-      align-items: center;
+      gap: 20px;
     }
 
     #home .connect-action {
+      font-size: 25px;
       text-align: center;
-      font-size: 23px;
-      line-height: 1.2;
-      text-shadow: 0 2px 5px #000;
+      text-shadow: 0 0 10px #000;
     }
 
     #home .connect-action small {
       display: block;
-      color: #fff;
       font-size: 10px;
-      margin-top: 3px;
+      color: white;
     }
 
     #home .connect-account {
       text-align: center;
-      margin: 12px 0;
-      font-size: 12px;
-      color: #a9bdd5;
-    }
-
-    #home .connect-account button {
-      background: transparent;
-      color: #00e5ff;
-      border: 1px solid #17627b;
-      border-radius: 20px;
-      padding: 7px 13px;
-      margin: 4px;
+      padding: 15px;
     }
 
     #home .connect-bottom {
       position: fixed;
-      z-index: 999;
+      z-index: 2000;
       bottom: 0;
       left: 0;
       right: 0;
       display: flex;
       justify-content: space-around;
       align-items: center;
-      padding: 9px 3px calc(9px + env(safe-area-inset-bottom));
-      background: rgba(7, 15, 30, .97);
-      border-top: 1px solid #17627b;
-      box-shadow: 0 -5px 20px rgba(0,0,0,.4);
+      background: #0b1426;
+      border-top: 1px solid #00d9ff;
+      padding: 10px 3px;
     }
 
     #home .connect-bottom button {
       background: transparent;
-      border: 0;
-      color: #d6e5f5;
-      padding: 4px 5px;
-      font-size: 20px;
-      min-width: 48px;
+      border: none;
+      color: white;
+      font-size: 11px;
+      padding: 5px;
+      min-width: 0;
     }
 
     #home .connect-bottom button span {
       display: block;
-      font-size: 10px;
-      margin-top: 3px;
+      font-size: 21px;
+      margin-bottom: 3px;
     }
 
-    #home .connect-bottom button.active {
+    #home .connect-bottom button:hover {
       color: #00e5ff;
-    }
-
-    #home .connect-bottom button.upload {
-      color: #ff55ad;
-      font-size: 27px;
     }
   </style>
 
+  <div class="connect-top">
+    CONNECT
+    <div style="font-size:10px;color:#c2cede;letter-spacing:2px;">
+      by AKPROMEDIA
+    </div>
+  </div>
+
+  <div class="connect-feed">
+
+    <div class="connect-video">
+      <div class="video-symbol">▶</div>
+      <h2>Dein CONNECT Video-Feed</h2>
+      <p>
+        Entdecke Videos aus unserer Community.
+        Hier beginnt CONNECT.
+      </p>
+      <p style="color:#00e5ff;">
+        Deine Videos. Deine Community. Deine Welt.
+      </p>
+
+      <div class="connect-actions">
+        <div class="connect-action">❤️<small>Gefällt mir</small></div>
+        <div class="connect-action">💬<small>Kommentare</small></div>
+        <div class="connect-action">↗️<small>Teilen</small></div>
+        <div class="connect-action">🎁<small>Geschenke</small></div>
+      </div>
+    </div>
+
+    <div class="connect-account">
+      <p>Werde Teil von CONNECT.</p>
+      <button onclick="showPage('register')">
+        Account erstellen
+      </button>
+      <button class="outline" onclick="showPage('login')">
+        Login
+      </button>
+    </div>
+
+  </div>
+
+  <nav class="connect-bottom">
+    <button onclick="showPage('home')">
+      <span>⌂</span>Home
+    </button>
+    <button onclick="showPage('community')">
+      <span>🌍</span>Entdecken
+    </button>
+    <button onclick="showPage('videos')">
+      <span>＋</span>Upload
+    </button>
+    <button onclick="showPage('members')">
+      <span>💬</span>Chats
+    </button>
+    <button onclick="showPage('profile')">
+      <span>👤</span>Profil
+    </button>
+  </nav>
+
+</section>
   <div class="connect-top">
     <div class="connect-brand">
       CONNECT
