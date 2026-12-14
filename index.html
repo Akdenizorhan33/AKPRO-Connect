@@ -652,31 +652,37 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
       <button class="menu-toggle" id="menuToggle" type="button"
         onclick="toggleMenu()" aria-label="Menü öffnen" aria-expanded="false">☰</button>
       <nav class="quick-menu" id="quickMenu" aria-label="Hauptmenü">
-        <button type="button" onclick="menuGo('home')">⌂ &nbsp;Startseite</button>
-        <button type="button" onclick="menuGo('videos')">▶️ &nbsp;AKPRO Videos</button>
-        <div class="menu-divider"></div>
-        <div class="menu-caption">Chats</div>
-        <button type="button" onclick="menuGo('ai')">🤖 &nbsp;KI-Chat</button>
-        <button type="button" onclick="menuGo('members')">💬 &nbsp;Real Chat</button>
-        <div class="menu-divider"></div>
-        <div class="menu-caption">Community</div>
-        <button type="button" onclick="menuGo('community')">🌍 &nbsp;Community</button>
-        <button type="button" onclick="menuGo('activities')">🚴 &nbsp;Aktivitäten</button>
-        <div class="menu-divider"></div>
-        <div class="menu-caption">Mein Bereich</div>
-        <button type="button" onclick="menuGo('dashboard')">✦ &nbsp;Übersicht</button>
-        <button type="button" onclick="menuGo('wallet')">🪙 &nbsp;AKPRO Coins</button>
-        <button type="button" onclick="menuGo('profile')">👤 &nbsp;Mein Profil</button>
-      </nav>
-    </div>
-    <button class="secondary" id="accountButton" onclick="accountAction()">Anmelden</button>
-  </div>
+  <button type="button" onclick="menuGo('home')">⌂ &nbsp;Startseite</button>
+  <button type="button" onclick="menuGo('videos')">▶️ &nbsp;AKPRO Videos</button>
+
+  <div class="menu-divider"></div>
+  <div class="menu-caption">Chats</div>
+
+  <button type="button" onclick="menuGo('ai')">🤖 &nbsp;KI-Chat</button>
+  <button type="button" onclick="menuGo('members')">💬 &nbsp;Real Chat</button>
+
+  <div class="menu-divider"></div>
+  <div class="menu-caption">Community</div>
+
+  <button type="button" onclick="menuGo('community')">🌍 &nbsp;Community</button>
+  <button type="button" onclick="menuGo('activities')">🚴 &nbsp;Aktivitäten</button>
+
+  <div class="menu-divider"></div>
+  <div class="menu-caption">Mein Bereich</div>
+
+  <button type="button" onclick="menuGo('dashboard')">✦ &nbsp;Übersicht</button>
+  <button type="button" onclick="menuGo('wallet')">🪙 &nbsp;AKPRO Coins</button>
+  <button type="button" onclick="menuGo('profile')">👤 &nbsp;Mein Profil</button>
+</nav>
+</div>
+
+<button class="secondary" id="accountButton" onclick="accountAction()">Anmelden</button>
+</div>
 </header>
 
 <main>
 
 <section id="home" class="page active">
-
   <style>
     #home {
       background: #070e1c;
@@ -802,14 +808,16 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   </div>
 
   <div class="connect-feed">
-
     <div class="connect-video">
       <div class="video-symbol">▶</div>
+
       <h2>Dein CONNECT Video-Feed</h2>
+
       <p>
         Entdecke Videos aus unserer Community.
         Hier beginnt CONNECT.
       </p>
+
       <p style="color:#00e5ff;">
         Deine Videos. Deine Community. Deine Welt.
       </p>
@@ -824,149 +832,83 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 
     <div class="connect-account">
       <p>Werde Teil von CONNECT.</p>
+
       <button onclick="showPage('register')">
         Account erstellen
       </button>
+
       <button class="outline" onclick="showPage('login')">
         Login
       </button>
     </div>
-
   </div>
 
   <nav class="connect-bottom">
-    <button onclick="showPage('home')">
+    <button type="button" onclick="showPage('home')">
       <span>⌂</span>Home
     </button>
-    <button onclick="showPage('community')">
+
+    <button type="button" onclick="showPage('community')">
       <span>🌍</span>Entdecken
     </button>
-    <button onclick="showPage('videos')">
+
+    <button type="button" onclick="showPage('videos')">
       <span>＋</span>Upload
     </button>
-    <button onclick="showPage('members')">
+
+    <button type="button" onclick="showPage('members')">
       <span>💬</span>Chats
     </button>
-    <button onclick="showPage('profile')">
+
+    <button type="button" onclick="showPage('profile')">
       <span>👤</span>Profil
     </button>
   </nav>
-
-</section>
-  <div class="connect-top">
-    <div class="connect-brand">
-      CONNECT
-      <small>by AKPROMEDIA</small>
-    </div>
-    <div class="connect-live">● CONNECT</div>
-  </div>
-
-  <div class="connect-feed">
-
-    <div class="connect-video">
-
-      <div class="connect-video-center">
-        <div class="connect-play">▶</div>
-        <h2>Willkommen bei CONNECT</h2>
-        <p>Entdecke Videos aus unserer Community.</p>
-        <p style="color:#00e5ff;">
-          Deine Videos. Deine Menschen. Deine Welt.
-        </p>
-      </div>
-
-      <div class="connect-video-info">
-        <strong>@CONNECT</strong>
-        <p>Willkommen auf unserer neuen Social-Media-Plattform!</p>
-        <p>🎵 AKPROMEDIA</p>
-      </div>
-
-      <div class="connect-actions">
-        <div class="connect-action">❤️<small>Gefällt mir</small></div>
-        <div class="connect-action">💬<small>Kommentare</small></div>
-        <div class="connect-action">↗️<small>Teilen</small></div>
-        <div class="connect-action">🎁<small>Geschenke</small></div>
-      </div>
-
-    </div>
-
-    <div class="connect-account">
-      Du bist noch nicht angemeldet?
-      <br>
-      <button type="button" onclick="showPage('register')">
-        Account erstellen
-      </button>
-      <button type="button" onclick="showPage('login')">
-        Login
-      </button>
-    </div>
-
-  </div>
-
-  <nav class="connect-bottom">
-
-    <button type="button" class="active"
-      onclick="showPage('home')">
-      ⌂
-      <span>Home</span>
-    </button>
-
-    <button type="button"
-      onclick="showPage('community')">
-      🔍
-      <span>Entdecken</span>
-    </button>
-
-    <button type="button" class="upload"
-      onclick="showPage('videos')">
-      ＋
-      <span>Upload</span>
-    </button>
-
-    <button type="button"
-      onclick="showPage('members')">
-      💬
-      <span>Chats</span>
-    </button>
-
-    <button type="button"
-      onclick="showPage('profile')">
-      👤
-      <span>Profil</span>
-    </button>
-
-  </nav>
-
 </section>
 
 <section id="register" class="page">
   <div class="eyebrow">Dein Einstieg</div>
   <h2>Account erstellen</h2>
+
   <div class="panel">
     <label>Benutzername</label>
     <input id="regName" placeholder="Dein Benutzername">
+
     <label>E-Mail-Adresse</label>
     <input id="regEmail" type="email" placeholder="Deine E-Mail">
+
     <label>Passwort</label>
     <input id="regPassword" type="password" placeholder="Mindestens 6 Zeichen">
+
     <button onclick="registerUser()">Registrieren</button>
     <p id="regMessage"></p>
-    <button class="secondary" onclick="showPage('login')">Ich habe bereits einen Account</button>
+
+    <button class="secondary" onclick="showPage('login')">
+      Ich habe bereits einen Account
+    </button>
   </div>
 </section>
 
 <section id="login" class="page">
   <div class="eyebrow">Schön, dass du wieder da bist</div>
   <h2>Login</h2>
+
   <div class="panel">
     <label>E-Mail-Adresse</label>
     <input id="loginEmail" type="email" placeholder="Deine E-Mail">
+
     <label>Passwort</label>
     <input id="loginPassword" type="password" placeholder="Dein Passwort">
+
     <button onclick="loginUser()">Anmelden</button>
     <p id="loginMessage"></p>
-    <button class="secondary" onclick="showPage('register')">Neuen Account erstellen</button>
+
+    <button class="secondary" onclick="showPage('register')">
+      Neuen Account erstellen
+    </button>
   </div>
 </section>
+
 <section id="videos" class="page">
   <style>
     #videos .akpro-video-wrap {
@@ -1082,6 +1024,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
       margin-top: 10px;
     }
   </style>
+</section>
+</main>
 
   <div class="akpro-video-wrap">
     <div class="akpro-video-head">
