@@ -751,14 +751,159 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   </div>
 </section>
 <section id="videos" class="page">
-  <div style="max-width:600px;margin:20px auto;padding:15px;color:white;">
-    <h2 style="color:#00e5ff;">▶ AKPRO Videos</h2>
-    <p>Entdecke Videos aus unserer AKPRO-Community.</p>
+  <style>
+    #videos .akpro-video-wrap {
+      max-width: 520px;
+      margin: 12px auto;
+      padding: 12px;
+      color: #fff;
+    }
 
-    <div style="background:#101a30;border:1px solid #00e5ff;border-radius:16px;padding:25px;text-align:center;min-height:350px;display:flex;flex-direction:column;justify-content:center;">
-      <div style="font-size:55px;">▶️</div>
-      <h3>Dein AKPRO Video-Feed</h3>
-      <p>Hier erscheinen bald die Videos unserer Mitglieder.</p>
+    #videos .akpro-video-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    #videos .akpro-video-head h2 {
+      color: #00e5ff;
+      margin: 0;
+      font-size: 23px;
+    }
+
+    #videos .akpro-video-card {
+      position: relative;
+      height: min(72vh, 680px);
+      min-height: 430px;
+      overflow: hidden;
+      border: 1px solid #00e5ff;
+      border-radius: 20px;
+      background: linear-gradient(160deg, #172b4c, #080d1b 65%, #30143b);
+      box-shadow: 0 0 22px rgba(0,229,255,.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    #videos .akpro-video-placeholder {
+      padding: 25px;
+    }
+
+    #videos .akpro-play {
+      font-size: 65px;
+      color: #00e5ff;
+      text-shadow: 0 0 20px #00e5ff;
+    }
+
+    #videos .akpro-video-info {
+      position: absolute;
+      left: 16px;
+      right: 78px;
+      bottom: 18px;
+      text-align: left;
+      text-shadow: 0 2px 6px #000;
+    }
+
+    #videos .akpro-video-info strong {
+      font-size: 17px;
+    }
+
+    #videos .akpro-video-info p {
+      margin: 6px 0;
+      font-size: 13px;
+    }
+
+    #videos .akpro-video-actions {
+      position: absolute;
+      right: 12px;
+      bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    #videos .akpro-video-actions button {
+      border: 1px solid rgba(0,229,255,.6);
+      border-radius: 14px;
+      background: rgba(5,15,35,.85);
+      color: white;
+      padding: 9px 7px;
+      font-size: 21px;
+      cursor: pointer;
+    }
+
+    #videos .akpro-video-actions small {
+      display: block;
+      font-size: 10px;
+      color: #00e5ff;
+    }
+
+    #videos .akpro-upload-area {
+      margin-top: 14px;
+      padding: 16px;
+      border: 1px solid #263d60;
+      border-radius: 16px;
+      background: #101a30;
+      text-align: center;
+    }
+
+    #videos .akpro-upload-area button {
+      background: linear-gradient(90deg, #00bcd4, #e83e9b);
+      border: 0;
+      border-radius: 12px;
+      color: white;
+      padding: 12px 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #videos .akpro-note {
+      color: #aabbd2;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+  </style>
+
+  <div class="akpro-video-wrap">
+    <div class="akpro-video-head">
+      <h2>▶ AKPRO Videos</h2>
+      <span>AKPROMEDIA</span>
+    </div>
+
+    <div class="akpro-video-card">
+      <div class="akpro-video-placeholder">
+        <div class="akpro-play">▶</div>
+        <h3>Dein AKPRO Video-Feed</h3>
+        <p>Hier entdecken wir Videos aus unserer Community.</p>
+        <p style="color:#00e5ff;">Deine Community. Deine Videos.</p>
+      </div>
+
+      <div class="akpro-video-info">
+        <strong>@AKPRO Connect</strong>
+        <p>Willkommen in unserem eigenen Video-Feed!</p>
+        <p>🎵 AKPROMEDIA</p>
+      </div>
+
+      <div class="akpro-video-actions">
+        <button type="button" onclick="alert('Likes werden mit dem Video-System verbunden.')">❤️<small>Gefällt mir</small></button>
+        <button type="button" onclick="alert('Kommentare folgen mit der Video-Datenbank.')">💬<small>Kommentare</small></button>
+        <button type="button" onclick="alert('Teilen wird später aktiviert.')">↗️<small>Teilen</small></button>
+        <button type="button" onclick="alert('Der AKPRO-Geschenkeladen wird hier integriert.')">🎁<small>Geschenke</small></button>
+      </div>
+    </div>
+
+    <div class="akpro-upload-area">
+      <h3>🎬 Dein eigenes Video</h3>
+      <p>Lade deine Videos in die AKPRO-Community hoch.</p>
+      <button type="button" onclick="alert('Der Video-Upload wird im nächsten Schritt mit Supabase verbunden.')">
+        ＋ Video hochladen
+      </button>
+      <p class="akpro-note">
+        Der Upload wird im nächsten Schritt technisch aktiviert.
+        Videos ansehen und hochladen bleiben kostenlos.
+      </p>
     </div>
   </div>
 </section>
