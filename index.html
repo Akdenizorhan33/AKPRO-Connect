@@ -2157,19 +2157,55 @@ function renderFeed(){
   const avatar=document.getElementById("feedComposerAvatar");if(avatar&&currentUser)avatar.textContent=(currentUser.user_metadata?.username||currentUser.email||"A").slice(0,1).toUpperCase();
 }
 function setFeedTab(button,tab){akproFeedTab=tab;document.querySelectorAll(".feed-tab").forEach(b=>b.classList.remove("active"));button.classList.add("active");renderFeed();}
-function publishFeedPost(){
-  const field=document.getElementById("feedComposerText");const text=(field?.value||"").trim();
-  if(!text&&!akproFeedMedia){alert("Schreibe zuerst einen Beitrag oder wähle ein Foto/Video aus.");return;}
-  if(!currentUser){alert("Bitte melde dich an, um einen Beitrag zu veröffentlichen.");showPage("login");return;}
-  const username=currentUser.user_metadata?.username||currentUser.email?.split("@")[0]||"AKPRO Mitglied";
-  const post={id:"local-"+Date.now(),user:username,initial:username.slice(0,1).toUpperCase(),time:"Gerade eben · lokal",text,likes:0,liked:false,comments:[]};
-  if(akproFeedMedia?.type==="image")post.imageData=akproFeedMedia.data;
-  if(akproFeedMedia?.type==="video")post.videoName=akproFeedMedia.name;
-  akproFeedPosts.unshift(post);saveFeedPosts();renderFeed();
-  if(field)field.value="";akproFeedMedia=null;
-  const preview=document.getElementById("feedMediaPreview");if(preview){preview.style.display="none";preview.textContent="";}
-  const input=document.getElementById("feedMediaInput");if(input)input.value="";
-  alert("Beitrag in deiner lokalen AKPRO-Vorschau veröffentlicht. Er ist noch nicht für andere Mitglieder sichtbar.");
+async function publishFeedPost(){
+  const field=document.getElementById("feedComposerText");
+  const text=(field?.value||"").trim();
+
+  if(!text&&!akproFeedMedia){
+    alert("Schreibe zuerst einen Beitrag oder wähle ein Foto/Video aus.");
+    return;
+  }
+
+  if(!currentUser){
+    alert("Bitte melde dich an, um einen Beitrag zu veröffentlichen.");
+    showPage("login");
+    return;
+  }
+
+  if(akproFeedMedia){
+    alert("Die Foto- und Video-Veröffentlichung richten wir im nächsten Schritt ein. Bitte veröffentliche zunächst einen Textbeitrag.");
+    return;
+  }
+
+  if(!db){
+    alert("Keine Verbindung zu Supabase.");
+    return;
+  }
+
+  const username=currentUser.user_metadata?.username
+    ||currentUser.email?.split("@")[0]
+    ||"AKPRO Mitglied";
+
+  const {error}=await db
+    .from("feed_posts")
+    .insert({
+      user_id:currentUser.id,
+      username:username,
+      text:text,
+      media_url:null,
+      media_type:null
+    });
+
+  if(error){
+    console.error("Beitrag veröffentlichen:",error);
+    alert("Beitrag konnte nicht gespeichert werden: "+error.message);
+    return;
+  }
+
+  if(field)field.value="";
+  await loadFeedPosts();
+  alert("Dein Beitrag wurde erfolgreich veröffentlicht!");
+}
 }
 function previewFeedMedia(event){
   const file=event.target.files?.[0];const preview=document.getElementById("feedMediaPreview");if(!file||!preview)return;
