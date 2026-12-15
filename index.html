@@ -894,14 +894,10 @@ main{width:min(100% - 24px,1120px);padding-top:22px}
 
 <section id="feed" class="page active">
   <div class="feed-topline">
-    <div>
-      <div class="feed-brandline"><span class="live-dot"></span> AKPROMEDIA SOCIAL</div>
-      <h1 class="feed-title">Dein <span class="cyan">Moment.</span><br>Deine Community.</h1>
-      <p class="feed-subtitle">Entdecken · Teilen · Verbinden</p>
-    </div>
-    <button class="outline" onclick="showPage('dashboard')" style="white-space:nowrap">Mein Bereich</button>
-  </div>
-  <div class="feed-tabs" aria-label="Feed-Kategorien">
+    <div class="feed-topline" style="margin:0 2px 12px;min-height:34px">
+  <div class="feed-brandline"><span class="live-dot"></span> SOCIAL FEED</div>
+  <button class="outline" onclick="showPage('dashboard')" style="padding:7px 12px;font-size:11px;white-space:nowrap">Mein Bereich</button>
+</div>
     <button class="feed-tab active" type="button" onclick="setFeedTab(this,'all')">Für dich</button>
     <button class="feed-tab" type="button" onclick="setFeedTab(this,'popular')">Beliebt</button>
     <button class="feed-tab" type="button" onclick="setFeedTab(this,'new')">Neu</button>
