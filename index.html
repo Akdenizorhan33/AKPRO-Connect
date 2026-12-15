@@ -1367,6 +1367,10 @@ function updateHeader() {
     welcomeText.textContent = currentUser
       ? "Willkommen, " + username
       : "Willkommen!";
+      const feedLoginArea = document.getElementById("feedLoginArea");
+  if (feedLoginArea) {
+    feedLoginArea.style.display = currentUser ? "none" : "block";
+  }
   }
 }
 
