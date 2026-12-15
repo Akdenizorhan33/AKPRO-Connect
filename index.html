@@ -2260,7 +2260,7 @@ function renderFeed(){
     </button>
 
     <button class="feed-action" type="button"
-      onclick="alert('Die Geschenkefunktion richten wir als Nächstes ein.')"
+      onclick="openFeedGiftShop('${akproEscape(post.userId)}','${akproEscape(post.user)}')"
       style="display:flex;flex-direction:column;align-items:center;color:white;background:#07101fbb;border-radius:22px;padding:9px 10px">
       <span style="font-size:25px">🎁</span>
       <span>Geschenk</span>
