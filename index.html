@@ -2189,18 +2189,13 @@ async function publishFeedPost(){
   const text=(field?.value||"").trim();
 
   if(!text&&!akproFeedMedia){
-    alert("Schreibe zuerst einen Beitrag oder wähle ein Foto/Video aus.");
+    alert("Schreibe einen Beitrag oder wähle ein Foto/Video aus.");
     return;
   }
 
   if(!currentUser){
     alert("Bitte melde dich an, um einen Beitrag zu veröffentlichen.");
     showPage("login");
-    return;
-  }
-
-  if(akproFeedMedia){
-    alert("Die Foto- und Video-Veröffentlichung richten wir im nächsten Schritt ein. Bitte veröffentliche zunächst einen Textbeitrag.");
     return;
   }
 
@@ -2213,34 +2208,112 @@ async function publishFeedPost(){
     ||currentUser.email?.split("@")[0]
     ||"AKPRO Mitglied";
 
+  let mediaUrl=null;
+  let mediaType=null;
+  let uploadedPath=null;
+
+  if(akproFeedMedia?.file){
+    const file=akproFeedMedia.file;
+    const allowedTypes=[
+      "image/jpeg","image/png","image/webp",
+      "video/mp4","video/webm"
+    ];
+
+    if(!allowedTypes.includes(file.type)){
+      alert("Bitte JPG, PNG, WebP, MP4 oder WebM verwenden.");
+      return;
+    }
+
+    if(file.size>52428800){
+      alert("Die Datei darf maximal 50 MB groß sein.");
+      return;
+    }
+
+    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+    uploadedPath=currentUser.id+"/"+Date.now()+"-"+safeName;
+
+    const {error:uploadError}=await db.storage
+      .from("feed-media")
+      .upload(uploadedPath,file,{upsert:false});
+
+    if(uploadError){
+      alert("Upload fehlgeschlagen: "+uploadError.message);
+      return;
+    }
+
+    const {data:urlData}=db.storage
+      .from("feed-media")
+      .getPublicUrl(uploadedPath);
+
+    mediaUrl=urlData.publicUrl;
+    mediaType=file.type.startsWith("image/")?"image":"video";
+  }
+
   const {error}=await db
     .from("feed_posts")
     .insert({
       user_id:currentUser.id,
       username:username,
       text:text,
-      media_url:null,
-      media_type:null
+      media_url:mediaUrl,
+      media_type:mediaType
     });
 
   if(error){
-    console.error("Beitrag veröffentlichen:",error);
+    if(uploadedPath){
+      await db.storage.from("feed-media").remove([uploadedPath]);
+    }
     alert("Beitrag konnte nicht gespeichert werden: "+error.message);
     return;
   }
 
   if(field)field.value="";
+  akproFeedMedia=null;
+
+  const fileInput=document.getElementById("feedMediaInput");
+  if(fileInput)fileInput.value="";
+
+  const preview=document.getElementById("feedMediaPreview");
+  if(preview){
+    preview.textContent="";
+    preview.style.display="none";
+  }
+
   await loadFeedPosts();
-  alert("Dein Beitrag wurde erfolgreich veröffentlicht!");
+  alert("Dein Beitrag wurde veröffentlicht!");
 }
+
 function previewFeedMedia(event){
-  const file=event.target.files?.[0];const preview=document.getElementById("feedMediaPreview");if(!file||!preview)return;
-  if(file.type.startsWith("image/")){
-    if(file.size>1400000){alert("Bitte wähle für diese lokale Vorschau ein Bild unter 1,4 MB.");event.target.value="";return;}
-    const reader=new FileReader();reader.onload=()=>{akproFeedMedia={type:"image",data:reader.result,name:file.name};preview.textContent="Foto ausgewählt: "+file.name;preview.style.display="block";};reader.readAsDataURL(file);
-  }else if(file.type.startsWith("video/")){
-    akproFeedMedia={type:"video",name:file.name};preview.textContent="Video ausgewählt: "+file.name+" (Datei wird nicht dauerhaft gespeichert)";preview.style.display="block";
-  }else{alert("Bitte wähle ein Bild oder Video aus.");event.target.value="";}
+  const file=event.target.files?.[0];
+  const preview=document.getElementById("feedMediaPreview");
+
+  if(!file||!preview)return;
+
+  const allowedTypes=[
+    "image/jpeg","image/png","image/webp",
+    "video/mp4","video/webm"
+  ];
+
+  if(!allowedTypes.includes(file.type)){
+    alert("Bitte JPG, PNG, WebP, MP4 oder WebM verwenden.");
+    event.target.value="";
+    return;
+  }
+
+  if(file.size>52428800){
+    alert("Die Datei darf maximal 50 MB groß sein.");
+    event.target.value="";
+    return;
+  }
+
+  akproFeedMedia={
+    file:file,
+    type:file.type.startsWith("image/")?"image":"video",
+    name:file.name
+  };
+
+  preview.textContent="Ausgewählt: "+file.name;
+  preview.style.display="block";
 }
  async function toggleFeedLike(id){
   if(!currentUser){
