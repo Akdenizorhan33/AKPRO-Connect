@@ -2164,6 +2164,9 @@ async function loadFeedPosts(){
   renderFeed();
 }
 function saveFeedPosts(){try{localStorage.setItem(AKPRO_FEED_KEY,JSON.stringify(akproFeedPosts));}catch(e){alert("Der Browser-Speicher ist voll. Bitte entferne ein großes Bild oder Video.");}}
+let akproFeedIndex=0;
+let akproFeedTouchY=0;
+
 function renderFeed(){
   const list=document.getElementById("feedList");
   if(!list)return;
@@ -2180,76 +2183,96 @@ function renderFeed(){
   if(!posts.length){
     list.innerHTML='<div class="feed-empty">Noch keine Beiträge. Teile den ersten Moment mit der Community.</div>';
   }else{
-    list.innerHTML=posts.map(post=>{
-      const comments=(post.comments||[])
-        .map(c=>`<div class="feed-comment"><strong>${akproEscape(c.user)}</strong>${akproEscape(c.text)}</div>`)
-        .join("");
+    akproFeedIndex=Math.max(0,Math.min(akproFeedIndex,posts.length-1));
+    const post=posts[akproFeedIndex];
 
-      let visual="";
+    const comments=(post.comments||[])
+      .map(c=>`<div class="feed-comment"><strong>${akproEscape(c.user)}</strong>${akproEscape(c.text)}</div>`)
+      .join("");
 
-      if(post.mediaUrl){
-        const url=akproEscape(post.mediaUrl);
+    let visual="";
 
-        if(post.mediaType==="video"){
-          visual=`
-            <div class="feed-media">
-              <video controls playsinline preload="metadata"
-                style="display:block;width:100%;max-height:70vh;background:#000;object-fit:contain">
-                <source src="${url}">
-                Dein Browser unterstützt dieses Video nicht.
-              </video>
-            </div>`;
-        }else{
-          visual=`
-            <div class="feed-media">
-              <img src="${url}"
-                alt="Beitrag von ${akproEscape(post.user)}"
-                loading="lazy"
-                style="display:block;width:100%;max-height:70vh;object-fit:contain">
-            </div>`;
-        }
-      }else if(post.imageData){
-        visual=`<div class="feed-visual media-image" style="background-image:url('${akproEscape(post.imageData)}')"><div class="feed-visual-content"><div class="feed-visual-kicker">AKPRO MOMENT</div><div class="feed-visual-title">${akproEscape(post.visualTitle||"Dein Moment. Deine Welt.")}</div></div></div>`;
-      }else if(post.videoName){
-        visual=`<div class="feed-visual"><div class="feed-visual-content"><div class="feed-visual-kicker">VIDEO BEITRAG</div><div class="feed-visual-title">${akproEscape(post.videoName)}</div></div></div>`;
-      }else if(post.visual){
-        visual=`<div class="feed-visual"><div class="feed-visual-content"><div class="feed-visual-kicker">AKPRO CONNECT · FUTURE SOCIAL</div><div class="feed-visual-title">${post.id==="akpro-welcome"?"Menschen verbinden. Zukunft erleben.":"Deine Community. Deine Möglichkeiten."}</div><p class="feed-visual-caption">AKPROMEDIA · CONNECTED BY VISION</p></div></div>`;
+    if(post.mediaUrl){
+      const url=akproEscape(post.mediaUrl);
+
+      if(post.mediaType==="video"){
+        visual=`<video controls playsinline preload="metadata"
+          style="width:100%;height:100%;object-fit:contain;background:#000">
+          <source src="${url}">
+          Dein Browser unterstützt dieses Video nicht.
+        </video>`;
+      }else{
+        visual=`<img src="${url}" alt="Beitrag von ${akproEscape(post.user)}"
+          style="width:100%;height:100%;object-fit:contain;background:#000">`;
       }
+    }else{
+      visual=`<div class="feed-visual" style="height:100%;min-height:300px">
+        <div class="feed-visual-content">
+          <div class="feed-visual-kicker">AKPRO CONNECT</div>
+          <div class="feed-visual-title">${akproEscape(post.visualTitle||post.videoName||"Dein Moment. Deine Welt.")}</div>
+        </div>
+      </div>`;
+    }
 
-      return `<article class="feed-post" data-post-id="${akproEscape(post.id)}">
+    list.innerHTML=`
+      <article class="feed-post" data-post-id="${akproEscape(post.id)}"
+        style="max-width:620px;margin:0 auto">
+
         <div class="feed-post-head">
           <div class="feed-post-avatar">${akproEscape(post.initial||"A")}</div>
           <div class="feed-post-user">
             <strong>${akproEscape(post.user||"AKPRO Mitglied")}</strong>
             <small>${akproEscape(post.time||"Gerade eben")}</small>
           </div>
-          <button class="feed-post-menu" type="button" aria-label="Beitrag teilen" onclick="shareFeedPost('${akproEscape(post.id)}')">···</button>
+          <button class="feed-post-menu" type="button"
+            onclick="shareFeedPost('${akproEscape(post.id)}')">···</button>
         </div>
+
         ${post.text?`<div class="feed-copy">${akproEscape(post.text)}</div>`:""}
-        ${visual}
+
+        <div class="feed-player-screen"
+          ontouchstart="feedTouchStart(event)"
+          ontouchend="feedTouchEnd(event)"
+          style="position:relative;width:100%;height:min(68vh,680px);min-height:360px;background:#000;overflow:hidden">
+          ${visual}
+          <button type="button" onclick="changeFeedPost(-1)"
+            style="position:absolute;left:8px;top:50%;background:#07101fcc;color:white;border:0;border-radius:50%;padding:10px">↑</button>
+          <button type="button" onclick="changeFeedPost(1)"
+            style="position:absolute;right:8px;top:50%;background:#07101fcc;color:white;border:0;border-radius:50%;padding:10px">↓</button>
+          <div style="position:absolute;bottom:10px;left:12px;color:white;font-size:12px;text-shadow:0 2px 5px #000">
+            ${akproFeedIndex+1} / ${posts.length}
+          </div>
+        </div>
+
         <div class="feed-post-actions">
-          <button class="feed-action ${post.liked?"liked":""}" type="button" onclick="toggleFeedLike('${akproEscape(post.id)}')">
+          <button class="feed-action ${post.liked?"liked":""}" type="button"
+            onclick="toggleFeedLike('${akproEscape(post.id)}')">
             <span class="action-icon">${post.liked?"♥":"♡"}</span>
-            <span>${Number(post.likes)||0} Likes</span>
+            <span>${Number(post.likes)||0}</span>
           </button>
-          <button class="feed-action" type="button" onclick="focusFeedComment('${akproEscape(post.id)}')">
+          <button class="feed-action" type="button"
+            onclick="focusFeedComment('${akproEscape(post.id)}')">
             <span class="action-icon">▢</span>
-            <span>${(post.comments||[]).length} Kommentare</span>
+            <span>${(post.comments||[]).length}</span>
           </button>
-          <button class="feed-action share" type="button" onclick="shareFeedPost('${akproEscape(post.id)}')">
+          <button class="feed-action share" type="button"
+            onclick="shareFeedPost('${akproEscape(post.id)}')">
             <span class="action-icon">↗</span>
             <span>Teilen</span>
           </button>
         </div>
-        <div class="feed-comments">
+
+        <div class="feed-comments" style="max-height:180px;overflow-y:auto">
           <div class="feed-comment-list">${comments}</div>
-          <form class="feed-comment-form" onsubmit="addFeedComment(event,'${akproEscape(post.id)}')">
-            <input class="feed-comment-input" id="feedComment-${akproEscape(post.id)}" maxlength="300" placeholder="Kommentar schreiben ..." aria-label="Kommentar schreiben">
+          <form class="feed-comment-form"
+            onsubmit="addFeedComment(event,'${akproEscape(post.id)}')">
+            <input class="feed-comment-input"
+              id="feedComment-${akproEscape(post.id)}"
+              maxlength="300" placeholder="Kommentar schreiben ...">
             <button class="feed-comment-send" type="submit">Senden</button>
           </form>
         </div>
       </article>`;
-    }).join("");
   }
 
   const count=document.getElementById("feedPostCount");
@@ -2263,6 +2286,24 @@ function renderFeed(){
   const avatar=document.getElementById("feedComposerAvatar");
   if(avatar&&currentUser){
     avatar.textContent=(currentUser.user_metadata?.username||currentUser.email||"A").slice(0,1).toUpperCase();
+  }
+}
+
+function changeFeedPost(direction){
+  const total=akproFeedPosts.length;
+  if(!total)return;
+  akproFeedIndex=(akproFeedIndex+direction+total)%total;
+  renderFeed();
+}
+
+function feedTouchStart(event){
+  akproFeedTouchY=event.changedTouches[0].screenY;
+}
+
+function feedTouchEnd(event){
+  const difference=akproFeedTouchY-event.changedTouches[0].screenY;
+  if(Math.abs(difference)>55){
+    changeFeedPost(difference>0?1:-1);
   }
 }
 function setFeedTab(button,tab){akproFeedTab=tab;document.querySelectorAll(".feed-tab").forEach(b=>b.classList.remove("active"));button.classList.add("active");renderFeed();}
