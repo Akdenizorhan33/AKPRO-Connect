@@ -904,26 +904,18 @@ main{width:min(100% - 24px,1120px);padding-top:22px}
   
   <div class="feed-layout">
     <div class="feed-main">
-      <div class="feed-composer">
-        <div class="composer-head">
-          <div class="composer-avatar" id="feedComposerAvatar">A</div>
-          <div><strong id="feedComposerName">Dein AKPRO-Moment</strong><small>Was möchtest du teilen?</small></div>
-        </div>
-        <textarea id="feedComposerText" maxlength="1200" placeholder="Schreib etwas, das die Community bewegt ..."></textarea>
-      <div class="feed-composer">
+ <div class="feed-composer">
   <div class="eyebrow">CONNECT</div>
   <h3 style="margin:8px 0;color:#f1f7ff">Login-Bereich</h3>
   <p style="font-size:12px;color:#9eb2cc">
     Melde dich an, um dein Netzwerk zu nutzen.
   </p>
-  <button type="button" onclick="showPage('login')">
-    Anmelden
-  </button>
+  <button type="button" onclick="showPage('login')">Anmelden</button>
   <button class="secondary" type="button"
     onclick="showPage('register')" style="margin-left:8px">
     Account erstellen
   </button>
-</div>  
+</div>
       <div id="feedList" class="feed-list" aria-live="polite"></div>
     </div>
     <aside class="feed-side">
