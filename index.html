@@ -2113,7 +2113,7 @@ async function loadFeedPosts(){
 
   if(error){
     console.error("Feed laden:",error);
-    alert("Feed konnte nicht aus Supabase geladen werden.");
+    alert("Feed-fehler: " + error.message);
     return;
   }
 
