@@ -2099,7 +2099,7 @@ const akproSeedPosts = [
 ];
 function akproEscape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 async function loadFeedPosts(){
-  
+
   if(!db){
     akproFeedPosts=akproSeedPosts.map(p=>({...p,comments:[...p.comments]}));
     renderFeed();
@@ -2117,25 +2117,55 @@ async function loadFeedPosts(){
     return;
   }
 
-  akproFeedPosts=(data||[]).map(row=>({
-    id:String(row.id),
-    user:row.username||"AKPRO Mitglied",
-    initial:(row.username||"A").slice(0,1).toUpperCase(),
-    time:new Date(row.created_at).toLocaleString("de-DE"),
-    text:row.text||"",
-    likes:Number(row.likes_count)||0,
-    liked:false,
-    comments:[],
-    mediaUrl:row.media_url,
-    mediaType:row.media_type
-  }));
+  const {data:likes,error:likesError}=await db
+    .from("feed_likes")
+    .select("post_id,user_id");
+
+  if(likesError){
+    console.error("Likes laden:",likesError);
+    alert("Likes konnten nicht geladen werden.");
+    return;
+  }
+
+  const {data:comments,error:commentsError}=await db
+    .from("feed_comments")
+    .select("post_id,username,text,created_at")
+    .order("created_at",{ascending:true});
+
+  if(commentsError){
+    console.error("Kommentare laden:",commentsError);
+    alert("Kommentare konnten nicht geladen werden.");
+    return;
+  }
+
+  akproFeedPosts=(data||[]).map(row=>{
+    const postLikes=(likes||[]).filter(l=>String(l.post_id)===String(row.id));
+    const postComments=(comments||[])
+      .filter(c=>String(c.post_id)===String(row.id))
+      .map(c=>({
+        user:c.username||"Mitglied",
+        text:c.text
+      }));
+
+    return {
+      id:String(row.id),
+      user:row.username||"AKPRO Mitglied",
+      initial:(row.username||"A").slice(0,1).toUpperCase(),
+      time:new Date(row.created_at).toLocaleString("de-DE"),
+      text:row.text||"",
+      likes:postLikes.length,
+      liked:!!currentUser&&postLikes.some(l=>l.user_id===currentUser.id),
+      comments:postComments,
+      mediaUrl:row.media_url,
+      mediaType:row.media_type
+    };
+  });
 
   if(!akproFeedPosts.length){
     akproFeedPosts=akproSeedPosts.map(p=>({...p,comments:[...p.comments]}));
   }
 
   renderFeed();
-
 }
 function saveFeedPosts(){try{localStorage.setItem(AKPRO_FEED_KEY,JSON.stringify(akproFeedPosts));}catch(e){alert("Der Browser-Speicher ist voll. Bitte entferne ein großes Bild oder Video.");}}
 function renderFeed(){
