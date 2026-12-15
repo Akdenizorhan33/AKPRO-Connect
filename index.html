@@ -2009,8 +2009,83 @@ function selectGift(name, price) {
     "Geschenk ausgewählt! Der echte Versand mit Coin-Abbuchung wird im nächsten Schritt eingerichtet."
   );
 }
+/* GESCHENKE DIREKT AUS DEM FEED */
+let feedGiftRecipientId = null;
+let feedGiftRecipientName = "";
 
-/* LOGOUT */
+function openFeedGiftShop(recipientId, recipientName) {
+  if (!currentUser) {
+    alert("Bitte melde dich zuerst an.");
+    return;
+  }
+
+  if (!recipientId || recipientId === currentUser.id) {
+    alert("Du kannst dir selbst kein Geschenk senden.");
+    return;
+  }
+
+  feedGiftRecipientId = recipientId;
+  feedGiftRecipientName = recipientName || "Mitglied";
+
+  document.getElementById("feedGiftModal")?.remove();
+
+  const modal = document.createElement("div");
+  modal.id = "feedGiftModal";
+  modal.style.cssText =
+    "position:fixed;inset:0;background:#000b;z-index:9999;" +
+    "display:flex;align-items:center;justify-content:center;padding:18px";
+
+  modal.innerHTML = `
+    <div style="background:#101b30;border:1px solid #65dff2;border-radius:18px;
+      padding:20px;width:100%;max-width:340px;color:white">
+      <h3 style="margin-top:0">🎁 Geschenk senden</h3>
+      <p style="color:#65dff2">An: ${akproEscape(feedGiftRecipientName)}</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        ${[
+          ["❤️","Herz",5],
+          ["🌹","Rose",10],
+          ["💐","Blumen",50],
+          ["💎","Diamant",100],
+          ["👑","Krone",500],
+          ["🏎️","Auto",1000]
+        ].map(g => `
+          <button type="button"
+            onclick="sendFeedGift('${g[1]}',${g[2]})"
+            style="background:#192943;color:white;border:1px solid #34516d;
+            border-radius:12px;padding:12px 4px">
+            <span style="font-size:25px">${g[0]}</span><br>
+            ${g[1]}<br><small>${g[2]} Coins</small>
+          </button>
+        `).join("")}
+      </div>
+      <button type="button" onclick="document.getElementById('feedGiftModal').remove()"
+        style="margin-top:16px;width:100%">Schließen</button>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+}
+
+async function sendFeedGift(name, price) {
+  if (!currentUser || !feedGiftRecipientId || !db) return;
+
+  if (!confirm(name + " für " + price + " Coins senden?")) return;
+
+  const { error } = await db.rpc("send_coin_gift", {
+    p_recipient_id: feedGiftRecipientId,
+    p_amount: price
+  });
+
+  if (error) {
+    alert("Geschenk konnte nicht gesendet werden: " + error.message);
+    return;
+  }
+
+  document.getElementById("feedGiftModal")?.remove();
+  await loadCoinBalance();
+
+  alert(name + " wurde gesendet!");
+}/* LOGOUT */
 async function logoutUser() {
   if (!db) return;
 
