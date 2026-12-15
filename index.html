@@ -2242,8 +2242,90 @@ function previewFeedMedia(event){
     akproFeedMedia={type:"video",name:file.name};preview.textContent="Video ausgewählt: "+file.name+" (Datei wird nicht dauerhaft gespeichert)";preview.style.display="block";
   }else{alert("Bitte wähle ein Bild oder Video aus.");event.target.value="";}
 }
-function toggleFeedLike(id){const post=akproFeedPosts.find(p=>p.id===id);if(!post)return;post.liked=!post.liked;post.likes=Math.max(0,(Number(post.likes)||0)+(post.liked?1:-1));saveFeedPosts();renderFeed();}
-function addFeedComment(event,id){event.preventDefault();const post=akproFeedPosts.find(p=>p.id===id);const input=document.getElementById("feedComment-"+id);const text=(input?.value||"").trim();if(!post||!text)return;const user=currentUser?(currentUser.user_metadata?.username||currentUser.email?.split("@")[0]):"Gast";post.comments=post.comments||[];post.comments.push({user,text});saveFeedPosts();renderFeed();}
+ async function toggleFeedLike(id){
+  if(!currentUser){
+    alert("Bitte melde dich an, um Beiträge zu liken.");
+    return;
+  }
+
+  const postId=Number(id);
+  if(!Number.isSafeInteger(postId))return;
+
+  const {data:existing,error:checkError}=await db
+    .from("feed_likes")
+    .select("id")
+    .eq("post_id",postId)
+    .eq("user_id",currentUser.id)
+    .maybeSingle();
+
+  if(checkError){
+    console.error("Like prüfen:",checkError);
+    alert("Like konnte nicht geprüft werden.");
+    return;
+  }
+
+  let result;
+
+  if(existing){
+    result=await db
+      .from("feed_likes")
+      .delete()
+      .eq("id",existing.id);
+  }else{
+    result=await db
+      .from("feed_likes")
+      .insert({
+        post_id:postId,
+        user_id:currentUser.id
+      });
+  }
+
+  if(result.error){
+    console.error("Like speichern:",result.error);
+    alert("Like konnte nicht gespeichert werden.");
+    return;
+  }
+
+  await loadFeedPosts();
+}
+
+async function addFeedComment(event,id){
+  event.preventDefault();
+
+  if(!currentUser){
+    alert("Bitte melde dich an, um zu kommentieren.");
+    return;
+  }
+
+  const input=document.getElementById("feedComment-"+id);
+  const text=(input?.value||"").trim();
+
+  if(!text)return;
+
+  const postId=Number(id);
+  if(!Number.isSafeInteger(postId))return;
+
+  const username=currentUser.user_metadata?.username
+    ||currentUser.email?.split("@")[0]
+    ||"AKPRO Mitglied";
+
+  const {error}=await db
+    .from("feed_comments")
+    .insert({
+      post_id:postId,
+      user_id:currentUser.id,
+      username:username,
+      text:text
+    });
+
+  if(error){
+    console.error("Kommentar speichern:",error);
+    alert("Kommentar konnte nicht gespeichert werden.");
+    return;
+  }
+
+  await loadFeedPosts();
+} 
 function focusFeedComment(id){document.getElementById("feedComment-"+id)?.focus();}
 async function shareFeedPost(id){const post=akproFeedPosts.find(p=>p.id===id);if(!post)return;const shareText=`${post.user}: ${post.text||"Schau dir diesen AKPRO-Beitrag an."}`;try{if(navigator.share)await navigator.share({title:"AKPRO CONNECT",text:shareText,url:location.href});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);alert("Beitragstext kopiert.");}else alert(shareText);}catch(e){if(e.name!=="AbortError")alert("Teilen ist auf diesem Gerät gerade nicht verfügbar.");}}
 function dockGo(id){showPage(id);document.querySelectorAll(".app-dock button").forEach(b=>b.classList.remove("active"));const active=document.getElementById(id==="feed"?"dockFeed":id==="members"?"dockChat":id==="profile"?"dockProfile":"");if(active)active.classList.add("active");}
