@@ -2230,37 +2230,46 @@ function renderFeed(){
 
         ${post.text?`<div class="feed-copy">${akproEscape(post.text)}</div>`:""}
 
-        <div class="feed-player-screen"
-          ontouchstart="feedTouchStart(event)"
-          ontouchend="feedTouchEnd(event)"
-          style="position:relative;width:100%;height:min(68vh,680px);min-height:360px;background:#000;overflow:hidden">
-          ${visual}
-          <button type="button" onclick="changeFeedPost(-1)"
-            style="position:absolute;left:8px;top:50%;background:#07101fcc;color:white;border:0;border-radius:50%;padding:10px">↑</button>
-          <button type="button" onclick="changeFeedPost(1)"
-            style="position:absolute;right:8px;top:50%;background:#07101fcc;color:white;border:0;border-radius:50%;padding:10px">↓</button>
-          <div style="position:absolute;bottom:10px;left:12px;color:white;font-size:12px;text-shadow:0 2px 5px #000">
-            ${akproFeedIndex+1} / ${posts.length}
-          </div>
-        </div>
+<div class="feed-player-screen"
+  ontouchstart="feedTouchStart(event)"
+  ontouchend="feedTouchEnd(event)"
+  style="position:relative;width:100%;height:min(68vh,680px);min-height:360px;background:#000;overflow:hidden">
+  ${visual}
 
-        <div class="feed-post-actions">
-          <button class="feed-action ${post.liked?"liked":""}" type="button"
-            onclick="toggleFeedLike('${akproEscape(post.id)}')">
-            <span class="action-icon">${post.liked?"♥":"♡"}</span>
-            <span>${Number(post.likes)||0}</span>
-          </button>
-          <button class="feed-action" type="button"
-            onclick="focusFeedComment('${akproEscape(post.id)}')">
-            <span class="action-icon">▢</span>
-            <span>${(post.comments||[]).length}</span>
-          </button>
-          <button class="feed-action share" type="button"
-            onclick="shareFeedPost('${akproEscape(post.id)}')">
-            <span class="action-icon">↗</span>
-            <span>Teilen</span>
-          </button>
-        </div>
+  <div style="position:absolute;right:10px;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:17px;z-index:5">
+    <button class="feed-action ${post.liked?"liked":""}" type="button"
+      onclick="toggleFeedLike('${akproEscape(post.id)}')"
+      style="display:flex;flex-direction:column;align-items:center;color:white;background:#07101fbb;border-radius:22px;padding:9px 10px">
+      <span style="font-size:27px">${post.liked?"♥":"♡"}</span>
+      <span>${Number(post.likes)||0}</span>
+    </button>
+
+    <button class="feed-action" type="button"
+      onclick="focusFeedComment('${akproEscape(post.id)}')"
+      style="display:flex;flex-direction:column;align-items:center;color:white;background:#07101fbb;border-radius:22px;padding:9px 10px">
+      <span style="font-size:25px">▢</span>
+      <span>${(post.comments||[]).length}</span>
+    </button>
+
+    <button class="feed-action" type="button"
+      onclick="shareFeedPost('${akproEscape(post.id)}')"
+      style="display:flex;flex-direction:column;align-items:center;color:white;background:#07101fbb;border-radius:22px;padding:9px 10px">
+      <span style="font-size:25px">↗</span>
+      <span>Teilen</span>
+    </button>
+
+    <button class="feed-action" type="button"
+      onclick="alert('Die Geschenkefunktion richten wir als Nächstes ein.')"
+      style="display:flex;flex-direction:column;align-items:center;color:white;background:#07101fbb;border-radius:22px;padding:9px 10px">
+      <span style="font-size:25px">🎁</span>
+      <span>Geschenk</span>
+    </button>
+  </div>
+
+  <div style="position:absolute;bottom:10px;left:12px;color:white;font-size:12px;text-shadow:0 2px 5px #000">
+    ${akproFeedIndex+1} / ${posts.length}
+  </div>
+</div>
 
         <div class="feed-comments" style="max-height:180px;overflow-y:auto">
           <div class="feed-comment-list">${comments}</div>
