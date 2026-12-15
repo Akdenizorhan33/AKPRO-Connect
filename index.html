@@ -2146,7 +2146,7 @@ async function loadFeedPosts(){
     return {
       id:String(row.id),
       user:row.username||"AKPRO Mitglied",
-      userId: row.user_id
+      userId: row.user_id,
       initial:(row.username||"A").slice(0,1).toUpperCase(),
       time:new Date(row.created_at).toLocaleString("de-DE"),
       text:row.text||"",
