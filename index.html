@@ -910,17 +910,20 @@ main{width:min(100% - 24px,1120px);padding-top:22px}
           <div><strong id="feedComposerName">Dein AKPRO-Moment</strong><small>Was möchtest du teilen?</small></div>
         </div>
         <textarea id="feedComposerText" maxlength="1200" placeholder="Schreib etwas, das die Community bewegt ..."></textarea>
-        <div id="feedMediaPreview"></div>
-        <div class="composer-tools">
-          <div class="composer-tools-left">
-            <label class="feed-tool" for="feedMediaInput">▧ Foto / Video</label>
-            <input id="feedMediaInput" type="file" accept="image/*,video/*" onchange="previewFeedMedia(event)">
-            <button class="feed-tool" type="button" onclick="document.getElementById('feedComposerText').focus()">✎ Text</button>
-          </div>
-          <button class="feed-publish" type="button" onclick="publishFeedPost()">Veröffentlichen&nbsp; ↗</button>
-        </div>
-      </div>
-      <p class="feed-notice">Hinweis: Dieser Feed ist zunächst eine funktionsfähige lokale Vorschau. Beiträge, Likes und Kommentare werden nur in diesem Browser gespeichert. Es werden keine Supabase-Tabellen, Schlüssel oder Datenbankeinstellungen verändert.</p>
+      <div class="feed-composer">
+  <div class="eyebrow">CONNECT</div>
+  <h3 style="margin:8px 0;color:#f1f7ff">Login-Bereich</h3>
+  <p style="font-size:12px;color:#9eb2cc">
+    Melde dich an, um dein Netzwerk zu nutzen.
+  </p>
+  <button type="button" onclick="showPage('login')">
+    Anmelden
+  </button>
+  <button class="secondary" type="button"
+    onclick="showPage('register')" style="margin-left:8px">
+    Account erstellen
+  </button>
+</div>  
       <div id="feedList" class="feed-list" aria-live="polite"></div>
     </div>
     <aside class="feed-side">
