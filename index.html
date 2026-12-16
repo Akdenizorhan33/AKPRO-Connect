@@ -1419,7 +1419,7 @@ async function registerUser() {
     if (data.session) {
       currentUser = data.user;
       await ensureProfile(name);
-      showPage("dashboard");
+      showPage("feed");
     } else {
       message.textContent =
         "Registrierung erfolgreich. Bitte bestätige deine E-Mail-Adresse. Danach kannst du dich anmelden.";
