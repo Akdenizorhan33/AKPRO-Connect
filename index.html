@@ -1330,8 +1330,9 @@ function goBack() {
     active.id === "register"
   ) {
     showPage("feed");
-  } else {
-    showPage(previousPage || "home");
+  } else
+  {showPage(previousPage && previousPage !== "home" ? previousPage : "feed");
+        
   }
 }
 
