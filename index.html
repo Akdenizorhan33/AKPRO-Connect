@@ -1295,6 +1295,33 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #ai .ai-character h3{margin:0 0 2px!important}
 #ai .ai-character button{margin-top:8px!important;min-height:36px!important;border-radius:10px!important}
 @media(max-width:360px){#ai .ai-character-grid{gap:7px!important}#ai .ai-portrait{height:88px!important}}
+/* CONNECT SHORTS: feste Playerfläche, Touch-Gesten und TikTok-Dock */
+@media(max-width:600px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+  header{height:52px;min-height:52px;padding:5px 10px}
+  main{padding-top:0!important;padding-bottom:0!important}
+  #feed.page.active{height:calc(100dvh - 52px - 76px - env(safe-area-inset-bottom));overflow:hidden}
+  #feed .feed-layout,#feed .feed-main,#feed #feedList{height:100%!important;min-height:0!important}
+  #feed #feedList{display:block!important}
+  #feed .feed-post{height:100%!important;min-height:0!important}
+  #feed .feed-player-screen{height:100%!important;min-height:0!important;max-height:none!important;touch-action:none!important;overscroll-behavior:none!important}
+  #feed .feed-player-screen .feed-media{touch-action:none!important}
+  .app-dock{grid-template-columns:repeat(5,minmax(0,1fr));height:64px;padding:5px 7px}
+  .app-dock button{min-width:0;font-size:8px;letter-spacing:0}
+  .app-dock button span{font-size:17px}
+  .app-dock button .dock-create-icon{width:34px;height:29px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(110deg,#55f2ff,#ff72c6);color:#071827;font-size:25px;line-height:1}
+}
+#profile .profile-summary-card{padding:15px;border-radius:19px;border:1px solid rgba(85,242,255,.25);background:linear-gradient(145deg,#102943,#091a2c)}
+#profile .profile-summary-row{display:flex;align-items:center;gap:14px}
+#profile .profile-square-avatar{width:88px;height:88px;flex:0 0 88px;border-radius:15px;overflow:hidden;border:1px solid rgba(85,242,255,.5);background:#102943;display:grid;place-items:center}
+#profile .profile-square-avatar img{width:100%;height:100%;object-fit:cover}
+#profile .profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;flex:1}
+#profile .profile-stat{padding:9px 5px;text-align:center;border-radius:12px;background:rgba(4,17,31,.6);border:1px solid rgba(85,242,255,.13)}
+#profile .profile-stat strong{display:block;color:#55f2ff;font-size:18px;line-height:1.2}
+#profile .profile-stat span{display:block;margin-top:3px;color:#a8bed2;font-size:10px}
+#feedAudioToggle{position:absolute;left:13px;bottom:115px;z-index:7;width:39px;height:39px;padding:0;border-radius:50%;border:1px solid rgba(85,242,255,.35);background:rgba(4,17,31,.76);color:#f4fbff;backdrop-filter:blur(12px);font-size:17px}
+@media(max-width:380px){#profile .profile-square-avatar{width:74px;height:74px;flex-basis:74px}#profile .profile-stats{gap:4px}#profile .profile-stat{padding:7px 2px}}
+
 </style>
 </head>
 
@@ -1565,23 +1592,23 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 <section id="profile" class="page">
   <div class="eyebrow">CONNECT MEMBER SPACE</div>
   <h2>Mein Profil</h2>
-  <div class="panel" style="padding:17px">
-    <div style="display:flex;align-items:center;gap:15px;flex-wrap:wrap">
-      <div style="width:104px;height:104px;flex:0 0 104px;border-radius:18px;overflow:hidden;border:1px solid rgba(101,223,242,.42);background:linear-gradient(145deg,#172b43,#101a2d);display:grid;place-items:center;box-shadow:0 0 22px rgba(101,223,242,.10)">
-        <img id="profileAvatar" alt="Dein Profilbild" style="width:100%;height:100%;object-fit:cover;display:none">
-        <span id="profileAvatarFallback" style="font-size:38px;font-weight:800;color:var(--cyan)">C</span>
+  <div class="profile-summary-card">
+    <div class="profile-summary-row">
+      <div class="profile-square-avatar">
+        <img id="profileAvatar" alt="Dein Profilbild" style="display:none">
+        <span id="profileAvatarFallback" style="font-size:34px;font-weight:900;color:#55f2ff">C</span>
       </div>
-      <div style="flex:1;min-width:150px">
+      <div style="flex:1;min-width:0">
         <div class="eyebrow" style="font-size:9px">DEIN CONNECT PROFIL</div>
-        <h3 id="profileDisplayName" style="font-size:20px;margin:5px 0 12px;overflow-wrap:anywhere">Connect Member</h3>
-        <div style="display:flex;gap:17px;flex-wrap:wrap">
-          <div><strong id="profileLikesCount" style="display:block;color:var(--cyan);font-size:18px">—</strong><span style="font-size:11px;color:var(--muted)">Likes</span></div>
-          <div><strong id="profileFollowersCount" style="display:block;color:var(--cyan);font-size:18px">—</strong><span style="font-size:11px;color:var(--muted)">Follower</span></div>
-          <div><strong id="profileFollowingCount" style="display:block;color:var(--cyan);font-size:18px">—</strong><span style="font-size:11px;color:var(--muted)">Folgt</span></div>
+        <h3 id="profileDisplayName" style="font-size:18px;margin:4px 0 9px;overflow-wrap:anywhere">Connect Member</h3>
+        <div class="profile-stats">
+          <div class="profile-stat"><strong id="profileLikesCount">—</strong><span>Likes</span></div>
+          <div class="profile-stat"><strong id="profileFollowersCount">—</strong><span>Follower</span></div>
+          <div class="profile-stat"><strong id="profileFollowingCount">—</strong><span>Folgt</span></div>
         </div>
       </div>
     </div>
-    <p style="font-size:11px;margin:13px 0 0">Deine Community-Präsenz auf Connect.</p>
+    <p style="font-size:11px;margin:12px 0 0">Dein Profil auf Connect.</p>
   </div>
   <div class="panel">
     <h3>Profil bearbeiten</h3>
@@ -1717,11 +1744,12 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
   </div>
 </section>
 
-<nav class="app-dock" aria-label="App Navigation">
-  <button type="button" onclick="dockGo('feed')" id="dockFeed"><span>⌂</span>FEED</button>
-  <button type="button" onclick="dockCreate()"><span>＋</span>ERSTELLEN</button>
-  <button type="button" onclick="dockGo('inbox')" id="dockChat"><span>▣</span>CHAT</button>
-  <button type="button" onclick="dockGo('profile')" id="dockProfile"><span>◉</span>PROFIL</button>
+<nav class="app-dock" aria-label="Connect Navigation">
+  <button type="button" onclick="dockGo('feed')" id="dockFeed" aria-label="Home"><span>⌂</span>HOME</button>
+  <button type="button" onclick="dockGo('members')" id="dockDiscover" aria-label="Entdecken"><span>⌕</span>ENTDECKEN</button>
+  <button type="button" onclick="dockCreate()" id="dockCreate" aria-label="Video veröffentlichen"><span class="dock-create-icon">＋</span></button>
+  <button type="button" onclick="dockGo('inbox')" id="dockChat" aria-label="Posteingang"><span>▣</span>POST</button>
+  <button type="button" onclick="dockGo('profile')" id="dockProfile" aria-label="Profil"><span>◉</span>PROFIL</button>
 </nav>
 
 
@@ -2237,6 +2265,18 @@ async function loadProfile() {
     avatar.style.display = "none";
     if (avatarFallback) avatarFallback.style.display = "block";
   }
+
+  const {data:myPosts,error:postsError}=await db.from("feed_posts").select("id,likes_count").eq("user_id",currentUser.id);
+  if(!postsError){
+    const totalLikes=(myPosts||[]).reduce((sum,post)=>sum+(Number(post.likes_count)||0),0);
+    const likesNode=document.getElementById("profileLikesCount");
+    if(likesNode)likesNode.textContent=totalLikes.toLocaleString("de-DE");
+  }
+  // Follower-/Folgt-Zahlen bleiben bewusst als Platzhalter, bis das Follow-System mit eigener Tabelle live ist.
+  const followersNode=document.getElementById("profileFollowersCount");
+  const followingNode=document.getElementById("profileFollowingCount");
+  if(followersNode)followersNode.textContent="—";
+  if(followingNode)followingNode.textContent="—";
 }
 
 /* PROFIL SPEICHERN */
@@ -3127,7 +3167,7 @@ function renderFeed(){
   const userId=akproEscape(post.userId);
   const user=akproEscape(post.user||"Connect Mitglied");
   const caption=post.text?'<p>'+akproEscape(post.text)+'</p>':"";
-  const videoHtml='<video class="feed-media" autoplay muted loop playsinline webkit-playsinline preload="auto" onclick="toggleFeedPlayback(this)" aria-label="Connect Video"><source src="'+url+'">Dein Browser unterstützt dieses Video nicht.</video>';
+  const videoHtml='<video class="feed-media" autoplay loop playsinline webkit-playsinline preload="auto" onclick="toggleFeedPlayback(this)" aria-label="Connect Video"><source src="'+url+'">Dein Browser unterstützt dieses Video nicht.</video>';
 
   list.innerHTML=
     '<article class="feed-post" data-post-id="'+postId+'">'+
@@ -3135,6 +3175,7 @@ function renderFeed(){
         videoHtml+
         '<div class="feed-short-top"><span class="feed-short-live"><i></i> CONNECT SHORTS</span><span class="feed-short-count">'+(akproFeedIndex+1)+' / '+posts.length+'</span></div>'+
       '<button class="feed-ai-promo" type="button" onclick="menuGo(\'ai\')" aria-label="KI Lounge entdecken"><span class="feed-ai-promo-mark">✧</span><span class="feed-ai-promo-title">KI LOUNGE</span><span class="feed-ai-promo-sub">ENTDECKEN</span></button>'+
+        '<button id="feedAudioToggle" type="button" onclick="toggleFeedAudio()" aria-label="Ton einschalten">◖</button>'+
         '<div class="feed-short-actions">'+
           '<button class="feed-action '+(post.liked?"liked":"")+'" type="button" onclick="toggleFeedLike(\''+postId+'\')" aria-label="Gefällt mir"><span class="short-action-icon"><svg viewBox="0 0 24 24" fill="'+(post.liked?"#ff72c6":"none")+'" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></span><span>'+(Number(post.likes)||0)+'</span></button>'+
           '<button class="feed-action" type="button" onclick="toggleFeedComments()" aria-label="Kommentare"><span class="short-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span><span>'+(post.comments||[]).length+'</span></button>'+
@@ -3150,16 +3191,24 @@ function renderFeed(){
 
   const player=list.querySelector(".feed-player-screen");
   if(player){
-    player.addEventListener("touchstart",feedTouchStart,{passive:true});
-    player.addEventListener("touchmove",feedTouchMove,{passive:false});
-    player.addEventListener("touchend",feedTouchEnd,{passive:true});
-    player.addEventListener("touchcancel",feedTouchCancel,{passive:true});
-    player.addEventListener("pointerdown",feedPointerStart);
-    player.addEventListener("pointerup",feedPointerEnd);
-    player.addEventListener("pointercancel",feedPointerCancel);
+    player.addEventListener("pointerdown",feedPointerStart,{passive:true});
+    player.addEventListener("pointerup",feedPointerEnd,{passive:true});
+    player.addEventListener("pointercancel",feedPointerCancel,{passive:true});
   }
   const video=list.querySelector("video");
-  if(video){const playPromise=video.play();if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(()=>{});}
+  if(video){
+    video.muted=window.connectFeedMuted===true;
+    const playPromise=video.play();
+    if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(()=>{
+      video.muted=true;
+      window.connectFeedMuted=true;
+      const audioButton=document.getElementById("feedAudioToggle");
+      if(audioButton){audioButton.textContent="◖";audioButton.setAttribute("aria-label","Ton einschalten");}
+      video.play().catch(()=>{});
+    });
+    const audioButton=document.getElementById("feedAudioToggle");
+    if(audioButton){audioButton.textContent=video.muted?"◖":"♫";audioButton.setAttribute("aria-label",video.muted?"Ton einschalten":"Ton ausschalten");}
+  }
 }
 
 function changeFeedPost(direction){
@@ -3198,19 +3247,42 @@ function feedTouchEnd(event){
   akproFeedTouchStart=null;
 }
 function feedTouchCancel(){akproFeedTouchStart=null;}
+let akproFeedPointerStart=null;
 function feedPointerStart(event){
-  if(event.pointerType==="touch"||event.target.closest?.("button,input,textarea,.feed-comments"))return;
-  akproFeedPointerStartY=event.clientY;
+  if(event.target.closest?.("button,input,textarea,.feed-comments"))return;
+  akproFeedPointerStart={x:event.clientX,y:event.clientY,id:event.pointerId};
 }
 function feedPointerEnd(event){
-  if(event.pointerType==="touch"||akproFeedPointerStartY===null)return;
-  const delta=akproFeedPointerStartY-event.clientY;
-  if(Math.abs(delta)>45)changeFeedPost(delta>0?1:-1);
-  akproFeedPointerStartY=null;
+  if(!akproFeedPointerStart)return;
+  const dy=akproFeedPointerStart.y-event.clientY;
+  const dx=Math.abs(akproFeedPointerStart.x-event.clientX);
+  if(Math.abs(dy)>42&&Math.abs(dy)>dx*1.15){
+    akproIgnoreVideoTapUntil=Date.now()+550;
+    changeFeedPost(dy>0?1:-1);
+  }
+  akproFeedPointerStart=null;
 }
-function feedPointerCancel(event){
-  if(event.pointerType!=="touch")akproFeedPointerStartY=null;
+function feedPointerCancel(){akproFeedPointerStart=null;}
+window.connectFeedMuted=true;
+function toggleFeedAudio(){
+  const video=document.querySelector("#feedList video");
+  if(!video)return;
+  video.muted=!video.muted;
+  window.connectFeedMuted=video.muted;
+  if(!video.muted)video.play().catch(()=>{});
+  const button=document.getElementById("feedAudioToggle");
+  if(button){button.textContent=video.muted?"◖":"♫";button.setAttribute("aria-label",video.muted?"Ton einschalten":"Ton ausschalten");}
 }
+document.addEventListener("pointerdown",function enableFeedAudioOnce(){
+  const video=document.querySelector("#feedList video");
+  if(video&&window.connectFeedMuted){
+    video.muted=false;
+    window.connectFeedMuted=false;
+    video.play().catch(()=>{video.muted=true;window.connectFeedMuted=true;});
+    const button=document.getElementById("feedAudioToggle");
+    if(button){button.textContent="♫";button.setAttribute("aria-label","Ton ausschalten");}
+  }
+},{once:true,passive:true});
 function toggleFeedPlayback(video){
   if(!video||Date.now()<akproIgnoreVideoTapUntil)return;
   if(video.paused)video.play().catch(()=>{});
@@ -3467,7 +3539,7 @@ async function addFeedComment(event,id){
 } 
 function focusFeedComment(id){document.getElementById("feedComment-"+id)?.focus();}
 async function shareFeedPost(id){const post=akproFeedPosts.find(p=>p.id===id);if(!post)return;const shareText=`${post.user}: ${post.text||"Schau dir diesen AKPRO-Beitrag an."}`;try{if(navigator.share)await navigator.share({title:"AKPRO CONNECT",text:shareText,url:location.href});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);alert("Beitragstext kopiert.");}else alert(shareText);}catch(e){if(e.name!=="AbortError")alert("Teilen ist auf diesem Gerät gerade nicht verfügbar.");}}
-function dockGo(id){showPage(id);document.querySelectorAll(".app-dock button").forEach(b=>b.classList.remove("active"));const active=document.getElementById(id==="feed"?"dockFeed":(id==="members"||id==="inbox")?"dockChat":id==="profile"?"dockProfile":"");if(active)active.classList.add("active");}
+function dockGo(id){showPage(id);document.querySelectorAll(".app-dock button").forEach(b=>b.classList.remove("active"));const key=id==="feed"?"dockFeed":id==="members"?"dockDiscover":id==="inbox"?"dockChat":id==="profile"?"dockProfile":"";const active=document.getElementById(key);if(active)active.classList.add("active");}
 function dockCreate(){
   showPage("feed");
   const composer=document.getElementById("feedComposer");
