@@ -2580,7 +2580,7 @@ function renderFeed(){
       const url=akproEscape(post.mediaUrl);
 
       if(post.mediaType==="video"){
-        visual=`<video controls playsinline preload="metadata"
+        <video controls autoplay muted loop playsinline preload="auto"
           style="width:100%;height:100%;object-fit:contain;background:#000">
           <source src="${url}">
           Dein Browser unterstützt dieses Video nicht.
