@@ -1607,6 +1607,12 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
   display:grid;place-items:center;opacity:.82;
 }
 #feed .feed-play-toggle:active{transform:translate(-50%,-50%) scale(.94)}
+
+#profile .profile-video-tile{padding-bottom:42px}
+#profile .profile-video-visibility{position:absolute;left:5px;right:5px;bottom:5px;z-index:3;min-height:30px;padding:4px;border:1px solid rgba(85,242,255,.35);border-radius:8px;background:rgba(4,17,31,.94);color:#eafaff;font-size:9px;font-weight:800}
+#profile .profile-video-status{position:absolute;top:5px;left:5px;padding:4px 6px;border-radius:6px;background:rgba(4,17,31,.82);color:#8cecff;font-size:8px;font-weight:900;letter-spacing:.5px}
+#feed .feed-play-toggle{pointer-events:auto;display:grid!important;visibility:visible!important;opacity:1!important;box-shadow:0 4px 24px rgba(0,0,0,.5),0 0 18px rgba(85,242,255,.28)}
+#feed .feed-photo{object-fit:contain!important;background:#000}
 </style>
 </head>
 
@@ -2522,10 +2528,25 @@ function renderProfileVideos(posts){
   grid.innerHTML=videos.map(post=>{
     const url=akproEscape(post.media_url);
     const caption=akproEscape(post.text||"Connect Video");
-    return '<div class="profile-video-tile"><video src="'+url+'" controls playsinline preload="metadata" aria-label="'+caption+'"></video><div class="profile-video-caption">'+caption+'</div></div>';
+    const isPublic=post.is_public!==false;
+    return '<div class="profile-video-tile"><video src="'+url+'" controls playsinline preload="metadata" aria-label="'+caption+'"></video><div class="profile-video-caption">'+caption+'</div><button class="profile-video-visibility" type="button" onclick="setFeedPostVisibility(\''+akproEscape(post.id)+'\','+(isPublic?'false':'true')+')">'+(isPublic?'Aus Feed nehmen':'Wieder veröffentlichen')+'</button><span class="profile-video-status">'+(isPublic?'ÖFFENTLICH':'NUR DU')+'</span></div>';
   }).join("");
 }
 
+async function setFeedPostVisibility(id,isPublic){
+  if(!currentUser||!db)return;
+  const postId=Number(id);
+  if(!Number.isSafeInteger(postId))return;
+  const {data,error}=await db.from("feed_posts").update({is_public:isPublic}).eq("id",postId).eq("user_id",currentUser.id).select("id,is_public");
+  if(error||!data?.length){
+    console.error("Sichtbarkeit ändern:",error);
+    alert("Die Sichtbarkeit konnte nicht geändert werden. Bitte prüfe deine Verbindung.");
+    return;
+  }
+  await loadProfile();
+  await loadFeedPosts();
+}
+ 
 /* PROFIL LADEN */
 async function loadProfile() {
   if (!currentUser || !db) return;
@@ -2576,7 +2597,7 @@ async function loadProfile() {
     if (avatarFallback) avatarFallback.style.display = "block";
   }
 
-  const {data:myPosts,error:postsError}=await db.from("feed_posts").select("id,media_url,media_type,text,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+  const {data:myPosts,error:postsError}=await db.from("feed_posts").select("id,media_url,media_type,text,created_at,is_public").eq("user_id",currentUser.id).order("created_at",{ascending:false});
   if(!postsError){
     renderProfileVideos(myPosts||[]);
     const postIds=(myPosts||[]).map(post=>post.id);
@@ -3403,7 +3424,8 @@ async function loadFeedPosts(){
 
   const {data,error}=await db
     .from("feed_posts")
-    .select("id,created_at,user_id,username,text,media_url,media_type,likes_count")
+    .select("id,created_at,user_id,username,text,media_url,media_type,likes_count,is_public")
+    .eq("is_public",true)
     .order("created_at",{ascending:false});
 
   if(error){
@@ -3473,7 +3495,7 @@ let akproFeedTouchY=0;
 function renderFeed(){
   const list=document.getElementById("feedList");
   if(!list)return;
-  let posts=akproFeedPosts.filter(post=>post.mediaType==="video" && post.mediaUrl);
+  let posts=akproFeedPosts.filter(post=>post.mediaUrl && (post.mediaType==="video" || post.mediaType==="image"));
   if(akproFeedTab==="popular")posts.sort((a,b)=>(b.likes||0)-(a.likes||0));
   if(akproFeedTab==="new")posts.reverse();
 
@@ -3490,7 +3512,10 @@ function renderFeed(){
   const userId=akproEscape(post.userId);
   const user=akproEscape(post.user||"Connect Mitglied");
   const caption=post.text?'<p>'+akproEscape(post.text)+'</p>':"";
-  const videoHtml='<video class="feed-media" autoplay loop playsinline webkit-playsinline preload="auto" onclick="toggleFeedPlayback(this)" aria-label="Connect Video"><source src="'+url+'">Dein Browser unterstützt dieses Video nicht.</video><button class="feed-play-toggle" type="button" onclick="event.stopPropagation();toggleFeedPlayback(document.querySelector('#feedList video'))" aria-label="Video pausieren">Ⅱ</button><div class="feed-seekbar-wrap" onclick="event.stopPropagation()"><span class="feed-current-time">0:00</span><input class="feed-seekbar" type="range" min="0" max="1000" value="0" step="1" aria-label="Video vor- und zurückspulen" oninput="seekFeedVideo(this)" onpointerdown="event.stopPropagation()" onpointerup="event.stopPropagation()"><span class="feed-total-time">0:00</span></div>';
+  const isVideo=post.mediaType==="video";
+  const videoHtml=isVideo
+    ? '<video class="feed-media" autoplay loop playsinline webkit-playsinline preload="auto" onclick="toggleFeedPlayback(this)" aria-label="Connect Video"><source src="'+url+'">Dein Browser unterstützt dieses Video nicht.</video><button class="feed-play-toggle" type="button" onclick="event.stopPropagation();toggleCurrentFeedPlayback()" aria-label="Video pausieren">Ⅱ</button><div class="feed-seekbar-wrap" onclick="event.stopPropagation()"><span class="feed-current-time">0:00</span><input class="feed-seekbar" type="range" min="0" max="1000" value="0" step="1" aria-label="Video vor- und zurückspulen" oninput="seekFeedVideo(this)" onpointerdown="event.stopPropagation()" onpointerup="event.stopPropagation()"><span class="feed-total-time">0:00</span></div>'
+    : '<img class="feed-media feed-photo" src="'+url+'" alt="Foto von '+user+'" loading="eager">';
 
   list.innerHTML=
     '<article class="feed-post" data-post-id="'+postId+'">'+
@@ -3643,6 +3668,10 @@ function updateFeedPlaybackButton(video){
   if(!button||!video)return;
   button.textContent=video.paused?"▶":"Ⅱ";
   button.setAttribute("aria-label",video.paused?"Video abspielen":"Video pausieren");
+}
+function toggleCurrentFeedPlayback(){
+  const video=document.querySelector("#feedList video");
+  if(video)toggleFeedPlayback(video);
 }
 function toggleFeedPlayback(video){
   if(!video||Date.now()<akproIgnoreVideoTapUntil)return;
