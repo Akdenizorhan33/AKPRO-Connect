@@ -762,6 +762,17 @@ main{width:min(100% - 24px,1120px);padding-top:22px}
 .ai-profile-disabled{margin-top:13px;width:100%;padding:11px;border:1px solid rgba(156,190,224,.18);border-radius:11px;background:rgba(255,255,255,.06);color:#92a5bd;font-size:11px;opacity:.85}
 @media(max-width:390px){.ai-profile-avatar{flex-basis:76px;height:94px;font-size:40px}.ai-profile-facts{gap:5px}.ai-profile-facts>div{padding:8px 5px}.ai-profile-facts strong{font-size:9px}}
 .ai-chat-preview p{font-size:12px;margin:6px 0 0}
+.ai-live-chat{margin-top:16px;border:1px solid rgba(101,223,242,.2);border-radius:15px;background:rgba(5,13,28,.72);padding:12px}
+.ai-live-messages{display:flex;flex-direction:column;gap:9px;max-height:300px;overflow-y:auto;padding:3px 2px 12px}
+.ai-live-message{max-width:88%;padding:10px 12px;border-radius:13px;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-live-message.user{align-self:flex-end;background:rgba(101,223,242,.15);border:1px solid rgba(101,223,242,.24)}
+.ai-live-message.assistant{align-self:flex-start;background:rgba(233,154,203,.1);border:1px solid rgba(233,154,203,.2)}
+.ai-live-compose{display:flex;gap:8px;align-items:flex-end}
+.ai-live-compose textarea{flex:1;min-width:0;min-height:44px;max-height:110px;resize:vertical;border:1px solid rgba(101,223,242,.22);border-radius:12px;background:#0b1528;color:#fff;padding:11px;font:inherit;font-size:13px}
+.ai-live-compose button{border:0;border-radius:12px;padding:12px 15px;background:linear-gradient(120deg,#65dff2,#e99acb);color:#07111f;font-weight:800}
+.ai-live-status{font-size:11px;color:#9eb4c9;min-height:18px;margin:7px 2px 0}
+.ai-live-compose button:disabled{opacity:.5}
+
 .member-status{display:inline-flex;align-items:center;gap:6px;margin-top:4px;color:#a8b8ce;font-size:11px}
 .member-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#738198;box-shadow:0 0 0 3px rgba(115,129,152,.12)}
 .member-status.online{color:#9ff4d2}
@@ -1578,8 +1589,12 @@ to{opacity:1;transform:translateX(0)}
         <span class="ai-profile-status">KI-Profil · Vorschau</span><p id="aiPreviewText">Wähle oben eine Persönlichkeit, um ihr Connect-Profil zu öffnen.</p>
       </div>
     </div>
-    <div class="ai-profile-facts"><div><small>PROFIL</small><strong>Virtuelle Persönlichkeit</strong></div><div><small>CHAT</small><strong>Technische Anbindung folgt</strong></div><div><small>VOICE</small><strong>Derzeit nicht verfügbar</strong></div></div>
-    <button class="ai-profile-disabled" type="button" disabled>KI-Unterhaltung wird vorbereitet</button>
+    <div class="ai-profile-facts"><div><small>PROFIL</small><strong>Virtuelle Persönlichkeit</strong></div><div><small>CHAT</small><strong>Connect KI-Chat</strong></div><div><small>VOICE</small><strong>Später verfügbar</strong></div></div>
+    <div class="ai-live-chat" id="aiLiveChat" aria-label="Connect KI-Unterhaltung">
+      <div class="ai-live-messages" id="aiLiveMessages" aria-live="polite"><div class="ai-live-message assistant">Wähle eine KI-Persönlichkeit aus. Der Chat wird nach der sicheren Server-Einrichtung aktiviert.</div></div>
+      <div class="ai-live-compose"><textarea id="aiLiveInput" maxlength="2000" placeholder="Deine Nachricht …" aria-label="Nachricht an die KI"></textarea><button type="button" id="aiLiveSend" onclick="sendAIMessage()" disabled>Senden</button></div>
+      <div class="ai-live-status" id="aiLiveStatus">KI-Server wird vorbereitet · noch nicht verbunden</div>
+    </div>
   </div>
 </section>
 
@@ -1681,7 +1696,79 @@ async function startPresence() {
     });
 }
 
+let selectedAICharacter = null;
+let aiConversation = [];
+let aiRequestPending = false;
+
+function renderAIConversation() {
+  const box = document.getElementById("aiLiveMessages");
+  if (!box) return;
+  box.replaceChildren();
+  if (!aiConversation.length) {
+    const welcome = document.createElement("div");
+    welcome.className = "ai-live-message assistant";
+    welcome.textContent = "Hallo! Ich bin " + (selectedAICharacter || "deine Connect KI") + ". Schreib mir, sobald der sichere KI-Server verbunden ist.";
+    box.appendChild(welcome);
+  } else {
+    aiConversation.forEach(entry => {
+      const bubble = document.createElement("div");
+      bubble.className = "ai-live-message " + entry.role;
+      bubble.textContent = entry.content;
+      box.appendChild(bubble);
+    });
+  }
+  box.scrollTop = box.scrollHeight;
+}
+
+async function sendAIMessage() {
+  const input = document.getElementById("aiLiveInput");
+  const button = document.getElementById("aiLiveSend");
+  const status = document.getElementById("aiLiveStatus");
+  if (!input || !button || !selectedAICharacter || aiRequestPending) return;
+  const message = input.value.trim();
+  if (!message) return;
+  if (!currentUser) {
+    if (status) status.textContent = "Bitte melde dich zuerst an, um Connect AI zu nutzen.";
+    showPage("login");
+    return;
+  }
+  if (!db) {
+    if (status) status.textContent = "Verbindung zu Supabase fehlt noch.";
+    return;
+  }
+  aiConversation.push({role:"user",content:message});
+  input.value = "";
+  renderAIConversation();
+  aiRequestPending = true;
+  button.disabled = true;
+  if (status) status.textContent = "Connect AI antwortet …";
+  try {
+    const { data, error } = await db.functions.invoke("connect-ai", {
+      body: { character:selectedAICharacter, message, history:aiConversation.slice(0,-1).slice(-12) }
+    });
+    if (error) throw error;
+    if (!data?.reply) throw new Error(data?.error || "Keine Antwort erhalten.");
+    aiConversation.push({role:"assistant",content:data.reply});
+    if (status) status.textContent = "Verbunden · " + selectedAICharacter;
+  } catch (error) {
+    aiConversation.pop();
+    aiConversation.push({role:"assistant",content:"Der KI-Server ist noch nicht bereit. Bitte versuche es später erneut."});
+    if (status) status.textContent = error?.message || "KI-Verbindung noch nicht eingerichtet.";
+  } finally {
+    aiRequestPending = false;
+    button.disabled = false;
+    renderAIConversation();
+  }
+}
+
 function selectAICharacter(name) {
+  selectedAICharacter = name;
+  aiConversation = [];
+  const sendButton = document.getElementById("aiLiveSend");
+  if (sendButton) sendButton.disabled = false;
+  const status = document.getElementById("aiLiveStatus");
+  if (status) status.textContent = "Ausgewählt: " + name + " · Server-Anbindung folgt";
+  renderAIConversation();
   const profiles = {
     Mia:{age:"22",tagline:"Blonde Beauty",icon:"👱‍♀️"},
     Sevda:{age:"20",tagline:"Warmherzig",icon:"🌷"},
@@ -1757,7 +1844,7 @@ function showPage(id) {
   if (!page) return;
 
   const protectedPages = [
-    "dashboard", "profile", "members", "inbox", "chat", "wallet"
+    "dashboard", "profile", "members", "inbox", "chat", "wallet", "ai"
   ];
 
   if (protectedPages.includes(id) && !currentUser) {
