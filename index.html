@@ -1588,6 +1588,7 @@ document.addEventListener("keydown", (event) => {
 /* NAVIGATION */
 function showPage(id) {
   closeMenu();
+  if(id!=="feed"){document.querySelectorAll("#feedList video").forEach(video=>video.pause());}
   const page = document.getElementById(id);
   if (!page) return;
 
