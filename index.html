@@ -1982,6 +1982,55 @@ async function uploadProfileImage() {
 }
 
 /* MITGLIEDER LADEN */
+  /* CONNECT MITGLIEDER-SUCHE */
+document.addEventListener("input", async function(event) {
+  if (event.target.id !== "memberSearch") return;
+
+  const term = event.target.value.trim();
+  const results = document.getElementById("memberSearchResults");
+
+  if (!results) return;
+
+  if (term.length < 2) {
+    results.innerHTML = "";
+    return;
+  }
+
+  if (!currentUser || !db) {
+    results.textContent = "Bitte zuerst anmelden.";
+    return;
+  }
+
+  results.textContent = "Suche läuft ...";
+
+  const { data, error } = await db
+    .from("profiles")
+    .select("id, username")
+    .ilike("username", `%${term}%`)
+    .limit(8);
+
+  if (error) {
+    results.textContent = "Suche momentan nicht möglich.";
+    return;
+  }
+
+  results.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    results.textContent = "Keine Mitglieder gefunden.";
+    return;
+  }
+
+  data.forEach(member => {
+    const item = document.createElement("button");
+    item.type = "button";
+    item.textContent = member.username || "Mitglied";
+    item.addEventListener("click", () => {
+      openChat(member.id, member.username || "Mitglied");
+    });
+    results.appendChild(item);
+  });
+});
 async function loadMembers() {
   const list =
     document.getElementById("memberList");
