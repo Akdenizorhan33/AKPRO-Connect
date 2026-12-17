@@ -748,6 +748,19 @@ main{width:min(100% - 24px,1120px);padding-top:22px}
 .ai-character button{width:100%;margin-top:10px;padding:9px 7px;font-size:11px}
 .ai-character-tag{position:absolute;top:20px;right:19px;padding:4px 7px;border-radius:20px;background:rgba(7,15,29,.7);border:1px solid rgba(255,255,255,.17);font-size:8px;letter-spacing:.8px;color:#eafaff}
 .ai-chat-preview{margin-top:16px;padding:17px;border:1px solid rgba(233,154,203,.2);border-radius:16px;background:linear-gradient(130deg,rgba(49,31,59,.55),rgba(14,26,45,.88))}
+.ai-profile-panel{padding:18px;border-color:rgba(101,223,242,.3);background:radial-gradient(circle at 8% 0%,rgba(101,223,242,.13),transparent 42%),linear-gradient(135deg,rgba(24,38,64,.98),rgba(17,19,40,.98))}
+.ai-profile-layout{display:flex;align-items:center;gap:15px;margin-top:12px}
+.ai-profile-avatar{display:grid;place-items:center;flex:0 0 94px;height:112px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(145deg,#8b729f,#344d70);font-size:48px;box-shadow:0 12px 25px rgba(0,0,0,.24)}
+.ai-profile-info{min-width:0}.ai-profile-info h3{margin:7px 0 3px;font-size:21px;color:#f5f8ff}
+.ai-profile-status{font-size:10px;color:#9ff4d2}
+.ai-profile-info p{line-height:1.5;color:#b8c8dc}
+.ai-profile-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:16px}
+.ai-profile-facts>div{padding:9px 7px;border-radius:11px;background:rgba(255,255,255,.055);min-width:0}
+.ai-profile-facts small,.ai-profile-facts strong{display:block}
+.ai-profile-facts small{font-size:9px;color:#8cecff;letter-spacing:.7px}
+.ai-profile-facts strong{margin-top:4px;font-size:10px;line-height:1.35;color:#e4edf9}
+.ai-profile-disabled{margin-top:13px;width:100%;padding:11px;border:1px solid rgba(156,190,224,.18);border-radius:11px;background:rgba(255,255,255,.06);color:#92a5bd;font-size:11px;opacity:.85}
+@media(max-width:390px){.ai-profile-avatar{flex-basis:76px;height:94px;font-size:40px}.ai-profile-facts{gap:5px}.ai-profile-facts>div{padding:8px 5px}.ai-profile-facts strong{font-size:9px}}
 .ai-chat-preview p{font-size:12px;margin:6px 0 0}
 .member-status{display:inline-flex;align-items:center;gap:6px;margin-top:4px;color:#a8b8ce;font-size:11px}
 .member-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#738198;box-shadow:0 0 0 3px rgba(115,129,152,.12)}
@@ -1558,7 +1571,16 @@ to{opacity:1;transform:translateX(0)}
     <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" style="--portrait-a:#e0a76e;--portrait-b:#674a69"><span>💖</span></div><h3>Vanessa</h3><small>Blonde KI-Persönlichkeit</small><button onclick="selectAICharacter('Vanessa')">Kennenlernen</button></article>
     <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" style="--portrait-a:#719da9;--portrait-b:#3b416e"><span>🌸</span></div><h3>Chen</h3><small>Chinese KI-Persönlichkeit</small><button onclick="selectAICharacter('Chen')">Kennenlernen</button></article>
   </div>
-  <div class="ai-chat-preview" id="aiCharacterPreview" aria-live="polite"><div class="eyebrow">Charakter-Vorschau</div><h3 id="aiPreviewTitle">Wähle eine Persönlichkeit</h3><p id="aiPreviewText">Die Charakterkarten sind vorbereitet. Die echte KI-Unterhaltung wird erst nach Anschluss eines KI-Dienstes aktiviert.</p></div>
+  <div class="ai-chat-preview ai-profile-panel" id="aiCharacterPreview" aria-live="polite">
+    <div class="eyebrow">CONNECT AI · MEMBER PROFILE</div>
+    <div class="ai-profile-layout"><div class="ai-profile-avatar" id="aiProfileAvatar">✨</div>
+      <div class="ai-profile-info"><span class="ai-character-tag">VIRTUELLER KI-CHARAKTER</span><h3 id="aiPreviewTitle">Wähle eine Persönlichkeit</h3>
+        <span class="ai-profile-status">KI-Profil · Vorschau</span><p id="aiPreviewText">Wähle oben eine Persönlichkeit, um ihr Connect-Profil zu öffnen.</p>
+      </div>
+    </div>
+    <div class="ai-profile-facts"><div><small>PROFIL</small><strong>Virtuelle Persönlichkeit</strong></div><div><small>CHAT</small><strong>Technische Anbindung folgt</strong></div><div><small>VOICE</small><strong>Derzeit nicht verfügbar</strong></div></div>
+    <button class="ai-profile-disabled" type="button" disabled>KI-Unterhaltung wird vorbereitet</button>
+  </div>
 </section>
 
 <section id="community" class="page">
@@ -1660,10 +1682,25 @@ async function startPresence() {
 }
 
 function selectAICharacter(name) {
+  const profiles = {
+    Mia:{age:"22",tagline:"Blonde Beauty",icon:"👱‍♀️"},
+    Sevda:{age:"20",tagline:"Warmherzig",icon:"🌷"},
+    Lena:{age:"26",tagline:"Brünette",icon:"👩🏻"},
+    Nadine:{age:"19",tagline:"Rotschopf",icon:"👩🏻‍🦰"},
+    Claudia:{age:"",tagline:"KI-Persönlichkeit",icon:"🌺"},
+    Aylin:{age:"",tagline:"KI-Persönlichkeit",icon:"✨"},
+    Michelle:{age:"",tagline:"Blonde Model-Edition",icon:"👱🏻‍♀️"},
+    Sarah:{age:"",tagline:"KI-Persönlichkeit",icon:"💫"},
+    Vanessa:{age:"",tagline:"Blonde KI-Persönlichkeit",icon:"💖"},
+    Chen:{age:"",tagline:"Chinese KI-Persönlichkeit",icon:"🌸"}
+  };
+  const profile = profiles[name] || {age:"",tagline:"KI-Persönlichkeit",icon:"✨"};
   const title = document.getElementById("aiPreviewTitle");
   const copy = document.getElementById("aiPreviewText");
-  if (title) title.textContent = name + " · Deine Auswahl";
-  if (copy) copy.textContent = name + " ist ausgewählt. Die Charakterkarte und Auswahl funktionieren bereits; für echte Antworten fehlt noch die sichere KI-Serververbindung. Es wird hier noch kein kostenpflichtiger KI-Aufruf ausgelöst.";
+  const avatar = document.getElementById("aiProfileAvatar");
+  if (title) title.textContent = name + (profile.age ? " · " + profile.age : "");
+  if (copy) copy.textContent = profile.tagline + ". Dieses Profil gehört zu einer virtuellen KI-Persönlichkeit von Connect. Die echte Unterhaltung wird erst nach Anschluss und Test einer sicheren KI-Verbindung aktiviert.";
+  if (avatar) avatar.textContent = profile.icon;
   document.getElementById("aiCharacterPreview")?.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
