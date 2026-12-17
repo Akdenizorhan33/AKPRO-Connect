@@ -2644,7 +2644,8 @@ function renderFeed(){
     <button class="feed-action" type="button"
       onclick="openFeedGiftShop('${akproEscape(post.userId)}','${akproEscape(post.user)}')"
       style="display:flex;flex-direction:column;align-items:center;color:white;background:#07101fbb;border-radius:22px;padding:9px 10px">
-      <span style="font-size:25px">🎁</span>
+      <span style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;filter:drop-shadow(0 3px 5px #00dfff88)"><svg viewBox="0 0 40 40" width="34" height="34"><defs><linearGradient id="giftBox" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9fbff"/><stop offset=".35" stop-color="#25cde8"/><stop offset="1" stop-color="#075b9c"/></linearGradient><linearGradient id="giftRibbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0ff"/><stop offset=".45" stop-color="#ff72c6"/><stop offset="1" stop-color="#a52b91"/></linearGradient></defs><path d="M7 15h26v20H7z" fill="url(#giftBox)" stroke="#bafaff" stroke-width="1.2"/><path d="M7 15h26v6H7z" fill="#8df5ff" opacity=".8"/><path d="M17 15h6v20h-6z" fill="url(#giftRibbon)"/><path d="M5 10h30v7H5z" rx="2" fill="url(#giftBox)" stroke="#d7ffff" stroke-width="1.2"/><path d="M17 10h6v7h-6z" fill="url(#giftRibbon)"/><path d="M20 10C10 10 9 2 15 3c4 1 5 7 5 7zm0 0c10 0 11-8 5-7-4 1-5 7-5 7z" fill="url(#giftRibbon)" stroke="#ffd4f4" stroke-width="1"/><path d="M9 23v9m22-9v9" stroke="#e2ffff" stroke-width="1" opacity=".65"/></svg></span>
+
       <span>Geschenk</span>
     </button>
   </div>
