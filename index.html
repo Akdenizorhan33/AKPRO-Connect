@@ -3176,7 +3176,7 @@ async function addFeedComment(event,id){
 } 
 function focusFeedComment(id){document.getElementById("feedComment-"+id)?.focus();}
 async function shareFeedPost(id){const post=akproFeedPosts.find(p=>p.id===id);if(!post)return;const shareText=`${post.user}: ${post.text||"Schau dir diesen AKPRO-Beitrag an."}`;try{if(navigator.share)await navigator.share({title:"AKPRO CONNECT",text:shareText,url:location.href});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);alert("Beitragstext kopiert.");}else alert(shareText);}catch(e){if(e.name!=="AbortError")alert("Teilen ist auf diesem Gerät gerade nicht verfügbar.");}}
-function dockGo(id){showPage(id);document.querySelectorAll(".app-dock button").forEach(b=>b.classList.remove("active"));const active=document.getElementById(id==="feed"?"dockFeed":id==="members"?"dockChat":id==="profile"?"dockProfile":"");if(active)active.classList.add("active");}
+function dockGo(id){showPage(id);document.querySelectorAll(".app-dock button").forEach(b=>b.classList.remove("active"));const active=document.getElementById(id==="feed"?"dockFeed":(id==="members"||id==="inbox")?"dockChat":id==="profile"?"dockProfile":"");if(active)active.classList.add("active");}
 function dockCreate(){
   showPage("feed");
   const composer=document.getElementById("feedComposer");
