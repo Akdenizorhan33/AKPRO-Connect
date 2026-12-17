@@ -1347,10 +1347,6 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
  body{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
  main{padding-top:0!important;padding-bottom:0!important}
  .app-dock{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;left:8px!important;right:8px!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;height:64px!important;z-index:100!important}
- .app-dock #dockFeed::after{content:"FEED";font-size:8px}
- .app-dock #dockDiscover::after{content:"ENTDECKEN";font-size:8px}
- .app-dock #dockChat::after{content:"POST";font-size:8px}
- .app-dock #dockProfile::after{content:"PROFIL";font-size:8px}
  #feed.page.active{height:calc(100dvh - 52px - 82px - env(safe-area-inset-bottom))!important;overflow:hidden!important}
  #feed .feed-layout,#feed .feed-main,#feed #feedList,#feed .feed-post,#feed .feed-player-screen{height:100%!important;min-height:0!important;max-height:none!important}
  #feed .feed-player-screen{border-radius:0!important}
@@ -1779,7 +1775,7 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 </section>
 
 <nav class="app-dock" aria-label="Connect Navigation">
-  <button type="button" onclick="dockGo('feed')" id="dockFeed" aria-label="Home"><span>⌂</span>HOME</button>
+  <button type="button" onclick="dockGo('feed')" id="dockFeed" aria-label="Feed"><span>⌂</span>FEED</button>
   <button type="button" onclick="dockGo('members')" id="dockDiscover" aria-label="Entdecken"><span>⌕</span>ENTDECKEN</button>
   <button type="button" onclick="dockCreate()" id="dockCreate" aria-label="Video veröffentlichen"><span class="dock-create-icon">＋</span></button>
   <button type="button" onclick="dockGo('inbox')" id="dockChat" aria-label="Posteingang"><span>▣</span>POST</button>
