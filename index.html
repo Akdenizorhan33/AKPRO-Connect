@@ -3866,7 +3866,8 @@ async function shareFeedPost(id){const post=akproFeedPosts.find(p=>p.id===id);if
 function dockGo(id){showPage(id);document.querySelectorAll(".app-dock button").forEach(b=>b.classList.remove("active"));const key=id==="feed"?"dockFeed":id==="members"?"dockDiscover":id==="inbox"?"dockChat":id==="profile"?"dockProfile":"";const active=document.getElementById(key);if(active)active.classList.add("active");}
 function dockCreate(){
   openFeedComposer();
-  setTimeout(()=>document.getElementById("feedMediaInput")?.click(),120);
+  const picker=document.getElementById("feedMediaInput");
+  if(picker)picker.click();
 }
   document.addEventListener("visibilitychange",()=>{
   if(document.hidden){
