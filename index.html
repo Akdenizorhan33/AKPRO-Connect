@@ -855,6 +855,53 @@ main{width:min(100% - 24px,1120px);padding-top:22px}
   .feed-player-screen img{
     object-fit:contain !important;
   }
+  /* CONNECT ROBOTICS – FUTURE DESIGN */
+:root{
+  --bg:#08182b;
+  --surface:#102943;
+  --surface2:#163653;
+  --surface3:#1d4564;
+  --cyan:#55f2ff;
+  --ak-cyan:#55f2ff;
+  --pink:#ff72c6;
+  --white:#f4fbff;
+  --muted:#b0c9dc;
+}
+
+body{
+  background:
+    radial-gradient(ellipse at 15% 15%,rgba(55,225,255,.19),transparent 38%),
+    radial-gradient(ellipse at 85% 35%,rgba(57,137,255,.17),transparent 42%),
+    linear-gradient(145deg,#102b45,#071526 65%,#102b3e);
+}
+
+.feed-composer,
+.feed-side-card,
+.feed-post{
+  border:1px solid rgba(85,242,255,.32);
+  box-shadow:
+    0 0 22px rgba(85,242,255,.08),
+    0 18px 40px rgba(0,0,0,.24);
+}
+
+.feed-brandline,
+.feed-visual-kicker{
+  color:#55f2ff;
+  text-shadow:0 0 12px rgba(85,242,255,.5);
+}
+
+.feed-tab.active,
+.feed-publish{
+  background:linear-gradient(110deg,#55f2ff,#a5f8ff);
+  color:#071827;
+  box-shadow:0 0 20px rgba(85,242,255,.35);
+}
+
+.feed-action:hover,
+.feed-tool:hover{
+  border-color:#55f2ff;
+  box-shadow:0 0 14px rgba(85,242,255,.25);
+}
 }</style>
 </head>
 
