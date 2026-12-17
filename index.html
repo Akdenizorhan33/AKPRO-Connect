@@ -3578,7 +3578,7 @@ function renderFeed(){
 }
 
 function changeFeedPost(direction){
-  const total=akproFeedPosts.filter(post=>post.mediaType==="video" && post.mediaUrl).length;
+  const total=akproFeedPosts.filter(post=>post.mediaUrl && (post.mediaType==="video" || post.mediaType==="image")).length;
   if(!total)return;
   akproFeedIndex=(akproFeedIndex+direction+total)%total;
   renderFeed();
