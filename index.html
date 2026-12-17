@@ -1847,7 +1847,7 @@ function selectAICharacter(name) {
   const copy = document.getElementById("aiPreviewText");
   const avatar = document.getElementById("aiProfileAvatar");
   if (title) title.textContent = name + (profile.age ? " · " + profile.age : "");
-  if (copy) copy.textContent = profile.tagline + ". Dieses Profil gehört zu einer virtuellen KI-Persönlichkeit von Connect. Die echte Unterhaltung wird erst nach Anschluss und Test einer sicheren KI-Verbindung aktiviert.";
+  if (copy) copy.textContent = profile.tagline + ". Dieses Profil gehört zu einer virtuellen KI-Persönlichkeit von Connect. Starte mit 10 kostenlosen Nachrichten pro Konto; danach kostet jede KI-Antwort 5 Coins (0,05 €).";
   if (avatar) avatar.textContent = profile.icon;
   document.getElementById("aiCharacterPreview")?.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
