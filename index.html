@@ -2035,6 +2035,8 @@ async function uploadProfileImage() {
 
     avatar.src = imageUrl;
     avatar.style.display = "block";
+    const avatarFallback = document.getElementById("profileAvatarFallback");
+    if (avatarFallback) avatarFallback.style.display = "none";
 
     message.textContent =
       "Dein Profilbild wurde hochgeladen!";
