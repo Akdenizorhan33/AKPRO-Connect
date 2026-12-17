@@ -1371,11 +1371,29 @@ to{opacity:1;transform:translateX(0)}
 </section>
 
 <section id="profile" class="page">
-  <div class="eyebrow">Deine Angaben</div>
+  <div class="eyebrow">CONNECT MEMBER SPACE</div>
   <h2>Mein Profil</h2>
+  <div class="panel" style="padding:17px">
+    <div style="display:flex;align-items:center;gap:15px;flex-wrap:wrap">
+      <div style="width:104px;height:104px;flex:0 0 104px;border-radius:18px;overflow:hidden;border:1px solid rgba(101,223,242,.42);background:linear-gradient(145deg,#172b43,#101a2d);display:grid;place-items:center;box-shadow:0 0 22px rgba(101,223,242,.10)">
+        <img id="profileAvatar" alt="Dein Profilbild" style="width:100%;height:100%;object-fit:cover;display:none">
+        <span id="profileAvatarFallback" style="font-size:38px;font-weight:800;color:var(--cyan)">C</span>
+      </div>
+      <div style="flex:1;min-width:150px">
+        <div class="eyebrow" style="font-size:9px">DEIN CONNECT PROFIL</div>
+        <h3 id="profileDisplayName" style="font-size:20px;margin:5px 0 12px;overflow-wrap:anywhere">Connect Member</h3>
+        <div style="display:flex;gap:17px;flex-wrap:wrap">
+          <div><strong id="profileLikesCount" style="display:block;color:var(--cyan);font-size:18px">—</strong><span style="font-size:11px;color:var(--muted)">Likes</span></div>
+          <div><strong id="profileFollowersCount" style="display:block;color:var(--cyan);font-size:18px">—</strong><span style="font-size:11px;color:var(--muted)">Follower</span></div>
+          <div><strong id="profileFollowingCount" style="display:block;color:var(--cyan);font-size:18px">—</strong><span style="font-size:11px;color:var(--muted)">Folgt</span></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:11px;margin:13px 0 0">Deine Community-Präsenz auf Connect.</p>
+  </div>
   <div class="panel">
+    <h3>Profil bearbeiten</h3>
     <label>Mein Profilbild</label>
-    <img id="profileAvatar" style="width:120px;height:120px;border-radius:22px;object-fit:cover;display:none;margin:10px 0;">
     <input id="profileImage" type="file" accept="image/*">
     <button onclick="uploadProfileImage()">Profilbild hochladen</button>
     <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
@@ -1862,15 +1880,22 @@ async function loadProfile() {
     currentUser.user_metadata?.username ||
     "";
 
+  const displayName = document.getElementById("profileDisplayName");
+  const avatarFallback = document.getElementById("profileAvatarFallback");
+  if (displayName) displayName.textContent = nameField.value || "Connect Member";
+  if (avatarFallback) avatarFallback.textContent = (nameField.value || "C").trim().charAt(0).toUpperCase();
+
   aboutField.value = data?.about || "";
   interestsField.value = data?.interests || "";
 
   if (data?.avatar_url) {
     avatar.src = data.avatar_url;
     avatar.style.display = "block";
+    if (avatarFallback) avatarFallback.style.display = "none";
   } else {
     avatar.removeAttribute("src");
     avatar.style.display = "none";
+    if (avatarFallback) avatarFallback.style.display = "block";
   }
 }
 
@@ -1930,6 +1955,11 @@ async function saveProfile() {
 
     message.textContent =
       "Dein Profil wurde gespeichert.";
+
+    const displayName = document.getElementById("profileDisplayName");
+    const avatarFallback = document.getElementById("profileAvatarFallback");
+    if (displayName) displayName.textContent = name;
+    if (avatarFallback && !document.getElementById("profileAvatar")?.src) avatarFallback.textContent = name.trim().charAt(0).toUpperCase();
 
     updateHeader();
 
