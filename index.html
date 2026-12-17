@@ -2346,6 +2346,16 @@ function openFeedGiftShop(recipientId, recipientName) {
   modal.onclick = (event) => {
   if (event.target === modal) modal.remove();
 };
+  let giftTouchStartX = 0;
+
+modal.addEventListener("touchstart", (event) => {
+  giftTouchStartX = event.changedTouches[0].screenX;
+});
+
+modal.addEventListener("touchend", (event) => {
+  const distance = event.changedTouches[0].screenX - giftTouchStartX;
+  if (distance > 100) modal.remove();
+});
   modal.innerHTML = `
     <div style="background:#101b30;border:1px solid #65dff2;border-radius:18px;
       padding:20px;width:100%;max-width:340px;color:white">
