@@ -2005,7 +2005,7 @@ document.addEventListener("input", async function(event) {
 
   const { data, error } = await db
     .from("profiles")
-    .select("id, username")
+    .select("id, username, avatar_url, about, interests")
     .ilike("username", `%${term}%`)
     .limit(8);
 
