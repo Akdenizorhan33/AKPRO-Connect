@@ -1461,6 +1461,75 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 }
 
 
+/* CONNECT — Shorts-Aktionsleiste einheitlich und sauber über dem Player-Dock */
+@media(max-width:600px){
+  body:has(#feed.page.active) #feed .feed-short-actions{
+    right:10px!important;
+    bottom:88px!important;
+    z-index:25!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    gap:7px!important;
+  }
+  body:has(#feed.page.active) #feed .feed-short-actions .feed-action,
+  body:has(#feed.page.active) #feed .feed-short-actions .feed-delete-action{
+    box-sizing:border-box!important;
+    display:flex!important;
+    flex:0 0 48px!important;
+    width:48px!important;
+    min-width:48px!important;
+    max-width:48px!important;
+    height:48px!important;
+    min-height:48px!important;
+    max-height:48px!important;
+    padding:3px 1px!important;
+    margin:0!important;
+    gap:2px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    flex-direction:column!important;
+    border:1px solid rgba(85,242,255,.48)!important;
+    border-radius:15px!important;
+    background:rgba(5,22,40,.84)!important;
+    color:#f4fbff!important;
+    font-size:8px!important;
+    line-height:1!important;
+    font-weight:800!important;
+    box-shadow:0 0 13px rgba(85,242,255,.15)!important;
+  }
+  body:has(#feed.page.active) #feed .feed-short-actions .short-action-icon{
+    display:grid!important;
+    place-items:center!important;
+    width:23px!important;
+    height:23px!important;
+    min-width:23px!important;
+    min-height:23px!important;
+    font-size:19px!important;
+    line-height:1!important;
+  }
+  body:has(#feed.page.active) #feed .feed-short-actions .short-action-icon svg{
+    display:block!important;
+    width:21px!important;
+    height:21px!important;
+  }
+  body:has(#feed.page.active) #feed .feed-short-actions .feed-action>span:last-child{
+    display:block!important;
+    max-width:100%!important;
+    overflow:hidden!important;
+    white-space:nowrap!important;
+    text-overflow:clip!important;
+    font-size:8px!important;
+    line-height:1!important;
+  }
+  body:has(#feed.page.active) #feed .feed-short-actions .feed-action.liked{
+    color:#ff82c9!important;
+    border-color:rgba(255,114,198,.65)!important;
+  }
+  body:has(#feed.page.active) #feed .feed-short-caption{bottom:88px!important;right:70px!important}
+  body:has(#feed.page.active) #feed .feed-seekbar-wrap{bottom:82px!important;z-index:26!important}
+}
+
 /* CONNECT — Navigation ist ein echter Bestandteil des Shorts-Players */
 @media(max-width:600px){
   body:has(#feed.page.active) main{top:48px!important;bottom:0!important;height:auto!important}
