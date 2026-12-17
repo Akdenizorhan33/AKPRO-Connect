@@ -3752,10 +3752,12 @@ function previewFeedMedia(event){
 
   if(!file||!preview)return;
 
+  const fileName=(file.name||"").toLowerCase();
+  const detectedType=file.type||(fileName.endsWith(".webm")?"video/webm":fileName.endsWith(".mp4")?"video/mp4":"");
   const allowedTypes=["video/mp4","video/webm"];
 
-  if(!allowedTypes.includes(file.type)){
-    alert("Bitte JPG, PNG, WebP, MP4 oder WebM verwenden.");
+  if(!allowedTypes.includes(detectedType)){
+    alert("Bitte ein MP4- oder WebM-Video auswählen.");
     event.target.value="";
     return;
   }
@@ -3768,7 +3770,7 @@ function previewFeedMedia(event){
 
   akproFeedMedia={
     file:file,
-    type:file.type.startsWith("image/")?"image":"video",
+    type:"video",
     name:file.name
   };
 
