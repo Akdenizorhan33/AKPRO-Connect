@@ -1611,7 +1611,8 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #profile .profile-video-tile{padding-bottom:42px}
 #profile .profile-video-visibility{position:absolute;left:5px;right:5px;bottom:5px;z-index:3;min-height:30px;padding:4px;border:1px solid rgba(85,242,255,.35);border-radius:8px;background:rgba(4,17,31,.94);color:#eafaff;font-size:9px;font-weight:800}
 #profile .profile-video-status{position:absolute;top:5px;left:5px;padding:4px 6px;border-radius:6px;background:rgba(4,17,31,.82);color:#8cecff;font-size:8px;font-weight:900;letter-spacing:.5px}
-#feed .feed-play-toggle{pointer-events:auto;display:grid!important;visibility:visible!important;opacity:1!important;box-shadow:0 4px 24px rgba(0,0,0,.5),0 0 18px rgba(85,242,255,.28)}
+#feed .feed-play-toggle{pointer-events:none;display:grid!important;visibility:visible!important;opacity:0!important;transition:opacity .22s ease;box-shadow:0 4px 24px rgba(0,0,0,.5),0 0 18px rgba(85,242,255,.28)}
+#feed .feed-play-toggle.is-visible{opacity:1!important;pointer-events:auto}
 #feed .feed-photo{object-fit:contain!important;background:#000}
 
 /* CONNECT PROFILE VIDEO GRID + SAME SHORTS PLAYER */
@@ -3699,11 +3700,21 @@ function seekFeedVideo(input){
   if(current)current.textContent=formatFeedTime(video.currentTime);
 }
 window.connectFeedMuted=false;
-function updateFeedPlaybackButton(video){
+let connectPlaybackFeedbackTimer=null;
+function updateFeedPlaybackButton(video,showBriefly=false){
   const button=document.querySelector("#feedList .feed-play-toggle");
   if(!button||!video)return;
   button.textContent=video.paused?"▶":"Ⅱ";
   button.setAttribute("aria-label",video.paused?"Video abspielen":"Video pausieren");
+  if(connectPlaybackFeedbackTimer)clearTimeout(connectPlaybackFeedbackTimer);
+  button.classList.toggle("is-visible",video.paused||showBriefly);
+  if(!video.paused&&showBriefly){
+    connectPlaybackFeedbackTimer=setTimeout(()=>{
+      const current=document.querySelector("#feedList .feed-play-toggle");
+      const activeVideo=document.querySelector("#feedList video");
+      if(current===button&&activeVideo&&!activeVideo.paused)button.classList.remove("is-visible");
+    },700);
+  }
 }
 function toggleCurrentFeedPlayback(){
   const video=document.querySelector("#feedList video");
@@ -3711,9 +3722,12 @@ function toggleCurrentFeedPlayback(){
 }
 function toggleFeedPlayback(video){
   if(!video||Date.now()<akproIgnoreVideoTapUntil)return;
-  if(video.paused)video.play().catch(()=>{});
-  else video.pause();
-  updateFeedPlaybackButton(video);
+  if(video.paused){
+    video.play().then(()=>updateFeedPlaybackButton(video,true)).catch(()=>updateFeedPlaybackButton(video));
+  }else{
+    video.pause();
+    updateFeedPlaybackButton(video);
+  }
 }
 function openConnectLivePanel(){
   document.getElementById("connectLivePanel")?.remove();
