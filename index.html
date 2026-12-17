@@ -3107,19 +3107,16 @@ function changeFeedPost(direction){
 }
 let akproFeedPointerStartY=null;
 let akproFeedSwipePointerId=null;
-let akproFeedWasSwiped=false;
 function feedPointerStart(event){
   if(event.target.closest?.("button,input,textarea,.feed-comments"))return;
   akproFeedPointerStartY=event.clientY;
   akproFeedSwipePointerId=event.pointerId;
-  akproFeedWasSwiped=false;
   try{event.currentTarget.setPointerCapture(event.pointerId);}catch(error){}
 }
 function feedPointerEnd(event){
   if(akproFeedSwipePointerId!==event.pointerId || akproFeedPointerStartY===null)return;
   const delta=akproFeedPointerStartY-event.clientY;
   if(Math.abs(delta)>55){
-    akproFeedWasSwiped=true;
     changeFeedPost(delta>0?1:-1);
   }
   akproFeedPointerStartY=null;
@@ -3130,7 +3127,6 @@ function feedPointerCancel(event){
 }
 function toggleFeedPlayback(video){
   if(!video)return;
-  if(akproFeedWasSwiped){akproFeedWasSwiped=false;return;}
   if(video.paused)video.play().catch(()=>{});
   else video.pause();
 }
