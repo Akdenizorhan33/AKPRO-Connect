@@ -2343,6 +2343,9 @@ function openFeedGiftShop(recipientId, recipientName) {
  modal.style.cssText =
   "position:fixed;inset:0;background:rgba(0,0,0,.18);z-index:9999;" +
   "display:flex;align-items:stretch;justify-content:flex-end;padding:0";
+  modal.onclick = (event) => {
+  if (event.target === modal) modal.remove();
+};
   modal.innerHTML = `
     <div style="background:#101b30;border:1px solid #65dff2;border-radius:18px;
       padding:20px;width:100%;max-width:340px;color:white">
