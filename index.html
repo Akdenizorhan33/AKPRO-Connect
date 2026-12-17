@@ -1210,6 +1210,30 @@ body:has(#feed.page.active) main{width:100%!important;height:calc(100dvh - 48px)
 #feed .feed-player-screen .feed-media{width:100%!important;height:100%!important;object-fit:contain!important}
 @media(max-width:600px){body:has(#feed.page.active) main{height:calc(100dvh - 48px)!important}}
 
+
+/* CONNECT SHORTS — stabiler Viewport-Rahmen statt flexibler Player-Höhe */
+body:has(#feed.page.active){position:fixed!important;inset:0!important;width:100%;height:100dvh!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important}
+body:has(#feed.page.active) header{position:fixed!important;top:0!important;left:0!important;right:0!important;height:48px!important;min-height:48px!important;width:100%!important;z-index:1000!important}
+body:has(#feed.page.active) main{position:fixed!important;top:48px!important;right:0!important;bottom:0!important;left:0!important;width:100vw!important;height:auto!important;min-height:0!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
+body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display:none!important}
+#feed.page.active{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;animation:none!important;transform:none!important}
+#feed .feed-layout,#feed .feed-main,#feed #feedList{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+#feed .feed-post{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;overflow:hidden!important}
+#feed .feed-player-screen{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:#000!important;touch-action:pan-y}
+#feed .feed-player-screen .feed-media{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center center!important;background:#000!important}
+#feed .feed-empty{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important}
+#feed .feed-ai-promo{position:absolute;left:9px;top:50%;transform:translateY(-50%);z-index:6;width:42px;min-height:142px;padding:10px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(101,223,242,.5);border-radius:13px;background:linear-gradient(160deg,rgba(13,37,57,.9),rgba(9,17,34,.84));color:#eafaff;box-shadow:0 0 18px rgba(85,242,255,.13);backdrop-filter:blur(12px)}
+#feed .feed-ai-promo-mark{font-size:21px;color:#ff9bd8;text-shadow:0 0 12px rgba(255,155,216,.55)}
+#feed .feed-ai-promo-title{font-size:9px;font-weight:900;letter-spacing:1px;writing-mode:vertical-rl;transform:rotate(180deg);color:#9df4ff}
+#feed .feed-ai-promo-sub{font-size:7px;letter-spacing:.6px;writing-mode:vertical-rl;transform:rotate(180deg);color:#d5e5f4}
+#feed .feed-short-caption{left:60px!important}
+@media(max-width:600px){
+ body:has(#feed.page.active) header{height:48px!important;min-height:48px!important}
+ body:has(#feed.page.active) main{top:48px!important}
+ #feed .feed-ai-promo{left:6px;width:36px;min-height:124px}
+ #feed .feed-short-caption{left:51px!important}
+}
+
 </style>
 </head>
 
@@ -1220,7 +1244,6 @@ body:has(#feed.page.active) main{width:100%!important;height:calc(100dvh - 48px)
     <div><span>CONNECT</span></div>
   </div>
   <div class="header-actions">
-    <button class="secondary" id="aiQuickButton" type="button" onclick="menuGo('ai')" aria-label="KI-Chat öffnen"><span>✧</span>KI-Chat</button>
     <button class="secondary" id="accountButton" onclick="accountAction()">Anmelden</button>
     <div class="menu-wrap">
       <button class="menu-toggle" id="menuToggle" type="button"
@@ -3028,6 +3051,7 @@ function renderFeed(){
       '<div class="feed-player-screen" ontouchstart="feedTouchStart(event)" ontouchend="feedTouchEnd(event)" onpointerdown="feedPointerStart(event)" onpointerup="feedPointerEnd(event)">'+
         videoHtml+
         '<div class="feed-short-top"><span class="feed-short-live"><i></i> CONNECT SHORTS</span><span class="feed-short-count">'+(akproFeedIndex+1)+' / '+posts.length+'</span></div>'+
+      '<button class="feed-ai-promo" type="button" onclick="menuGo(\'ai\')" aria-label="KI Lounge entdecken"><span class="feed-ai-promo-mark">✧</span><span class="feed-ai-promo-title">KI LOUNGE</span><span class="feed-ai-promo-sub">ENTDECKEN</span></button>'+
         '<div class="feed-short-actions">'+
           '<button class="feed-action '+(post.liked?"liked":"")+'" type="button" onclick="toggleFeedLike(\''+postId+'\')" aria-label="Gefällt mir"><span class="short-action-icon"><svg viewBox="0 0 24 24" fill="'+(post.liked?"#ff72c6":"none")+'" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></span><span>'+(Number(post.likes)||0)+'</span></button>'+
           '<button class="feed-action" type="button" onclick="toggleFeedComments()" aria-label="Kommentare"><span class="short-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span><span>'+(post.comments||[]).length+'</span></button>'+
