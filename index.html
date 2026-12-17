@@ -1322,6 +1322,19 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #feedAudioToggle{position:absolute;left:13px;bottom:115px;z-index:7;width:39px;height:39px;padding:0;border-radius:50%;border:1px solid rgba(85,242,255,.35);background:rgba(4,17,31,.76);color:#f4fbff;backdrop-filter:blur(12px);font-size:17px}
 @media(max-width:380px){#profile .profile-square-avatar{width:74px;height:74px;flex-basis:74px}#profile .profile-stats{gap:4px}#profile .profile-stat{padding:7px 2px}}
 
+/* CONNECT SHORTS PLAYER CONTROLS - final overrides */
+#feed .feed-player-screen{touch-action:none!important;overscroll-behavior:contain!important}
+#feed .feed-player-screen .feed-media{touch-action:none!important;pointer-events:auto}
+#feed .feed-seekbar-wrap{position:absolute;left:12px;right:12px;bottom:5px;z-index:8;display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:12px;background:rgba(3,12,23,.68);backdrop-filter:blur(8px);color:#fff;font-size:10px;font-variant-numeric:tabular-nums}
+#feed .feed-seekbar{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:18px;margin:0;padding:0;background:transparent;touch-action:pan-x;cursor:pointer}
+#feed .feed-seekbar::-webkit-slider-runnable-track{height:3px;border-radius:9px;background:linear-gradient(90deg,#55f2ff 0%,#ff72c6 100%)}
+#feed .feed-seekbar::-moz-range-track{height:3px;border-radius:9px;background:linear-gradient(90deg,#55f2ff 0%,#ff72c6 100%)}
+#feed .feed-seekbar::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4.5px;border-radius:50%;background:#fff;border:2px solid #55f2ff;box-shadow:0 0 8px #55f2ff}
+#feed .feed-seekbar::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #55f2ff}
+#feed #feedAudioToggle{position:absolute;left:13px;bottom:45px;z-index:9;width:39px;height:39px;padding:0;border-radius:50%;border:1px solid rgba(85,242,255,.5);background:rgba(4,17,31,.82);color:#f4fbff;backdrop-filter:blur(12px);font-size:18px}
+#feed .feed-short-caption{bottom:42px}
+@media(max-width:600px){#feed .feed-player-screen{touch-action:none!important}#feed .feed-seekbar-wrap{bottom:5px}}
+
 </style>
 </head>
 
@@ -3172,7 +3185,7 @@ function renderFeed(){
   const userId=akproEscape(post.userId);
   const user=akproEscape(post.user||"Connect Mitglied");
   const caption=post.text?'<p>'+akproEscape(post.text)+'</p>':"";
-  const videoHtml='<video class="feed-media" autoplay loop playsinline webkit-playsinline preload="auto" onclick="toggleFeedPlayback(this)" aria-label="Connect Video"><source src="'+url+'">Dein Browser unterstützt dieses Video nicht.</video>';
+  const videoHtml='<video class="feed-media" autoplay loop playsinline webkit-playsinline preload="auto" onclick="toggleFeedPlayback(this)" aria-label="Connect Video"><source src="'+url+'">Dein Browser unterstützt dieses Video nicht.</video><div class="feed-seekbar-wrap" onclick="event.stopPropagation()"><span class="feed-current-time">0:00</span><input class="feed-seekbar" type="range" min="0" max="1000" value="0" step="1" aria-label="Video vor- und zurückspulen" oninput="seekFeedVideo(this)" onpointerdown="event.stopPropagation()" onpointerup="event.stopPropagation()"><span class="feed-total-time">0:00</span></div>';
 
   list.innerHTML=
     '<article class="feed-post" data-post-id="'+postId+'">'+
@@ -3180,7 +3193,7 @@ function renderFeed(){
         videoHtml+
         '<div class="feed-short-top"><span class="feed-short-live"><i></i> CONNECT SHORTS</span><span class="feed-short-count">'+(akproFeedIndex+1)+' / '+posts.length+'</span></div>'+
       '<button class="feed-ai-promo" type="button" onclick="menuGo(\'ai\')" aria-label="KI Lounge entdecken"><span class="feed-ai-promo-mark">✧</span><span class="feed-ai-promo-title">KI LOUNGE</span><span class="feed-ai-promo-sub">ENTDECKEN</span></button>'+
-        '<button id="feedAudioToggle" type="button" onclick="toggleFeedAudio()" aria-label="Ton einschalten">◖</button>'+
+        '<button id="feedAudioToggle" type="button" onclick="toggleFeedAudio()" aria-label="Ton ausschalten">♫</button>'+
         '<div class="feed-short-actions">'+
           '<button class="feed-action '+(post.liked?"liked":"")+'" type="button" onclick="toggleFeedLike(\''+postId+'\')" aria-label="Gefällt mir"><span class="short-action-icon"><svg viewBox="0 0 24 24" fill="'+(post.liked?"#ff72c6":"none")+'" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></span><span>'+(Number(post.likes)||0)+'</span></button>'+
           '<button class="feed-action" type="button" onclick="toggleFeedComments()" aria-label="Kommentare"><span class="short-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span><span>'+(post.comments||[]).length+'</span></button>'+
@@ -3196,23 +3209,43 @@ function renderFeed(){
 
   const player=list.querySelector(".feed-player-screen");
   if(player){
-    player.addEventListener("pointerdown",feedPointerStart,{passive:true});
-    player.addEventListener("pointerup",feedPointerEnd,{passive:true});
+    player.addEventListener("pointerdown",feedPointerStart,{passive:false});
+    player.addEventListener("pointermove",feedPointerMove,{passive:false});
+    player.addEventListener("pointerup",feedPointerEnd,{passive:false});
     player.addEventListener("pointercancel",feedPointerCancel,{passive:true});
+    player.addEventListener("touchstart",feedTouchStart,{passive:true});
+    player.addEventListener("touchmove",feedTouchMove,{passive:false});
+    player.addEventListener("touchend",feedTouchEnd,{passive:true});
+    player.addEventListener("touchcancel",feedTouchCancel,{passive:true});
   }
   const video=list.querySelector("video");
   if(video){
-    video.muted=window.connectFeedMuted===true;
+    video.muted=false;
+    window.connectFeedMuted=false;
+    video.volume=1;
+    const syncSeek=()=>{
+      const bar=list.querySelector(".feed-seekbar");
+      const current=list.querySelector(".feed-current-time");
+      const total=list.querySelector(".feed-total-time");
+      if(!bar)return;
+      const duration=Number.isFinite(video.duration)?video.duration:0;
+      if(!bar.matches(":active")&&duration>0)bar.value=String(Math.round((video.currentTime/duration)*1000));
+      if(current)current.textContent=formatFeedTime(video.currentTime||0);
+      if(total)total.textContent=formatFeedTime(duration);
+    };
+    video.addEventListener("loadedmetadata",syncSeek);
+    video.addEventListener("timeupdate",syncSeek);
+    video.addEventListener("durationchange",syncSeek);
+    video.addEventListener("play",()=>{const b=document.getElementById("feedAudioToggle");if(b){b.textContent=video.muted?"◖":"♫";b.setAttribute("aria-label",video.muted?"Ton einschalten":"Ton ausschalten");}});
     const playPromise=video.play();
     if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(()=>{
+      // Browser blockiert Autoplay mit Ton: Ton bleibt gewünscht und wird bei erster Player-Berührung aktiviert.
       video.muted=true;
-      window.connectFeedMuted=true;
-      const audioButton=document.getElementById("feedAudioToggle");
-      if(audioButton){audioButton.textContent="◖";audioButton.setAttribute("aria-label","Ton einschalten");}
-      video.play().catch(()=>{});
+      const b=document.getElementById("feedAudioToggle");
+      if(b){b.textContent="◖";b.setAttribute("aria-label","Ton einschalten");}
     });
     const audioButton=document.getElementById("feedAudioToggle");
-    if(audioButton){audioButton.textContent=video.muted?"◖":"♫";audioButton.setAttribute("aria-label",video.muted?"Ton einschalten":"Ton ausschalten");}
+    if(audioButton){audioButton.textContent="♫";audioButton.setAttribute("aria-label","Ton ausschalten");}
   }
 }
 
@@ -3254,40 +3287,54 @@ function feedTouchEnd(event){
 function feedTouchCancel(){akproFeedTouchStart=null;}
 let akproFeedPointerStart=null;
 function feedPointerStart(event){
-  if(event.target.closest?.("button,input,textarea,.feed-comments"))return;
+  if(event.target.closest?.("button,input,textarea,.feed-comments,.feed-seekbar-wrap"))return;
+  if(event.pointerType==="touch")event.preventDefault();
   akproFeedPointerStart={x:event.clientX,y:event.clientY,id:event.pointerId};
+  const video=document.querySelector("#feedList video");
+  if(video&&video.muted){video.muted=false;window.connectFeedMuted=false;video.play().catch(()=>{});updateFeedAudioButton(video);}
+}
+function feedPointerMove(event){
+  if(!akproFeedPointerStart)return;
+  const dx=event.clientX-akproFeedPointerStart.x;
+  const dy=event.clientY-akproFeedPointerStart.y;
+  if(Math.abs(dy)>7&&Math.abs(dy)>Math.abs(dx)&&event.cancelable)event.preventDefault();
 }
 function feedPointerEnd(event){
   if(!akproFeedPointerStart)return;
   const dy=akproFeedPointerStart.y-event.clientY;
   const dx=Math.abs(akproFeedPointerStart.x-event.clientX);
-  if(Math.abs(dy)>42&&Math.abs(dy)>dx*1.15){
-    akproIgnoreVideoTapUntil=Date.now()+550;
+  if(Math.abs(dy)>32&&Math.abs(dy)>dx*1.12){
+    akproIgnoreVideoTapUntil=Date.now()+650;
     changeFeedPost(dy>0?1:-1);
   }
   akproFeedPointerStart=null;
 }
 function feedPointerCancel(){akproFeedPointerStart=null;}
-window.connectFeedMuted=true;
+function updateFeedAudioButton(video){
+  const button=document.getElementById("feedAudioToggle");
+  if(button){button.textContent=video.muted?"◖":"♫";button.setAttribute("aria-label",video.muted?"Ton einschalten":"Ton ausschalten");}
+}
 function toggleFeedAudio(){
   const video=document.querySelector("#feedList video");
   if(!video)return;
   video.muted=!video.muted;
   window.connectFeedMuted=video.muted;
   if(!video.muted)video.play().catch(()=>{});
-  const button=document.getElementById("feedAudioToggle");
-  if(button){button.textContent=video.muted?"◖":"♫";button.setAttribute("aria-label",video.muted?"Ton einschalten":"Ton ausschalten");}
+  updateFeedAudioButton(video);
 }
-document.addEventListener("pointerdown",function enableFeedAudioOnce(){
+function formatFeedTime(value){
+  if(!Number.isFinite(value)||value<0)return "0:00";
+  const seconds=Math.floor(value);
+  return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+}
+function seekFeedVideo(input){
   const video=document.querySelector("#feedList video");
-  if(video&&window.connectFeedMuted){
-    video.muted=false;
-    window.connectFeedMuted=false;
-    video.play().catch(()=>{video.muted=true;window.connectFeedMuted=true;});
-    const button=document.getElementById("feedAudioToggle");
-    if(button){button.textContent="♫";button.setAttribute("aria-label","Ton ausschalten");}
-  }
-},{once:true,passive:true});
+  if(!video||!Number.isFinite(video.duration)||video.duration<=0)return;
+  video.currentTime=(Number(input.value)/1000)*video.duration;
+  const current=document.querySelector("#feedList .feed-current-time");
+  if(current)current.textContent=formatFeedTime(video.currentTime);
+}
+window.connectFeedMuted=false;
 function toggleFeedPlayback(video){
   if(!video||Date.now()<akproIgnoreVideoTapUntil)return;
   if(video.paused)video.play().catch(()=>{});
