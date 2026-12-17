@@ -1000,6 +1000,33 @@ main{width:min(100% - 24px,1120px);padding-top:22px}
     Account erstellen
   </button>
 </div>
+      <div class="feed-composer" id="feedComposer">
+  <div class="composer-head">
+    <strong>Deinen Moment teilen</strong>
+  </div>
+
+  <textarea id="feedComposerText"
+    placeholder="Was möchtest du teilen?"></textarea>
+
+  <input type="file" id="feedMediaInput"
+    accept="image/*,video/mp4,video/webm"
+    onchange="previewFeedMedia(event)">
+
+  <div class="composer-tools">
+    <button class="feed-tool" type="button"
+      onclick="document.getElementById('feedMediaInput').click()">
+      + Foto oder Video
+    </button>
+
+    <button class="feed-publish" type="button"
+      onclick="publishFeedPost()">
+      Veröffentlichen
+    </button>
+  </div>
+
+  <div id="feedMediaPreview"></div>
+</div>
+
       <div id="feedList" class="feed-list" aria-live="polite"></div>
     </div>
     <aside class="feed-side">
