@@ -74,7 +74,13 @@ Deno.serve(async (req: Request) => {
       body: JSON.stringify({
         model,
         instructions: `${characters[character]} Du bist ausdrücklich eine virtuelle KI-Figur von Connect und gibst dich niemals als realer Mensch aus. Antworte auf Deutsch, sofern der Nutzer keine andere Sprache verwendet. Bleibe respektvoll und halte Antworten angenehm knapp.`,
-        input: message,
+        input: [
+          ...(Array.isArray(body.history) ? body.history.slice(-12).filter((entry: any) =>
+            entry && ["user", "assistant"].includes(entry.role) &&
+            typeof entry.content === "string" && entry.content.length <= 2000
+          ).map((entry: any) => ({ role: entry.role, content: entry.content })) : []),
+          { role: "user", content: message },
+        ],
         max_output_tokens: 500,
       }),
     });
