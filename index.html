@@ -1042,6 +1042,17 @@ to{opacity:1;transform:translateX(0)}
 }
 }}
 
+
+/* CONNECT PREMIUM GIFT — dezente Hervorhebung des 500-Euro-Highlights */
+.gift-card-premium{border-color:rgba(255,205,105,.85) !important;background:linear-gradient(145deg,rgba(89,61,24,.42),rgba(8,20,38,.92)) !important;box-shadow:0 0 15px rgba(255,190,75,.22),inset 0 0 12px rgba(255,205,105,.08)}
+.gift-card-premium .gift-icon{animation:hypertechPulse 1.8s ease-in-out infinite !important}
+.gift-card-premium h4,.gift-card-premium p{color:#ffd98a !important}
+#feedGiftModal .gift-premium{border:1px solid #ffd36e !important;background:radial-gradient(circle at 50% 20%,rgba(255,202,91,.3),transparent 65%),linear-gradient(145deg,#49351d,#101b2c) !important;box-shadow:0 0 18px rgba(255,194,75,.32),inset 0 0 12px rgba(255,214,130,.12) !important;animation:hypertechGlow 1.8s ease-in-out infinite alternate}
+#feedGiftModal .gift-premium span{filter:drop-shadow(0 0 10px #ffd36e) !important;animation:hypertechFloat 1.5s ease-in-out infinite}
+@keyframes hypertechPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 5px #ffd36e)}50%{transform:scale(1.16);filter:drop-shadow(0 0 15px #ffd36e)}}
+@keyframes hypertechGlow{from{box-shadow:0 0 10px rgba(255,194,75,.2)}to{box-shadow:0 0 24px rgba(255,194,75,.55)}}
+@keyframes hypertechFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px) scale(1.08)}}
+
 /* CONNECT FINAL PASS — dauerhaftes Feed-Startbild und fester Shorts-Player */
 #home{display:none !important}
 #feed.page.active{display:block !important}
@@ -1408,42 +1419,16 @@ to{opacity:1;transform:translateX(0)}
         <button class="secondary" onclick="closeGiftShop()" aria-label="Geschenke schließen">✕</button>
       </div>
       <div class="gift-grid">
-        <div class="gift-card">
-          <span class="gift-icon">❤️</span>
-          <h4>Herz</h4>
-          <p>5 Coins</p>
-          <button onclick="selectGift('Herz',5)">Wählen</button>
-        </div>
-        <div class="gift-card">
-          <span class="gift-icon">🌹</span>
-          <h4>Rose</h4>
-          <p>10 Coins</p>
-          <button onclick="selectGift('Rose',10)">Wählen</button>
-        </div>
-        <div class="gift-card">
-          <span class="gift-icon">💐</span>
-          <h4>Blumen</h4>
-          <p>50 Coins</p>
-          <button onclick="selectGift('Blumenstrauß',50)">Wählen</button>
-        </div>
-        <div class="gift-card">
-          <span class="gift-icon">💎</span>
-          <h4>Diamant</h4>
-          <p>100 Coins</p>
-          <button onclick="selectGift('Diamant',100)">Wählen</button>
-        </div>
-        <div class="gift-card">
-          <span class="gift-icon">👑</span>
-          <h4>Krone</h4>
-          <p>500 Coins</p>
-          <button onclick="selectGift('Krone',500)">Wählen</button>
-        </div>
-        <div class="gift-card">
-          <span class="gift-icon">🏎️</span>
-          <h4>Auto</h4>
-          <p>1.000 Coins</p>
-          <button onclick="selectGift('Luxusauto',1000)">Wählen</button>
-        </div>
+        <div class="gift-card"><span class="gift-icon">❤️</span><h4>Herz</h4><p>10 Coins · 0,10 €</p><button onclick="selectGift('Herz',10)">Wählen</button></div>
+        <div class="gift-card"><span class="gift-icon">🌹</span><h4>Rose</h4><p>50 Coins · 0,50 €</p><button onclick="selectGift('Rose',50)">Wählen</button></div>
+        <div class="gift-card"><span class="gift-icon">⭐</span><h4>Stern</h4><p>100 Coins · 1 €</p><button onclick="selectGift('Stern',100)">Wählen</button></div>
+        <div class="gift-card"><span class="gift-icon">💐</span><h4>Blumenstrauß</h4><p>500 Coins · 5 €</p><button onclick="selectGift('Blumenstrauß',500)">Wählen</button></div>
+        <div class="gift-card"><span class="gift-icon">🧸</span><h4>Teddybär</h4><p>1.000 Coins · 10 €</p><button onclick="selectGift('Teddybär',1000)">Wählen</button></div>
+        <div class="gift-card"><span class="gift-icon">💎</span><h4>Diamant</h4><p>2.000 Coins · 20 €</p><button onclick="selectGift('Diamant',2000)">Wählen</button></div>
+        <div class="gift-card"><span class="gift-icon">👑</span><h4>Krone</h4><p>5.000 Coins · 50 €</p><button onclick="selectGift('Krone',5000)">Wählen</button></div>
+        <div class="gift-card"><span class="gift-icon">🏎️</span><h4>Supersportwagen</h4><p>10.000 Coins · 100 €</p><button onclick="selectGift('Supersportwagen',10000)">Wählen</button></div>
+        <div class="gift-card"><span class="gift-icon">🛥️</span><h4>Luxusyacht</h4><p>20.000 Coins · 200 €</p><button onclick="selectGift('Luxusyacht',20000)">Wählen</button></div>
+        <div class="gift-card gift-card-premium"><span class="gift-icon">🚀</span><h4>AKPRO Hypertech</h4><p>50.000 Coins · 500 €</p><button onclick="selectGift('AKPRO Hypertech',50000)">Wählen</button></div>
       </div>
     </div>
   </div>
@@ -2432,11 +2417,10 @@ function selectGift(name, price) {
     return;
   }
 
+  const euroPrice = (price / 100).toLocaleString("de-DE", {minimumFractionDigits:2, maximumFractionDigits:2});
   const confirmed = confirm(
-    name + " für " + price +
-    " Coins an " +
-    (activeChatUser.username || "Mitglied") +
-    " auswählen?"
+    name + " für " + price.toLocaleString("de-DE") + " Coins (" + euroPrice + " €) an " +
+    (activeChatUser.username || "Mitglied") + " auswählen?"
   );
 
   if (!confirmed) return;
@@ -2490,22 +2474,16 @@ modal.addEventListener("touchend", (event) => {
       <h3 style="margin:0 0 5px;color:#65efff;text-shadow:0 0 10px #55f2ff66">🎁 Geschenk senden</h3>
       <p style="margin:0 0 12px;color:#65dff2;font-size:12px">An: ${akproEscape(feedGiftRecipientName)}</p>
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px">
-        ${[
-          ["❤️","Herz",5],
-          ["🌹","Rose",10],
-          ["💐","Blumenstrauß",50],
-          ["💎","Diamant",100],
-          ["👑","Krone",500],
-          ["🏎️","Luxusauto",1000]
-        ].map(g => `
-          <button type="button"
-            onclick="sendFeedGift('${g[1]}',${g[2]})"
-            style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;
-            border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px;box-shadow:0 0 9px #55f2ff18">
-            <span style="display:inline-block;font-size:21px;filter:drop-shadow(0 0 6px #55f2ff66)">${g[0]}</span><br>
-            ${g[1]}<br><small>${g[2]} Coins</small>
-          </button>
-        `).join("")}
+        <button type="button" onclick="sendFeedGift('Herz',10)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">❤️</span><br>Herz<br><small>10 Coins · 0,10 €</small></button>
+        <button type="button" onclick="sendFeedGift('Rose',50)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">🌹</span><br>Rose<br><small>50 Coins · 0,50 €</small></button>
+        <button type="button" onclick="sendFeedGift('Stern',100)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">⭐</span><br>Stern<br><small>100 Coins · 1 €</small></button>
+        <button type="button" onclick="sendFeedGift('Blumenstrauß',500)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">💐</span><br>Blumenstrauß<br><small>500 Coins · 5 €</small></button>
+        <button type="button" onclick="sendFeedGift('Teddybär',1000)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">🧸</span><br>Teddybär<br><small>1.000 Coins · 10 €</small></button>
+        <button type="button" onclick="sendFeedGift('Diamant',2000)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">💎</span><br>Diamant<br><small>2.000 Coins · 20 €</small></button>
+        <button type="button" onclick="sendFeedGift('Krone',5000)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">👑</span><br>Krone<br><small>5.000 Coins · 50 €</small></button>
+        <button type="button" onclick="sendFeedGift('Supersportwagen',10000)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">🏎️</span><br>Supersportwagen<br><small>10.000 Coins · 100 €</small></button>
+        <button type="button" onclick="sendFeedGift('Luxusyacht',20000)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">🛥️</span><br>Luxusyacht<br><small>20.000 Coins · 200 €</small></button>
+        <button type="button" class="gift-premium" onclick="sendFeedGift('AKPRO Hypertech',50000)" style="background:linear-gradient(145deg,#49351d,#101b2c);color:white;border:1px solid #ffd36e;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">🚀</span><br>AKPRO Hypertech<br><small>50.000 Coins · 500 €</small></button>
       </div>
       <button type="button" onclick="document.getElementById('feedGiftModal').remove()"
         style="margin-top:10px;width:100%;min-height:32px;font-size:11px">Schließen</button>
@@ -2518,7 +2496,8 @@ modal.addEventListener("touchend", (event) => {
 async function sendFeedGift(name, price) {
   if (!currentUser || !feedGiftRecipientId || !db) return;
 
-  if (!confirm(name + " für " + price + " Coins senden?")) return;
+  const euroPrice = (price / 100).toLocaleString("de-DE", {minimumFractionDigits:2, maximumFractionDigits:2});
+  if (!confirm(name + " für " + price.toLocaleString("de-DE") + " Coins (" + euroPrice + " €) senden?")) return;
 
   const { error } = await db.rpc("send_coin_gift", {
     p_recipient_id: feedGiftRecipientId,
