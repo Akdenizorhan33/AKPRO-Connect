@@ -2932,6 +2932,12 @@ function dockCreate(){
     setTimeout(()=>document.getElementById("feedComposerText")?.focus(),80);
   }
 }
+  document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){
+    document.querySelectorAll("#feedList video").forEach(video=>video.pause());
+  }
+});
+
 loadFeedPosts();
 </script>
 
