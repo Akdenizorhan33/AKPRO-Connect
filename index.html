@@ -3700,21 +3700,13 @@ function seekFeedVideo(input){
   if(current)current.textContent=formatFeedTime(video.currentTime);
 }
 window.connectFeedMuted=false;
-let connectPlaybackFeedbackTimer=null;
-function updateFeedPlaybackButton(video,showBriefly=false){
+function updateFeedPlaybackButton(video){
   const button=document.querySelector("#feedList .feed-play-toggle");
   if(!button||!video)return;
-  button.textContent=video.paused?"▶":"Ⅱ";
-  button.setAttribute("aria-label",video.paused?"Video abspielen":"Video pausieren");
-  if(connectPlaybackFeedbackTimer)clearTimeout(connectPlaybackFeedbackTimer);
-  button.classList.toggle("is-visible",video.paused||showBriefly);
-  if(!video.paused&&showBriefly){
-    connectPlaybackFeedbackTimer=setTimeout(()=>{
-      const current=document.querySelector("#feedList .feed-play-toggle");
-      const activeVideo=document.querySelector("#feedList video");
-      if(current===button&&activeVideo&&!activeVideo.paused)button.classList.remove("is-visible");
-    },700);
-  }
+  // Nur im pausierten Zustand sichtbar; das Symbol bleibt immer die zwei Pause-Striche.
+  button.textContent="Ⅱ";
+  button.setAttribute("aria-label",video.paused?"Video pausiert – antippen zum Fortsetzen":"Video abspielen oder pausieren");
+  button.classList.toggle("is-visible",video.paused);
 }
 function toggleCurrentFeedPlayback(){
   const video=document.querySelector("#feedList video");
@@ -3723,7 +3715,7 @@ function toggleCurrentFeedPlayback(){
 function toggleFeedPlayback(video){
   if(!video||Date.now()<akproIgnoreVideoTapUntil)return;
   if(video.paused){
-    video.play().then(()=>updateFeedPlaybackButton(video,true)).catch(()=>updateFeedPlaybackButton(video));
+    video.play().then(()=>updateFeedPlaybackButton(video)).catch(()=>updateFeedPlaybackButton(video));
   }else{
     video.pause();
     updateFeedPlaybackButton(video);
