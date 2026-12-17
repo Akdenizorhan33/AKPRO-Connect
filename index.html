@@ -1415,6 +1415,19 @@ to{opacity:1;transform:translateX(0)}
   <div id="memberList"></div>
 </section>
 
+<section id="inbox" class="page">
+  <div class="eyebrow">CONNECT INBOX</div>
+  <h2>Nachrichten</h2>
+  <p>Deine persönlichen Unterhaltungen an einem Ort.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+    <button type="button" onclick="loadInbox()">↻ Aktualisieren</button>
+    <button type="button" class="outline" onclick="showPage('members')">＋ Mitglieder entdecken</button>
+  </div>
+  <div id="inboxList" class="panel" style="padding:10px">
+    <p>Deine Unterhaltungen werden geladen ...</p>
+  </div>
+</section>
+
 <section id="chat" class="page">
   <div class="eyebrow">Persönliche Unterhaltung</div>
   <h2 id="chatTitle">Nachrichten</h2>
@@ -1497,7 +1510,7 @@ to{opacity:1;transform:translateX(0)}
 <nav class="app-dock" aria-label="App Navigation">
   <button type="button" onclick="dockGo('feed')" id="dockFeed"><span>⌂</span>FEED</button>
   <button type="button" onclick="dockCreate()"><span>＋</span>ERSTELLEN</button>
-  <button type="button" onclick="dockGo('members')" id="dockChat"><span>▣</span>CHAT</button>
+  <button type="button" onclick="dockGo('inbox')" id="dockChat"><span>▣</span>CHAT</button>
   <button type="button" onclick="dockGo('profile')" id="dockProfile"><span>◉</span>PROFIL</button>
 </nav>
 
@@ -1633,7 +1646,7 @@ function showPage(id) {
   if (!page) return;
 
   const protectedPages = [
-    "dashboard", "profile", "members", "chat", "wallet"
+    "dashboard", "profile", "members", "inbox", "chat", "wallet"
   ];
 
   if (protectedPages.includes(id) && !currentUser) {
@@ -1657,6 +1670,7 @@ function showPage(id) {
 
   if (id === "profile") loadProfile();
   if (id === "members") loadMembers();
+  if (id === "inbox") loadInbox();
   if (id === "wallet") loadCoinBalance();
   if (id === "feed") renderFeed();
 
@@ -2233,6 +2247,77 @@ async function loadMembers() {
     list.innerHTML =
       "<p>Mitglieder konnten nicht geladen werden: " +
       error.message + "</p>";
+  }
+}
+
+/* CONNECT POSTEINGANG — nutzt die vorhandene messages-Tabelle */
+async function loadInbox() {
+  const list = document.getElementById("inboxList");
+  if (!list || !currentUser || !db) return;
+  list.innerHTML = "<p>Unterhaltungen werden geladen ...</p>";
+
+  try {
+    const { data: messages, error } = await db
+      .from("messages")
+      .select("sender_id, recipient_id, content, created_at")
+      .or("sender_id.eq." + currentUser.id + ",recipient_id.eq." + currentUser.id)
+      .order("created_at", { ascending: false })
+      .limit(150);
+    if (error) throw error;
+
+    const latestByPerson = new Map();
+    (messages || []).forEach(message => {
+      const otherId = message.sender_id === currentUser.id ? message.recipient_id : message.sender_id;
+      if (otherId && !latestByPerson.has(otherId)) latestByPerson.set(otherId, message);
+    });
+
+    if (!latestByPerson.size) {
+      list.innerHTML = "<p>Noch keine Nachrichten. Entdecke Mitglieder und starte deine erste Unterhaltung.</p>";
+      return;
+    }
+
+    const ids = Array.from(latestByPerson.keys());
+    const { data: profiles, error: profileError } = await db
+      .from("profiles")
+      .select("id, username, avatar_url")
+      .in("id", ids);
+    if (profileError) throw profileError;
+
+    const profileById = new Map((profiles || []).map(profile => [profile.id, profile]));
+    list.innerHTML = "";
+
+    ids.forEach(id => {
+      const message = latestByPerson.get(id);
+      const profile = profileById.get(id) || {};
+      const button = document.createElement("button");
+      button.type = "button";
+      button.style.cssText = "display:flex;align-items:center;gap:12px;width:100%;padding:12px;margin:4px 0;text-align:left;background:#14243b;border:1px solid rgba(101,223,242,.14);border-radius:13px;color:white";
+      const avatar = document.createElement("span");
+      avatar.style.cssText = "width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#203650;color:#65dff2;font-weight:800";
+      if (profile.avatar_url) {
+        const image = document.createElement("img");
+        image.src = profile.avatar_url;
+        image.alt = "";
+        image.style.cssText = "width:100%;height:100%;object-fit:cover";
+        avatar.appendChild(image);
+      } else {
+        avatar.textContent = (profile.username || "C").charAt(0).toUpperCase();
+      }
+      const copy = document.createElement("span");
+      copy.style.cssText = "min-width:0;display:block;flex:1";
+      const name = document.createElement("strong");
+      name.textContent = profile.username || "Connect-Mitglied";
+      name.style.display = "block";
+      const preview = document.createElement("small");
+      preview.textContent = (message.sender_id === currentUser.id ? "Du: " : "") + (message.content || "Nachricht");
+      preview.style.cssText = "display:block;color:#9baac2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px";
+      copy.append(name, preview);
+      button.append(avatar, copy);
+      button.addEventListener("click", () => openChat(id, profile.username || "Mitglied"));
+      list.appendChild(button);
+    });
+  } catch (error) {
+    list.innerHTML = "<p>Posteingang konnte nicht geladen werden: " + error.message + "</p>";
   }
 }
 
