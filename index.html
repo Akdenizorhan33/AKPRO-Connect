@@ -2619,6 +2619,15 @@ function renderFeed(){
   ontouchstart="feedTouchStart(event)"
   ontouchend="feedTouchEnd(event)"
   style="position:relative;width:100%;height:min(68vh,680px);min-height:360px;background:#000;overflow:hidden">
+ <div class="member-search" style="position:absolute;top:12px;left:12px;right:60px;z-index:10">
+  <input
+    type="search"
+    id="memberSearch"
+    placeholder="⌕ Mitglieder suchen …"
+    autocomplete="off"
+    style="width:100%;box-sizing:border-box">
+  <div id="memberSearchResults"></div>
+</div>
   ${visual}
 
   <div style="position:absolute;right:10px;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:17px;z-index:5">
