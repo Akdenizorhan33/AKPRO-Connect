@@ -2057,9 +2057,6 @@ document.addEventListener("input", async function(event) {
     message.addEventListener("click", () => {
       openChat(member.id, member.username || "Mitglied");
     });
-
-    const searchItems = Array.from(results.children);
-
     const back = document.createElement("button");
     back.type = "button";
     back.textContent = "Zurück zur Suche";
