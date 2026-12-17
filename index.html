@@ -844,8 +844,18 @@ main{width:min(100% - 24px,1120px);padding-top:22px}
     border-radius:12px;
   }
 }
+/* CONNECT – SHORTS UND NORMALE VIDEOS */
+@media(max-width:600px){
+  .feed-player-screen{
+    height:calc(100dvh - 245px) !important;
+    min-height:420px !important;
+  }
 
-</style>
+  .feed-player-screen video,
+  .feed-player-screen img{
+    object-fit:contain !important;
+  }
+}</style>
 </head>
 
 <body>
