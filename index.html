@@ -1460,6 +1460,22 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
   body:has(#feed.page.active) footer{display:none!important}
 }
 
+
+/* CONNECT — Navigation ist ein echter Bestandteil des Shorts-Players */
+@media(max-width:600px){
+  body:has(#feed.page.active) main{top:48px!important;bottom:0!important;height:auto!important}
+  body:has(#feed.page.active) #feed .feed-player-screen{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;overflow:hidden!important;background:#000!important}
+  body:has(#feed.page.active) #feed .feed-player-screen .feed-media{top:0!important;left:0!important;right:0!important;bottom:78px!important;width:100%!important;height:calc(100% - 78px)!important;object-fit:contain!important;object-position:center!important}
+  body:has(#feed.page.active) #feed .feed-player-dock{display:grid!important;position:absolute!important;left:8px!important;right:8px!important;bottom:7px!important;width:auto!important;height:64px!important;z-index:30!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;padding:5px 7px!important;border:1px solid rgba(112,220,246,.28)!important;border-radius:17px!important;background:rgba(7,15,29,.96)!important;backdrop-filter:blur(20px)!important;box-shadow:0 10px 28px rgba(0,0,0,.42),0 0 18px rgba(88,207,238,.1)!important}
+  body:has(#feed.page.active) #feed .feed-player-dock button{display:flex!important;position:relative!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-width:0!important;padding:4px 1px!important;border:0!important;border-radius:11px!important;background:transparent!important;color:#a9bfd3!important;font-size:8px!important;font-weight:850!important}
+  body:has(#feed.page.active) #feed .feed-player-dock button span{display:block!important;font-size:18px!important;line-height:1.1!important}
+  body:has(#feed.page.active) #feed .feed-player-dock button small{display:block!important;color:inherit!important;font-size:8px!important;line-height:1!important;font-weight:850!important}
+  body:has(#feed.page.active) #feed .feed-player-dock #dockCreate .dock-create-icon{display:grid!important;place-items:center!important;width:34px!important;height:29px!important;border-radius:10px!important;background:linear-gradient(110deg,#55f2ff,#ff72c6)!important;color:#071827!important;font-size:25px!important}
+  body:has(#feed.page.active) #feed .feed-player-dock button.active{color:#69edff!important;background:rgba(105,237,255,.09)!important}
+  body:has(#feed.page.active) footer,body:has(#feed.page.active) > .app-dock{display:none!important}
+  body:has(#feed.page.active) #feed .feed-seekbar-wrap{bottom:82px!important}
+  body:has(#feed.page.active) #feed #feedAudioToggle{bottom:122px!important}
+}
 </style>
 </head>
 
@@ -1882,13 +1898,7 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
   </div>
 </section>
 
-<nav class="app-dock" aria-label="Connect Navigation">
-  <button type="button" onclick="dockGo('feed')" id="dockFeed" aria-label="Feed"><span>⌂</span>FEED</button>
-  <button type="button" onclick="dockGo('members')" id="dockDiscover" aria-label="Entdecken"><span>⌕</span>ENTDECKEN</button>
-  <button type="button" onclick="dockCreate()" id="dockCreate" aria-label="Video veröffentlichen"><span class="dock-create-icon">＋</span><small>ERSTELLEN</small></button>
-  <button type="button" onclick="dockGo('inbox')" id="dockChat" aria-label="Posteingang"><span>▣</span>POST</button>
-  <button type="button" onclick="dockGo('profile')" id="dockProfile" aria-label="Profil"><span>◉</span>PROFIL</button>
-</nav>
+
 
 
 </main>
@@ -3335,6 +3345,7 @@ function renderFeed(){
         '</div>'+
         '<div class="feed-short-caption"><strong>'+user+'</strong>'+caption+'<small>'+akproEscape(post.time||"Gerade eben")+'</small></div>'+
         '<div class="feed-swipe-hint" aria-hidden="true">↑ WISCHEN FÜR NÄCHSTES VIDEO</div>'+
+        '<nav class="app-dock feed-player-dock" aria-label="Connect Navigation"><button type="button" onclick="dockGo(\\'feed\\')" id="dockFeed" aria-label="Feed"><span>⌂</span><small>FEED</small></button><button type="button" onclick="dockGo(\\'members\\')" id="dockDiscover" aria-label="Entdecken"><span>⌕</span><small>ENTDECKEN</small></button><button type="button" onclick="dockCreate()" id="dockCreate" aria-label="Video veröffentlichen"><span class="dock-create-icon">＋</span><small>ERSTELLEN</small></button><button type="button" onclick="dockGo(\\'inbox\\')" id="dockChat" aria-label="Posteingang"><span>▣</span><small>POST</small></button><button type="button" onclick="dockGo(\\'profile\\')" id="dockProfile" aria-label="Profil"><span>◉</span><small>PROFIL</small></button></nav>' +
       '</div>'+
       '<section class="feed-comments" id="feedCommentsPanel" aria-label="Kommentare"><div class="feed-comments-head"><strong>Kommentare</strong><button type="button" class="secondary" onclick="toggleFeedComments()">Schließen</button></div><div class="feed-comment-list">'+(comments||'<p class="feed-no-comments">Noch keine Kommentare.</p>')+'</div><form class="feed-comment-form" onsubmit="addFeedComment(event,\''+postId+'\')"><input class="feed-comment-input" id="feedComment-'+postId+'" maxlength="300" placeholder="Kommentar schreiben …"><button class="feed-comment-send" type="submit">Senden</button></form></section>'+
     '</article>';
