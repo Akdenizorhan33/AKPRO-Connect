@@ -1352,6 +1352,52 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
  #feed .feed-player-screen{border-radius:0!important}
 }
 
+
+/* CONNECT FIX — Shorts-Player endet oberhalb der festen unteren Navigation */
+@media(max-width:600px){
+  body:has(#feed.page.active){
+    height:100dvh!important;
+    min-height:100dvh!important;
+    overflow:hidden!important;
+    padding-bottom:0!important;
+  }
+  body:has(#feed.page.active) main{
+    height:calc(100dvh - 52px - 82px - env(safe-area-inset-bottom))!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+  }
+  body:has(#feed.page.active) #feed.page.active{
+    display:block!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:100%!important;
+    overflow:hidden!important;
+  }
+  body:has(#feed.page.active) #feed .feed-layout,
+  body:has(#feed.page.active) #feed .feed-main,
+  body:has(#feed.page.active) #feed #feedList,
+  body:has(#feed.page.active) #feed .feed-post,
+  body:has(#feed.page.active) #feed .feed-player-screen{
+    height:100%!important;
+    min-height:0!important;
+    max-height:100%!important;
+    margin-top:0!important;
+    margin-bottom:0!important;
+  }
+  body:has(#feed.page.active) .app-dock{
+    display:grid!important;
+    position:fixed!important;
+    left:8px!important;
+    right:8px!important;
+    bottom:calc(7px + env(safe-area-inset-bottom))!important;
+    height:64px!important;
+    z-index:100!important;
+  }
+  body:has(#feed.page.active) footer{display:none!important}
+}
+
 </style>
 </head>
 
