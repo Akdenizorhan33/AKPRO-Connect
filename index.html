@@ -725,6 +725,18 @@ main{width:min(100% - 24px,1120px);padding-top:22px}
 .ai-intro{position:relative;overflow:hidden;padding:24px;border:1px solid rgba(105,237,255,.22);border-radius:20px;background:radial-gradient(circle at 88% 8%,rgba(155,140,255,.18),transparent 36%),linear-gradient(135deg,rgba(18,39,65,.98),rgba(10,19,37,.98));box-shadow:var(--shadow)}
 .ai-intro h2{margin:8px 0 7px;font-size:clamp(23px,5vw,32px)}
 .ai-intro p{max-width:620px;margin:0;font-size:13px}
+.feed-ai-showcase{margin:0 0 16px;padding:14px;border:1px solid rgba(101,223,242,.24);border-radius:18px;background:linear-gradient(130deg,rgba(18,39,65,.96),rgba(10,17,34,.98));box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.feed-ai-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.feed-ai-head h3{margin:4px 0 0;font-size:17px;color:#f2f7ff}
+.feed-ai-more{border:1px solid rgba(101,223,242,.35);border-radius:999px;padding:7px 10px;background:rgba(101,223,242,.08);color:#8cecff;font-size:11px;white-space:nowrap}
+.feed-ai-people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.feed-ai-person{display:flex;align-items:center;gap:7px;min-width:0;padding:8px 6px;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:rgba(255,255,255,.045);color:#f3f7ff;text-align:left}
+.feed-ai-avatar{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#8b729f,#344d70);font-size:19px}
+.feed-ai-person strong,.feed-ai-person small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.feed-ai-person strong{font-size:12px}
+.feed-ai-person small{margin-top:2px;color:#9eb2cc;font-size:9px}
+.feed-ai-note{margin:9px 0 0;color:#9eb2cc;font-size:10px;line-height:1.4}
+@media(max-width:390px){.feed-ai-showcase{padding:11px}.feed-ai-people{gap:5px}.feed-ai-person{gap:4px;padding:7px 4px}.feed-ai-avatar{flex-basis:29px;height:29px;font-size:16px}.feed-ai-person small{font-size:8px}}
 .ai-character-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:16px}
 .ai-character{position:relative;overflow:hidden;min-width:0;padding:13px;border:1px solid rgba(156,190,224,.16);border-radius:17px;background:linear-gradient(155deg,rgba(25,41,67,.98),rgba(11,21,39,.98));text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.15);transition:transform .2s,border-color .2s}
 .ai-character:hover{transform:translateY(-3px);border-color:rgba(105,237,255,.48)}
@@ -1322,6 +1334,19 @@ to{opacity:1;transform:translateX(0)}
 
   <div id="feedMediaPreview"></div>
 </div>
+
+      <section class="feed-ai-showcase" aria-label="KI-Charaktere">
+        <div class="feed-ai-head">
+          <div><div class="eyebrow">CONNECT AI · VIRTUELLE PERSÖNLICHKEITEN</div><h3>Deine KI-Lounge</h3></div>
+          <button type="button" class="feed-ai-more" onclick="showPage('ai')">Alle entdecken →</button>
+        </div>
+        <div class="feed-ai-people">
+          <button type="button" class="feed-ai-person" onclick="showPage('ai');selectAICharacter('Mia')"><span class="feed-ai-avatar">👱‍♀️</span><span><strong>Mia</strong><small>KI-Charakter · 22</small></span></button>
+          <button type="button" class="feed-ai-person" onclick="showPage('ai');selectAICharacter('Sevda')"><span class="feed-ai-avatar">🌷</span><span><strong>Sevda</strong><small>KI-Charakter · 20</small></span></button>
+          <button type="button" class="feed-ai-person" onclick="showPage('ai');selectAICharacter('Lena')"><span class="feed-ai-avatar">👩🏻</span><span><strong>Lena</strong><small>KI-Charakter · 26</small></span></button>
+        </div>
+        <p class="feed-ai-note">Virtuelle KI-Persönlichkeiten – keine echten Personen. Die Unterhaltung wird als Nächstes technisch angebunden.</p>
+      </section>
 
       <div id="feedList" class="feed-list" aria-live="polite"></div>
     </div>
