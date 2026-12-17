@@ -1163,7 +1163,7 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #feed .feed-short-live{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(85,242,255,.3);border-radius:20px;background:rgba(4,15,29,.55);backdrop-filter:blur(12px);color:#eafaff;font-size:9px;font-weight:900;letter-spacing:1.5px}
 #feed .feed-short-live i{width:6px;height:6px;border-radius:50%;background:#55f2ff;box-shadow:0 0 10px #55f2ff}
 #feed .feed-short-count{padding:6px 9px;border-radius:20px;background:rgba(4,15,29,.55);color:#d9eaf6;font-size:10px}
-#feed .feed-short-actions{position:absolute;right:11px;bottom:112px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:12px}
+#feed .feed-short-actions{position:absolute;right:11px;bottom:132px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:12px}
 #feed .feed-short-actions .feed-action{min-width:49px;min-height:51px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 5px;border:1px solid rgba(85,242,255,.34);border-radius:16px;background:rgba(4,17,31,.72);backdrop-filter:blur(12px);color:#f4fbff;font-size:10px}
 #feed .feed-short-actions .feed-action.liked{color:#ff82c9;border-color:rgba(255,114,198,.6)}
 #feed .short-action-icon{width:25px;height:25px;display:grid;place-items:center;color:#75efff;font-size:21px}
@@ -1619,6 +1619,16 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 .profile-video-open video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .profile-video-play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:30px;text-shadow:0 2px 14px #000;background:rgba(0,0,0,.12)}
 .profile-video-delete{display:block;width:100%;margin-top:7px;padding:9px;border:1px solid rgba(255,110,140,.4);border-radius:10px;background:rgba(100,20,45,.22);color:#ffb5c5;font-weight:700}
+
+/* CONNECT FEINSCHLIFF — Geschenkabstand, LIVE-Einstieg und verständliche Player-Steuerung */
+@media(max-width:600px){
+  #feed .feed-short-actions{bottom:132px!important}
+}
+#feed .feed-short-top-right{display:flex;align-items:center;gap:7px;pointer-events:auto}
+#feed .feed-live-entry{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid rgba(255,83,115,.55);border-radius:18px;background:rgba(35,8,22,.78);color:#fff;font-size:10px;font-weight:950;letter-spacing:1px;box-shadow:0 0 14px rgba(255,72,112,.18)}
+#feed .feed-live-entry i{width:7px;height:7px;border-radius:50%;background:#ff526f;box-shadow:0 0 9px #ff526f}
+#feed .feed-play-toggle{width:62px;height:62px;font-size:27px;border:2px solid rgba(255,255,255,.82);background:rgba(3,14,27,.62);box-shadow:0 0 0 7px rgba(255,255,255,.07),0 5px 25px rgba(0,0,0,.58),0 0 20px rgba(85,242,255,.34)}
+
 </style>
 </head>
 
@@ -3546,7 +3556,7 @@ function renderFeed(){
     '<article class="feed-post" data-post-id="'+postId+'">'+
       '<div class="feed-player-screen">'+
         videoHtml+
-        '<div class="feed-short-top"><div class="feed-creator-profile">'+(post.avatarUrl?'<img class="feed-creator-avatar" src="'+akproEscape(post.avatarUrl)+'" alt="">':'<span class="feed-creator-avatar feed-creator-fallback">'+akproEscape((post.user||"C").slice(0,1).toUpperCase())+'</span>')+'<span class="feed-creator-meta"><strong>'+user+'</strong><small>CONNECT CREATOR</small></span></div><span class="feed-short-count">'+(akproFeedIndex+1)+' / '+posts.length+'</span></div>'+
+        '<div class="feed-short-top"><div class="feed-creator-profile">'+(post.avatarUrl?'<img class="feed-creator-avatar" src="'+akproEscape(post.avatarUrl)+'" alt="">':'<span class="feed-creator-avatar feed-creator-fallback">'+akproEscape((post.user||"C").slice(0,1).toUpperCase())+'</span>')+'<span class="feed-creator-meta"><strong>'+user+'</strong><small>CONNECT CREATOR</small></span></div><div class="feed-short-top-right"><button class="feed-live-entry" type="button" onclick="openConnectLivePanel()" aria-label="Connect Live öffnen"><i></i> LIVE</button><span class="feed-short-count">'+(akproFeedIndex+1)+' / '+posts.length+'</span></div></div>'+
       '<button class="feed-ai-promo" type="button" onclick="menuGo(\'ai\')" aria-label="KI Lounge entdecken"><span class="feed-ai-promo-mark">✧</span><span class="feed-ai-promo-title">KI LOUNGE</span><span class="feed-ai-promo-sub">ENTDECKEN</span></button>'+
         '<button id="feedAudioToggle" type="button" onclick="toggleFeedAudio()" aria-label="Ton ausschalten">♫</button>'+
         '<div class="feed-short-actions">'+
@@ -3705,6 +3715,16 @@ function toggleFeedPlayback(video){
   else video.pause();
   updateFeedPlaybackButton(video);
 }
+function openConnectLivePanel(){
+  document.getElementById("connectLivePanel")?.remove();
+  const panel=document.createElement("div");
+  panel.id="connectLivePanel";
+  panel.style.cssText="position:fixed;inset:0;z-index:100001;display:grid;place-items:center;padding:20px;background:rgba(1,8,20,.78);backdrop-filter:blur(11px)";
+  panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="connectLiveTitle" style="width:min(100%,360px);padding:21px;border:1px solid rgba(255,92,125,.55);border-radius:20px;background:linear-gradient(145deg,#17263e,#071426);box-shadow:0 0 32px rgba(255,82,111,.16);color:#f4fbff"><div style="display:flex;align-items:center;gap:9px;margin-bottom:12px"><span style="width:9px;height:9px;border-radius:50%;background:#ff526f;box-shadow:0 0 12px #ff526f"></span><strong style="color:#ff9caf;letter-spacing:1.5px;font-size:11px">CONNECT LIVE</strong></div><h3 id="connectLiveTitle" style="margin:0 0 9px;color:#65efff;font-size:19px">Live-Zentrale</h3><p style="margin:0 0 13px;color:#d0dfec;font-size:13px;line-height:1.5">Hier erscheinen später die Live-Übertragungen der Connect-Mitglieder. Du kannst einen Live-Stream dann direkt antippen und ansehen.</p><div style="padding:12px;border:1px solid rgba(101,223,242,.2);border-radius:12px;background:rgba(5,19,36,.72);font-size:12px;line-height:1.5;color:#b9cddd"><strong style="display:block;color:#65efff;margin-bottom:4px">Noch in Vorbereitung</strong>Der echte Live-Dienst mit Kamera, Mikrofon und Übertragung ist noch nicht angeschlossen. Deshalb werden hier aktuell keine laufenden Streams angezeigt.</div><button type="button" onclick="document.getElementById(\'connectLivePanel\')?.remove()" style="width:100%;margin-top:15px;padding:12px;border:1px solid #55f2ff;border-radius:12px;background:linear-gradient(100deg,#55f2ff,#a5f8ff);color:#071827;font-weight:900">Verstanden</button></section>';
+  panel.addEventListener("click",event=>{if(event.target===panel)panel.remove();});
+  document.body.appendChild(panel);
+}
+
 function showConnectConfirm(title,message,confirmLabel="Ja, löschen"){
   return new Promise(resolve=>{
     document.getElementById("connectConfirmModal")?.remove();
