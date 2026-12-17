@@ -3213,10 +3213,6 @@ function renderFeed(){
     player.addEventListener("pointermove",feedPointerMove,{passive:false});
     player.addEventListener("pointerup",feedPointerEnd,{passive:false});
     player.addEventListener("pointercancel",feedPointerCancel,{passive:true});
-    player.addEventListener("touchstart",feedTouchStart,{passive:true});
-    player.addEventListener("touchmove",feedTouchMove,{passive:false});
-    player.addEventListener("touchend",feedTouchEnd,{passive:true});
-    player.addEventListener("touchcancel",feedTouchCancel,{passive:true});
   }
   const video=list.querySelector("video");
   if(video){
