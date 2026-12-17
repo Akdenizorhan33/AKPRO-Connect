@@ -1156,7 +1156,7 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #feed .feed-layout,#feed .feed-main,#feed #feedList{display:block;width:100%;height:100%;max-width:none;min-width:0;margin:0;padding:0}
 #feed .feed-post{position:relative;width:100%;height:100%;max-width:none!important;margin:0!important;border:0;border-radius:0;background:#000;box-shadow:none;overflow:hidden}
 #feed .feed-post-head,#feed .feed-copy{display:none!important}
-#feed .feed-player-screen{position:relative!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:#000!important;overflow:hidden;touch-action:pan-y}
+#feed .feed-player-screen{position:relative!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:#000!important;overflow:hidden;touch-action:none;overscroll-behavior:contain;user-select:none}
 #feed .feed-player-screen .feed-media{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain!important;background:#000}
 #feed .feed-short-top{position:absolute;top:12px;left:14px;right:14px;z-index:4;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
 #feed .feed-short-live{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(85,242,255,.3);border-radius:20px;background:rgba(4,15,29,.55);backdrop-filter:blur(12px);color:#eafaff;font-size:9px;font-weight:900;letter-spacing:1.5px}
@@ -1262,6 +1262,7 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 <div class="menu-caption">Kommunikation</div>
 <button type="button" onclick="menuGo('ai')">🤖 &nbsp;KI-Chat</button>
 <button type="button" onclick="menuGo('members')">💬 &nbsp;Real Chat</button>
+<button type="button" onclick="menuGo('inbox')">✉ &nbsp;Nachrichten</button>
 
 <div class="menu-divider"></div>
 <div class="menu-caption">Mein Bereich</div>
@@ -3077,7 +3078,7 @@ function renderFeed(){
 
   list.innerHTML=
     '<article class="feed-post" data-post-id="'+postId+'">'+
-      '<div class="feed-player-screen" ontouchstart="feedTouchStart(event)" ontouchend="feedTouchEnd(event)" onpointerdown="feedPointerStart(event)" onpointerup="feedPointerEnd(event)">'+
+      '<div class="feed-player-screen" onpointerdown="feedPointerStart(event)" onpointerup="feedPointerEnd(event)" onpointercancel="feedPointerCancel(event)">'+
         videoHtml+
         '<div class="feed-short-top"><span class="feed-short-live"><i></i> CONNECT SHORTS</span><span class="feed-short-count">'+(akproFeedIndex+1)+' / '+posts.length+'</span></div>'+
       '<button class="feed-ai-promo" type="button" onclick="menuGo(\'ai\')" aria-label="KI Lounge entdecken"><span class="feed-ai-promo-mark">✧</span><span class="feed-ai-promo-title">KI LOUNGE</span><span class="feed-ai-promo-sub">ENTDECKEN</span></button>'+
@@ -3086,6 +3087,7 @@ function renderFeed(){
           '<button class="feed-action" type="button" onclick="toggleFeedComments()" aria-label="Kommentare"><span class="short-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span><span>'+(post.comments||[]).length+'</span></button>'+
           '<button class="feed-action" type="button" onclick="shareFeedPost(\''+postId+'\')" aria-label="Video teilen"><span class="short-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg></span><span>Teilen</span></button>'+
           '<button class="feed-action" type="button" onclick="openFeedGiftShop(\''+userId+'\',\''+user+'\')" aria-label="Geschenk senden"><span class="short-action-icon">🎁</span><span>Geschenk</span></button>'+
+          (currentUser && post.userId===currentUser.id ? '<button class="feed-action feed-delete-action" type="button" onclick="deleteFeedPost(\''+postId+'\')" aria-label="Eigenes Video löschen"><span class="short-action-icon">⌫</span><span>Löschen</span></button>' : '')+
         '</div>'+
         '<div class="feed-short-caption"><strong>'+user+'</strong>'+caption+'<small>'+akproEscape(post.time||"Gerade eben")+'</small></div>'+
         '<div class="feed-swipe-hint" aria-hidden="true">↑ WISCHEN FÜR NÄCHSTES VIDEO</div>'+
@@ -3103,36 +3105,60 @@ function changeFeedPost(direction){
   akproFeedIndex=(akproFeedIndex+direction+total)%total;
   renderFeed();
 }
-let akproFeedSwipeStartY=0;
-let akproFeedPointerStartY=0;
-let akproFeedSwipeLocked=false;
-function feedTouchStart(event){
-  if(event.target.closest?.("button,input,textarea,.feed-comments"))return;
-  akproFeedSwipeStartY=event.changedTouches?.[0]?.clientY??0;
-  akproFeedSwipeLocked=false;
-}
-function feedTouchEnd(event){
-  if(!akproFeedSwipeStartY||akproFeedSwipeLocked)return;
-  const endY=event.changedTouches?.[0]?.clientY??akproFeedSwipeStartY;
-  const delta=akproFeedSwipeStartY-endY;
-  if(Math.abs(delta)>55){akproFeedSwipeLocked=true;changeFeedPost(delta>0?1:-1);}
-  akproFeedSwipeStartY=0;
-}
+let akproFeedPointerStartY=null;
+let akproFeedSwipePointerId=null;
+let akproFeedWasSwiped=false;
 function feedPointerStart(event){
-  if(event.pointerType==="touch"||event.pointerType==="pen")return;
   if(event.target.closest?.("button,input,textarea,.feed-comments"))return;
   akproFeedPointerStartY=event.clientY;
+  akproFeedSwipePointerId=event.pointerId;
+  akproFeedWasSwiped=false;
+  try{event.currentTarget.setPointerCapture(event.pointerId);}catch(error){}
 }
 function feedPointerEnd(event){
-  if(!akproFeedPointerStartY)return;
+  if(akproFeedSwipePointerId!==event.pointerId || akproFeedPointerStartY===null)return;
   const delta=akproFeedPointerStartY-event.clientY;
-  if(Math.abs(delta)>55)changeFeedPost(delta>0?1:-1);
-  akproFeedPointerStartY=0;
+  if(Math.abs(delta)>55){
+    akproFeedWasSwiped=true;
+    changeFeedPost(delta>0?1:-1);
+  }
+  akproFeedPointerStartY=null;
+  akproFeedSwipePointerId=null;
+}
+function feedPointerCancel(event){
+  if(akproFeedSwipePointerId===event.pointerId){akproFeedPointerStartY=null;akproFeedSwipePointerId=null;}
 }
 function toggleFeedPlayback(video){
   if(!video)return;
+  if(akproFeedWasSwiped){akproFeedWasSwiped=false;return;}
   if(video.paused)video.play().catch(()=>{});
   else video.pause();
+}
+async function deleteFeedPost(id){
+  if(!currentUser||!db)return;
+  const post=akproFeedPosts.find(item=>String(item.id)===String(id));
+  if(!post||post.userId!==currentUser.id){alert("Du kannst nur deine eigenen Videos löschen.");return;}
+  if(!confirm("Möchtest du dieses Video dauerhaft löschen?"))return;
+  try{
+    const marker="/storage/v1/object/public/feed-media/";
+    const pathname=new URL(post.mediaUrl).pathname;
+    const markerAt=pathname.indexOf(marker);
+    if(markerAt<0)throw new Error("Der Speicherpfad des Videos konnte nicht erkannt werden.");
+    const storagePath=decodeURIComponent(pathname.slice(markerAt+marker.length));
+    if(!storagePath.startsWith(currentUser.id+"/"))throw new Error("Das Video gehört nicht zu deinem persönlichen Speicherbereich.");
+    const {error:storageError}=await db.storage.from("feed-media").remove([storagePath]);
+    if(storageError)throw storageError;
+    const {data,error}=await db.from("feed_posts").delete().eq("id",post.id).eq("user_id",currentUser.id).select("id");
+    if(error)throw error;
+    if(!data||!data.length)throw new Error("Der Feed-Eintrag konnte nicht gelöscht werden. Bitte Seite aktualisieren.");
+    akproFeedPosts=akproFeedPosts.filter(item=>String(item.id)!==String(id));
+    const remaining=akproFeedPosts.filter(item=>item.mediaType==="video"&&item.mediaUrl).length;
+    akproFeedIndex=Math.max(0,Math.min(akproFeedIndex,Math.max(0,remaining-1)));
+    renderFeed();
+  }catch(error){
+    console.error("Video löschen:",error);
+    alert("Video konnte nicht vollständig gelöscht werden: "+(error.message||"Unbekannter Fehler"));
+  }
 }
 function toggleFeedComments(){
   document.getElementById("feedCommentsPanel")?.classList.toggle("open");
