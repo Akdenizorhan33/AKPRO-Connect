@@ -2266,9 +2266,14 @@ async function loadProfile() {
     if (avatarFallback) avatarFallback.style.display = "block";
   }
 
-  const {data:myPosts,error:postsError}=await db.from("feed_posts").select("id,likes_count").eq("user_id",currentUser.id);
+  const {data:myPosts,error:postsError}=await db.from("feed_posts").select("id").eq("user_id",currentUser.id);
   if(!postsError){
-    const totalLikes=(myPosts||[]).reduce((sum,post)=>sum+(Number(post.likes_count)||0),0);
+    const postIds=(myPosts||[]).map(post=>post.id);
+    let totalLikes=0;
+    if(postIds.length){
+      const {count,error:likesError}=await db.from("feed_likes").select("id",{count:"exact",head:true}).in("post_id",postIds);
+      if(!likesError)totalLikes=count||0;
+    }
     const likesNode=document.getElementById("profileLikesCount");
     if(likesNode)likesNode.textContent=totalLikes.toLocaleString("de-DE");
   }
