@@ -2698,7 +2698,7 @@ function feedTouchStart(event){
 
 function feedTouchEnd(event){
   const difference=akproFeedTouchY-event.changedTouches[0].screenY;
-  if(Math.abs(difference)>55){
+  if(Math.abs(difference)>120){
     changeFeedPost(difference>0?1:-1);
   }
 }
