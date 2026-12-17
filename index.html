@@ -2021,14 +2021,46 @@ document.addEventListener("input", async function(event) {
     return;
   }
 
-  data.forEach(member => {
-    const item = document.createElement("button");
-    item.type = "button";
-    item.textContent = member.username || "Mitglied";
-    item.addEventListener("click", () => {
+ data.forEach(member => {
+    const profile = document.createElement("div");
+    profile.style.cssText = "background:#172438;padding:14px;border-radius:14px;margin-top:8px;color:white";
+
+    const avatar = document.createElement("img");
+    avatar.src = member.avatar_url || "";
+    avatar.alt = "";
+    avatar.style.cssText = "width:58px;height:58px;border-radius:50%;object-fit:cover;background:#334155";
+
+    const name = document.createElement("h3");
+    name.textContent = member.username || "Mitglied";
+
+    const about = document.createElement("p");
+    about.textContent = member.about || "Noch keine Beschreibung vorhanden.";
+
+    const interests = document.createElement("p");
+    interests.textContent = member.interests ? "Interessen: " + member.interests : "";
+
+    const message = document.createElement("button");
+    message.type = "button";
+    message.textContent = "Nachricht schreiben";
+    message.addEventListener("click", () => {
       openChat(member.id, member.username || "Mitglied");
     });
-    results.appendChild(item);
+
+    const close = document.createElement("button");
+    close.type = "button";
+    close.textContent = "Schließen";
+    close.addEventListener("click", () => {
+      results.innerHTML = "";
+    });
+
+    if (member.avatar_url) profile.appendChild(avatar);
+    profile.appendChild(name);
+    profile.appendChild(about);
+    profile.appendChild(interests);
+    profile.appendChild(message);
+    profile.appendChild(close);
+
+    results.appendChild(profile);
   });
 });
 async function loadMembers() {
