@@ -1530,6 +1530,43 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
   body:has(#feed.page.active) #feed .feed-seekbar-wrap{bottom:82px!important;z-index:26!important}
 }
 
+/* CONNECT FINAL FIX — Aktionsbuttons wirklich identisch + Plus immer sichtbar */
+@media(max-width:600px){
+ body:has(#feed.page.active) #feed .feed-short-actions .feed-action,
+ body:has(#feed.page.active) #feed .feed-short-actions .feed-delete-action{
+   box-sizing:border-box!important;flex:none!important;
+   width:50px!important;min-width:50px!important;max-width:50px!important;
+   height:50px!important;min-height:50px!important;max-height:50px!important;
+   padding:3px 2px!important;margin:0!important;
+   display:flex!important;align-items:center!important;justify-content:center!important;
+   flex-direction:column!important;gap:3px!important;
+   border-radius:15px!important;border-width:1px!important;
+ }
+ body:has(#feed.page.active) #feed .feed-short-actions .feed-action>span:first-child{
+   box-sizing:border-box!important;width:23px!important;height:23px!important;
+   min-width:23px!important;min-height:23px!important;max-width:23px!important;max-height:23px!important;
+   display:grid!important;place-items:center!important;font-size:19px!important;line-height:1!important;
+ }
+ body:has(#feed.page.active) #feed .feed-short-actions .feed-action>span:first-child svg{
+   width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;
+ }
+ body:has(#feed.page.active) #feed .feed-short-actions .feed-action>span:last-child{
+   display:block!important;width:100%!important;font-size:8px!important;line-height:9px!important;
+   text-align:center!important;white-space:nowrap!important;
+ }
+ body:has(#feed.page.active) #feed .feed-player-dock #dockCreate .dock-create-icon{
+   position:relative!important;font-size:0!important;color:transparent!important;
+   width:36px!important;height:31px!important;min-width:36px!important;min-height:31px!important;
+ }
+ body:has(#feed.page.active) #feed .feed-player-dock #dockCreate .dock-create-icon:after{
+   content:"+"!important;position:absolute!important;inset:0!important;
+   display:grid!important;place-items:center!important;
+   color:#071827!important;font-size:29px!important;font-weight:900!important;line-height:1!important;
+ }
+ body:has(#feed.page.active) #feed .feed-player-dock{display:grid!important;visibility:visible!important;opacity:1!important}
+ body:has(#feed.page.active) #feed .feed-empty-screen .feed-empty{position:absolute!important;inset:0 0 78px!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important}
+}
+
 /* CONNECT — Navigation ist ein echter Bestandteil des Shorts-Players */
 @media(max-width:600px){
   body:has(#feed.page.active) main{top:48px!important;bottom:0!important;height:auto!important}
@@ -3384,7 +3421,7 @@ function renderFeed(){
   if(akproFeedTab==="new")posts.reverse();
 
   if(!posts.length){
-    list.innerHTML='<div class="feed-empty"><div class="feed-empty-mark">CONNECT</div><strong>Noch keine Videos</strong><span>Dein Shorts-Feed wartet auf den ersten Clip.</span><button type="button" onclick="openFeedComposer()">Video veröffentlichen</button></div>';
+    list.innerHTML='<div class="feed-player-screen feed-empty-screen"><div class="feed-empty"><div class="feed-empty-mark">CONNECT</div><strong>Noch keine Videos</strong><span>Dein Shorts-Feed wartet auf den ersten Clip.</span><button type="button" onclick="openFeedComposer()">Video veröffentlichen</button></div><nav class="app-dock feed-player-dock" aria-label="Connect Navigation"><button type="button" onclick="dockGo(\'feed\')" id="dockFeed" aria-label="Feed"><span>⌂</span><small>FEED</small></button><button type="button" onclick="dockGo(\'members\')" id="dockDiscover" aria-label="Entdecken"><span>⌕</span><small>ENTDECKEN</small></button><button type="button" onclick="dockCreate()" id="dockCreate" aria-label="Video veröffentlichen"><span class="dock-create-icon">＋</span><small>ERSTELLEN</small></button><button type="button" onclick="dockGo(\'inbox\')" id="dockChat" aria-label="Posteingang"><span>▣</span><small>POST</small></button><button type="button" onclick="dockGo(\'profile\')" id="dockProfile" aria-label="Profil"><span>◉</span><small>PROFIL</small></button></nav></div>';
     return;
   }
 
