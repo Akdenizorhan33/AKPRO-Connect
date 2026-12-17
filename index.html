@@ -1193,6 +1193,23 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
  #feed .feed-short-caption{left:12px;right:68px;bottom:18px}
 }
 
+
+/* CONNECT APP FRAME — fester Kopf auf jeder Seite, Shorts darunter */
+header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;height:62px;min-height:62px;z-index:1000!important}
+body{padding-top:62px!important}
+#aiQuickButton{min-height:34px;padding:7px 10px!important;border-radius:10px!important;border:1px solid rgba(85,242,255,.32)!important;color:#9cf4ff!important;background:rgba(16,39,60,.78)!important;font-size:11px!important;font-weight:800;letter-spacing:.5px;white-space:nowrap;box-shadow:0 0 12px rgba(85,242,255,.08)}
+#aiQuickButton span{margin-right:4px;color:#ff9bd8}
+.quick-menu{z-index:1100}
+@media(max-width:600px){header{height:56px;min-height:56px}body{padding-top:56px!important}#aiQuickButton{min-height:32px;padding:6px 8px!important;font-size:10px!important}}
+body:has(#feed.page.active){padding-top:48px!important;overflow:hidden!important;padding-bottom:0!important}
+body:has(#feed.page.active) header{height:48px!important;min-height:48px!important}
+body:has(#feed.page.active) main{width:100%!important;height:calc(100dvh - 48px)!important;margin:0!important;padding:0!important;max-width:none!important}
+#feed.page.active{height:100%!important;min-height:0!important}
+#feed .feed-layout,#feed .feed-main,#feed #feedList{width:100%!important;height:100%!important;max-width:none!important}
+#feed .feed-post,#feed .feed-player-screen{width:100%!important;height:100%!important;max-height:none!important}
+#feed .feed-player-screen .feed-media{width:100%!important;height:100%!important;object-fit:contain!important}
+@media(max-width:600px){body:has(#feed.page.active) main{height:calc(100dvh - 48px)!important}}
+
 </style>
 </head>
 
@@ -1203,6 +1220,7 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
     <div><span>CONNECT</span></div>
   </div>
   <div class="header-actions">
+    <button class="secondary" id="aiQuickButton" type="button" onclick="menuGo('ai')" aria-label="KI-Chat öffnen"><span>✧</span>KI-Chat</button>
     <button class="secondary" id="accountButton" onclick="accountAction()">Anmelden</button>
     <div class="menu-wrap">
       <button class="menu-toggle" id="menuToggle" type="button"
@@ -1222,6 +1240,11 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 <button type="button" onclick="menuGo('dashboard')">✦ &nbsp;Übersicht</button>
 <button type="button" onclick="menuGo('wallet')">🪙 &nbsp;AKPRO Coins</button>
 <button type="button" onclick="menuGo('profile')">👤 &nbsp;Mein Profil</button>
+<div class="menu-divider"></div>
+<div class="menu-caption">Rechtliches</div>
+<button type="button" onclick="menuGo('agb')">AGB</button>
+<button type="button" onclick="menuGo('datenschutz')">Datenschutz</button>
+<button type="button" onclick="menuGo('impressum')">Impressum</button>
 
       </nav>
     </div>
