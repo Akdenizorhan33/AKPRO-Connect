@@ -2621,37 +2621,8 @@ function renderFeed(){
     <button class="feed-action ${post.liked?"liked":""}" type="button"
       onclick="toggleFeedLike('${akproEscape(post.id)}')"
       style="display:flex;flex-direction:column;align-items:center;color:white;background:#07101fbb;border-radius:22px;padding:9px 10px">
-      /* CONNECT ROBOTICS – GIFT MOBILE DISPLAY */
-#feedGiftModal > div{
-  width:min(100%,420px) !important;
-  max-height:85dvh;
-  overflow-y:auto;
-  padding:22px !important;
-}
+<span style="display:flex;align-items:center;justify-content:center;width:30px;height:30px"><svg viewBox="0 0 24 24" width="27" height="27" fill="${post.liked?"#ff72c6":"none"}" stroke="#65efff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></span>
 
-#feedGiftModal > div > div{
-  gap:12px !important;
-}
-
-#feedGiftModal > div > div button{
-  min-height:105px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-  font-weight:600;
-}
-
-@media(max-width:380px){
-  #feedGiftModal > div{
-    padding:14px !important;
-  }
-
-  #feedGiftModal > div > div{
-    gap:7px !important;
-  }
-}
       <span>${Number(post.likes)||0}</span>
     </button>
 
