@@ -1194,14 +1194,63 @@ to{opacity:1;transform:translateX(0)}
   <h2>Account erstellen</h2>
   <div class="panel">
     <label>Benutzername</label>
-    <input id="regName" placeholder="Dein Benutzername">
+    <input id="regName" placeholder="Dein Benutzername" autocomplete="username">
     <label>E-Mail-Adresse</label>
-    <input id="regEmail" type="email" placeholder="Deine E-Mail">
+    <input id="regEmail" type="email" placeholder="Deine E-Mail" autocomplete="email">
     <label>Passwort</label>
-    <input id="regPassword" type="password" placeholder="Mindestens 6 Zeichen">
+    <input id="regPassword" type="password" placeholder="Mindestens 6 Zeichen" autocomplete="new-password">
+    <label style="display:flex;align-items:flex-start;gap:9px;margin:16px 0 10px;font-size:13px;line-height:1.5">
+      <input id="regTerms" type="checkbox" required style="width:auto;margin-top:3px">
+      <span>Ich akzeptiere die <a href="#" onclick="event.preventDefault();showPage('agb')">AGB</a>.</span>
+    </label>
+    <label style="display:flex;align-items:flex-start;gap:9px;margin:10px 0 16px;font-size:13px;line-height:1.5">
+      <input id="regPrivacy" type="checkbox" required style="width:auto;margin-top:3px">
+      <span>Ich habe die <a href="#" onclick="event.preventDefault();showPage('datenschutz')">Datenschutzhinweise</a> zur Kenntnis genommen.</span>
+    </label>
     <button onclick="registerUser()">Registrieren</button>
     <p id="regMessage"></p>
     <button class="secondary" onclick="showPage('login')">Ich habe bereits einen Account</button>
+  </div>
+</section>
+
+<section id="agb" class="page">
+  <div class="eyebrow">CONNECT · RECHTLICHES</div>
+  <h2>Allgemeine Geschäftsbedingungen</h2>
+  <div class="panel">
+    <p><strong>Arbeitsentwurf – noch nicht für den öffentlichen Betrieb freigegeben.</strong></p>
+    <p>Die AGB müssen vor dem Start vollständig auf den tatsächlichen Betreiber, dessen Anschrift, das konkrete Leistungsangebot und die eingesetzten Zahlungs- und Geschenkfunktionen abgestimmt und rechtlich geprüft werden.</p>
+    <h3>1. Geltungsbereich</h3><p>Hier werden Betreiber, Geltungsbereich und Vertragspartner eindeutig benannt.</p>
+    <h3>2. Connect-Konto</h3><p>Hier werden Registrierung, Mindestalter, Kontosicherheit, Sperrung und Kontolöschung geregelt.</p>
+    <h3>3. Inhalte und Verhalten</h3><p>Hier werden Nutzerinhalte, Rechte an hochgeladenen Medien, verbotene Inhalte, Meldungen und Moderation geregelt.</p>
+    <h3>4. Coins, Geschenke und Zahlungen</h3><p>Vor Aktivierung sind Preisangaben, Kaufablauf, Widerruf, Erstattungen, Auszahlungen und die genaue Funktion virtueller Güter verbindlich festzulegen.</p>
+    <h3>5. Verfügbarkeit und Haftung</h3><p>Die Regeln zu Verfügbarkeit, Haftung und Beendigung des Nutzungsverhältnisses müssen rechtlich geprüft ergänzt werden.</p>
+    <button class="secondary" onclick="showPage('register')">Zur Registrierung</button>
+  </div>
+</section>
+
+<section id="datenschutz" class="page">
+  <div class="eyebrow">CONNECT · RECHTLICHES</div>
+  <h2>Datenschutzhinweise</h2>
+  <div class="panel">
+    <p><strong>Arbeitsentwurf – vor Veröffentlichung vervollständigen.</strong></p>
+    <p>Connect verarbeitet im aktuellen technischen Aufbau unter anderem Kontodaten, Profilangaben, Nachrichten sowie von Mitgliedern veröffentlichte Feed-Inhalte. Für eine rechtsgültige Datenschutzerklärung müssen sämtliche Datenflüsse und Dienstleister abschließend geprüft werden.</p>
+    <h3>1. Verantwortlicher</h3><p>Betreibername und vollständige ladungsfähige Anschrift müssen hier ergänzt werden.</p>
+    <h3>2. Verarbeitete Daten und Zwecke</h3><p>Zu dokumentieren sind insbesondere Registrierung und Anmeldung, Profile, Nachrichten, Feed-Beiträge, Medien-Uploads, Coins und Geschenke sowie technische Protokolldaten.</p>
+    <h3>3. Empfänger und Dienstleister</h3><p>Die eingesetzten Anbieter, insbesondere Hosting, Authentifizierung, Datenbank, Speicher und gegebenenfalls Zahlungsdienste, müssen mit ihren Rollen und aktuellen Vertragsgrundlagen aufgeführt werden.</p>
+    <h3>4. Speicherdauer und Betroffenenrechte</h3><p>Konkrete Löschfristen, Auskunfts-, Berichtigungs-, Lösch- und weitere Datenschutzrechte sowie die zuständige Aufsichtsbehörde sind zu ergänzen.</p>
+    <h3>5. Kontakt</h3><p>Datenschutzkontakt und gegebenenfalls Datenschutzbeauftragter müssen ergänzt werden.</p>
+    <button class="secondary" onclick="showPage('register')">Zur Registrierung</button>
+  </div>
+</section>
+
+<section id="impressum" class="page">
+  <div class="eyebrow">CONNECT · RECHTLICHES</div>
+  <h2>Impressum</h2>
+  <div class="panel">
+    <p><strong>Platzhalter – Impressum vor Veröffentlichung zwingend vervollständigen.</strong></p>
+    <p>Angaben gemäß § 5 DDG:</p>
+    <p>Vollständiger Name/Firma des Betreibers<br>Rechtsform und vertretungsberechtigte Person (falls zutreffend)<br>Vollständige ladungsfähige Anschrift<br>E-Mail-Adresse und weitere gesetzlich erforderliche Kontaktangaben<br>Registergericht und Registernummer (falls vorhanden)<br>Umsatzsteuer-Identifikationsnummer (falls vorhanden und erforderlich)</p>
+    <p>Diese Angaben dürfen nicht durch erfundene oder unvollständige Daten ersetzt werden.</p>
   </div>
 </section>
 
@@ -1517,7 +1566,7 @@ to{opacity:1;transform:translateX(0)}
 
 </main>
 
-<footer>Connect</footer>
+<footer>Connect · <a href="#" onclick="event.preventDefault();showPage('impressum')">Impressum</a> · <a href="#" onclick="event.preventDefault();showPage('datenschutz')">Datenschutz</a> · <a href="#" onclick="event.preventDefault();showPage('agb')">AGB</a></footer>
 
 <script>
 "use strict";
@@ -1750,9 +1799,18 @@ async function registerUser() {
   const message =
     document.getElementById("regMessage");
 
+  const termsAccepted = document.getElementById("regTerms")?.checked;
+  const privacyAcknowledged = document.getElementById("regPrivacy")?.checked;
+
   if (!name || !email || password.length < 6) {
     message.textContent =
       "Bitte alle Felder ausfüllen. Passwort mindestens 6 Zeichen.";
+    return;
+  }
+
+  if (!termsAccepted || !privacyAcknowledged) {
+    message.textContent =
+      "Bitte bestätige die AGB und nimm die Datenschutzhinweise zur Kenntnis.";
     return;
   }
 
