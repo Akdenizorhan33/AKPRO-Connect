@@ -2022,13 +2022,24 @@ document.addEventListener("input", async function(event) {
   }
 
  data.forEach(member => {
-    const profile = document.createElement("div");
-    profile.style.cssText = "background:#172438;padding:14px;border-radius:14px;margin-top:8px;color:white";
+  const item = document.createElement("button");
+  item.type = "button";
+  item.textContent = "◉ " + (member.username || "Mitglied");
+  item.style.cssText = "display:block;width:100%;padding:12px;margin-top:6px;border:0;border-radius:10px;background:#172438;color:white;text-align:left";
 
-    const avatar = document.createElement("img");
-    avatar.src = member.avatar_url || "";
-    avatar.alt = "";
-    avatar.style.cssText = "width:58px;height:58px;border-radius:50%;object-fit:cover;background:#334155";
+  item.addEventListener("click", () => {
+    results.innerHTML = "";
+
+    const profile = document.createElement("div");
+    profile.style.cssText = "background:#172438;padding:14px;border-radius:14px;color:white";
+
+    if (member.avatar_url) {
+      const avatar = document.createElement("img");
+      avatar.src = member.avatar_url;
+      avatar.alt = "";
+      avatar.style.cssText = "width:58px;height:58px;border-radius:50%;object-fit:cover";
+      profile.appendChild(avatar);
+    }
 
     const name = document.createElement("h3");
     name.textContent = member.username || "Mitglied";
@@ -2046,22 +2057,27 @@ document.addEventListener("input", async function(event) {
       openChat(member.id, member.username || "Mitglied");
     });
 
-    const close = document.createElement("button");
-    close.type = "button";
-    close.textContent = "Schließen";
-    close.addEventListener("click", () => {
+    const back = document.createElement("button");
+    back.type = "button";
+    back.textContent = "Zurück zur Suche";
+    back.addEventListener("click", () => {
       results.innerHTML = "";
+      data.forEach(m => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = "◉ " + (m.username || "Mitglied");
+        b.style.cssText = item.style.cssText;
+        b.addEventListener("click", () => item.click());
+        results.appendChild(b);
+      });
     });
 
-    if (member.avatar_url) profile.appendChild(avatar);
-    profile.appendChild(name);
-    profile.appendChild(about);
-    profile.appendChild(interests);
-    profile.appendChild(message);
-    profile.appendChild(close);
-
+    profile.append(name, about, interests, message, back);
     results.appendChild(profile);
   });
+
+  results.appendChild(item);
+});
 });
 async function loadMembers() {
   const list =
