@@ -970,6 +970,52 @@ body{
   transform:scale(.91);
   box-shadow:0 0 22px rgba(85,242,255,.5);
 }
+  /* CONNECT ROBOTICS – HOLOGRAPHIC GIFT SHOP */
+#feedGiftModal{
+  background:rgba(2,10,24,.88) !important;
+  backdrop-filter:blur(14px);
+}
+
+#feedGiftModal > div{
+  background:
+    radial-gradient(circle at 50% 0%,rgba(85,242,255,.2),transparent 55%),
+    linear-gradient(145deg,#102d49,#071426) !important;
+  border:1px solid #55f2ff !important;
+  border-radius:22px !important;
+  box-shadow:
+    0 0 25px rgba(85,242,255,.25),
+    inset 0 0 25px rgba(85,242,255,.06);
+  animation:robotGiftOpen .35s ease-out;
+}
+
+#feedGiftModal h3{
+  color:#65efff;
+  text-shadow:0 0 14px rgba(85,242,255,.65);
+}
+
+#feedGiftModal > div > div button{
+  background:linear-gradient(145deg,#173b59,#0b1c31) !important;
+  border:1px solid rgba(85,242,255,.45) !important;
+  border-radius:16px !important;
+  box-shadow:0 0 12px rgba(85,242,255,.12);
+  transition:transform .2s,box-shadow .2s;
+}
+
+#feedGiftModal > div > div button:active{
+  transform:scale(.92);
+  box-shadow:0 0 22px rgba(85,242,255,.55);
+}
+
+#feedGiftModal > div > div button span{
+  display:inline-block;
+  font-size:32px !important;
+  filter:drop-shadow(0 0 9px rgba(85,242,255,.65));
+}
+
+@keyframes robotGiftOpen{
+  from{opacity:0;transform:scale(.88) translateY(15px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
 }}</style>
 </head>
 
