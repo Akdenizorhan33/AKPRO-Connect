@@ -1628,7 +1628,21 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #feed .feed-short-top-right{display:flex;align-items:center;gap:7px;pointer-events:auto}
 #feed .feed-live-entry{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid rgba(255,83,115,.55);border-radius:18px;background:rgba(35,8,22,.78);color:#fff;font-size:10px;font-weight:950;letter-spacing:1px;box-shadow:0 0 14px rgba(255,72,112,.18)}
 #feed .feed-live-entry i{width:7px;height:7px;border-radius:50%;background:#ff526f;box-shadow:0 0 9px #ff526f}
-#feed .feed-play-toggle{width:62px;height:62px;font-size:27px;border:2px solid rgba(255,255,255,.82);background:rgba(3,14,27,.62);box-shadow:0 0 0 7px rgba(255,255,255,.07),0 5px 25px rgba(0,0,0,.58),0 0 20px rgba(85,242,255,.34)}
+/* Pause-Overlay vollständig aus dem Shorts-Bild entfernt: Video direkt antippen. */
+#feed .feed-play-toggle{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+
+/* Mobile: Geschenk-/Aktionsleiste deutlich höher, oberhalb der Player-Steuerung. */
+@media(max-width:600px){
+  body:has(#feed.page.active) #feed .feed-short-actions{bottom:142px!important}
+}
+@media(min-width:601px){
+  #feed .feed-short-actions{bottom:150px!important}
+}
+
+/* LIVE bleibt oben rechts sichtbar und anklickbar. */
+#feed .feed-short-top{pointer-events:none!important}
+#feed .feed-short-top-right{position:relative;z-index:12;display:flex;align-items:center;gap:8px;pointer-events:auto!important}
+#feed .feed-live-entry{position:relative;z-index:13;display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;padding:8px 12px!important;font-size:11px!important;box-shadow:0 0 16px rgba(255,72,112,.3)!important}
 
 </style>
 </head>
@@ -3550,7 +3564,7 @@ function renderFeed(){
   const caption=post.text?'<p>'+akproEscape(post.text)+'</p>':"";
   const isVideo=post.mediaType==="video";
   const videoHtml=isVideo
-    ? '<video class="feed-media" autoplay loop playsinline webkit-playsinline preload="auto" onclick="toggleFeedPlayback(this)" aria-label="Connect Video"><source src="'+url+'">Dein Browser unterstützt dieses Video nicht.</video><button class="feed-play-toggle" type="button" onclick="event.stopPropagation();toggleCurrentFeedPlayback()" aria-label="Video pausieren">Ⅱ</button><div class="feed-seekbar-wrap" onclick="event.stopPropagation()"><span class="feed-current-time">0:00</span><input class="feed-seekbar" type="range" min="0" max="1000" value="0" step="1" aria-label="Video vor- und zurückspulen" oninput="seekFeedVideo(this)" onpointerdown="event.stopPropagation()" onpointerup="event.stopPropagation()"><span class="feed-total-time">0:00</span></div>'
+    ? '<video class="feed-media" autoplay loop playsinline webkit-playsinline preload="auto" onclick="toggleFeedPlayback(this)" aria-label="Connect Video"><source src="'+url+'">Dein Browser unterstützt dieses Video nicht.</video><div class="feed-seekbar-wrap" onclick="event.stopPropagation()"><span class="feed-current-time">0:00</span><input class="feed-seekbar" type="range" min="0" max="1000" value="0" step="1" aria-label="Video vor- und zurückspulen" oninput="seekFeedVideo(this)" onpointerdown="event.stopPropagation()" onpointerup="event.stopPropagation()"><span class="feed-total-time">0:00</span></div>'
     : '<img class="feed-media feed-photo" src="'+url+'" alt="Foto von '+user+'" loading="eager">';
 
   list.innerHTML=
