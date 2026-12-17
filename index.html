@@ -1335,6 +1335,27 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #feed .feed-short-caption{bottom:42px}
 @media(max-width:600px){#feed .feed-player-screen{touch-action:none!important}#feed .feed-seekbar-wrap{bottom:5px}}
 
+/* CONNECT CREATOR PROFILE + STABLE SHORTS DOCK */
+#feed .feed-short-top{position:absolute;top:12px;left:12px;right:12px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+#feed .feed-creator-profile{display:flex;align-items:center;gap:9px;min-width:0;max-width:calc(100% - 65px);padding:6px 11px 6px 6px;border:1px solid rgba(85,242,255,.32);border-radius:15px;background:rgba(4,17,31,.76);backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(0,0,0,.24)}
+#feed .feed-creator-avatar{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;overflow:hidden;border-radius:11px;border:1px solid rgba(85,242,255,.65);object-fit:cover;background:linear-gradient(135deg,#55f2ff,#ff72c6);color:#071827;font-weight:900;font-size:17px}
+#feed .feed-creator-meta{display:flex;flex-direction:column;min-width:0;gap:3px}
+#feed .feed-creator-meta strong{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-size:12px;line-height:1.15}
+#feed .feed-creator-meta small{color:#8cecff;font-size:8px;letter-spacing:1.15px;font-weight:850}
+#feed .feed-short-count{flex:0 0 auto;padding:7px 9px;border-radius:12px;background:rgba(4,17,31,.72);border:1px solid rgba(85,242,255,.2);color:#eafaff;font-size:10px}
+@media(max-width:600px){
+ body{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
+ main{padding-top:0!important;padding-bottom:0!important}
+ .app-dock{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;left:8px!important;right:8px!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;height:64px!important;z-index:100!important}
+ .app-dock #dockFeed::after{content:"FEED";font-size:8px}
+ .app-dock #dockDiscover::after{content:"ENTDECKEN";font-size:8px}
+ .app-dock #dockChat::after{content:"POST";font-size:8px}
+ .app-dock #dockProfile::after{content:"PROFIL";font-size:8px}
+ #feed.page.active{height:calc(100dvh - 52px - 82px - env(safe-area-inset-bottom))!important;overflow:hidden!important}
+ #feed .feed-layout,#feed .feed-main,#feed #feedList,#feed .feed-post,#feed .feed-player-screen{height:100%!important;min-height:0!important;max-height:none!important}
+ #feed .feed-player-screen{border-radius:0!important}
+}
+
 </style>
 </head>
 
@@ -3135,6 +3156,12 @@ async function loadFeedPosts(){
     return;
   }
 
+  const {data:creatorProfiles,error:profilesError}=await db
+    .from("profiles")
+    .select("id,username,avatar_url");
+  if(profilesError)console.warn("Creator-Profile konnten nicht geladen werden:",profilesError);
+  const creatorById=new Map((creatorProfiles||[]).map(profile=>[String(profile.id),profile]));
+
   akproFeedPosts=(data||[]).map(row=>{
     const postLikes=(likes||[]).filter(l=>String(l.post_id)===String(row.id));
     const postComments=(comments||[])
@@ -3146,8 +3173,9 @@ async function loadFeedPosts(){
 
     return {
       id:String(row.id),
-      user:row.username||"AKPRO Mitglied",
+      user:row.username||creatorById.get(String(row.user_id))?.username||"AKPRO Mitglied",
       userId: row.user_id,
+      avatarUrl:creatorById.get(String(row.user_id))?.avatar_url||"",
       initial:(row.username||"A").slice(0,1).toUpperCase(),
       time:new Date(row.created_at).toLocaleString("de-DE"),
       text:row.text||"",
@@ -3191,7 +3219,7 @@ function renderFeed(){
     '<article class="feed-post" data-post-id="'+postId+'">'+
       '<div class="feed-player-screen">'+
         videoHtml+
-        '<div class="feed-short-top"><span class="feed-short-live"><i></i> CONNECT SHORTS</span><span class="feed-short-count">'+(akproFeedIndex+1)+' / '+posts.length+'</span></div>'+
+        '<div class="feed-short-top"><div class="feed-creator-profile">'+(post.avatarUrl?'<img class="feed-creator-avatar" src="'+akproEscape(post.avatarUrl)+'" alt="">':'<span class="feed-creator-avatar feed-creator-fallback">'+akproEscape((post.user||"C").slice(0,1).toUpperCase())+'</span>')+'<span class="feed-creator-meta"><strong>'+user+'</strong><small>CONNECT CREATOR</small></span></div><span class="feed-short-count">'+(akproFeedIndex+1)+' / '+posts.length+'</span></div>'+
       '<button class="feed-ai-promo" type="button" onclick="menuGo(\'ai\')" aria-label="KI Lounge entdecken"><span class="feed-ai-promo-mark">✧</span><span class="feed-ai-promo-title">KI LOUNGE</span><span class="feed-ai-promo-sub">ENTDECKEN</span></button>'+
         '<button id="feedAudioToggle" type="button" onclick="toggleFeedAudio()" aria-label="Ton ausschalten">♫</button>'+
         '<div class="feed-short-actions">'+
