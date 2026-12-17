@@ -2027,8 +2027,9 @@ document.addEventListener("input", async function(event) {
   item.textContent = "◉ " + (member.username || "Mitglied");
   item.style.cssText = "display:block;width:100%;padding:12px;margin-top:6px;border:0;border-radius:10px;background:#172438;color:white;text-align:left";
 
-  item.addEventListener("click", () => {
-    results.innerHTML = "";
+ item.addEventListener("click", () => {
+  const searchItems = Array.from(results.children);
+  results.innerHTML = "";
 
     const profile = document.createElement("div");
     profile.style.cssText = "background:#172438;padding:14px;border-radius:14px;color:white";
