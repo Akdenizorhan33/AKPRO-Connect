@@ -1613,6 +1613,12 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #profile .profile-video-status{position:absolute;top:5px;left:5px;padding:4px 6px;border-radius:6px;background:rgba(4,17,31,.82);color:#8cecff;font-size:8px;font-weight:900;letter-spacing:.5px}
 #feed .feed-play-toggle{pointer-events:auto;display:grid!important;visibility:visible!important;opacity:1!important;box-shadow:0 4px 24px rgba(0,0,0,.5),0 0 18px rgba(85,242,255,.28)}
 #feed .feed-photo{object-fit:contain!important;background:#000}
+
+/* CONNECT PROFILE VIDEO GRID + SAME SHORTS PLAYER */
+.profile-video-open{position:relative;display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:#050d19;aspect-ratio:9/12}
+.profile-video-open video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.profile-video-play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:30px;text-shadow:0 2px 14px #000;background:rgba(0,0,0,.12)}
+.profile-video-delete{display:block;width:100%;margin-top:7px;padding:9px;border:1px solid rgba(255,110,140,.4);border-radius:10px;background:rgba(100,20,45,.22);color:#ffb5c5;font-weight:700}
 </style>
 </head>
 
@@ -2520,17 +2526,34 @@ function renderProfileVideos(posts){
   const count=document.getElementById("profileVideoCount");
   if(!grid)return;
   const videos=(posts||[]).filter(post=>post.media_type==="video"&&post.media_url);
+  akproProfilePlaybackPosts=videos.map(post=>({
+    id:String(post.id),user:currentUser?.user_metadata?.username||"Mein Profil",
+    userId:currentUser?.id,avatarUrl:"",initial:"M",time:new Date(post.created_at).toLocaleString("de-DE"),
+    text:post.text||"",likes:0,liked:false,comments:[],mediaUrl:post.media_url,mediaType:"video",
+    isPublic:post.is_public!==false
+  }));
   if(count)count.textContent=videos.length+" "+(videos.length===1?"VIDEO":"VIDEOS");
   if(!videos.length){
     grid.innerHTML='<p class="profile-videos-empty">Noch keine Videos veröffentlicht.<br>Deine eigenen Connect Shorts erscheinen hier.</p>';
     return;
   }
-  grid.innerHTML=videos.map(post=>{
-    const url=akproEscape(post.media_url);
+  grid.innerHTML=videos.map((post,index)=>{
     const caption=akproEscape(post.text||"Connect Video");
     const isPublic=post.is_public!==false;
-    return '<div class="profile-video-tile"><video src="'+url+'" controls playsinline preload="metadata" aria-label="'+caption+'"></video><div class="profile-video-caption">'+caption+'</div><button class="profile-video-visibility" type="button" onclick="setFeedPostVisibility(\''+akproEscape(post.id)+'\','+(isPublic?'false':'true')+')">'+(isPublic?'Aus Feed nehmen':'Wieder veröffentlichen')+'</button><span class="profile-video-status">'+(isPublic?'ÖFFENTLICH':'NUR DU')+'</span></div>';
+    return '<div class="profile-video-tile"><button class="profile-video-open" type="button" onclick="openProfileVideoInFeed('+index+')" aria-label="Video im Connect Player öffnen"><video src="'+akproEscape(post.media_url)+'" muted playsinline preload="metadata"></video><span class="profile-video-play">▶</span></button><div class="profile-video-caption">'+caption+'</div><button class="profile-video-visibility" type="button" onclick="setFeedPostVisibility(\''+akproEscape(post.id)+'\','+(isPublic?'false':'true')+')">'+(isPublic?'Aus Feed nehmen':'Wieder veröffentlichen')+'</button><button class="profile-video-delete" type="button" onclick="deleteProfileVideo(\''+akproEscape(post.id)+'\')">Video löschen</button><span class="profile-video-status">'+(isPublic?'ÖFFENTLICH':'NUR DU')+'</span></div>';
   }).join("");
+}
+function openProfileVideoInFeed(index){
+  if(!akproProfilePlaybackPosts.length)return;
+  akproFeedSource="profile";
+  akproFeedIndex=Math.max(0,Math.min(Number(index)||0,akproProfilePlaybackPosts.length-1));
+  showPage("feed");
+  renderFeed();
+}
+function closeProfileVideoPlayer(){
+  akproFeedSource="public";
+  akproFeedIndex=0;
+  showPage("profile");
 }
 
 async function setFeedPostVisibility(id,isPublic){
@@ -3410,6 +3433,8 @@ if (db) {
 /* AKPRO SOCIAL FEED — lokale Vorschau, keine Supabase-Änderungen */
 const AKPRO_FEED_KEY = "akpro_connect_social_feed_v1";
 let akproFeedPosts = [];
+let akproProfilePlaybackPosts = [];
+let akproFeedSource = "public";
 let akproFeedMedia = null;
 let akproFeedTab = "all";
 const akproSeedPosts = [];
@@ -3495,7 +3520,7 @@ let akproFeedTouchY=0;
 function renderFeed(){
   const list=document.getElementById("feedList");
   if(!list)return;
-  let posts=akproFeedPosts.filter(post=>post.mediaUrl && (post.mediaType==="video" || post.mediaType==="image"));
+  let posts=(akproFeedSource==="profile"?akproProfilePlaybackPosts:akproFeedPosts).filter(post=>post.mediaUrl && (post.mediaType==="video" || post.mediaType==="image"));
   if(akproFeedTab==="popular")posts.sort((a,b)=>(b.likes||0)-(a.likes||0));
   if(akproFeedTab==="new")posts.reverse();
 
@@ -3529,7 +3554,7 @@ function renderFeed(){
           '<button class="feed-action" type="button" onclick="toggleFeedComments()" aria-label="Kommentare"><span class="short-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span><span>'+(post.comments||[]).length+'</span></button>'+
           '<button class="feed-action" type="button" onclick="shareFeedPost(\''+postId+'\')" aria-label="Video teilen"><span class="short-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg></span><span>Teilen</span></button>'+
           '<button class="feed-action" type="button" onclick="openFeedGiftShop(\''+userId+'\',\''+user+'\')" aria-label="Geschenk senden"><span class="short-action-icon">🎁</span><span>Geschenk</span></button>'+
-          (currentUser && post.userId===currentUser.id ? '<button class="feed-action feed-delete-action" type="button" onclick="deleteFeedPost(\''+postId+'\')" aria-label="Eigenes Video löschen"><span class="short-action-icon">⌫</span><span>Löschen</span></button>' : '')+
+          (akproFeedSource==="profile" ? '<button class="feed-action" type="button" onclick="closeProfileVideoPlayer()" aria-label="Zurück zum Profil"><span class="short-action-icon">←</span><span>Profil</span></button>' : '')+
         '</div>'+
         '<div class="feed-short-caption"><strong>'+user+'</strong>'+caption+'<small>'+akproEscape(post.time||"Gerade eben")+'</small></div>'+
         '<div class="feed-swipe-hint" aria-hidden="true">↑ WISCHEN FÜR NÄCHSTES VIDEO</div>'+
@@ -3578,7 +3603,8 @@ function renderFeed(){
 }
 
 function changeFeedPost(direction){
-  const total=akproFeedPosts.filter(post=>post.mediaUrl && (post.mediaType==="video" || post.mediaType==="image")).length;
+  const source=akproFeedSource==="profile"?akproProfilePlaybackPosts:akproFeedPosts;
+  const total=source.filter(post=>post.mediaUrl && (post.mediaType==="video" || post.mediaType==="image")).length;
   if(!total)return;
   akproFeedIndex=(akproFeedIndex+direction+total)%total;
   renderFeed();
@@ -3679,11 +3705,27 @@ function toggleFeedPlayback(video){
   else video.pause();
   updateFeedPlaybackButton(video);
 }
-async function deleteFeedPost(id){
+function showConnectConfirm(title,message,confirmLabel="Ja, löschen"){
+  return new Promise(resolve=>{
+    document.getElementById("connectConfirmModal")?.remove();
+    const modal=document.createElement("div");
+    modal.id="connectConfirmModal";
+    modal.style.cssText="position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:22px;background:rgba(1,8,20,.78);backdrop-filter:blur(10px)";
+    modal.innerHTML='<div role="dialog" aria-modal="true" aria-labelledby="connectConfirmTitle" style="width:min(100%,360px);padding:22px;border:1px solid rgba(85,242,255,.55);border-radius:20px;background:linear-gradient(145deg,#102d49,#071426);box-shadow:0 0 32px rgba(85,242,255,.18);color:#f4fbff"><h3 id="connectConfirmTitle" style="margin:0 0 10px;color:#65efff;font-size:17px">'+akproEscape(title)+'</h3><p style="margin:0 0 20px;color:#c3d5e5;line-height:1.5;font-size:14px">'+akproEscape(message)+'</p><div style="display:flex;gap:10px"><button type="button" data-choice="cancel" style="flex:1;padding:12px;border-radius:12px;border:1px solid #45617a;background:#10243a;color:#eaf5ff">Abbrechen</button><button type="button" data-choice="yes" style="flex:1;padding:12px;border-radius:12px;border:1px solid #55f2ff;background:linear-gradient(100deg,#55f2ff,#a5f8ff);color:#071827;font-weight:800">'+akproEscape(confirmLabel)+'</button></div></div>';
+    const finish=value=>{modal.remove();resolve(value);};
+    modal.addEventListener("click",event=>{if(event.target===modal)finish(false);});
+    modal.querySelector('[data-choice="cancel"]').addEventListener("click",()=>finish(false));
+    modal.querySelector('[data-choice="yes"]').addEventListener("click",()=>finish(true));
+    document.addEventListener("keydown",function onKey(event){if(event.key==="Escape"){document.removeEventListener("keydown",onKey);finish(false);}});
+    document.body.appendChild(modal);
+    modal.querySelector('[data-choice="cancel"]').focus();
+  });
+}
+async function deleteProfileVideo(id){
   if(!currentUser||!db)return;
-  const post=akproFeedPosts.find(item=>String(item.id)===String(id));
-  if(!post||post.userId!==currentUser.id){alert("Du kannst nur deine eigenen Videos löschen.");return;}
-  if(!confirm("Möchtest du dieses Video dauerhaft löschen?"))return;
+  const post=akproProfilePlaybackPosts.find(item=>String(item.id)===String(id));
+  if(!post||post.userId!==currentUser.id)return;
+  if(!await showConnectConfirm("Video löschen?","Möchtest du dieses Video dauerhaft aus deinem Profil und Connect löschen?"))return;
   try{
     const marker="/storage/v1/object/public/feed-media/";
     const pathname=new URL(post.mediaUrl).pathname;
@@ -3695,16 +3737,15 @@ async function deleteFeedPost(id){
     if(storageError)throw storageError;
     const {data,error}=await db.from("feed_posts").delete().eq("id",post.id).eq("user_id",currentUser.id).select("id");
     if(error)throw error;
-    if(!data||!data.length)throw new Error("Der Feed-Eintrag konnte nicht gelöscht werden. Bitte Seite aktualisieren.");
-    akproFeedPosts=akproFeedPosts.filter(item=>String(item.id)!==String(id));
-    const remaining=akproFeedPosts.filter(item=>item.mediaType==="video"&&item.mediaUrl).length;
-    akproFeedIndex=Math.max(0,Math.min(akproFeedIndex,Math.max(0,remaining-1)));
-    renderFeed();
+    if(!data?.length)throw new Error("Der Videoeintrag konnte nicht gelöscht werden.");
+    await loadProfile();
+    await loadFeedPosts();
   }catch(error){
     console.error("Video löschen:",error);
-    alert("Video konnte nicht vollständig gelöscht werden: "+(error.message||"Unbekannter Fehler"));
+    alert("Video konnte nicht gelöscht werden: "+(error.message||"Unbekannter Fehler"));
   }
 }
+
 function toggleFeedComments(){
   document.getElementById("feedCommentsPanel")?.classList.toggle("open");
 }
