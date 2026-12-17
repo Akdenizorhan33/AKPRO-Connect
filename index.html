@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#090f20">
 <title>AKPRO Connect</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
 
 <style>
 :root{
@@ -3625,100 +3626,124 @@ function closeFeedComposer(){
 }
 
 function setFeedTab(button,tab){akproFeedTab=tab;document.querySelectorAll(".feed-tab").forEach(b=>b.classList.remove("active"));button.classList.add("active");renderFeed();}
+async function uploadFeedVideoResumable(file, filePath){
+  const {data:{session},error:sessionError}=await db.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!session?.access_token)throw new Error("Deine Anmeldung ist abgelaufen. Bitte melde dich erneut an.");
+  if(!window.tus?.Upload)throw new Error("Der sichere Upload-Dienst konnte nicht geladen werden. Bitte Seite neu laden.");
+
+  return new Promise((resolve,reject)=>{
+    const upload=new window.tus.Upload(file,{
+      endpoint:"https://fhcwqnhhspejylolovty.storage.supabase.co/storage/v1/upload/resumable",
+      retryDelays:[0,3000,5000,10000,20000],
+      headers:{
+        authorization:"Bearer "+session.access_token,
+        apikey:SUPABASE_KEY,
+        "x-upsert":"false"
+      },
+      uploadDataDuringCreation:true,
+      removeFingerprintOnSuccess:true,
+      chunkSize:6*1024*1024,
+      metadata:{
+        bucketName:"feed-media",
+        objectName:filePath,
+        contentType:file.type||"video/mp4",
+        cacheControl:"3600"
+      },
+      onError(error){reject(error);},
+      onProgress(bytesUploaded,bytesTotal){
+        const preview=document.getElementById("feedMediaPreview");
+        if(preview){
+          const percent=Math.round(bytesUploaded/bytesTotal*100);
+          preview.textContent="Video wird sicher hochgeladen … "+percent+" %";
+          preview.style.display="block";
+        }
+      },
+      onSuccess(){resolve(true);}
+    });
+    upload.start();
+  });
+}
+
 async function publishFeedPost(){
   const field=document.getElementById("feedComposerText");
   const text=(field?.value||"").trim();
+  const publishButton=document.querySelector(".feed-publish");
 
   if(!text&&!akproFeedMedia){
-    alert("Schreibe einen Beitrag oder wähle ein Foto/Video aus.");
+    alert("Bitte wähle ein Video aus.");
     return;
   }
-
   if(!currentUser){
-    alert("Bitte melde dich an, um einen Beitrag zu veröffentlichen.");
+    alert("Bitte melde dich an, um ein Video zu veröffentlichen.");
     showPage("login");
     return;
   }
-
   if(!db){
     alert("Keine Verbindung zu Supabase.");
     return;
   }
 
-  const username=currentUser.user_metadata?.username
-    ||currentUser.email?.split("@")[0]
-    ||"AKPRO Mitglied";
-
-  let mediaUrl=null;
-  let mediaType=null;
-  let uploadedPath=null;
-
-  if(akproFeedMedia?.file){
-    const file=akproFeedMedia.file;
-    const allowedTypes=["video/mp4","video/webm"];
-
-    if(!allowedTypes.includes(file.type)){
-      alert("Bitte JPG, PNG, WebP, MP4 oder WebM verwenden.");
-      return;
-    }
-
-    if(file.size>52428800){
-      alert("Die Datei darf maximal 50 MB groß sein.");
-      return;
-    }
-
-    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-    uploadedPath=currentUser.id+"/"+Date.now()+"-"+safeName;
-
-    const {error:uploadError}=await db.storage
-      .from("feed-media")
-      .upload(uploadedPath,file,{upsert:false});
-
-    if(uploadError){
-      alert("Upload fehlgeschlagen: "+uploadError.message);
-      return;
-    }
-
-    const {data:urlData}=db.storage
-      .from("feed-media")
-      .getPublicUrl(uploadedPath);
-
-    mediaUrl=urlData.publicUrl;
-    mediaType=file.type.startsWith("image/")?"image":"video";
+  const file=akproFeedMedia?.file;
+  if(!file){
+    alert("Bitte wähle ein Video aus.");
+    return;
+  }
+  const fileName=(file.name||"video.mp4").toLowerCase();
+  const fileType=file.type|| (fileName.endsWith(".webm")?"video/webm":"video/mp4");
+  if(!["video/mp4","video/webm"].includes(fileType)){
+    alert("Bitte ein MP4- oder WebM-Video auswählen.");
+    return;
+  }
+  if(file.size>52428800){
+    alert("Das Video darf maximal 50 MB groß sein.");
+    return;
   }
 
-  const {error}=await db
-    .from("feed_posts")
-    .insert({
+  const username=currentUser.user_metadata?.username
+    ||currentUser.email?.split("@")[0]
+    ||"Connect Mitglied";
+  const safeName=(file.name||"video.mp4").replace(/[^a-zA-Z0-9._-]/g,"_");
+  const uploadedPath=currentUser.id+"/"+Date.now()+"-"+safeName;
+  if(publishButton){publishButton.disabled=true;publishButton.textContent="Wird hochgeladen …";}
+
+  let uploadCompleted=false;
+  try{
+    await uploadFeedVideoResumable(file,uploadedPath);
+    uploadCompleted=true;
+
+    const {data:urlData}=db.storage.from("feed-media").getPublicUrl(uploadedPath);
+    const mediaUrl=urlData?.publicUrl;
+    if(!mediaUrl)throw new Error("Die öffentliche Video-Adresse konnte nicht erstellt werden.");
+
+    const {error}=await db.from("feed_posts").insert({
       user_id:currentUser.id,
       username:username,
       text:text,
       media_url:mediaUrl,
-      media_type:mediaType
+      media_type:"video"
     });
+    if(error)throw error;
 
-  if(error){
-    if(uploadedPath){
-      await db.storage.from("feed-media").remove([uploadedPath]);
+    if(field)field.value="";
+    akproFeedMedia=null;
+    const fileInput=document.getElementById("feedMediaInput");
+    if(fileInput)fileInput.value="";
+    const preview=document.getElementById("feedMediaPreview");
+    if(preview){preview.textContent="";preview.style.display="none";}
+    closeFeedComposer();
+    await loadFeedPosts();
+    alert("Dein Video wurde veröffentlicht und deinem Profil zugeordnet!");
+  }catch(error){
+    console.error("Connect Video-Upload:",error);
+    if(uploadCompleted){
+      try{await db.storage.from("feed-media").remove([uploadedPath]);}catch(cleanupError){console.warn("Upload-Aufräumen:",cleanupError);}
     }
-    alert("Beitrag konnte nicht gespeichert werden: "+error.message);
-    return;
+    const detail=error?.message||String(error)||"Unbekannter Netzwerkfehler";
+    alert("Video konnte nicht veröffentlicht werden: "+detail+"\nBitte prüfe deine Internetverbindung und versuche es erneut.");
+  }finally{
+    if(publishButton){publishButton.disabled=false;publishButton.textContent="Veröffentlichen";}
   }
-
-  if(field)field.value="";
-  akproFeedMedia=null;
-
-  const fileInput=document.getElementById("feedMediaInput");
-  if(fileInput)fileInput.value="";
-
-  const preview=document.getElementById("feedMediaPreview");
-  if(preview){
-    preview.textContent="";
-    preview.style.display="none";
-  }
-
-  await loadFeedPosts();
-  alert("Dein Beitrag wurde veröffentlicht!");
 }
 
 function previewFeedMedia(event){
@@ -3838,14 +3863,8 @@ function focusFeedComment(id){document.getElementById("feedComment-"+id)?.focus(
 async function shareFeedPost(id){const post=akproFeedPosts.find(p=>p.id===id);if(!post)return;const shareText=`${post.user}: ${post.text||"Schau dir diesen AKPRO-Beitrag an."}`;try{if(navigator.share)await navigator.share({title:"AKPRO CONNECT",text:shareText,url:location.href});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);alert("Beitragstext kopiert.");}else alert(shareText);}catch(e){if(e.name!=="AbortError")alert("Teilen ist auf diesem Gerät gerade nicht verfügbar.");}}
 function dockGo(id){showPage(id);document.querySelectorAll(".app-dock button").forEach(b=>b.classList.remove("active"));const key=id==="feed"?"dockFeed":id==="members"?"dockDiscover":id==="inbox"?"dockChat":id==="profile"?"dockProfile":"";const active=document.getElementById(key);if(active)active.classList.add("active");}
 function dockCreate(){
-  showPage("feed");
-  const composer=document.getElementById("feedComposer");
-  if(!composer)return;
-  const isHidden=getComputedStyle(composer).display==="none";
-  composer.style.display=isHidden?"block":"none";
-  if(isHidden){
-    setTimeout(()=>document.getElementById("feedComposerText")?.focus(),80);
-  }
+  openFeedComposer();
+  setTimeout(()=>document.getElementById("feedMediaInput")?.click(),120);
 }
   document.addEventListener("visibilitychange",()=>{
   if(document.hidden){
