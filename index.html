@@ -2706,15 +2706,28 @@ function changeFeedPost(direction){
   renderFeed();
 }
 
+let akproFeedTouchY = 0;
+let akproFeedSwipeLocked = false;
+
 function feedTouchStart(event){
-  akproFeedTouchY=event.changedTouches[0].screenY;
+  if(event.target.closest("button")) return;
+  akproFeedTouchY = event.changedTouches[0].clientY;
+  akproFeedSwipeLocked = false;
 }
 
 function feedTouchEnd(event){
-  const difference=akproFeedTouchY-event.changedTouches[0].screenY;
-  if(Math.abs(difference)>120){
-    changeFeedPost(difference>0?1:-1);
+  if(!akproFeedTouchY || akproFeedSwipeLocked) return;
+
+  const endY = event.changedTouches[0].clientY;
+  const difference = akproFeedTouchY - endY;
+
+  if(Math.abs(difference) >= 80){
+    akproFeedSwipeLocked = true;
+    changeFeedPost(difference > 0 ? 1 : -1);
   }
+
+  akproFeedTouchY = 0;
+}
 }
 function setFeedTab(button,tab){akproFeedTab=tab;document.querySelectorAll(".feed-tab").forEach(b=>b.classList.remove("active"));button.classList.add("active");renderFeed();}
 async function publishFeedPost(){
