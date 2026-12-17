@@ -1596,6 +1596,17 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
   body:has(#feed.page.active) #feed .feed-seekbar-wrap{bottom:82px!important}
   body:has(#feed.page.active) #feed #feedAudioToggle{bottom:122px!important}
 }
+
+/* Connect Shorts: sichtbare Pause-/Play-Steuerung */
+#feed .feed-play-toggle{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  z-index:9;width:58px;height:58px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.62);
+  background:rgba(5,18,32,.48);backdrop-filter:blur(8px);
+  color:#fff;font-size:25px;font-weight:800;line-height:1;
+  display:grid;place-items:center;opacity:.82;
+}
+#feed .feed-play-toggle:active{transform:translate(-50%,-50%) scale(.94)}
 </style>
 </head>
 
@@ -3479,7 +3490,7 @@ function renderFeed(){
   const userId=akproEscape(post.userId);
   const user=akproEscape(post.user||"Connect Mitglied");
   const caption=post.text?'<p>'+akproEscape(post.text)+'</p>':"";
-  const videoHtml='<video class="feed-media" autoplay loop playsinline webkit-playsinline preload="auto" onclick="toggleFeedPlayback(this)" aria-label="Connect Video"><source src="'+url+'">Dein Browser unterstützt dieses Video nicht.</video><div class="feed-seekbar-wrap" onclick="event.stopPropagation()"><span class="feed-current-time">0:00</span><input class="feed-seekbar" type="range" min="0" max="1000" value="0" step="1" aria-label="Video vor- und zurückspulen" oninput="seekFeedVideo(this)" onpointerdown="event.stopPropagation()" onpointerup="event.stopPropagation()"><span class="feed-total-time">0:00</span></div>';
+  const videoHtml='<video class="feed-media" autoplay loop playsinline webkit-playsinline preload="auto" onclick="toggleFeedPlayback(this)" aria-label="Connect Video"><source src="'+url+'">Dein Browser unterstützt dieses Video nicht.</video><button class="feed-play-toggle" type="button" onclick="event.stopPropagation();toggleFeedPlayback(document.querySelector('#feedList video'))" aria-label="Video pausieren">Ⅱ</button><div class="feed-seekbar-wrap" onclick="event.stopPropagation()"><span class="feed-current-time">0:00</span><input class="feed-seekbar" type="range" min="0" max="1000" value="0" step="1" aria-label="Video vor- und zurückspulen" oninput="seekFeedVideo(this)" onpointerdown="event.stopPropagation()" onpointerup="event.stopPropagation()"><span class="feed-total-time">0:00</span></div>';
 
   list.innerHTML=
     '<article class="feed-post" data-post-id="'+postId+'">'+
@@ -3527,7 +3538,8 @@ function renderFeed(){
     video.addEventListener("loadedmetadata",syncSeek);
     video.addEventListener("timeupdate",syncSeek);
     video.addEventListener("durationchange",syncSeek);
-    video.addEventListener("play",()=>{const b=document.getElementById("feedAudioToggle");if(b){b.textContent=video.muted?"◖":"♫";b.setAttribute("aria-label",video.muted?"Ton einschalten":"Ton ausschalten");}});
+    video.addEventListener("play",()=>{const b=document.getElementById("feedAudioToggle");if(b){b.textContent=video.muted?"◖":"♫";b.setAttribute("aria-label",video.muted?"Ton einschalten":"Ton ausschalten");}updateFeedPlaybackButton(video);});
+    video.addEventListener("pause",()=>updateFeedPlaybackButton(video));
     const playPromise=video.play();
     if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(()=>{
       // Browser blockiert Autoplay mit Ton: Ton bleibt gewünscht und wird bei erster Player-Berührung aktiviert.
@@ -3626,10 +3638,17 @@ function seekFeedVideo(input){
   if(current)current.textContent=formatFeedTime(video.currentTime);
 }
 window.connectFeedMuted=false;
+function updateFeedPlaybackButton(video){
+  const button=document.querySelector("#feedList .feed-play-toggle");
+  if(!button||!video)return;
+  button.textContent=video.paused?"▶":"Ⅱ";
+  button.setAttribute("aria-label",video.paused?"Video abspielen":"Video pausieren");
+}
 function toggleFeedPlayback(video){
   if(!video||Date.now()<akproIgnoreVideoTapUntil)return;
   if(video.paused)video.play().catch(()=>{});
   else video.pause();
+  updateFeedPlaybackButton(video);
 }
 async function deleteFeedPost(id){
   if(!currentUser||!db)return;
@@ -3710,7 +3729,9 @@ async function uploadFeedVideoResumable(file, filePath){
   });
 }
 
+let akproUploadInProgress=false;
 async function publishFeedPost(){
+  if(akproUploadInProgress)return;
   const field=document.getElementById("feedComposerText");
   const text=(field?.value||"").trim();
   const publishButton=document.querySelector(".feed-publish");
@@ -3750,6 +3771,7 @@ async function publishFeedPost(){
     ||"Connect Mitglied";
   const safeName=(file.name||"video.mp4").replace(/[^a-zA-Z0-9._-]/g,"_");
   const uploadedPath=currentUser.id+"/"+Date.now()+"-"+safeName;
+  akproUploadInProgress=true;
   if(publishButton){publishButton.disabled=true;publishButton.textContent="Wird hochgeladen …";}
 
   let uploadCompleted=false;
@@ -3787,6 +3809,7 @@ async function publishFeedPost(){
     const detail=error?.message||String(error)||"Unbekannter Netzwerkfehler";
     alert("Video konnte nicht veröffentlicht werden: "+detail+"\nBitte prüfe deine Internetverbindung und versuche es erneut.");
   }finally{
+    akproUploadInProgress=false;
     if(publishButton){publishButton.disabled=false;publishButton.textContent="Veröffentlichen";}
   }
 }
