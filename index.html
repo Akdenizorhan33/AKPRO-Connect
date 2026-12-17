@@ -2057,20 +2057,16 @@ document.addEventListener("input", async function(event) {
       openChat(member.id, member.username || "Mitglied");
     });
 
+    const searchItems = Array.from(results.children);
+
     const back = document.createElement("button");
     back.type = "button";
     back.textContent = "Zurück zur Suche";
     back.addEventListener("click", () => {
       results.innerHTML = "";
-      data.forEach(m => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.textContent = "◉ " + (m.username || "Mitglied");
-        b.style.cssText = item.style.cssText;
-        b.addEventListener("click", () => item.click());
-        results.appendChild(b);
-      });
+      searchItems.forEach(button => results.appendChild(button));
     });
+
 
     profile.append(name, about, interests, message, back);
     results.appendChild(profile);
