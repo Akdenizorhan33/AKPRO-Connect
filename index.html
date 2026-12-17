@@ -2706,11 +2706,12 @@ function changeFeedPost(direction){
   renderFeed();
 }
 
-let akproFeedTouchY = 0;
 let akproFeedSwipeLocked = false;
 
 function feedTouchStart(event){
-  if(event.target.closest("button")) return;
+  akproFeedTouchY = 0;
+  if(event.target.closest?.("button")) return;
+
   akproFeedTouchY = event.changedTouches[0].clientY;
   akproFeedSwipeLocked = false;
 }
@@ -2727,7 +2728,6 @@ function feedTouchEnd(event){
   }
 
   akproFeedTouchY = 0;
-}
 }
 function setFeedTab(button,tab){akproFeedTab=tab;document.querySelectorAll(".feed-tab").forEach(b=>b.classList.remove("active"));button.classList.add("active");renderFeed();}
 async function publishFeedPost(){
