@@ -1136,6 +1136,63 @@ to{opacity:1;transform:translateX(0)}
 #feedGiftModal > div > div button{min-height:72px !important;padding:8px 3px !important;border-radius:11px !important;font-size:11px !important;gap:3px !important}
 #feedGiftModal > div > div button span{font-size:21px !important}
 
+
+/* CONNECT SHORTS — full-screen fixed player, media fits the frame */
+body:has(#feed.page.active){overflow:hidden;padding-bottom:0!important}
+body:has(#feed.page.active) header{height:50px;min-height:50px;padding:4px 11px;gap:8px}
+body:has(#feed.page.active) .brand{font-size:13px;letter-spacing:1px;gap:7px}
+body:has(#feed.page.active) .brand-mark{width:30px;height:30px;border-radius:8px}
+body:has(#feed.page.active) .header-actions #accountButton{padding:7px 10px;font-size:10px}
+body:has(#feed.page.active) .menu-toggle{width:36px;height:36px;font-size:25px;border-radius:10px}
+body:has(#feed.page.active) main{width:100%;height:calc(100dvh - 50px);margin:0;padding:0!important;max-width:none}
+body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display:none!important}
+#feed.page.active{display:block!important;height:100%;padding:0;margin:0;overflow:hidden}
+#feed .feed-topline,#feed .feed-tabs,#feed .feed-composer:not(.open),#feed .feed-ai-showcase,#feed .feed-side,#feed #feedLoginArea{display:none!important}
+#feed .feed-layout,#feed .feed-main,#feed #feedList{display:block;width:100%;height:100%;max-width:none;min-width:0;margin:0;padding:0}
+#feed .feed-post{position:relative;width:100%;height:100%;max-width:none!important;margin:0!important;border:0;border-radius:0;background:#000;box-shadow:none;overflow:hidden}
+#feed .feed-post-head,#feed .feed-copy{display:none!important}
+#feed .feed-player-screen{position:relative!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:#000!important;overflow:hidden;touch-action:pan-y}
+#feed .feed-player-screen .feed-media{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain!important;background:#000}
+#feed .feed-short-top{position:absolute;top:12px;left:14px;right:14px;z-index:4;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+#feed .feed-short-live{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(85,242,255,.3);border-radius:20px;background:rgba(4,15,29,.55);backdrop-filter:blur(12px);color:#eafaff;font-size:9px;font-weight:900;letter-spacing:1.5px}
+#feed .feed-short-live i{width:6px;height:6px;border-radius:50%;background:#55f2ff;box-shadow:0 0 10px #55f2ff}
+#feed .feed-short-count{padding:6px 9px;border-radius:20px;background:rgba(4,15,29,.55);color:#d9eaf6;font-size:10px}
+#feed .feed-short-actions{position:absolute;right:11px;bottom:112px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:12px}
+#feed .feed-short-actions .feed-action{min-width:49px;min-height:51px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 5px;border:1px solid rgba(85,242,255,.34);border-radius:16px;background:rgba(4,17,31,.72);backdrop-filter:blur(12px);color:#f4fbff;font-size:10px}
+#feed .feed-short-actions .feed-action.liked{color:#ff82c9;border-color:rgba(255,114,198,.6)}
+#feed .short-action-icon{width:25px;height:25px;display:grid;place-items:center;color:#75efff;font-size:21px}
+#feed .short-action-icon svg{width:24px;height:24px;display:block}
+#feed .feed-short-caption{position:absolute;left:14px;right:76px;bottom:22px;z-index:4;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.9);overflow-wrap:anywhere}
+#feed .feed-short-caption strong{display:block;font-size:14px;font-weight:850;line-height:1.3}
+#feed .feed-short-caption p{margin:5px 0;color:#f1f5fa;font-size:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#feed .feed-short-caption small{font-size:9px;color:#c5d5e4}
+#feed .feed-swipe-hint{position:absolute;right:14px;bottom:10px;z-index:3;color:rgba(220,242,255,.55);font-size:8px;letter-spacing:1px;pointer-events:none}
+#feed .feed-comments{display:none;position:absolute;left:0;right:0;bottom:0;z-index:12;max-height:62dvh;overflow-y:auto;overscroll-behavior:contain;padding:15px 13px calc(18px + env(safe-area-inset-bottom));border:1px solid rgba(85,242,255,.28);border-bottom:0;border-radius:18px 18px 0 0;background:rgba(7,19,35,.97);backdrop-filter:blur(20px)}
+#feed .feed-comments.open{display:block}
+#feed .feed-comments-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;color:#effaff}
+#feed .feed-comments-head button{padding:6px 9px;font-size:10px}
+#feed .feed-comment-list{max-height:38dvh;overflow-y:auto;overscroll-behavior:contain}
+#feed .feed-no-comments{color:#9eb2ca;font-size:12px}
+#feed .feed-comment-form{display:flex;gap:7px;position:sticky;bottom:0;padding-top:8px;background:rgba(7,19,35,.97)}
+#feed .feed-comment-input{margin:0;min-height:42px}
+#feed .feed-comment-send{min-height:42px}
+#feed .feed-empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:0;border-radius:0;background:radial-gradient(circle at 50% 40%,rgba(85,242,255,.12),transparent 40%),#061321;color:#d9f6ff}
+#feed .feed-empty-mark{font-size:10px;font-weight:900;letter-spacing:4px;color:#55f2ff}
+#feed .feed-empty strong{font-size:20px;letter-spacing:.3px}
+#feed .feed-empty span{font-size:12px;color:#a8c0d4;text-align:center;padding:0 22px}
+#feed .feed-empty button{margin-top:5px;padding:10px 15px}
+#feedComposer.open{display:block!important;position:fixed;z-index:1000;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,470px);max-height:84dvh;overflow-y:auto;margin:0;padding:16px;border:1px solid rgba(85,242,255,.42);border-radius:18px;background:linear-gradient(145deg,#102d49,#071426);box-shadow:0 20px 70px rgba(0,0,0,.65),0 0 25px rgba(85,242,255,.16)}
+#feedComposer.open:before{content:"";position:fixed;inset:-100vh -100vw;background:rgba(1,7,17,.72);backdrop-filter:blur(7px);z-index:-1}
+#feedComposer .composer-head{justify-content:space-between}
+#feedComposer .composer-head button{padding:7px 10px}
+#feedComposer textarea{min-height:76px}
+@media(max-width:600px){
+ body:has(#feed.page.active) header{height:48px;min-height:48px}
+ body:has(#feed.page.active) main{height:calc(100dvh - 48px)}
+ #feed .feed-short-actions{right:8px;bottom:100px;gap:9px}
+ #feed .feed-short-caption{left:12px;right:68px;bottom:18px}
+}
+
 </style>
 </head>
 
@@ -1149,10 +1206,11 @@ to{opacity:1;transform:translateX(0)}
     <button class="secondary" id="accountButton" onclick="accountAction()">Anmelden</button>
     <div class="menu-wrap">
       <button class="menu-toggle" id="menuToggle" type="button"
-        onclick="toggleMenu()" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+        onclick="toggleMenu()" aria-label="Menü öffnen" aria-expanded="false">⋯</button>
       <nav class="quick-menu" id="quickMenu" aria-label="Hauptmenü">
        
 <button type="button" onclick="menuGo('feed')">✦ &nbsp;Social Feed</button>
+<button type="button" onclick="openFeedComposer()">＋ &nbsp;Video veröffentlichen</button>
 
 <div class="menu-divider"></div>
 <div class="menu-caption">Kommunikation</div>
@@ -1306,92 +1364,20 @@ to{opacity:1;transform:translateX(0)}
 
 
 <section id="feed" class="page active">
- 
-    <div class="feed-topline" style="margin:0 2px 12px;min-height:34px">
-  <div class="feed-brandline"><span class="live-dot"></span> SOCIAL FEED</div>
-  <button class="outline" onclick="showPage('dashboard')" style="padding:7px 12px;font-size:11px;white-space:nowrap">Mein Bereich</button>
-</div>
-  
-
-    <button class="feed-tab active" type="button" onclick="setFeedTab(this,'all')">Für dich</button>
-    <button class="feed-tab" type="button" onclick="setFeedTab(this,'popular')">Beliebt</button>
-    <button class="feed-tab" type="button" onclick="setFeedTab(this,'new')">Neu</button>
-  
-  <div class="feed-layout">
-    <div class="feed-main">
- <div class="feed-composer"
- id="feedLoginArea">
-  <div class="eyebrow">CONNECT</div>
-  <h3 style="margin:8px 0;color:#f1f7ff">Login-Bereich</h3>
-  <p style="font-size:12px;color:#9eb2cc">
-    Melde dich an, um dein Netzwerk zu nutzen.
-  </p>
-  <button type="button" onclick="showPage('login')">Anmelden</button>
-  <button class="secondary" type="button"
-    onclick="showPage('register')" style="margin-left:8px">
-    Account erstellen
-  </button>
-</div>
-      <div class="feed-composer" id="feedComposer">
-  <div class="composer-head">
-    <strong>Deinen Moment teilen</strong>
-  </div>
-
-  <textarea id="feedComposerText"
-    placeholder="Was möchtest du teilen?"></textarea>
-
-  <input type="file" id="feedMediaInput"
-    accept="image/*,video/mp4,video/webm"
-    onchange="previewFeedMedia(event)">
-
-  <div class="composer-tools">
-    <button class="feed-tool" type="button"
-      onclick="document.getElementById('feedMediaInput').click()">
-      + Foto oder Video
-    </button>
-
-    <button class="feed-publish" type="button"
-      onclick="publishFeedPost()">
-      Veröffentlichen
-    </button>
-  </div>
-
-  <div id="feedMediaPreview"></div>
-</div>
-
-      <section class="feed-ai-showcase" aria-label="KI-Charaktere">
-        <div class="feed-ai-head">
-          <div><div class="eyebrow">CONNECT AI · VIRTUELLE PERSÖNLICHKEITEN</div><h3>Deine KI-Lounge</h3></div>
-          <button type="button" class="feed-ai-more" onclick="showPage('ai')">Alle entdecken →</button>
-        </div>
-        <div class="feed-ai-people">
-          <button type="button" class="feed-ai-person" onclick="showPage('ai');selectAICharacter('Mia')"><span class="feed-ai-avatar">👱‍♀️</span><span><strong>Mia</strong><small>KI-Charakter · 22</small></span></button>
-          <button type="button" class="feed-ai-person" onclick="showPage('ai');selectAICharacter('Sevda')"><span class="feed-ai-avatar">🌷</span><span><strong>Sevda</strong><small>KI-Charakter · 20</small></span></button>
-          <button type="button" class="feed-ai-person" onclick="showPage('ai');selectAICharacter('Lena')"><span class="feed-ai-avatar">👩🏻</span><span><strong>Lena</strong><small>KI-Charakter · 26</small></span></button>
-        </div>
-        <p class="feed-ai-note">Virtuelle KI-Persönlichkeiten – keine echten Personen. Die Unterhaltung wird als Nächstes technisch angebunden.</p>
-      </section>
-
-      <div id="feedList" class="feed-list" aria-live="polite"></div>
+  <div class="feed-composer" id="feedComposer" aria-label="Video veröffentlichen">
+    <div class="composer-head">
+      <div><strong>Video veröffentlichen</strong><small style="display:block;color:#9eb2cc">Dein Moment auf Connect</small></div>
+      <button type="button" class="secondary" onclick="closeFeedComposer()" aria-label="Schließen">✕</button>
     </div>
-    <aside class="feed-side">
-      <div class="feed-side-card">
-        <div class="eyebrow">Dein Netzwerk</div>
-        <h3>Connect</h3>
-        <div class="feed-stat"><span>Community</span><strong>LIVE VISION</strong></div>
-        <div class="feed-stat"><span>Dein Feed</span><strong id="feedPostCount">2 Beiträge</strong></div>
-        <div class="feed-stat"><span>Dein Status</span><strong>CONNECTED</strong></div>
-        <div class="feed-side-glow"></div>
-      </div>
-      <div class="feed-side-card">
-  <h3>Deine Bereiche</h3>
-  <button type="button" onclick="showPage('ai')">🤖 KI-Chat</button>
-  <button type="button" onclick="showPage('members')">💬 Real Chat</button>
-  <button type="button" onclick="showPage('community')">🌍 Community</button>
-        <button type="button" onclick="showPage('wallet')">🪙 AKPRO Coins</button>
-</div>
-    </aside>
+    <textarea id="feedComposerText" placeholder="Kurze Beschreibung zum Video …"></textarea>
+    <input type="file" id="feedMediaInput" accept="video/mp4,video/webm" onchange="previewFeedMedia(event)">
+    <div class="composer-tools">
+      <button class="feed-tool" type="button" onclick="document.getElementById('feedMediaInput').click()">＋ Video auswählen</button>
+      <button class="feed-publish" type="button" onclick="publishFeedPost()">Veröffentlichen</button>
+    </div>
+    <div id="feedMediaPreview"></div>
   </div>
+  <div class="feed-layout"><div class="feed-main"><div id="feedList" class="feed-list" aria-live="polite"></div></div></div>
 </section>
 
 <section id="dashboard" class="page">
@@ -2995,176 +2981,96 @@ let akproFeedTouchY=0;
 function renderFeed(){
   const list=document.getElementById("feedList");
   if(!list)return;
-
-  let posts=[...akproFeedPosts];
-
-  if(akproFeedTab==="popular"){
-    posts.sort((a,b)=>(b.likes||0)-(a.likes||0));
-  }
-  if(akproFeedTab==="new"){
-    posts.reverse();
-  }
+  let posts=akproFeedPosts.filter(post=>post.mediaType==="video" && post.mediaUrl);
+  if(akproFeedTab==="popular")posts.sort((a,b)=>(b.likes||0)-(a.likes||0));
+  if(akproFeedTab==="new")posts.reverse();
 
   if(!posts.length){
-    list.innerHTML='<div class="feed-empty">Noch keine Beiträge. Teile den ersten Moment mit der Community.</div>';
-  }else{
-    akproFeedIndex=Math.max(0,Math.min(akproFeedIndex,posts.length-1));
-    const post=posts[akproFeedIndex];
-
-    const comments=(post.comments||[])
-      .map(c=>`<div class="feed-comment"><strong>${akproEscape(c.user)}</strong>${akproEscape(c.text)}</div>`)
-      .join("");
-
-    let visual="";
-
-    if(post.mediaUrl){
-      const url=akproEscape(post.mediaUrl);
-
-      if(post.mediaType==="video"){
-         visual=`<video controls autoplay muted loop playsinline preload="auto"
-            style="width:100%;height:100%;object-fit:contain;background:#000">
-            <source src="${url}">
-            Dein Browser unterstützt dieses Video nicht.
-          </video>`;
-      }else{
-        visual=`<img src="${url}" alt="Beitrag von ${akproEscape(post.user)}"
-          style="width:100%;height:100%;object-fit:contain;background:#000">`;
-      }
-    }else{
-      visual=`<div class="feed-visual" style="height:100%;min-height:300px">
-        <div class="feed-visual-content">
-          <div class="feed-visual-kicker">AKPRO CONNECT</div>
-          <div class="feed-visual-title">${akproEscape(post.visualTitle||post.videoName||"Dein Moment. Deine Welt.")}</div>
-        </div>
-      </div>`;
-    }
-
-    list.innerHTML=`
-      <article class="feed-post" data-post-id="${akproEscape(post.id)}"
-        style="max-width:620px;margin:0 auto">
-
-        <div class="feed-post-head">
-          <div class="feed-post-avatar">${akproEscape(post.initial||"A")}</div>
-          <div class="feed-post-user">
-            <strong>${akproEscape(post.user||"AKPRO Mitglied")}</strong>
-            <small>${akproEscape(post.time||"Gerade eben")}</small>
-          </div>
-          <button class="feed-post-menu" type="button"
-            onclick="shareFeedPost('${akproEscape(post.id)}')">···</button>
-        </div>
-
-        ${post.text?`<div class="feed-copy">${akproEscape(post.text)}</div>`:""}
-
-<div class="feed-player-screen"
-  ontouchstart="feedTouchStart(event)"
-  ontouchend="feedTouchEnd(event)"
-  style="position:relative;width:100%;height:min(68vh,680px);min-height:360px;background:#000;overflow:hidden">
- <div class="member-search" style="position:absolute;top:12px;left:12px;right:60px;z-index:10">
-  <input
-    type="search"
-    id="memberSearch"
-    placeholder="⌕ Mitglieder suchen …"
-    autocomplete="off"
-    style="width:100%;box-sizing:border-box">
-  <div id="memberSearchResults"></div>
-</div>
-  ${visual}
-
-  <div style="position:absolute;right:10px;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:17px;z-index:5">
-    <button class="feed-action ${post.liked?"liked":""}" type="button"
-      onclick="toggleFeedLike('${akproEscape(post.id)}')"
-      style="display:flex;flex-direction:column;align-items:center;color:white;background:#07101fbb;border-radius:22px;padding:9px 10px">
-<span style="display:flex;align-items:center;justify-content:center;width:30px;height:30px"><svg viewBox="0 0 24 24" width="27" height="27" fill="${post.liked?"#ff72c6":"none"}" stroke="#65efff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></span>
-
-      <span>${Number(post.likes)||0}</span>
-    </button>
-
-    <button class="feed-action" type="button"
-      onclick="focusFeedComment('${akproEscape(post.id)}')"
-      style="display:flex;flex-direction:column;align-items:center;color:white;background:#07101fbb;border-radius:22px;padding:9px 10px">
-      <span style="display:flex;align-items:center;justify-content:center;width:30px;height:30px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#65efff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span>
-
-      <span>${(post.comments||[]).length}</span>
-    </button>
-
-    <button class="feed-action" type="button"
-      onclick="shareFeedPost('${akproEscape(post.id)}')"
-      style="display:flex;flex-direction:column;align-items:center;color:white;background:#07101fbb;border-radius:22px;padding:9px 10px">
-      <span style="display:flex;align-items:center;justify-content:center;width:30px;height:30px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#65efff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg></span>
-      <span>Teilen</span>
-    </button>
-
-    <button class="feed-action" type="button"
-      onclick="openFeedGiftShop('${akproEscape(post.userId)}','${akproEscape(post.user)}')"
-      style="display:flex;flex-direction:column;align-items:center;color:white;background:#07101fbb;border-radius:22px;padding:9px 10px">
-      <span style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;filter:drop-shadow(0 3px 5px #00dfff88)"><svg viewBox="0 0 40 40" width="34" height="34"><defs><linearGradient id="giftBox" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9fbff"/><stop offset=".35" stop-color="#25cde8"/><stop offset="1" stop-color="#075b9c"/></linearGradient><linearGradient id="giftRibbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0ff"/><stop offset=".45" stop-color="#ff72c6"/><stop offset="1" stop-color="#a52b91"/></linearGradient></defs><path d="M7 15h26v20H7z" fill="url(#giftBox)" stroke="#bafaff" stroke-width="1.2"/><path d="M7 15h26v6H7z" fill="#8df5ff" opacity=".8"/><path d="M17 15h6v20h-6z" fill="url(#giftRibbon)"/><path d="M5 10h30v7H5z" rx="2" fill="url(#giftBox)" stroke="#d7ffff" stroke-width="1.2"/><path d="M17 10h6v7h-6z" fill="url(#giftRibbon)"/><path d="M20 10C10 10 9 2 15 3c4 1 5 7 5 7zm0 0c10 0 11-8 5-7-4 1-5 7-5 7z" fill="url(#giftRibbon)" stroke="#ffd4f4" stroke-width="1"/><path d="M9 23v9m22-9v9" stroke="#e2ffff" stroke-width="1" opacity=".65"/></svg></span>
-
-      <span>Geschenk</span>
-    </button>
-  </div>
-
-  <div style="position:absolute;bottom:10px;left:12px;color:white;font-size:12px;text-shadow:0 2px 5px #000">
-    ${akproFeedIndex+1} / ${posts.length}
-  </div>
-</div>
-
-        <div class="feed-comments" style="max-height:180px;overflow-y:auto">
-          <div class="feed-comment-list">${comments}</div>
-          <form class="feed-comment-form"
-            onsubmit="addFeedComment(event,'${akproEscape(post.id)}')">
-            <input class="feed-comment-input"
-              id="feedComment-${akproEscape(post.id)}"
-              maxlength="300" placeholder="Kommentar schreiben ...">
-            <button class="feed-comment-send" type="submit">Senden</button>
-          </form>
-        </div>
-      </article>`;
+    list.innerHTML='<div class="feed-empty"><div class="feed-empty-mark">CONNECT</div><strong>Noch keine Videos</strong><span>Dein Shorts-Feed wartet auf den ersten Clip.</span><button type="button" onclick="openFeedComposer()">Video veröffentlichen</button></div>';
+    return;
   }
 
-  const count=document.getElementById("feedPostCount");
-  if(count)count.textContent=`${akproFeedPosts.length} Beiträge`;
+  akproFeedIndex=Math.max(0,Math.min(akproFeedIndex,posts.length-1));
+  const post=posts[akproFeedIndex];
+  const comments=(post.comments||[]).map(c=>'<div class="feed-comment"><strong>'+akproEscape(c.user)+'</strong>'+akproEscape(c.text)+'</div>').join("");
+  const url=akproEscape(post.mediaUrl);
+  const postId=akproEscape(post.id);
+  const userId=akproEscape(post.userId);
+  const user=akproEscape(post.user||"Connect Mitglied");
+  const caption=post.text?'<p>'+akproEscape(post.text)+'</p>':"";
+  const videoHtml='<video class="feed-media" autoplay muted loop playsinline webkit-playsinline preload="auto" onclick="toggleFeedPlayback(this)" aria-label="Connect Video"><source src="'+url+'">Dein Browser unterstützt dieses Video nicht.</video>';
 
-  const composerName=document.getElementById("feedComposerName");
-  if(composerName&&currentUser){
-    composerName.textContent=currentUser.user_metadata?.username||currentUser.email||"Dein AKPRO-Moment";
-  }
+  list.innerHTML=
+    '<article class="feed-post" data-post-id="'+postId+'">'+
+      '<div class="feed-player-screen" ontouchstart="feedTouchStart(event)" ontouchend="feedTouchEnd(event)" onpointerdown="feedPointerStart(event)" onpointerup="feedPointerEnd(event)">'+
+        videoHtml+
+        '<div class="feed-short-top"><span class="feed-short-live"><i></i> CONNECT SHORTS</span><span class="feed-short-count">'+(akproFeedIndex+1)+' / '+posts.length+'</span></div>'+
+        '<div class="feed-short-actions">'+
+          '<button class="feed-action '+(post.liked?"liked":"")+'" type="button" onclick="toggleFeedLike(\''+postId+'\')" aria-label="Gefällt mir"><span class="short-action-icon"><svg viewBox="0 0 24 24" fill="'+(post.liked?"#ff72c6":"none")+'" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></span><span>'+(Number(post.likes)||0)+'</span></button>'+
+          '<button class="feed-action" type="button" onclick="toggleFeedComments()" aria-label="Kommentare"><span class="short-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span><span>'+(post.comments||[]).length+'</span></button>'+
+          '<button class="feed-action" type="button" onclick="shareFeedPost(\''+postId+'\')" aria-label="Video teilen"><span class="short-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg></span><span>Teilen</span></button>'+
+          '<button class="feed-action" type="button" onclick="openFeedGiftShop(\''+userId+'\',\''+user+'\')" aria-label="Geschenk senden"><span class="short-action-icon">🎁</span><span>Geschenk</span></button>'+
+        '</div>'+
+        '<div class="feed-short-caption"><strong>'+user+'</strong>'+caption+'<small>'+akproEscape(post.time||"Gerade eben")+'</small></div>'+
+        '<div class="feed-swipe-hint" aria-hidden="true">↑ WISCHEN FÜR NÄCHSTES VIDEO</div>'+
+      '</div>'+
+      '<section class="feed-comments" id="feedCommentsPanel" aria-label="Kommentare"><div class="feed-comments-head"><strong>Kommentare</strong><button type="button" class="secondary" onclick="toggleFeedComments()">Schließen</button></div><div class="feed-comment-list">'+(comments||'<p class="feed-no-comments">Noch keine Kommentare.</p>')+'</div><form class="feed-comment-form" onsubmit="addFeedComment(event,\''+postId+'\')"><input class="feed-comment-input" id="feedComment-'+postId+'" maxlength="300" placeholder="Kommentar schreiben …"><button class="feed-comment-send" type="submit">Senden</button></form></section>'+
+    '</article>';
 
-  const avatar=document.getElementById("feedComposerAvatar");
-  if(avatar&&currentUser){
-    avatar.textContent=(currentUser.user_metadata?.username||currentUser.email||"A").slice(0,1).toUpperCase();
-  }
+  const video=list.querySelector("video");
+  if(video){const playPromise=video.play();if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(()=>{});}
 }
 
 function changeFeedPost(direction){
-  const total=akproFeedPosts.length;
+  const total=akproFeedPosts.filter(post=>post.mediaType==="video" && post.mediaUrl).length;
   if(!total)return;
   akproFeedIndex=(akproFeedIndex+direction+total)%total;
   renderFeed();
 }
-
-let akproFeedSwipeLocked = false;
-
+let akproFeedSwipeStartY=0;
+let akproFeedPointerStartY=0;
+let akproFeedSwipeLocked=false;
 function feedTouchStart(event){
-  akproFeedTouchY = 0;
-  if(event.target.closest?.("button")) return;
-
-  akproFeedTouchY = event.changedTouches[0].clientY;
-  akproFeedSwipeLocked = false;
+  if(event.target.closest?.("button,input,textarea,.feed-comments"))return;
+  akproFeedSwipeStartY=event.changedTouches?.[0]?.clientY??0;
+  akproFeedSwipeLocked=false;
 }
-
 function feedTouchEnd(event){
-  if(!akproFeedTouchY || akproFeedSwipeLocked) return;
-
-  const endY = event.changedTouches[0].clientY;
-  const difference = akproFeedTouchY - endY;
-
-  if(Math.abs(difference) >= 80){
-    akproFeedSwipeLocked = true;
-    changeFeedPost(difference > 0 ? 1 : -1);
-  }
-
-  akproFeedTouchY = 0;
+  if(!akproFeedSwipeStartY||akproFeedSwipeLocked)return;
+  const endY=event.changedTouches?.[0]?.clientY??akproFeedSwipeStartY;
+  const delta=akproFeedSwipeStartY-endY;
+  if(Math.abs(delta)>55){akproFeedSwipeLocked=true;changeFeedPost(delta>0?1:-1);}
+  akproFeedSwipeStartY=0;
 }
+function feedPointerStart(event){
+  if(event.pointerType==="touch"||event.pointerType==="pen")return;
+  if(event.target.closest?.("button,input,textarea,.feed-comments"))return;
+  akproFeedPointerStartY=event.clientY;
+}
+function feedPointerEnd(event){
+  if(!akproFeedPointerStartY)return;
+  const delta=akproFeedPointerStartY-event.clientY;
+  if(Math.abs(delta)>55)changeFeedPost(delta>0?1:-1);
+  akproFeedPointerStartY=0;
+}
+function toggleFeedPlayback(video){
+  if(!video)return;
+  if(video.paused)video.play().catch(()=>{});
+  else video.pause();
+}
+function toggleFeedComments(){
+  document.getElementById("feedCommentsPanel")?.classList.toggle("open");
+}
+function openFeedComposer(){
+  if(!currentUser){showPage("login");return;}
+  document.getElementById("feedComposer")?.classList.add("open");
+  document.getElementById("quickMenu")?.classList.remove("open");
+  document.getElementById("menuToggle")?.setAttribute("aria-expanded","false");
+}
+function closeFeedComposer(){
+  document.getElementById("feedComposer")?.classList.remove("open");
+}
+
 function setFeedTab(button,tab){akproFeedTab=tab;document.querySelectorAll(".feed-tab").forEach(b=>b.classList.remove("active"));button.classList.add("active");renderFeed();}
 async function publishFeedPost(){
   const field=document.getElementById("feedComposerText");
@@ -3196,10 +3102,7 @@ async function publishFeedPost(){
 
   if(akproFeedMedia?.file){
     const file=akproFeedMedia.file;
-    const allowedTypes=[
-      "image/jpeg","image/png","image/webp",
-      "video/mp4","video/webm"
-    ];
+    const allowedTypes=["video/mp4","video/webm"];
 
     if(!allowedTypes.includes(file.type)){
       alert("Bitte JPG, PNG, WebP, MP4 oder WebM verwenden.");
@@ -3271,10 +3174,7 @@ function previewFeedMedia(event){
 
   if(!file||!preview)return;
 
-  const allowedTypes=[
-    "image/jpeg","image/png","image/webp",
-    "video/mp4","video/webm"
-  ];
+  const allowedTypes=["video/mp4","video/webm"];
 
   if(!allowedTypes.includes(file.type)){
     alert("Bitte JPG, PNG, WebP, MP4 oder WebM verwenden.");
