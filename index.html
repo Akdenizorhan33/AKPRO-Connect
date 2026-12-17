@@ -762,6 +762,11 @@ main{width:min(100% - 24px,1120px);padding-top:22px}
 .ai-profile-disabled{margin-top:13px;width:100%;padding:11px;border:1px solid rgba(156,190,224,.18);border-radius:11px;background:rgba(255,255,255,.06);color:#92a5bd;font-size:11px;opacity:.85}
 @media(max-width:390px){.ai-profile-avatar{flex-basis:76px;height:94px;font-size:40px}.ai-profile-facts{gap:5px}.ai-profile-facts>div{padding:8px 5px}.ai-profile-facts strong{font-size:9px}}
 .ai-chat-preview p{font-size:12px;margin:6px 0 0}
+.ai-pricing-notice{margin:0 0 12px;padding:12px;border:1px solid rgba(101,223,242,.2);border-radius:12px;background:rgba(101,223,242,.055);font-size:11px;line-height:1.5;color:#dbe8f6}
+.ai-pricing-notice>strong{font-size:10px;letter-spacing:1px;color:var(--cyan)}
+.ai-pricing-notice p{margin:5px 0 8px;font-size:11px;color:#b9c9dc}
+.ai-paid-consent{display:flex;align-items:flex-start;gap:8px;margin:7px 0 0;color:#e4d7e5;font-size:11px;font-weight:550;line-height:1.45}
+.ai-paid-consent input{width:17px;height:17px;flex:0 0 17px;margin:1px 0 0;accent-color:#65dff2}
 .ai-live-chat{margin-top:16px;border:1px solid rgba(101,223,242,.2);border-radius:15px;background:rgba(5,13,28,.72);padding:12px}
 .ai-live-messages{display:flex;flex-direction:column;gap:9px;max-height:300px;overflow-y:auto;padding:3px 2px 12px}
 .ai-live-message{max-width:88%;padding:10px 12px;border-radius:13px;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -1623,9 +1628,14 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
     </div>
     <div class="ai-profile-facts"><div><small>PROFIL</small><strong>Virtuelle Persönlichkeit</strong></div><div><small>CHAT</small><strong>Connect KI-Chat</strong></div><div><small>VOICE</small><strong>Später verfügbar</strong></div></div>
     <div class="ai-live-chat" id="aiLiveChat" aria-label="Connect KI-Unterhaltung">
-      <div class="ai-live-messages" id="aiLiveMessages" aria-live="polite"><div class="ai-live-message assistant">Wähle eine KI-Persönlichkeit aus. Der Chat wird nach der sicheren Server-Einrichtung aktiviert.</div></div>
+      <div class="ai-pricing-notice">
+        <strong>CONNECT KI-CHAT · FAIR & TRANSPARENT</strong>
+        <p>Die ersten <b>10 Nachrichten pro Konto sind kostenlos.</b> Danach kostet jede KI-Antwort <b>5 Coins (0,05 €)</b>.</p>
+        <label class="ai-paid-consent"><input type="checkbox" id="aiPaidConsent" onchange="updateAIConsent()"> Ich stimme der kostenpflichtigen Fortsetzung zu. Jede weitere KI-Antwort kostet 5 Coins (0,05 €).</label>
+      </div>
+      <div class="ai-live-messages" id="aiLiveMessages" aria-live="polite"><div class="ai-live-message assistant">Wähle eine virtuelle Persönlichkeit und beginne mit 10 kostenlosen Nachrichten.</div></div>
       <div class="ai-live-compose"><textarea id="aiLiveInput" maxlength="2000" placeholder="Deine Nachricht …" aria-label="Nachricht an die KI"></textarea><button type="button" id="aiLiveSend" onclick="sendAIMessage()" disabled>Senden</button></div>
-      <div class="ai-live-status" id="aiLiveStatus">KI-Server wird vorbereitet · noch nicht verbunden</div>
+      <div class="ai-live-status" id="aiLiveStatus">10 kostenlose Nachrichten · danach 5 Coins je KI-Antwort</div>
     </div>
   </div>
 </section>
@@ -1776,21 +1786,40 @@ async function sendAIMessage() {
   if (status) status.textContent = "Connect AI antwortet …";
   try {
     const { data, error } = await db.functions.invoke("connect-ai", {
-      body: { character:selectedAICharacter, message, history:aiConversation.slice(0,-1).slice(-12) }
+      body: {
+        character:selectedAICharacter,
+        message,
+        history:aiConversation.slice(0,-1).slice(-12),
+        paid_consent:document.getElementById("aiPaidConsent")?.checked === true,
+        request_id:crypto.randomUUID()
+      }
     });
-    if (error) throw error;
+    if (error) {
+      let detail = error.message || "Die Anfrage konnte nicht abgeschlossen werden.";
+      try { if (error.context?.json) { const payload = await error.context.json(); detail = payload.error || detail; } } catch (_) {}
+      throw new Error(detail);
+    }
     if (!data?.reply) throw new Error(data?.error || "Keine Antwort erhalten.");
     aiConversation.push({role:"assistant",content:data.reply});
-    if (status) status.textContent = "Verbunden · " + selectedAICharacter;
+    if (status) status.textContent = data.charge_kind === "free"
+      ? "Kostenlos · noch " + data.free_remaining + " freie Nachrichten · Guthaben " + data.balance + " Coins"
+      : "5 Coins berechnet · verbleibendes Guthaben " + data.balance + " Coins";
   } catch (error) {
     aiConversation.pop();
-    aiConversation.push({role:"assistant",content:"Der KI-Server ist noch nicht bereit. Bitte versuche es später erneut."});
-    if (status) status.textContent = error?.message || "KI-Verbindung noch nicht eingerichtet.";
+    const detail = error?.message || "Bitte versuche es später erneut.";
+    aiConversation.push({role:"assistant",content:detail});
+    if (status) status.textContent = detail;
   } finally {
     aiRequestPending = false;
     button.disabled = false;
     renderAIConversation();
   }
+}
+
+function updateAIConsent() {
+  const consent = document.getElementById("aiPaidConsent");
+  const status = document.getElementById("aiLiveStatus");
+  if (consent?.checked && status) status.textContent = "Kostenpflichtige Fortsetzung bestätigt · 5 Coins (0,05 €) je KI-Antwort. Die Abbuchung erfolgt erst bei erfolgreicher Antwort.";
 }
 
 function selectAICharacter(name) {
@@ -1799,7 +1828,7 @@ function selectAICharacter(name) {
   const sendButton = document.getElementById("aiLiveSend");
   if (sendButton) sendButton.disabled = false;
   const status = document.getElementById("aiLiveStatus");
-  if (status) status.textContent = "Ausgewählt: " + name + " · Server-Anbindung folgt";
+  if (status) status.textContent = "Ausgewählt: " + name + " · 10 kostenlose Nachrichten pro Konto, danach 5 Coins je Antwort.";
   renderAIConversation();
   const profiles = {
     Mia:{age:"22",tagline:"Blonde Beauty",icon:"👱‍♀️"},
