@@ -934,8 +934,22 @@ body{
     max-width:100% !important;
   }
 }
+/* CONNECT ROBOTICS – IMMERSIVE PLAYER */
+@media(max-width:600px){
+  .feed-player-screen{
+    height:calc(100dvh - 190px) !important;
+    min-height:460px !important;
+    border-radius:14px;
+    overflow:hidden;
+  }
 
-}</style>
+  .feed-player-screen video,
+  .feed-player-screen img{
+    width:100%;
+    height:100%;
+    object-fit:contain !important;
+  }
+}}</style>
 </head>
 
 <body>
