@@ -1239,6 +1239,62 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
  #feed .feed-short-caption{left:51px!important}
 }
 
+
+/* CONNECT FINAL POLISH — Shorts, Geschenkfenster und KI Lounge */
+#feed .feed-player-screen{
+  touch-action:none!important;
+  overscroll-behavior:contain!important;
+  user-select:none!important;
+  -webkit-user-select:none!important;
+}
+#feed .feed-player-screen .feed-media{touch-action:none!important}
+#feedGiftModal{
+  align-items:center!important;justify-content:center!important;padding:16px!important;
+  background:rgba(2,8,19,.78)!important;backdrop-filter:blur(9px)!important;
+}
+#feedGiftModal>div{
+  width:min(92vw,350px)!important;height:auto!important;max-height:82dvh!important;
+  overflow-y:auto!important;padding:16px!important;border-radius:20px!important;
+  border:1px solid rgba(85,242,255,.55)!important;
+  background:radial-gradient(circle at 50% 0%,rgba(85,242,255,.15),transparent 48%),linear-gradient(155deg,#102d49,#071426)!important;
+  box-shadow:0 18px 55px rgba(0,0,0,.55),0 0 24px rgba(85,242,255,.14)!important;
+  animation:connectGiftPop .2s ease-out!important;
+}
+#feedGiftModal>div>div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#feedGiftModal>div>div button{
+  min-height:76px!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:3px!important;
+  padding:8px 5px!important;border-radius:13px!important;font-size:11px!important;
+}
+#feedGiftModal>div>div button span{font-size:23px!important}
+#feedGiftModal>div>div button small{font-size:9px!important}
+#feedGiftModal>div>button:last-child{border-radius:11px!important}
+@keyframes connectGiftPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+#ai .ai-intro{
+  padding:18px!important;border:1px solid rgba(85,242,255,.22)!important;border-radius:18px!important;
+  background:radial-gradient(circle at 85% 0%,rgba(255,114,198,.12),transparent 42%),linear-gradient(145deg,rgba(16,43,69,.96),rgba(7,19,35,.98))!important;
+}
+#ai .ai-intro h2{font-size:clamp(20px,5vw,27px)!important;line-height:1.2!important}
+#ai .ai-intro p{font-size:12px!important;line-height:1.55!important}
+#ai .section-heading{margin-top:22px!important}
+#ai .ai-character-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#ai .ai-character{
+  padding:10px!important;border-radius:16px!important;
+  background:linear-gradient(155deg,rgba(19,43,68,.98),rgba(7,18,33,.98))!important;
+  border:1px solid rgba(85,242,255,.22)!important;
+}
+#ai .ai-portrait{height:105px!important;border-radius:12px!important;margin-bottom:9px!important}
+#ai .ai-portrait span{
+  width:58px!important;height:58px!important;display:grid!important;place-items:center!important;
+  border:1px solid rgba(255,255,255,.45)!important;border-radius:50%!important;
+  background:rgba(5,18,34,.38)!important;color:#f4fbff!important;font-size:24px!important;
+  font-weight:800!important;letter-spacing:1px!important;filter:none!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.5)!important;
+}
+#ai .ai-character-tag{top:15px!important;right:14px!important}
+#ai .ai-character h3{margin:0 0 2px!important}
+#ai .ai-character button{margin-top:8px!important;min-height:36px!important;border-radius:10px!important}
+@media(max-width:360px){#ai .ai-character-grid{gap:7px!important}#ai .ai-portrait{height:88px!important}}
 </style>
 </head>
 
@@ -1942,23 +1998,24 @@ function goHome() {
 }
 
 function goBack() {
-  const active = document.querySelector(".page.active");
-
-  if (
-    !active ||
-    active.id === "login" ||
-    active.id === "register"
-  ) {
-    showPage("feed");
-  } else
-  {showPage(previousPage && previousPage !== "home" ? previousPage : "feed");
-        
-  }
+  showPage("feed");
 }
 
 function accountAction() {
   showPage(currentUser ? "dashboard" : "login");
 }
+
+/* Android/Browser-Zurueck: Connect bleibt offen; von Unterseiten zurueck zum Feed */
+(function keepConnectOpen(){
+  if(window.__connectBackGuardInstalled)return;
+  window.__connectBackGuardInstalled=true;
+  try{history.pushState({connectStay:true},"",location.href);}catch(error){}
+  window.addEventListener("popstate",()=>{
+    const active=document.querySelector(".page.active");
+    if(active&&active.id!=="feed")showPage("feed");
+    try{history.pushState({connectStay:true},"",location.href);}catch(error){}
+  });
+})();
 
 /* HEADER */
 function updateHeader() {
@@ -3044,10 +3101,6 @@ async function loadFeedPosts(){
     };
   });
 
-  if(!akproFeedPosts.length){
-    akproFeedPosts=akproSeedPosts.map(p=>({...p,comments:[...p.comments]}));
-  }
-
   renderFeed();
 }
 function saveFeedPosts(){try{localStorage.setItem(AKPRO_FEED_KEY,JSON.stringify(akproFeedPosts));}catch(e){alert("Der Browser-Speicher ist voll. Bitte entferne ein großes Bild oder Video.");}}
@@ -3078,7 +3131,7 @@ function renderFeed(){
 
   list.innerHTML=
     '<article class="feed-post" data-post-id="'+postId+'">'+
-      '<div class="feed-player-screen" onpointerdown="feedPointerStart(event)" onpointerup="feedPointerEnd(event)" onpointercancel="feedPointerCancel(event)">'+
+      '<div class="feed-player-screen">'+
         videoHtml+
         '<div class="feed-short-top"><span class="feed-short-live"><i></i> CONNECT SHORTS</span><span class="feed-short-count">'+(akproFeedIndex+1)+' / '+posts.length+'</span></div>'+
       '<button class="feed-ai-promo" type="button" onclick="menuGo(\'ai\')" aria-label="KI Lounge entdecken"><span class="feed-ai-promo-mark">✧</span><span class="feed-ai-promo-title">KI LOUNGE</span><span class="feed-ai-promo-sub">ENTDECKEN</span></button>'+
@@ -3095,6 +3148,16 @@ function renderFeed(){
       '<section class="feed-comments" id="feedCommentsPanel" aria-label="Kommentare"><div class="feed-comments-head"><strong>Kommentare</strong><button type="button" class="secondary" onclick="toggleFeedComments()">Schließen</button></div><div class="feed-comment-list">'+(comments||'<p class="feed-no-comments">Noch keine Kommentare.</p>')+'</div><form class="feed-comment-form" onsubmit="addFeedComment(event,\''+postId+'\')"><input class="feed-comment-input" id="feedComment-'+postId+'" maxlength="300" placeholder="Kommentar schreiben …"><button class="feed-comment-send" type="submit">Senden</button></form></section>'+
     '</article>';
 
+  const player=list.querySelector(".feed-player-screen");
+  if(player){
+    player.addEventListener("touchstart",feedTouchStart,{passive:true});
+    player.addEventListener("touchmove",feedTouchMove,{passive:false});
+    player.addEventListener("touchend",feedTouchEnd,{passive:true});
+    player.addEventListener("touchcancel",feedTouchCancel,{passive:true});
+    player.addEventListener("pointerdown",feedPointerStart);
+    player.addEventListener("pointerup",feedPointerEnd);
+    player.addEventListener("pointercancel",feedPointerCancel);
+  }
   const video=list.querySelector("video");
   if(video){const playPromise=video.play();if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(()=>{});}
 }
@@ -3106,27 +3169,50 @@ function changeFeedPost(direction){
   renderFeed();
 }
 let akproFeedPointerStartY=null;
-let akproFeedSwipePointerId=null;
-function feedPointerStart(event){
+let akproFeedTouchStart=null;
+let akproIgnoreVideoTapUntil=0;
+function feedTouchStart(event){
   if(event.target.closest?.("button,input,textarea,.feed-comments"))return;
+  const touch=event.changedTouches?.[0];
+  if(!touch)return;
+  akproFeedTouchStart={x:touch.clientX,y:touch.clientY};
+}
+function feedTouchMove(event){
+  if(!akproFeedTouchStart)return;
+  const touch=event.changedTouches?.[0];
+  if(!touch)return;
+  const dy=Math.abs(touch.clientY-akproFeedTouchStart.y);
+  const dx=Math.abs(touch.clientX-akproFeedTouchStart.x);
+  if(dy>8&&dy>dx)event.preventDefault();
+}
+function feedTouchEnd(event){
+  if(!akproFeedTouchStart)return;
+  const touch=event.changedTouches?.[0];
+  if(!touch){akproFeedTouchStart=null;return;}
+  const dy=akproFeedTouchStart.y-touch.clientY;
+  const dx=Math.abs(akproFeedTouchStart.x-touch.clientX);
+  if(Math.abs(dy)>45&&Math.abs(dy)>dx){
+    akproIgnoreVideoTapUntil=Date.now()+500;
+    changeFeedPost(dy>0?1:-1);
+  }
+  akproFeedTouchStart=null;
+}
+function feedTouchCancel(){akproFeedTouchStart=null;}
+function feedPointerStart(event){
+  if(event.pointerType==="touch"||event.target.closest?.("button,input,textarea,.feed-comments"))return;
   akproFeedPointerStartY=event.clientY;
-  akproFeedSwipePointerId=event.pointerId;
-  try{event.currentTarget.setPointerCapture(event.pointerId);}catch(error){}
 }
 function feedPointerEnd(event){
-  if(akproFeedSwipePointerId!==event.pointerId || akproFeedPointerStartY===null)return;
+  if(event.pointerType==="touch"||akproFeedPointerStartY===null)return;
   const delta=akproFeedPointerStartY-event.clientY;
-  if(Math.abs(delta)>55){
-    changeFeedPost(delta>0?1:-1);
-  }
+  if(Math.abs(delta)>45)changeFeedPost(delta>0?1:-1);
   akproFeedPointerStartY=null;
-  akproFeedSwipePointerId=null;
 }
 function feedPointerCancel(event){
-  if(akproFeedSwipePointerId===event.pointerId){akproFeedPointerStartY=null;akproFeedSwipePointerId=null;}
+  if(event.pointerType!=="touch")akproFeedPointerStartY=null;
 }
 function toggleFeedPlayback(video){
-  if(!video)return;
+  if(!video||Date.now()<akproIgnoreVideoTapUntil)return;
   if(video.paused)video.play().catch(()=>{});
   else video.pause();
 }
