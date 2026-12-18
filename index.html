@@ -4113,17 +4113,41 @@ function feedEditorNext(){
   updateFeedOverlayPreview();
 }
 function feedEditorBack(){setFeedEditorStep(1);}
-function openFeedComposer(){
+async function openFeedComposer(){
+  // Supabase-Sitzung direkt prüfen, falls currentUser beim Klick noch nicht synchron ist.
+  if(!currentUser&&db){
+    try{
+      const {data,error}=await db.auth.getSession();
+      if(!error&&data?.session?.user)currentUser=data.session.user;
+    }catch(error){console.warn("Connect Sitzung prüfen:",error);}
+  }
   if(!currentUser){showPage("login");return;}
+  const composer=document.getElementById("feedComposer");
+  if(!composer){console.error("Connect Creator-Editor fehlt.");alert("Der Video-Editor konnte nicht geöffnet werden. Bitte lade Connect neu.");return;}
   if(document.querySelector(".page.active")?.id!=="feed")showPage("feed");
-  document.getElementById("feedComposer")?.classList.add("open");
+  if(composer.parentElement!==document.body)document.body.appendChild(composer);
+  composer.hidden=false;
+  composer.classList.add("open");
+  composer.style.setProperty("display","flex","important");
+  composer.style.setProperty("visibility","visible","important");
+  composer.style.setProperty("pointer-events","auto","important");
+  composer.style.setProperty("z-index","2000","important");
+  composer.setAttribute("aria-hidden","false");
   document.body.classList.add("composer-open");
   setFeedEditorStep(1);
   document.getElementById("quickMenu")?.classList.remove("open");
   document.getElementById("menuToggle")?.setAttribute("aria-expanded","false");
 }
 function closeFeedComposer(){
-  document.getElementById("feedComposer")?.classList.remove("open");
+  const composer=document.getElementById("feedComposer");
+  if(composer){
+    composer.classList.remove("open");
+    composer.setAttribute("aria-hidden","true");
+    composer.style.removeProperty("display");
+    composer.style.removeProperty("visibility");
+    composer.style.removeProperty("pointer-events");
+    composer.style.removeProperty("z-index");
+  }
   document.body.classList.remove("composer-open");
 }
 
