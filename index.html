@@ -4100,6 +4100,7 @@ async function publishFeedPost(){
     if(preview){preview.textContent="";preview.style.display="none";}
     closeFeedComposer();
     await loadFeedPosts();
+    if(document.getElementById("profile")?.classList.contains("active"))await loadProfile();
     alert("Dein Video wurde veröffentlicht und deinem Profil zugeordnet!");
   }catch(error){
     console.error("Connect Video-Upload:",error);
@@ -4237,6 +4238,10 @@ function dockCreate(){
   const picker=document.getElementById("feedMediaInput");
   if(picker)picker.click();
 }
+  // Der Upload-Dialog liegt global außerhalb der Seiten, damit er auch im Profil funktioniert.
+  const globalComposer=document.getElementById("feedComposer");
+  if(globalComposer)document.body.appendChild(globalComposer);
+
   document.addEventListener("visibilitychange",()=>{
   if(document.hidden){
     document.querySelectorAll("#feedList video").forEach(video=>video.pause());
