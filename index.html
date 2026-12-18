@@ -2052,6 +2052,22 @@ html:has(body.composer-open),body.composer-open{overflow:hidden!important;oversc
 @media(max-height:700px){#feedComposer .feed-editor-stage{height:min(49dvh,470px)!important;min-height:190px!important}.creator-effects{padding:8px}.creator-stage-tools{gap:7px}.creator-tool{min-height:39px}}
 @media(max-width:360px){#feedComposer.open{padding-left:10px!important;padding-right:10px!important}.creator-effect{font-size:9px}.creator-stage-tools{gap:6px}}
 
+/* CONNECT STUDIO — schlanker Ein-Schritt-Ablauf + Uploadstatus im Feed */
+#feedComposer .creator-stage-wrap{gap:9px!important}
+#feedComposer .creator-stage-tools{display:flex;gap:8px;width:min(100%,430px)}
+#feedComposer .creator-stage-tools button{flex:1;min-width:0}
+#feedComposer .creator-effects{padding:9px 10px}
+#feedComposer .creator-caption-label{width:min(100%,430px);margin:0;color:#c8d9e8;font-size:10px;font-weight:900;letter-spacing:1.4px}
+#feedComposer #feedComposerText{width:min(100%,430px);height:76px;min-height:76px;max-height:76px;resize:none;margin:0;padding:11px;border:1px solid rgba(128,184,212,.23);border-radius:12px;background:rgba(255,255,255,.07);color:#f5f8ff;font-size:13px}
+#feedComposer .creator-next.feed-publish{width:min(100%,430px);min-height:48px}
+#feedComposer .creator-step-count,#feedComposer .creator-screen-head small{display:none}
+.feed-upload-progress{margin:0 0 12px;padding:12px 14px;border:1px solid rgba(53,217,235,.25);border-radius:13px;background:rgba(10,26,44,.94);box-shadow:0 8px 25px rgba(0,0,0,.2)}
+.feed-upload-progress[hidden]{display:none!important}
+.feed-upload-progress-copy{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;color:#eaf7ff;font-size:11px}
+.feed-upload-progress-copy span{color:#65edff;font-weight:900}
+.feed-upload-progress-track{height:5px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.feed-upload-progress-track span{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff405d,#35d9eb);transition:width .2s}
+.feed-upload-progress.is-done .feed-upload-progress-track span{background:#65e8c1}
 </style>
 </head>
 
@@ -2243,10 +2259,10 @@ html:has(body.composer-open),body.composer-open{overflow:hidden!important;oversc
       </div>
       <div class="creator-stage-tools">
         <button class="creator-tool creator-tool-primary" type="button" onclick="document.getElementById('feedMediaInput').click()">＋ Video auswählen</button>
-        <button class="creator-tool" type="button" onclick="toggleCreatorMusicPanel()">♫ Musik hinzufügen</button>
+        <button class="creator-tool" type="button" onclick="toggleCreatorMusicPanel()">♫ Musik später</button>
       </div>
       <section class="creator-effects">
-        <div class="creator-section-line"><strong>VIDEO-LOOK</strong><small>Vorschau-Effekte</small></div>
+        <div class="creator-section-line"><strong>VIDEO-LOOK</strong><small>Effekte in Vorbereitung</small></div>
         <div class="creator-effect-list">
           <button type="button" class="creator-effect active" data-effect="normal" onclick="setCreatorEffect('normal',this)">Original</button>
           <button type="button" class="creator-effect" data-effect="cinema" onclick="setCreatorEffect('cinema',this)">Cinema</button>
@@ -2255,30 +2271,18 @@ html:has(body.composer-open),body.composer-open{overflow:hidden!important;oversc
         </div>
         <div id="creatorMusicPanel" class="creator-music-panel" hidden>
           <strong>♫ Musik für deinen Clip</strong>
-          <p>Die lizenzierte Connect-Musikbibliothek wird gerade vorbereitet. Bis dahin bleibt dein Originalton erhalten.</p>
+          <p>Die Connect-Musikbibliothek folgt später. Dein Originalton bleibt erhalten.</p>
           <button type="button" onclick="toggleCreatorMusicPanel()">Schließen</button>
         </div>
       </section>
+      <label class="creator-caption-label" for="feedComposerText">TEXT ZUM VIDEO</label>
+      <textarea id="feedComposerText" rows="3" maxlength="600" placeholder="Überschrift, Beschreibung und Hashtags …"></textarea>
       <div id="feedMediaPreview" class="creator-upload-status" aria-live="polite"></div>
-      <button type="button" class="creator-next" id="creatorNextButton" onclick="showCreatorDetails()" disabled>Weiter <span>→</span></button>
-    </div>
-    <div class="creator-details-step" id="creatorDetailsStep" hidden>
-      <div class="creator-detail-intro"><span>02 · DEIN POST</span><strong>Gib deinem Video eine Stimme.</strong><small>Überschrift, Beschreibung und bis zu fünf Hashtags.</small></div>
-      <label for="feedTitleInput">ÜBERSCHRIFT</label>
-      <input id="feedTitleInput" maxlength="90" placeholder="Wie heißt dein Video?">
-      <label for="feedComposerText">DEINE BESCHREIBUNG</label>
-      <textarea id="feedComposerText" rows="4" maxlength="600" placeholder="Erzähl den Menschen, was sie sehen …"></textarea>
-      <label for="feedHashtagsInput">HASHTAGS <small>MAX. 5</small></label>
-      <input id="feedHashtagsInput" maxlength="180" placeholder="#RealBeauty #Connect #AKPROMEDIA">
-      <div class="creator-detail-preview"><span>SO ERSCHEINT DEIN POST</span><strong id="creatorTitlePreview">Deine Überschrift</strong><small id="creatorTagsPreview">#DeineHashtags</small></div>
-      <div class="creator-detail-actions">
-        <button type="button" class="creator-back" onclick="showCreatorStage()">← Zurück</button>
-        <button id="feedPublishButton" class="feed-publish" type="button" onclick="publishFeedPost()" disabled>Video veröffentlichen</button>
-      </div>
+      <button id="feedPublishButton" class="creator-next feed-publish" type="button" onclick="publishFeedPost()" disabled>Veröffentlichen <span>→</span></button>
     </div>
   </div>
 
-  <div class="feed-video-search" id="feedVideoSearchPanel"><input id="feedVideoSearch" type="search" placeholder="Videos und Creator suchen …" autocomplete="off" aria-label="Videos und Creator suchen"><button type="button" onclick="toggleFeedSearch(false)" aria-label="Suche schließen">✕</button></div><div class="feed-layout"><div class="feed-main"><div id="feedList" class="feed-list" aria-live="polite"></div></div></div>
+  <div class="feed-video-search" id="feedVideoSearchPanel"><input id="feedVideoSearch" type="search" placeholder="Videos und Creator suchen …" autocomplete="off" aria-label="Videos und Creator suchen"><button type="button" onclick="toggleFeedSearch(false)" aria-label="Suche schließen">✕</button></div><div id="feedUploadProgress" class="feed-upload-progress" hidden aria-live="polite"><div class="feed-upload-progress-copy"><strong id="feedUploadProgressText">Video wird hochgeladen …</strong><span id="feedUploadPercent">0 %</span></div><div class="feed-upload-progress-track"><span id="feedUploadProgressBar"></span></div></div><div class="feed-layout"><div class="feed-main"><div id="feedList" class="feed-list" aria-live="polite"></div></div></div>
 </section>
 
 <section id="dashboard" class="page">
@@ -4396,6 +4400,18 @@ function closeFeedComposer(){
 }
 
 function setFeedTab(button,tab){akproFeedTab=tab;document.querySelectorAll(".feed-tab").forEach(b=>b.classList.remove("active"));button.classList.add("active");renderFeed();}
+function setFeedUploadProgress(percent,message,done=false){
+  const panel=document.getElementById("feedUploadProgress");
+  const text=document.getElementById("feedUploadProgressText");
+  const value=document.getElementById("feedUploadPercent");
+  const bar=document.getElementById("feedUploadProgressBar");
+  if(!panel)return;
+  panel.hidden=false;
+  if(text)text.textContent=message||"Video wird hochgeladen …";
+  if(value)value.textContent=percent+" %";
+  if(bar)bar.style.width=Math.max(0,Math.min(100,percent))+"%";
+  panel.classList.toggle("is-done",done);
+}
 async function uploadFeedVideoStandard(file,filePath){
   const preview=document.getElementById("feedMediaPreview");
   if(preview){preview.textContent="Video wird hochgeladen …";preview.style.display="block";}
@@ -4439,11 +4455,12 @@ async function uploadFeedVideoResumable(file, filePath){
         const preview=document.getElementById("feedMediaPreview");
         if(preview){
           const percent=Math.round(bytesUploaded/bytesTotal*100);
-          preview.textContent="Video wird sicher hochgeladen … "+percent+" %";
+          setFeedUploadProgress(percent,"Video wird hochgeladen …");
+          preview.textContent="Upload läuft im Feed … "+percent+" %";
           preview.style.display="block";
         }
       },
-      onSuccess(){resolve(true);}
+      onSuccess(){setFeedUploadProgress(100,"Video übertragen · Beitrag wird gespeichert");resolve(true);}
     });
     upload.findPreviousUploads().then(previousUploads=>{
       if(previousUploads.length)upload.resumeFromPreviousUpload(previousUploads[0]);
@@ -4461,11 +4478,8 @@ let akproUploadInProgress=false;
 async function publishFeedPost(){
   if(akproUploadInProgress)return;
   const field=document.getElementById("feedComposerText");
-  const description=(field?.value||"").trim();
-  const title=(document.getElementById("feedTitleInput")?.value||"").trim();
-  const rawTags=(document.getElementById("feedHashtagsInput")?.value||"").trim();
-  const hashtags=rawTags.split(/[\s,]+/).filter(Boolean).map(tag=>"#"+tag.replace(/^#+/,"").replace(/[^\p{L}\p{N}_]/gu,"")).filter(tag=>tag.length>1).slice(0,5);
-  const text=[title,description,hashtags.join(" ")].filter(Boolean).join("\n\n");
+  const text=(field?.value||"").trim();
+  const title=(text.split("\n").map(line=>line.trim()).find(Boolean)||"").slice(0,90);
   const publishButton=document.getElementById("feedPublishButton");
   const file=akproFeedMedia?.file;
 
@@ -4510,6 +4524,8 @@ async function publishFeedPost(){
   const safeName=(file.name||"video.mp4").replace(/[^a-zA-Z0-9._-]/g,"_");
 
   akproUploadInProgress=true;
+  setFeedUploadProgress(0,"Video wird vorbereitet …");
+  closeFeedComposer();
   if(publishButton){publishButton.disabled=true;publishButton.textContent="Wird veröffentlicht …";}
 
   let uploadCompleted=!!akproFeedMedia.uploadedUrl;
@@ -4550,17 +4566,14 @@ async function publishFeedPost(){
     const preview=document.getElementById("feedMediaPreview");
     if(preview){preview.textContent="";preview.style.display="none";}
     closeFeedComposer();
+    setFeedUploadProgress(100,"Video veröffentlicht",true);
     await loadFeedPosts();
     if(document.getElementById("profile")?.classList.contains("active"))await loadProfile();
-    alert("Dein Video wurde veröffentlicht und deinem Profil zugeordnet!");
+
   }catch(error){
     console.error("Connect Video-Upload:",error);
     const detail=error?.message||String(error)||"Unbekannter Netzwerkfehler";
-    if(uploadCompleted){
-      alert("Das Video wurde übertragen. Beim Speichern des Beitrags gab es noch ein Problem: "+detail+"\nDu kannst erneut auf „Video veröffentlichen“ tippen – das Video muss dann nicht noch einmal hochgeladen werden.");
-    }else{
-      alert(publishStage+" fehlgeschlagen: "+detail+"\nBitte versuche es erneut. Ein unterbrochener Upload kann fortgesetzt werden.");
-    }
+    setFeedUploadProgress(0,publishStage+" fehlgeschlagen: "+detail,false);
   }finally{
     akproUploadInProgress=false;
     if(publishButton){
@@ -4775,8 +4788,8 @@ function focusFeedComment(id){document.getElementById("feedComment-"+id)?.focus(
 async function shareFeedPost(id){const post=akproFeedPosts.find(p=>p.id===id);if(!post)return;const shareText=`${post.user}: ${post.text||"Schau dir diesen AKPRO-Beitrag an."}`;try{if(navigator.share)await navigator.share({title:"AKPRO CONNECT",text:shareText,url:location.href});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);alert("Beitragstext kopiert.");}else alert(shareText);}catch(e){if(e.name!=="AbortError")alert("Teilen ist auf diesem Gerät gerade nicht verfügbar.");}}
 function dockGo(id){showPage(id);}
 function dockCreate(){
-  // Erst den Editor öffnen; die Dateiauswahl startet danach über den sichtbaren Button im Editor.
   openFeedComposer();
+  window.setTimeout(()=>document.getElementById("feedMediaInput")?.click(),180);
 }
   // Der Upload-Dialog liegt global außerhalb der Seiten, damit er auch im Profil funktioniert.
   const globalComposer=document.getElementById("feedComposer");
