@@ -1743,6 +1743,21 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
   left:5px;
   z-index:3;
 }
+#profile .profile-video-edit,
+#videoArchive .profile-video-edit{
+  position:absolute!important;
+  top:5px!important;
+  right:5px!important;
+  z-index:5;
+  min-height:27px!important;
+  padding:4px 7px!important;
+  border:1px solid rgba(255,114,198,.65)!important;
+  border-radius:7px!important;
+  background:rgba(4,17,31,.88)!important;
+  color:#fff!important;
+  font-size:9px!important;
+  font-weight:800!important;
+}
 
 </style>
 </head>
@@ -2685,10 +2700,35 @@ function renderProfileVideos(posts){
   grid.innerHTML=online.map(post=>{
     const index=akproProfilePlaybackPosts.indexOf(post);
     const caption=akproEscape(post.text||"Connect Video");
-    return '<div class="profile-video-tile"><button class="profile-video-open" type="button" onclick="openProfileVideoInFeed('+index+')" aria-label="Video im Connect Player öffnen"><video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video><span class="profile-video-play">▶</span></button><div class="profile-video-caption">'+caption+'</div><button class="profile-video-visibility" type="button" onclick="setFeedPostVisibility(\''+akproEscape(post.id)+'\',false)">Aus Feed nehmen</button><span class="profile-video-status">ÖFFENTLICH</span></div>';
+    return '<div class="profile-video-tile"><button class="profile-video-open" type="button" onclick="openProfileVideoInFeed('+index+')" aria-label="Video im Connect Player öffnen"><video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video><span class="profile-video-play">▶</span></button><div class="profile-video-caption">'+caption+'</div><button class="profile-video-edit" type="button" onclick="event.stopPropagation();editProfileVideoText(\''+akproEscape(post.id)+'\')">✎ Text bearbeiten</button><button class="profile-video-visibility" type="button" onclick="setFeedPostVisibility(\''+akproEscape(post.id)+'\',false)">Aus Feed nehmen</button><span class="profile-video-status">ÖFFENTLICH</span></div>';
   }).join("");
   renderArchivedVideos();
 }
+async function editProfileVideoText(id){
+  if(!currentUser||!db)return;
+  const postId=Number(id);
+  if(!Number.isSafeInteger(postId))return;
+  const post=akproProfilePlaybackPosts.find(item=>String(item.id)===String(postId));
+  if(!post)return;
+  const nextText=window.prompt("Videotext bearbeiten oder neuen Text einfügen:",post.text||"");
+  if(nextText===null)return;
+  const cleanText=nextText.trim();
+  const {data,error}=await db.from("feed_posts").update({text:cleanText}).eq("id",postId).eq("user_id",currentUser.id).select("id,text");
+  if(error||!data?.length){
+    console.error("Videotext konnte nicht gespeichert werden:",error);
+    alert("Der Text konnte nicht gespeichert werden. Bitte versuche es noch einmal.");
+    return;
+  }
+  post.text=cleanText;
+  const feedPost=akproFeedPosts.find(item=>String(item.id)===String(postId));
+  if(feedPost)feedPost.text=cleanText;
+  renderProfileVideos(akproProfilePlaybackPosts.map(item=>({
+    id:item.id,media_type:item.mediaType,media_url:item.mediaUrl,text:item.text,
+    created_at:item.time,is_public:item.isPublic
+  })));
+  renderFeed();
+}
+
 function renderArchivedVideos(){
   const grid=document.getElementById("archiveVideoGrid");
   if(!grid)return;
@@ -2700,7 +2740,7 @@ function renderArchivedVideos(){
   grid.innerHTML=offline.map(post=>{
     const id=akproEscape(post.id);
     const caption=akproEscape(post.text||"Connect Video");
-    return '<div class="profile-video-tile archive-video-tile" data-post-id="'+id+'" onpointerdown="startArchiveHold(event,this.dataset.postId)" onpointerup="cancelArchiveHold()" onpointerleave="cancelArchiveHold()" onpointercancel="cancelArchiveHold()" oncontextmenu="event.preventDefault();deleteProfileVideo(this.dataset.postId);return false;"><button class="profile-video-open" type="button" aria-label="Offline-Video ansehen"><video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video><span class="profile-video-play">▶</span></button><div class="profile-video-caption">'+caption+'</div><span class="profile-video-status archive-status">OFFLINE</span><button class="archive-republish-button" type="button" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation();setFeedPostVisibility(this.parentElement.dataset.postId,true)">↻ Wieder online reinstellen</button></div>';
+    return '<div class="profile-video-tile archive-video-tile" data-post-id="'+id+'" onpointerdown="startArchiveHold(event,this.dataset.postId)" onpointerup="cancelArchiveHold()" onpointerleave="cancelArchiveHold()" onpointercancel="cancelArchiveHold()" oncontextmenu="event.preventDefault();deleteProfileVideo(this.dataset.postId);return false;"><button class="profile-video-open" type="button" aria-label="Offline-Video ansehen"><video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video><span class="profile-video-play">▶</span></button><div class="profile-video-caption">'+caption+'</div><button class="profile-video-edit" type="button" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation();editProfileVideoText(\''+id+'\')">✎ Text bearbeiten</button><span class="profile-video-status archive-status">OFFLINE</span><button class="archive-republish-button" type="button" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation();setFeedPostVisibility(this.parentElement.dataset.postId,true)">↻ Wieder online reinstellen</button></div>';
   }).join("");
 }
 let archiveHoldTimer=null;
@@ -2725,7 +2765,7 @@ function closeProfileVideoPlayer(){
   showPage("profile");
 }
 
-async function setFeedPostVisibility(id,isPublic){
+async async function setFeedPostVisibility(id,isPublic){
   if(!currentUser||!db)return;
   const postId=Number(id);
   if(!Number.isSafeInteger(postId))return;
