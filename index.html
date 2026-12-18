@@ -1647,6 +1647,17 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 
 /* Globale Feed-Navigation auch in Profilen und Unterseiten */
 .feed-player-dock{display:none!important}
+
+/* CONNECT VIDEO ARCHIVE */
+#profile .profile-archive-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:12px 14px;border:1px solid rgba(255,114,198,.34);border-radius:13px;background:rgba(255,114,198,.08);color:#ffd2ec;font-size:12px;font-weight:800;text-align:left}
+#profile .profile-archive-link span{min-width:24px;padding:4px 7px;border-radius:8px;background:rgba(255,114,198,.16);text-align:center}
+#videoArchive .archive-intro{margin:0 0 16px;color:#a8bed2;font-size:13px;line-height:1.5}
+#videoArchive .archive-video-grid{margin-bottom:12px}
+#videoArchive .archive-video-tile{border-color:rgba(255,177,91,.55);touch-action:pan-y}
+#videoArchive .archive-video-tile video{display:block;width:100%;height:100%;object-fit:cover;opacity:.72;filter:saturate(.7)}
+#videoArchive .archive-status{top:7px;bottom:auto;left:6px;right:auto;background:rgba(255,155,62,.9);color:#201306;font-weight:900}
+#videoArchive .profile-video-visibility{position:absolute;left:5px;right:5px;bottom:29px;z-index:3;width:calc(100% - 10px);padding:7px 4px;border:1px solid rgba(105,237,255,.35);border-radius:8px;background:rgba(4,17,31,.9);color:#8cecff;font-size:9px;font-weight:900}
+#videoArchive .archive-hold-hint{margin:10px 0 16px;color:#9eb2ca;font-size:11px;text-align:center}
 </style>
 </head>
 
@@ -1952,9 +1963,19 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
     <p id="profileMessage"></p>
   </div>
   <div class="profile-videos-section">
-    <div class="profile-videos-heading"><div><div class="eyebrow">DEIN CREATOR-BEREICH</div><h3>Meine Videos</h3></div><span id="profileVideoCount">0 VIDEOS</span></div>
+    <div class="profile-videos-heading"><div><div class="eyebrow">DEIN CREATOR-BEREICH</div><h3>Meine Videos</h3></div><span id="profileVideoCount">0 ONLINE</span></div>
+    <button type="button" class="profile-archive-link" onclick="showPage('videoArchive')">▣ &nbsp; Herausgenommene Videos verwalten <span id="profileArchiveCount">0</span></button>
     <div id="profileVideoGrid" class="profile-video-grid"><p class="profile-videos-empty">Deine veröffentlichten Videos erscheinen hier.</p></div>
   </div>
+</section>
+
+<section id="videoArchive" class="page">
+  <div class="eyebrow">DEIN PRIVATER CREATOR-BEREICH</div>
+  <h2>Herausgenommene Videos</h2>
+  <p class="archive-intro">Diese Videos sind nicht öffentlich im Social Feed. Du kannst sie jederzeit wieder veröffentlichen.</p>
+  <div id="archiveVideoGrid" class="profile-video-grid archive-video-grid"><p class="profile-videos-empty">Deine Offline-Videos werden geladen …</p></div>
+  <p class="archive-hold-hint">Tipp: Halte ein Video länger gedrückt, um es endgültig zu löschen.</p>
+  <button type="button" class="secondary" onclick="showPage('profile')">← Zurück zum Profil</button>
 </section>
 
 <section id="members" class="page">
@@ -2314,7 +2335,7 @@ function showPage(id) {
   if (!page) return;
 
   const protectedPages = [
-    "dashboard", "profile", "members", "inbox", "chat", "wallet", "ai"
+    "dashboard", "profile", "videoArchive", "members", "inbox", "chat", "wallet", "ai"
   ];
 
   if (protectedPages.includes(id) && !currentUser) {
@@ -2336,7 +2357,7 @@ function showPage(id) {
   page.classList.add("active");
   window.scrollTo(0, 0);
 
-  if (id === "profile") loadProfile();
+  if (id === "profile" || id === "videoArchive") loadProfile();
   if (id === "members") loadMembers();
   if (id === "inbox") loadInbox();
   if (id === "wallet") loadCoinBalance();
@@ -2557,7 +2578,7 @@ function toggleProfileEditor(){
 function renderProfileVideos(posts){
   const grid=document.getElementById("profileVideoGrid");
   const count=document.getElementById("profileVideoCount");
-  if(!grid)return;
+  const archiveCount=document.getElementById("profileArchiveCount");
   const videos=(posts||[]).filter(post=>post.media_type==="video"&&post.media_url);
   akproProfilePlaybackPosts=videos.map(post=>({
     id:String(post.id),user:currentUser?.user_metadata?.username||"Mein Profil",
@@ -2565,16 +2586,43 @@ function renderProfileVideos(posts){
     text:post.text||"",likes:0,liked:false,comments:[],mediaUrl:post.media_url,mediaType:"video",
     isPublic:post.is_public!==false
   }));
-  if(count)count.textContent=videos.length+" "+(videos.length===1?"VIDEO":"VIDEOS");
-  if(!videos.length){
-    grid.innerHTML='<p class="profile-videos-empty">Noch keine Videos veröffentlicht.<br>Deine eigenen Connect Shorts erscheinen hier.</p>';
+  const online=akproProfilePlaybackPosts.filter(post=>post.isPublic);
+  const offline=akproProfilePlaybackPosts.filter(post=>!post.isPublic);
+  if(count)count.textContent=online.length+" ONLINE";
+  if(archiveCount)archiveCount.textContent=String(offline.length);
+  if(!grid)return;
+  if(!online.length){
+    grid.innerHTML='<p class="profile-videos-empty">Noch keine öffentlichen Videos.<br>Deine Offline-Videos findest du in der Videoverwaltung.</p>';
     return;
   }
-  grid.innerHTML=videos.map((post,index)=>{
+  grid.innerHTML=online.map(post=>{
+    const index=akproProfilePlaybackPosts.indexOf(post);
     const caption=akproEscape(post.text||"Connect Video");
-    const isPublic=post.is_public!==false;
-    return '<div class="profile-video-tile"><button class="profile-video-open" type="button" onclick="openProfileVideoInFeed('+index+')" aria-label="Video im Connect Player öffnen"><video src="'+akproEscape(post.media_url)+'" muted playsinline preload="metadata"></video><span class="profile-video-play">▶</span></button><div class="profile-video-caption">'+caption+'</div><button class="profile-video-visibility" type="button" onclick="setFeedPostVisibility(\''+akproEscape(post.id)+'\','+(isPublic?'false':'true')+')">'+(isPublic?'Aus Feed nehmen':'Wieder veröffentlichen')+'</button><button class="profile-video-delete" type="button" onclick="deleteProfileVideo(\''+akproEscape(post.id)+'\')">Video löschen</button><span class="profile-video-status">'+(isPublic?'ÖFFENTLICH':'NUR DU')+'</span></div>';
+    return '<div class="profile-video-tile"><button class="profile-video-open" type="button" onclick="openProfileVideoInFeed('+index+')" aria-label="Video im Connect Player öffnen"><video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video><span class="profile-video-play">▶</span></button><div class="profile-video-caption">'+caption+'</div><button class="profile-video-visibility" type="button" onclick="setFeedPostVisibility(\''+akproEscape(post.id)+'\',false)">Aus Feed nehmen</button><span class="profile-video-status">ÖFFENTLICH</span></div>';
   }).join("");
+  renderArchivedVideos();
+}
+function renderArchivedVideos(){
+  const grid=document.getElementById("archiveVideoGrid");
+  if(!grid)return;
+  const offline=akproProfilePlaybackPosts.filter(post=>!post.isPublic);
+  if(!offline.length){
+    grid.innerHTML='<p class="profile-videos-empty">Hier ist noch nichts abgelegt.<br>Wenn du ein Video aus dem Feed nimmst, erscheint es hier.</p>';
+    return;
+  }
+  grid.innerHTML=offline.map(post=>{
+    const id=akproEscape(post.id);
+    const caption=akproEscape(post.text||"Connect Video");
+    return '<div class="profile-video-tile archive-video-tile" onpointerdown="startArchiveHold(\''+id+'\')" onpointerup="cancelArchiveHold()" onpointerleave="cancelArchiveHold()" onpointercancel="cancelArchiveHold()" oncontextmenu="event.preventDefault();deleteProfileVideo(\''+id+'\');return false;"><video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video><div class="profile-video-caption">'+caption+'</div><span class="profile-video-status archive-status">OFFLINE</span><button class="profile-video-visibility" type="button" onclick="setFeedPostVisibility(\''+id+'\',true)">↻ Wieder veröffentlichen</button></div>';
+  }).join("");
+}
+let archiveHoldTimer=null;
+function startArchiveHold(id){
+  cancelArchiveHold();
+  archiveHoldTimer=setTimeout(()=>{archiveHoldTimer=null;deleteProfileVideo(id);},750);
+}
+function cancelArchiveHold(){
+  if(archiveHoldTimer){clearTimeout(archiveHoldTimer);archiveHoldTimer=null;}
 }
 function openProfileVideoInFeed(index){
   if(!akproProfilePlaybackPosts.length)return;
@@ -2593,13 +2641,34 @@ async function setFeedPostVisibility(id,isPublic){
   if(!currentUser||!db)return;
   const postId=Number(id);
   if(!Number.isSafeInteger(postId))return;
+  const index=akproProfilePlaybackPosts.findIndex(post=>String(post.id)===String(postId));
+  if(index<0)return;
+  const previous=akproProfilePlaybackPosts[index].isPublic;
+  if(previous===isPublic)return;
+
+  // Sofort lokal umschalten: das Video verschwindet ohne Reload aus dem öffentlichen Feed.
+  akproProfilePlaybackPosts[index].isPublic=isPublic;
+  if(!isPublic){
+    akproFeedPosts=akproFeedPosts.filter(post=>String(post.id)!==String(postId));
+    if(akproFeedSource==="profile"){
+      akproProfilePlaybackPosts=akproProfilePlaybackPosts.filter(post=>post.isPublic);
+      akproFeedIndex=Math.max(0,Math.min(akproFeedIndex,akproProfilePlaybackPosts.length-1));
+    }
+  }
+  renderFeed();
+  renderProfileVideos(akproProfilePlaybackPosts.map(post=>({
+    id:post.id,media_type:post.mediaType,media_url:post.mediaUrl,text:post.text,
+    created_at:post.time,is_public:post.isPublic
+  })));
+
   const {data,error}=await db.from("feed_posts").update({is_public:isPublic}).eq("id",postId).eq("user_id",currentUser.id).select("id,is_public");
   if(error||!data?.length){
     console.error("Sichtbarkeit ändern:",error);
-    alert("Die Sichtbarkeit konnte nicht geändert werden. Bitte prüfe deine Verbindung.");
+    alert("Die Änderung konnte nicht gespeichert werden. Das Video wird wiederhergestellt.");
+    await loadProfile();
+    await loadFeedPosts();
     return;
   }
-  await loadProfile();
   await loadFeedPosts();
 }
  
