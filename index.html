@@ -2614,11 +2614,12 @@ function renderArchivedVideos(){
   grid.innerHTML=offline.map(post=>{
     const id=akproEscape(post.id);
     const caption=akproEscape(post.text||"Connect Video");
-    return '<div class="profile-video-tile archive-video-tile" onpointerdown="startArchiveHold(\''+id+'\')" onpointerup="cancelArchiveHold()" onpointerleave="cancelArchiveHold()" onpointercancel="cancelArchiveHold()" oncontextmenu="event.preventDefault();deleteProfileVideo(\''+id+'\');return false;"><video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video><div class="profile-video-caption">'+caption+'</div><span class="profile-video-status archive-status">OFFLINE</span><button class="profile-video-visibility" type="button" onclick="setFeedPostVisibility(\''+id+'\',true)">↻ Wieder veröffentlichen</button></div>';
+    return '<div class="profile-video-tile archive-video-tile" onpointerdown="startArchiveHold(event,\''+id+'\')" onpointerup="cancelArchiveHold()" onpointerleave="cancelArchiveHold()" onpointercancel="cancelArchiveHold()" oncontextmenu="event.preventDefault();deleteProfileVideo(\''+id+'\');return false;"><video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video><div class="profile-video-caption">'+caption+'</div><span class="profile-video-status archive-status">OFFLINE</span><button class="profile-video-visibility" type="button" onclick="setFeedPostVisibility(\''+id+'\',true)">↻ Wieder veröffentlichen</button></div>';
   }).join("");
 }
 let archiveHoldTimer=null;
-function startArchiveHold(id){
+function startArchiveHold(event,id){
+  if(event?.target?.closest?.("button"))return;
   cancelArchiveHold();
   archiveHoldTimer=setTimeout(()=>{archiveHoldTimer=null;deleteProfileVideo(id);},750);
 }
