@@ -2258,7 +2258,7 @@ html:has(body.composer-open),body.composer-open{overflow:hidden!important;oversc
         <div id="feedStageEmpty" class="feed-stage-empty"><span>＋</span><strong>Dein Moment beginnt hier</strong><small>Wähle ein Video aus deinem Gerät</small></div>
       </div>
       <div class="creator-stage-tools">
-        <button class="creator-tool creator-tool-primary" type="button" onclick="document.getElementById('feedMediaInput').click()">＋ Video auswählen</button>
+        
         <button class="creator-tool" type="button" onclick="toggleCreatorMusicPanel()">♫ Musik später</button>
       </div>
       <section class="creator-effects">
@@ -4574,6 +4574,13 @@ async function publishFeedPost(){
     console.error("Connect Video-Upload:",error);
     const detail=error?.message||String(error)||"Unbekannter Netzwerkfehler";
     setFeedUploadProgress(0,publishStage+" fehlgeschlagen: "+detail,false);
+    // Bei Fehlern bleibt der ausgewählte Clip erhalten und kann erneut gesendet werden.
+    openFeedComposer();
+    const preview=document.getElementById("feedMediaPreview");
+    if(preview){
+      preview.textContent=publishStage+" fehlgeschlagen: "+detail+" · Du kannst es erneut versuchen.";
+      preview.style.display="block";
+    }
   }finally{
     akproUploadInProgress=false;
     if(publishButton){
@@ -4668,6 +4675,7 @@ function previewFeedMedia(event){
   const file=event.target.files?.[0];
   const preview=document.getElementById("feedMediaPreview");
   if(!file||!preview)return;
+
   const fileName=(file.name||"").toLowerCase();
   const detectedType=file.type||(fileName.endsWith(".webm")?"video/webm":fileName.endsWith(".mp4")?"video/mp4":"");
   if(!["video/mp4","video/webm"].includes(detectedType)){
@@ -4684,21 +4692,32 @@ function previewFeedMedia(event){
   resetFeedEditor();
   akproFeedMedia={file:file,type:"video",name:file.name,path:null,uploadedPath:null,uploadedUrl:null};
   akproEditorObjectUrl=URL.createObjectURL(file);
+
   const stage=document.getElementById("feedEditorStage");
   const video=document.getElementById("feedEditorVideo");
   const stageEmpty=document.getElementById("feedStageEmpty");
   if(stage)stage.hidden=false;
   if(video){
+    video.pause();
     video.src=akproEditorObjectUrl;
+    video.muted=true;
+    video.loop=true;
+    video.playsInline=true;
     video.load();
+    const startPreview=()=>video.play().catch(()=>{});
+    video.addEventListener("loadedmetadata",startPreview,{once:true});
   }
   if(stageEmpty)stageEmpty.style.display="none";
+
   const next=document.getElementById("creatorNextButton");
   if(next)next.disabled=false;
   preview.textContent="Video bereit. Wähle deinen Look und gehe dann weiter.";
   preview.style.display="block";
   const publish=document.getElementById("feedPublishButton");
   if(publish)publish.disabled=false;
+
+  // Erst nach erfolgreicher Dateiauswahl öffnet sich das vollständige Studio.
+  openFeedComposer();
 }
  async function toggleFeedLike(id){
   if(!currentUser){
@@ -4788,10 +4807,18 @@ function focusFeedComment(id){document.getElementById("feedComment-"+id)?.focus(
 async function shareFeedPost(id){const post=akproFeedPosts.find(p=>p.id===id);if(!post)return;const shareText=`${post.user}: ${post.text||"Schau dir diesen AKPRO-Beitrag an."}`;try{if(navigator.share)await navigator.share({title:"AKPRO CONNECT",text:shareText,url:location.href});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);alert("Beitragstext kopiert.");}else alert(shareText);}catch(e){if(e.name!=="AbortError")alert("Teilen ist auf diesem Gerät gerade nicht verfügbar.");}}
 function dockGo(id){showPage(id);}
 function dockCreate(){
-  openFeedComposer();
-  window.setTimeout(()=>document.getElementById("feedMediaInput")?.click(),180);
+  const input=document.getElementById("feedMediaInput");
+  if(!input){
+    alert("Die Videoauswahl ist gerade nicht verfügbar. Bitte lade Connect neu.");
+    return;
+  }
+  // Wichtig für Android: den nativen Dateidialog direkt im Plus-Klick öffnen.
+  input.value="";
+  input.click();
 }
-  // Der Upload-Dialog liegt global außerhalb der Seiten, damit er auch im Profil funktioniert.
+  // Dateiauswahl und Studio liegen global, damit Plus auch aus Profil/Chat funktioniert.
+  const globalMediaInput=document.getElementById("feedMediaInput");
+  if(globalMediaInput)document.body.appendChild(globalMediaInput);
   const globalComposer=document.getElementById("feedComposer");
   if(globalComposer)document.body.appendChild(globalComposer);
 
