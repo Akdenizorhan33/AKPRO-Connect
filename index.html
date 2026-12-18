@@ -4179,8 +4179,8 @@ async function uploadFeedVideoResumable(file, filePath){
 }
 
 async function uploadFeedVideo(file,filePath){
-  // Einheitlicher, wiederaufnehmbarer Upload für alle Videogrößen.
-  // Der TUS-Endpunkt wurde im Connect-Projekt bereits erfolgreich bestätigt.
+  // Kleine Videos direkt übertragen; größere Videos zuverlässig in fortsetzbaren TUS-Blöcken.
+  if(file.size<=6*1024*1024)return uploadFeedVideoStandard(file,filePath);
   return uploadFeedVideoResumable(file,filePath);
 }
 
@@ -4192,7 +4192,7 @@ async function publishFeedPost(){
   const overlayText=(document.getElementById("feedOverlayText")?.value||"").trim();
   const overlayX=Math.max(0,Math.min(100,Number(document.getElementById("feedOverlayX")?.value||50)));
   const overlayY=Math.max(0,Math.min(100,Number(document.getElementById("feedOverlayY")?.value||82)));
-  const publishButton=document.querySelector(".feed-publish");
+  const publishButton=document.getElementById("feedPublishButton");
 
   if(!text&&!akproFeedMedia){
     alert("Bitte wähle ein Video aus.");
@@ -4230,7 +4230,7 @@ async function publishFeedPost(){
   const safeName=(file.name||"video.mp4").replace(/[^a-zA-Z0-9._-]/g,"_");
   const uploadedPath=currentUser.id+"/"+Date.now()+"-"+safeName;
   akproUploadInProgress=true;
-  if(publishButton){publishButton.disabled=true;publishButton.textContent="Wird hochgeladen …";}
+  if(publishButton){publishButton.disabled=true;publishButton.textContent="Wird veröffentlicht …";}
 
   let uploadCompleted=false,coverUploadedPath=null;
   try{
@@ -4272,7 +4272,7 @@ async function publishFeedPost(){
     alert("Video konnte nicht veröffentlicht werden: "+detail+"\nBitte prüfe deine Internetverbindung und versuche es erneut.");
   }finally{
     akproUploadInProgress=false;
-    if(publishButton){publishButton.disabled=false;publishButton.textContent="Veröffentlichen";}
+    if(publishButton){publishButton.disabled=false;publishButton.textContent="Video veröffentlichen";}
   }
 }
 
