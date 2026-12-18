@@ -2706,9 +2706,9 @@ function renderProfileVideos(posts){
 }
 async function editProfileVideoText(id){
   if(!currentUser||!db)return;
-  const postId=Number(id);
-  if(!Number.isSafeInteger(postId))return;
-  const post=akproProfilePlaybackPosts.find(item=>String(item.id)===String(postId));
+  const postId=String(id??"").trim();
+  if(!postId)return;
+  const post=akproProfilePlaybackPosts.find(item=>String(item.id)===postId);
   if(!post)return;
   const nextText=window.prompt("Videotext bearbeiten oder neuen Text einfügen:",post.text||"");
   if(nextText===null)return;
@@ -2767,9 +2767,9 @@ function closeProfileVideoPlayer(){
 
 async function setFeedPostVisibility(id,isPublic){
   if(!currentUser||!db)return;
-  const postId=Number(id);
-  if(!Number.isSafeInteger(postId))return;
-  const index=akproProfilePlaybackPosts.findIndex(post=>String(post.id)===String(postId));
+  const postId=String(id??"").trim();
+  if(!postId)return;
+  const index=akproProfilePlaybackPosts.findIndex(post=>String(post.id)===postId);
   if(index<0)return;
   const previous=akproProfilePlaybackPosts[index].isPublic;
   if(previous===isPublic)return;
