@@ -4464,8 +4464,8 @@ async function publishFeedPost(){
   const description=(field?.value||"").trim();
   const title=(document.getElementById("feedTitleInput")?.value||"").trim();
   const rawTags=(document.getElementById("feedHashtagsInput")?.value||"").trim();
-  const hashtags=rawTags.split(/[\\s,]+/).filter(Boolean).map(tag=>"#"+tag.replace(/^#+/,"").replace(/[^\\p{L}\\p{N}_]/gu,"")).filter(tag=>tag.length>1).slice(0,5);
-  const text=[title,description,hashtags.join(" ")].filter(Boolean).join("\\n\\n");
+  const hashtags=rawTags.split(/[\s,]+/).filter(Boolean).map(tag=>"#"+tag.replace(/^#+/,"").replace(/[^\p{L}\p{N}_]/gu,"")).filter(tag=>tag.length>1).slice(0,5);
+  const text=[title,description,hashtags.join(" ")].filter(Boolean).join("\n\n");
   const publishButton=document.getElementById("feedPublishButton");
   const file=akproFeedMedia?.file;
 
@@ -4585,6 +4585,8 @@ function showCreatorStage(){
   if(details)details.hidden=true;
   const label=document.getElementById("creatorStepLabel");
   if(label)label.textContent="1 · DEIN VIDEO";
+  const count=document.querySelector(".creator-step-count");
+  if(count)count.textContent="01 / 02";
 }
 function showCreatorDetails(){
   if(!akproFeedMedia?.file){alert("Bitte wähle zuerst dein Video aus.");return;}
