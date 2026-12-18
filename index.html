@@ -2765,7 +2765,7 @@ function closeProfileVideoPlayer(){
   showPage("profile");
 }
 
-async async function setFeedPostVisibility(id,isPublic){
+async function setFeedPostVisibility(id,isPublic){
   if(!currentUser||!db)return;
   const postId=Number(id);
   if(!Number.isSafeInteger(postId))return;
