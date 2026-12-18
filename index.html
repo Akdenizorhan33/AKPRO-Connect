@@ -1869,6 +1869,57 @@ body:not(:has(#feed.page.active)) main{position:relative!important;inset:auto!im
  #feedComposer .feed-creator-avatar{width:52px;height:52px}
  #feedComposer #feedComposerText{height:150px;min-height:120px}
 }
+
+/* CONNECT CREATOR — kompakter, silberner Arbeitsbereich mit Cyan-Kanten */
+#feedComposer.open{
+  width:min(94vw,560px)!important;height:auto!important;max-height:calc(100dvh - 54px)!important;
+  padding:13px!important;gap:10px!important;border:1px solid rgba(65,226,248,.88)!important;
+  border-radius:20px!important;background:linear-gradient(145deg,#e9eef2 0%,#cbd5dc 48%,#eef2f5 100%)!important;
+  color:#14283a!important;box-shadow:0 22px 70px rgba(0,0,0,.5),0 0 0 1px rgba(105,237,255,.2),0 0 28px rgba(74,220,245,.24)!important;
+}
+#feedComposer.open:before{background:rgba(4,12,24,.76)}
+#feedComposer .composer-head{align-items:center;margin:0 0 2px}
+#feedComposer .composer-head strong{color:#122d42!important;font-size:16px;letter-spacing:.3px}
+#feedComposer .composer-head small{color:#4b687d!important}
+#feedComposer .composer-head button{color:#0e3448;background:rgba(255,255,255,.7);border:1px solid rgba(48,190,215,.5)}
+#feedComposer .feed-creator-workspace{display:grid;grid-template-columns:minmax(112px,138px) minmax(0,1fr);gap:12px;align-items:start;min-height:0}
+#feedComposer .feed-creator-media{display:flex;flex-direction:column;gap:8px;min-width:0}
+#feedComposer .feed-editor-stage{position:relative;width:100%;height:auto;aspect-ratio:9/16;min-height:0;max-height:250px;flex:none;margin:0;border:1.5px solid #48dff2;border-radius:13px;background:#101b28;overflow:hidden}
+#feedComposer .feed-editor-stage video{width:100%;height:100%;object-fit:contain;background:#101b28}
+#feedComposer .feed-stage-empty{position:absolute;inset:0;display:grid;place-items:center;padding:12px;color:#b9d1df;text-align:center;font-size:11px;pointer-events:none}
+#feedComposer .feed-select-video{width:100%;padding:9px 7px;border:1px solid rgba(31,174,199,.65);border-radius:10px;background:rgba(255,255,255,.72);color:#164057;font-size:11px}
+#feedComposer .feed-creator-details{display:flex;flex-direction:column;gap:7px;min-width:0}
+#feedComposer .feed-editor-label{margin:0;color:#19445b;font-size:11px;font-weight:850;letter-spacing:.25px}
+#feedComposer #feedComposerText{width:100%;height:72px;min-height:72px;max-height:72px;resize:none;margin:0;padding:9px 10px;border:1px solid rgba(34,174,199,.72);border-radius:10px;background:rgba(255,255,255,.82);color:#173248;font-size:12px;line-height:1.4;box-shadow:inset 0 1px 3px rgba(20,50,70,.06)}
+#feedComposer #feedComposerText::placeholder{color:#70899a}
+#feedComposer #feedComposerText:focus{border-color:#12bcd8;box-shadow:0 0 0 3px rgba(35,197,222,.16)}
+#feedComposer .feed-cover-heading{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#feedComposer .feed-cover-heading strong{font-size:11px;color:#19445b}
+#feedComposer .feed-cover-heading button{padding:6px 8px;font-size:10px;color:#164057;background:rgba(255,255,255,.75);border:1px solid rgba(31,174,199,.5)}
+#feedComposer .feed-cover-preview{height:56px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(35,184,207,.65);border-radius:9px;background:rgba(255,255,255,.55);color:#607b8d;font-size:9px;text-align:center}
+#feedComposer .feed-cover-preview img{width:100%;height:100%;object-fit:cover}
+#feedComposer .feed-cover-strip{display:flex;gap:5px;overflow-x:auto;padding:2px 1px 5px;scrollbar-width:thin}
+#feedComposer .feed-cover-frame{flex:0 0 39px;width:39px;height:55px;padding:2px;border:1px solid rgba(34,150,178,.3);border-radius:6px;background:#fff;overflow:hidden}
+#feedComposer .feed-cover-frame img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px}
+#feedComposer .feed-cover-frame.selected{border:2px solid #00bfdc;box-shadow:0 0 0 2px rgba(0,191,220,.16)}
+#feedComposer .feed-music-note{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:7px 8px;border:1px solid rgba(33,171,197,.45);border-radius:9px;background:rgba(255,255,255,.55);color:#17445b}
+#feedComposer .feed-music-note span{font-size:11px;font-weight:850}
+#feedComposer .feed-music-note small{font-size:9px;color:#587589;text-align:right}
+#feedComposer #feedMediaPreview{margin:0;color:#28566d;font-size:10px;line-height:1.3}
+#feedComposer .feed-editor-actions{margin:0}
+#feedComposer .feed-publish{width:100%;padding:11px 16px;border:1px solid rgba(8,157,184,.35);border-radius:11px;background:linear-gradient(100deg,#49e1f3,#a6f1f8);color:#073145;box-shadow:0 5px 15px rgba(31,180,205,.2);font-weight:900}
+#feedComposer .feed-publish:disabled{opacity:.48;filter:grayscale(.4);cursor:not-allowed}
+#feedComposer [hidden]{display:none!important}
+@media(max-width:390px){
+  #feedComposer.open{width:95vw!important;padding:10px!important;gap:8px!important}
+  #feedComposer .feed-creator-workspace{grid-template-columns:108px minmax(0,1fr);gap:8px}
+  #feedComposer .feed-editor-stage{max-height:210px}
+  #feedComposer #feedComposerText{height:66px;min-height:66px;max-height:66px}
+  #feedComposer .feed-cover-preview{height:48px}
+  #feedComposer .feed-cover-frame{flex-basis:34px;width:34px;height:48px}
+  #feedComposer .feed-music-note{padding:6px}
+  #feedComposer .feed-music-note small{font-size:8px}
+}
 </style>
 </head>
 
@@ -2048,46 +2099,34 @@ body:not(:has(#feed.page.active)) main{position:relative!important;inset:auto!im
 <section id="feed" class="page active">
   <div class="feed-composer" id="feedComposer" aria-label="Video veröffentlichen">
     <div class="composer-head">
-      <div><strong>Connect Creator</strong><small style="display:block;color:#9eb2cc">Dein Video. Dein Moment.</small></div>
+      <div><strong>Video erstellen</strong><small style="display:block;color:#9eb2cc">Dein Moment. Dein Connect.</small></div>
       <button type="button" class="secondary" onclick="closeFeedComposer()" aria-label="Schließen">✕</button>
     </div>
     <input type="file" id="feedMediaInput" accept="video/mp4,video/webm" onchange="previewFeedMedia(event)" hidden>
-    <div id="feedUploadStep" class="feed-upload-step">
-      <div class="feed-step-number">SCHRITT 1 VON 2</div>
-      <div class="feed-step-title">Wähle dein Video</div>
-      <div class="feed-step-subtitle">MP4 oder WebM</div>
-      <button class="feed-tool feed-select-video" type="button" onclick="document.getElementById('feedMediaInput').click()">＋ Video auswählen</button>
-      <div id="feedEditorStage" class="feed-editor-stage" hidden>
-        <video id="feedEditorVideo" playsinline controls muted preload="metadata"></video>
-      </div>
-      <div class="feed-preview-hint" id="feedSelectedHint">Wähle ein Video aus. Danach kannst du auf Weiter drücken.</div>
-    </div>
-    <div id="feedTextStep" class="feed-text-step" hidden>
-      <div class="feed-step-number">SCHRITT 2 VON 2</div>
-      <div class="feed-step-title">Text hinzufügen</div>
-      <div class="feed-editor-workspace">
-        <div class="feed-editor-left">
-          <label class="feed-editor-label" for="feedComposerText">Überschrift und Hashtags</label>
-          <textarea id="feedComposerText" rows="4" placeholder="Schreibe deine Überschrift und füge Hashtags hinzu …"></textarea>
+    <input type="file" id="feedCoverInput" accept="image/*" onchange="selectFeedCustomCover(event)" hidden>
+    <div class="feed-creator-workspace">
+      <div class="feed-creator-media">
+        <div id="feedEditorStage" class="feed-editor-stage">
+          <video id="feedEditorVideo" playsinline controls muted preload="metadata"></video>
+          <div id="feedStageEmpty" class="feed-stage-empty">Dein Video erscheint hier</div>
         </div>
-        <div class="feed-editor-right">
-          <div class="feed-preview-label">DEIN PROFIL</div>
-          <div class="feed-creator-card">
-            <div class="feed-creator-avatar" id="feedComposerAvatar">C</div>
-            <div class="feed-creator-name" id="feedComposerProfileName">Connect Mitglied</div>
-            <div class="feed-creator-handle" id="feedComposerProfileHandle">@connect</div>
-            <div class="feed-creator-note">Dein Video erscheint unter diesem Profil.</div>
-          </div>
-        </div>
+        <button class="feed-tool feed-select-video" type="button" onclick="document.getElementById('feedMediaInput').click()">＋ Video auswählen</button>
       </div>
-      <input id="feedOverlayX" type="hidden" value="50">
-      <input id="feedOverlayY" type="hidden" value="82">
+      <div class="feed-creator-details">
+        <label class="feed-editor-label" for="feedComposerText">Text für dein Video</label>
+        <textarea id="feedComposerText" rows="3" placeholder="Deine Überschrift und Hashtags …"></textarea>
+        <div class="feed-cover-heading">
+          <strong>Deckblatt auswählen</strong>
+          <button class="feed-tool" type="button" onclick="document.getElementById('feedCoverInput').click()">Eigenes Bild</button>
+        </div>
+        <div id="feedCoverPreview" class="feed-cover-preview"><span>Deckblatt aus dem Video wählen</span></div>
+        <div id="feedCoverStrip" class="feed-cover-strip" aria-label="Deckblatt aus Videosequenz auswählen"></div>
+        <div class="feed-music-note"><span>♫ Musik</span><small>Lizenzfreie Musikbibliothek – wird vorbereitet</small></div>
+      </div>
     </div>
     <div id="feedMediaPreview"></div>
     <div class="composer-tools feed-editor-actions">
-      <button id="feedBackButton" class="feed-tool" type="button" onclick="feedEditorBack()">Zurück</button>
-      <button id="feedNextButton" class="feed-publish" type="button" onclick="feedEditorNext()" disabled>Weiter</button>
-      <button id="feedPublishButton" class="feed-publish" type="button" onclick="publishFeedPost()" hidden>Video veröffentlichen</button>
+      <button id="feedPublishButton" class="feed-publish" type="button" onclick="publishFeedPost()" disabled>Video veröffentlichen</button>
     </div>
   </div>
   <div class="feed-video-search" id="feedVideoSearchPanel"><input id="feedVideoSearch" type="search" placeholder="Videos und Creator suchen …" autocomplete="off" aria-label="Videos und Creator suchen"><button type="button" onclick="toggleFeedSearch(false)" aria-label="Suche schließen">✕</button></div><div class="feed-layout"><div class="feed-main"><div id="feedList" class="feed-list" aria-live="polite"></div></div></div>
@@ -4166,53 +4205,6 @@ async function deleteProfileVideo(id){
 function toggleFeedComments(){
   document.getElementById("feedCommentsPanel")?.classList.toggle("open");
 }
-function setFeedEditorStep(step){
-  const first=document.getElementById("feedUploadStep");
-  const second=document.getElementById("feedTextStep");
-  const back=document.getElementById("feedBackButton");
-  const next=document.getElementById("feedNextButton");
-  const publish=document.getElementById("feedPublishButton");
-  if(first)first.hidden=step!==1;
-  if(second)second.hidden=step!==2;
-  if(back)back.hidden=step===1;
-  if(next)next.hidden=step!==1;
-  if(publish)publish.hidden=step!==2;
-  const composer=document.getElementById("feedComposer");
-  if(composer)composer.dataset.step=String(step);
-}
-function feedEditorNext(){
-  if(!akproFeedMedia?.file){document.getElementById("feedMediaInput")?.click();return;}
-  setFeedEditorStep(2);
-  loadFeedComposerIdentity();
-  const captionField=document.getElementById("feedComposerText");
-  if(captionField){setTimeout(()=>{captionField.focus({preventScroll:true});captionField.setSelectionRange(captionField.value.length,captionField.value.length);},180);}
-}
-async function loadFeedComposerIdentity(){
-  const nameEl=document.getElementById("feedComposerProfileName");
-  const handleEl=document.getElementById("feedComposerProfileHandle");
-  const avatarEl=document.getElementById("feedComposerAvatar");
-  if(!nameEl||!avatarEl)return;
-  let user=currentUser;
-  try{
-    const {data:{session}}=await db.auth.getSession();
-    if(session?.user){user=session.user;currentUser=user;}
-  }catch(error){console.warn("Connect Profil im Creator-Editor:",error);}
-  if(!user)return;
-  let username=user.user_metadata?.username||user.email?.split("@")[0]||"Connect Mitglied";
-  let avatarUrl=user.user_metadata?.avatar_url||"";
-  try{
-    const {data,error}=await db.from("profiles").select("username,avatar_url").eq("id",user.id).maybeSingle();
-    if(!error&&data){username=data.username||username;avatarUrl=data.avatar_url||avatarUrl;}
-  }catch(error){console.warn("Connect Profilbild im Creator-Editor:",error);}
-  nameEl.textContent=username;
-  if(handleEl)handleEl.textContent="@"+username.replace(/\s+/g,"").toLowerCase();
-  if(avatarUrl){
-    avatarEl.innerHTML='<img src="'+String(avatarUrl).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'" alt="" referrerpolicy="no-referrer">';
-  }else{
-    avatarEl.textContent=(username.trim()[0]||"C").toUpperCase();
-  }
-}
-function feedEditorBack(){setFeedEditorStep(1);}
 function openFeedComposer(){
   // Plus öffnet immer zuerst den Creator-Editor und navigiert niemals weg.
   const composer=document.getElementById("feedComposer");
@@ -4233,7 +4225,6 @@ function openFeedComposer(){
   composer.style.setProperty("max-height","calc(100dvh - 82px)","important");
   composer.setAttribute("aria-hidden","false");
   document.body.classList.add("composer-open");
-  setFeedEditorStep(1);
   document.getElementById("quickMenu")?.classList.remove("open");
   document.getElementById("menuToggle")?.setAttribute("aria-expanded","false");
   // Sitzung im Hintergrund aktualisieren; die Editor-Öffnung wartet nicht darauf.
@@ -4277,6 +4268,7 @@ async function uploadFeedVideoResumable(file, filePath){
   return new Promise((resolve,reject)=>{
     const upload=new window.tus.Upload(file,{
       endpoint:"https://fhcwqnhhspejylolovty.storage.supabase.co/storage/v1/upload/resumable",
+      fingerprint:()=>Promise.resolve(["connect-feed",filePath,file.size,file.lastModified||0].join("|")),
       retryDelays:[0,3000,5000,10000,20000],
       headers:{
         authorization:"Bearer "+session.access_token,
@@ -4361,7 +4353,7 @@ async function publishFeedPost(){
     ||currentUser.email?.split("@")[0]
     ||"Connect Mitglied";
   const safeName=(file.name||"video.mp4").replace(/[^a-zA-Z0-9._-]/g,"_");
-  const uploadedPath=currentUser.id+"/"+Date.now()+"-"+safeName;
+  const uploadedPath=akproFeedMedia.path||(akproFeedMedia.path=currentUser.id+"/"+Date.now()+"-"+safeName);
   akproUploadInProgress=true;
   if(publishButton){publishButton.disabled=true;publishButton.textContent="Wird veröffentlicht …";}
 
@@ -4372,7 +4364,21 @@ async function publishFeedPost(){
     publishStage="Beitrag speichern";
     const {data:urlData}=db.storage.from("feed-media").getPublicUrl(uploadedPath);
     const mediaUrl=urlData?.publicUrl;if(!mediaUrl)throw new Error("Die öffentliche Video-Adresse konnte nicht erstellt werden.");
-    const coverUrl=null; // Cover ist optional; Veröffentlichung hängt nicht an einem zweiten Datei-Upload.
+    let coverUrl=null;
+    if(akproSelectedCoverBlob){
+      try{
+        const coverType=akproSelectedCoverBlob.type||"image/jpeg";
+        const coverExt=coverType==="image/png"?"png":coverType==="image/webp"?"webp":"jpg";
+        const coverPath=currentUser.id+"/"+Date.now()+"-cover."+coverExt;
+        const {error:coverError}=await db.storage.from("feed-media").upload(coverPath,akproSelectedCoverBlob,{
+          cacheControl:"3600",upsert:false,contentType:coverType
+        });
+        if(coverError)throw coverError;
+        coverUrl=db.storage.from("feed-media").getPublicUrl(coverPath).data?.publicUrl||null;
+      }catch(coverError){
+        console.warn("Connect Deckblatt konnte nicht hochgeladen werden; Video wird ohne Deckblatt veröffentlicht:",coverError);
+      }
+    }
     const {error}=await db.from("feed_posts").insert({
       user_id:currentUser.id,username:username,text:text,media_url:mediaUrl,media_type:"video",
       cover_url:coverUrl,overlay_text:null,overlay_x:50,overlay_y:82,allow_download:true
@@ -4383,8 +4389,6 @@ async function publishFeedPost(){
 
     if(field)field.value="";
     resetFeedEditor();
-    const nextButton=document.getElementById("feedNextButton");if(nextButton)nextButton.disabled=true;
-    setFeedEditorStep(1);
     akproFeedMedia=null;
     const fileInput=document.getElementById("feedMediaInput");
     if(fileInput)fileInput.value="";
@@ -4410,7 +4414,7 @@ async function publishFeedPost(){
   }
 }
 
-let akproCoverFrames=[],akproSelectedCoverBlob=null,akproEditorObjectUrl=null;
+let akproCoverFrames=[],akproSelectedCoverBlob=null,akproEditorObjectUrl=null,akproCustomCoverUrl=null;
 function updateFeedOverlayPreview(){
   const el=document.getElementById("feedEditorGlass");
   if(!el)return;
@@ -4418,115 +4422,115 @@ function updateFeedOverlayPreview(){
   el.style.left=(document.getElementById("feedOverlayX")?.value||50)+"%";
   el.style.top=(document.getElementById("feedOverlayY")?.value||82)+"%";
 }
-function addFeedEmoji(emoji){
-  const field=document.getElementById("feedOverlayText");
-  if(!field)return;
-  const start=field.selectionStart??field.value.length;
-  const end=field.selectionEnd??field.value.length;
-  field.setRangeText(emoji,start,end,"end");
-  field.focus();
-  updateFeedOverlayPreview();
-}
-function startFeedOverlayDrag(event){
-  const el=event.currentTarget;
-  el.setPointerCapture(event.pointerId);
-  el.dataset.dragging="true";
-  event.preventDefault();
-}
-function moveFeedOverlayDrag(event){
-  const el=event.currentTarget;
-  if(el.dataset.dragging!=="true")return;
-  const stage=document.getElementById("feedEditorStage");
-  const rect=stage?.getBoundingClientRect();
-  if(!rect)return;
-  const x=Math.max(8,Math.min(92,((event.clientX-rect.left)/rect.width)*100));
-  const y=Math.max(8,Math.min(92,((event.clientY-rect.top)/rect.height)*100));
-  document.getElementById("feedOverlayX").value=Math.round(x);
-  document.getElementById("feedOverlayY").value=Math.round(y);
-  el.style.left=x+"%";
-  el.style.top=y+"%";
-  event.preventDefault();
-}
-function endFeedOverlayDrag(event){
-  event.currentTarget.dataset.dragging="false";
-}
 function selectFeedCover(index){
   const frame=akproCoverFrames[index];if(!frame)return;
+  if(akproCustomCoverUrl){URL.revokeObjectURL(akproCustomCoverUrl);akproCustomCoverUrl=null;}
   akproSelectedCoverBlob=frame.blob;
-  document.querySelectorAll("#feedCoverStrip .feed-cover-frame").forEach((b,i)=>b.classList.toggle("selected",i===index));
+  document.querySelectorAll("#feedCoverStrip .feed-cover-frame").forEach((button,i)=>button.classList.toggle("selected",i===index));
+  const preview=document.getElementById("feedCoverPreview");
+  if(preview)preview.innerHTML='<img src="'+frame.url+'" alt="Ausgewähltes Videodeckblatt">';
+}
+function selectFeedCustomCover(event){
+  const file=event.target.files?.[0];if(!file)return;
+  if(!file.type.startsWith("image/")){alert("Bitte wähle ein Bild aus.");event.target.value="";return;}
+  if(file.size>10485760){alert("Das Deckblatt darf höchstens 10 MB groß sein.");event.target.value="";return;}
+  if(akproCustomCoverUrl)URL.revokeObjectURL(akproCustomCoverUrl);
+  akproCustomCoverUrl=URL.createObjectURL(file);
+  akproSelectedCoverBlob=file;
+  document.querySelectorAll("#feedCoverStrip .feed-cover-frame").forEach(button=>button.classList.remove("selected"));
+  const preview=document.getElementById("feedCoverPreview");
+  if(preview)preview.innerHTML='<img src="'+akproCustomCoverUrl+'" alt="Eigenes Deckblatt">';
 }
 async function buildFeedCoverFrames(video){
   const strip=document.getElementById("feedCoverStrip");
-  if(strip)strip.innerHTML="";
+  if(!strip||!video||!Number.isFinite(video.duration)||video.duration<=0)return;
+  strip.innerHTML="";
+  akproCoverFrames.forEach(frame=>{if(frame.url)URL.revokeObjectURL(frame.url);});
   akproCoverFrames=[];akproSelectedCoverBlob=null;
-  const duration=Number.isFinite(video.duration)?video.duration:0;
-  if(!duration)return;
-  try{
-    const target=Math.max(0,Math.min(duration-.08,duration*.42));
-    await new Promise((resolve,reject)=>{
-      const done=()=>resolve();
-      video.addEventListener("seeked",done,{once:true});
-      video.currentTime=target;
-      setTimeout(()=>reject(new Error("Cover frame timeout")),5000);
-    });
-    const canvas=document.createElement("canvas");
-    const width=Math.min(video.videoWidth||480,480);
-    canvas.width=width;
-    canvas.height=Math.round(width*(video.videoHeight||854)/(video.videoWidth||480));
-    const context=canvas.getContext("2d");
-    context.drawImage(video,0,0,canvas.width,canvas.height);
-    akproSelectedCoverBlob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.88));
-    video.currentTime=0;
-  }catch(error){
-    console.warn("Automatisches Cover wird übersprungen:",error);
-    akproSelectedCoverBlob=null;
+  const originalTime=video.currentTime||0;
+  const wasPaused=video.paused;
+  video.pause();
+  const canvas=document.createElement("canvas");
+  const width=Math.min(video.videoWidth||480,480);
+  canvas.width=width;
+  canvas.height=Math.max(1,Math.round(width*(video.videoHeight||854)/(video.videoWidth||480)));
+  const context=canvas.getContext("2d");
+  const seekTo=(time)=>new Promise(resolve=>{
+    if(Math.abs((video.currentTime||0)-time)<0.025){resolve();return;}
+    let finished=false;
+    const finish=()=>{if(finished)return;finished=true;clearTimeout(timer);video.removeEventListener("seeked",finish);resolve();};
+    const timer=setTimeout(finish,1800);
+    video.addEventListener("seeked",finish,{once:true});
+    try{video.currentTime=time;}catch(error){finish();}
+  });
+  for(let i=1;i<=5;i++){
+    const time=Math.max(0,Math.min(video.duration-.05,video.duration*i/6));
+    await seekTo(time);
+    try{
+      context.drawImage(video,0,0,canvas.width,canvas.height);
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.86));
+      if(!blob)continue;
+      const url=URL.createObjectURL(blob);
+      const index=akproCoverFrames.length;
+      akproCoverFrames.push({blob,url,time});
+      const button=document.createElement("button");
+      button.type="button";button.className="feed-cover-frame"+(index===0?" selected":"");
+      button.setAttribute("aria-label","Deckblatt aus Videosequenz "+(index+1)+" auswählen");
+      const image=document.createElement("img");image.src=url;image.alt="";
+      button.appendChild(image);button.addEventListener("click",()=>selectFeedCover(index));
+      strip.appendChild(button);
+    }catch(error){console.warn("Videodeckblatt konnte nicht erstellt werden:",error);}
   }
+  await seekTo(originalTime);
+  if(!wasPaused)video.play().catch(()=>{});
+  if(akproCoverFrames.length)selectFeedCover(0);
 }
 function resetFeedEditor(){
+  akproCoverFrames.forEach(frame=>{if(frame.url)URL.revokeObjectURL(frame.url);});
   akproCoverFrames=[];akproSelectedCoverBlob=null;
+  if(akproCustomCoverUrl){URL.revokeObjectURL(akproCustomCoverUrl);akproCustomCoverUrl=null;}
   if(akproEditorObjectUrl){URL.revokeObjectURL(akproEditorObjectUrl);akproEditorObjectUrl=null;}
-  const stage=document.getElementById("feedEditorStage"),strip=document.getElementById("feedCoverStrip"),video=document.getElementById("feedEditorVideo");
-  if(stage)stage.hidden=true;if(strip)strip.innerHTML="";
+  const video=document.getElementById("feedEditorVideo"),strip=document.getElementById("feedCoverStrip");
+  if(strip)strip.innerHTML="";
   if(video){video.pause();video.removeAttribute("src");video.load();}
-  const t=document.getElementById("feedOverlayText");if(t)t.value="";
-  const x=document.getElementById("feedOverlayX");if(x)x.value=50;
-  const y=document.getElementById("feedOverlayY");if(y)y.value=82;
-  updateFeedOverlayPreview();
+  const stageEmpty=document.getElementById("feedStageEmpty");
+  if(stageEmpty)stageEmpty.style.display="grid";
+  const coverPreview=document.getElementById("feedCoverPreview");
+  if(coverPreview)coverPreview.innerHTML="<span>Deckblatt aus dem Video wählen</span>";
+  const coverInput=document.getElementById("feedCoverInput");if(coverInput)coverInput.value="";
+  const text=document.getElementById("feedComposerText");if(text)text.value="";
+  const publish=document.getElementById("feedPublishButton");if(publish)publish.disabled=true;
+  const preview=document.getElementById("feedMediaPreview");if(preview){preview.textContent="";preview.style.display="none";}
 }
 async function previewFeedMedia(event){
   const file=event.target.files?.[0];
   const preview=document.getElementById("feedMediaPreview");
-
   if(!file||!preview)return;
-
   const fileName=(file.name||"").toLowerCase();
   const detectedType=file.type||(fileName.endsWith(".webm")?"video/webm":fileName.endsWith(".mp4")?"video/mp4":"");
-  const allowedTypes=["video/mp4","video/webm"];
-
-  if(!allowedTypes.includes(detectedType)){
-    alert("Bitte ein MP4- oder WebM-Video auswählen.");
-    event.target.value="";
-    return;
+  if(!["video/mp4","video/webm"].includes(detectedType)){
+    alert("Bitte ein MP4- oder WebM-Video auswählen.");event.target.value="";return;
   }
-
   if(file.size>52428800){
-    alert("Dieses Video ist zu groß. Bitte wähle eine kleinere Datei.");
-    event.target.value="";
-    return;
+    alert("Dieses Video ist zu groß. Bitte wähle eine kleinere Datei.");event.target.value="";return;
   }
-
-  akproFeedMedia={file:file,type:"video",name:file.name};
-  const nextButton=document.getElementById("feedNextButton");if(nextButton)nextButton.disabled=false;
   resetFeedEditor();
+  akproFeedMedia={file:file,type:"video",name:file.name,path:null};
   akproEditorObjectUrl=URL.createObjectURL(file);
-  const stage=document.getElementById("feedEditorStage"),video=document.getElementById("feedEditorVideo");
+  const stage=document.getElementById("feedEditorStage");
+  const video=document.getElementById("feedEditorVideo");
+  const stageEmpty=document.getElementById("feedStageEmpty");
   if(stage)stage.hidden=false;
-  if(video){video.src=akproEditorObjectUrl;video.load();}
-  preview.textContent="Video bereit. Wenn du zufrieden bist, drücke auf Weiter.";
+  if(video){
+    video.src=akproEditorObjectUrl;video.load();
+    const makeCovers=()=>buildFeedCoverFrames(video);
+    if(video.readyState>=1)makeCovers();
+    else video.addEventListener("loadedmetadata",makeCovers,{once:true});
+  }
+  if(stageEmpty)stageEmpty.style.display="none";
+  const publish=document.getElementById("feedPublishButton");if(publish)publish.disabled=false;
+  preview.textContent="Video bereit. Wähle bei Bedarf ein Deckblatt und ergänze deinen Text.";
   preview.style.display="block";
-  const selectedHint=document.getElementById("feedSelectedHint");
-  if(selectedHint)selectedHint.textContent="Video ausgewählt. Drücke auf Weiter, um dein Profil und den Text zu ergänzen.";
-  setFeedEditorStep(1);
 }
  async function toggleFeedLike(id){
   if(!currentUser){
