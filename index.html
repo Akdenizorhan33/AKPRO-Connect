@@ -1191,7 +1191,19 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #feedComposer.open:before{content:"";position:fixed;inset:-100vh -100vw;background:rgba(1,7,17,.72);backdrop-filter:blur(7px);z-index:-1}
 #feedComposer .composer-head{justify-content:space-between}
 #feedComposer .composer-head button{padding:7px 10px}
-#feedComposer textarea{min-height:76px}
+#feedComposer textarea{min-height:64px}
+#feedComposer .feed-editor-position{display:grid;gap:2px;margin:6px 0}
+#feedComposer .feed-editor-position input{margin:0 0 7px;padding:0;accent-color:#55f2ff}
+#feedComposer .feed-editor-stage{position:relative;width:min(100%,220px);aspect-ratio:9/16;margin:10px auto;overflow:hidden;border:1px solid rgba(85,242,255,.35);border-radius:13px;background:#000}
+#feedComposer .feed-editor-stage video{width:100%;height:100%;object-fit:contain;background:#000}
+#feedComposer .feed-glass-overlay{position:absolute;z-index:2;left:50%;top:82%;transform:translate(-50%,-50%);max-width:84%;padding:8px 11px;border:1px solid rgba(255,255,255,.24);border-radius:13px;background:rgba(12,22,38,.30);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:13px;font-weight:800;line-height:1.35;text-align:center;text-shadow:0 1px 5px #000;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none}
+#feedComposer .feed-cover-strip{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:7px 1px 10px}
+#feedComposer .feed-cover-frame{flex:0 0 52px;width:52px;height:82px;padding:2px;border:2px solid transparent;border-radius:8px;background:#0a1729;overflow:hidden}
+#feedComposer .feed-cover-frame.selected{border-color:#55f2ff;box-shadow:0 0 12px rgba(85,242,255,.35)}
+#feedComposer .feed-cover-frame img{width:100%;height:100%;object-fit:cover}
+#feedComposer .feed-cover-hint{font-size:10px;color:#a8bed6}
+#feed .feed-glass-overlay{position:absolute;z-index:3;left:50%;top:82%;transform:translate(-50%,-50%);max-width:calc(100% - 92px);width:max-content;padding:9px 13px;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(12,22,38,.28);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);color:#fff;font-size:clamp(13px,3.4vw,17px);font-weight:800;line-height:1.35;text-align:center;text-shadow:0 2px 7px rgba(0,0,0,.9);white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none}
+#feed .feed-glass-overlay:empty{display:none}
 @media(max-width:600px){
  body:has(#feed.page.active) header{height:48px;min-height:48px}
  body:has(#feed.page.active) main{height:calc(100dvh - 48px)}
@@ -1926,13 +1938,22 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
       <div><strong>Video veröffentlichen</strong><small style="display:block;color:#9eb2cc">Dein Moment auf Connect</small></div>
       <button type="button" class="secondary" onclick="closeFeedComposer()" aria-label="Schließen">✕</button>
     </div>
-    <textarea id="feedComposerText" placeholder="Kurze Beschreibung zum Video …"></textarea>
+    <label for="feedComposerText">Beitragsbeschreibung</label>
+    <textarea id="feedComposerText" placeholder="Beschreibe dein Video …"></textarea>
+    <label for="feedOverlayText">Text direkt auf dem Video · Emojis inklusive</label>
+    <textarea id="feedOverlayText" rows="2" placeholder="Dein Moment ❤️✨🥰" oninput="updateFeedOverlayPreview()"></textarea>
+    <div class="feed-editor-position">
+      <label for="feedOverlayX">Horizontal verschieben</label><input id="feedOverlayX" type="range" min="8" max="92" value="50" oninput="updateFeedOverlayPreview()">
+      <label for="feedOverlayY">Vertikal verschieben</label><input id="feedOverlayY" type="range" min="12" max="88" value="82" oninput="updateFeedOverlayPreview()">
+    </div>
     <input type="file" id="feedMediaInput" accept="video/mp4,video/webm" onchange="previewFeedMedia(event)">
     <div class="composer-tools">
       <button class="feed-tool" type="button" onclick="document.getElementById('feedMediaInput').click()">＋ Video auswählen</button>
       <button class="feed-publish" type="button" onclick="publishFeedPost()">Veröffentlichen</button>
     </div>
     <div id="feedMediaPreview"></div>
+    <div id="feedEditorStage" class="feed-editor-stage" hidden><video id="feedEditorVideo" playsinline controls muted></video><div id="feedEditorGlass" class="feed-glass-overlay"></div></div>
+    <div id="feedCoverStrip" class="feed-cover-strip" aria-label="Videotitelbild auswählen"></div>
   </div>
   <div class="feed-layout"><div class="feed-main"><div id="feedList" class="feed-list" aria-live="polite"></div></div></div>
 </section>
@@ -2670,6 +2691,7 @@ function renderProfileVideos(posts){
     id:String(post.id),user:currentUser?.user_metadata?.username||"Mein Profil",
     userId:currentUser?.id,avatarUrl:"",initial:"M",time:new Date(post.created_at).toLocaleString("de-DE"),
     text:post.text||"",likes:0,liked:false,comments:[],mediaUrl:post.media_url,mediaType:"video",
+    coverUrl:post.cover_url||"",overlayText:post.overlay_text||"",overlayX:Number(post.overlay_x??50),overlayY:Number(post.overlay_y??82),
     isPublic:post.is_public!==false
   }));
   const online=akproProfilePlaybackPosts.filter(post=>post.isPublic);
@@ -2685,7 +2707,8 @@ function renderProfileVideos(posts){
   grid.innerHTML=online.map(post=>{
     const index=akproProfilePlaybackPosts.indexOf(post);
     const caption=akproEscape(post.text||"Connect Video");
-    return '<div class="profile-video-tile"><button class="profile-video-open" type="button" onclick="openProfileVideoInFeed('+index+')" aria-label="Video im Connect Player öffnen"><video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video><span class="profile-video-play">▶</span></button><div class="profile-video-caption">'+caption+'</div><button class="profile-video-visibility" type="button" onclick="setFeedPostVisibility(\''+akproEscape(post.id)+'\',false)">Aus Feed nehmen</button><span class="profile-video-status">ÖFFENTLICH</span></div>';
+    const tileMedia=post.coverUrl?'<img src="'+akproEscape(post.coverUrl)+'" alt="Video-Cover">':'<video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video>';
+    return '<div class="profile-video-tile"><button class="profile-video-open" type="button" onclick="openProfileVideoInFeed('+index+')" aria-label="Video im Connect Player öffnen">'+tileMedia+'<span class="profile-video-play">▶</span></button><div class="profile-video-caption">'+caption+'</div><button class="profile-video-visibility" type="button" onclick="setFeedPostVisibility(\''+akproEscape(post.id)+'\',false)">Aus Feed nehmen</button><span class="profile-video-status">ÖFFENTLICH</span></div>';
   }).join("");
   renderArchivedVideos();
 }
@@ -2700,7 +2723,8 @@ function renderArchivedVideos(){
   grid.innerHTML=offline.map(post=>{
     const id=akproEscape(post.id);
     const caption=akproEscape(post.text||"Connect Video");
-    return '<div class="profile-video-tile archive-video-tile" data-post-id="'+id+'" onpointerdown="startArchiveHold(event,this.dataset.postId)" onpointerup="cancelArchiveHold()" onpointerleave="cancelArchiveHold()" onpointercancel="cancelArchiveHold()" oncontextmenu="event.preventDefault();deleteProfileVideo(this.dataset.postId);return false;"><button class="profile-video-open" type="button" aria-label="Offline-Video ansehen"><video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video><span class="profile-video-play">▶</span></button><div class="profile-video-caption">'+caption+'</div><span class="profile-video-status archive-status">OFFLINE</span><button class="archive-republish-button" type="button" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation();setFeedPostVisibility(this.parentElement.dataset.postId,true)">↻ Wieder online reinstellen</button></div>';
+    const tileMedia=post.coverUrl?'<img src="'+akproEscape(post.coverUrl)+'" alt="Video-Cover">':'<video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video>';
+    return '<div class="profile-video-tile archive-video-tile' data-post-id="'+id+'" onpointerdown="startArchiveHold(event,this.dataset.postId)" onpointerup="cancelArchiveHold()" onpointerleave="cancelArchiveHold()" onpointercancel="cancelArchiveHold()" oncontextmenu="event.preventDefault();deleteProfileVideo(this.dataset.postId);return false;"><button class="profile-video-open" type="button" aria-label="Offline-Video ansehen">'+tileMedia+'<span class="profile-video-play">▶</span></button><div class="profile-video-caption">'+caption+'</div><span class="profile-video-status archive-status">OFFLINE</span><button class="archive-republish-button" type="button" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation();setFeedPostVisibility(this.parentElement.dataset.postId,true)">↻ Wieder online reinstellen</button></div>';
   }).join("");
 }
 let archiveHoldTimer=null;
@@ -2745,7 +2769,7 @@ async function setFeedPostVisibility(id,isPublic){
   renderFeed();
   renderProfileVideos(akproProfilePlaybackPosts.map(post=>({
     id:post.id,media_type:post.mediaType,media_url:post.mediaUrl,text:post.text,
-    created_at:post.time,is_public:post.isPublic
+    created_at:post.time,is_public:post.isPublic,cover_url:post.coverUrl,overlay_text:post.overlayText,overlay_x:post.overlayX,overlay_y:post.overlayY
   })));
 
   const {data,error}=await db.from("feed_posts").update({is_public:isPublic}).eq("id",postId).eq("user_id",currentUser.id).select("id,is_public");
@@ -2810,7 +2834,7 @@ async function loadProfile() {
     if (avatarFallback) avatarFallback.style.display = "block";
   }
 
-  const {data:myPosts,error:postsError}=await db.from("feed_posts").select("id,media_url,media_type,text,created_at,is_public").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+  const {data:myPosts,error:postsError}=await db.from("feed_posts").select("id,media_url,media_type,text,created_at,is_public,cover_url,overlay_text,overlay_x,overlay_y").eq("user_id",currentUser.id).order("created_at",{ascending:false});
   if(!postsError){
     renderProfileVideos(myPosts||[]);
     const postIds=(myPosts||[]).map(post=>post.id);
@@ -3639,7 +3663,7 @@ async function loadFeedPosts(){
 
   const {data,error}=await db
     .from("feed_posts")
-    .select("id,created_at,user_id,username,text,media_url,media_type,likes_count,is_public")
+    .select("id,created_at,user_id,username,text,media_url,media_type,likes_count,is_public,cover_url,overlay_text,overlay_x,overlay_y")
     .eq("is_public",true)
     .order("created_at",{ascending:false});
 
@@ -3696,8 +3720,9 @@ async function loadFeedPosts(){
       likes:postLikes.length,
       liked:!!currentUser&&postLikes.some(l=>l.user_id===currentUser.id),
       comments:postComments,
-      mediaUrl:row.media_url,
-      mediaType:row.media_type
+      mediaUrl:row.media_url,mediaType:row.media_type,coverUrl:row.cover_url||"",
+      overlayText:row.overlay_text||"",overlayX:Number(row.overlay_x??50),overlayY:Number(row.overlay_y??82),
+      isPublic:row.is_public!==false
     };
   });
 
@@ -3729,13 +3754,17 @@ function renderFeed(){
   const caption=post.text?'<p>'+akproEscape(post.text)+'</p>':"";
   const isVideo=post.mediaType==="video";
   const videoHtml=isVideo
-    ? '<video class="feed-media" autoplay loop playsinline webkit-playsinline preload="auto" onclick="toggleFeedPlayback(this)" aria-label="Connect Video"><source src="'+url+'">Dein Browser unterstützt dieses Video nicht.</video><div class="feed-seekbar-wrap" onclick="event.stopPropagation()"><span class="feed-current-time">0:00</span><input class="feed-seekbar" type="range" min="0" max="1000" value="0" step="1" aria-label="Video vor- und zurückspulen" oninput="seekFeedVideo(this)" onpointerdown="event.stopPropagation()" onpointerup="event.stopPropagation()"><span class="feed-total-time">0:00</span></div>'
+    ? '<video class="feed-media" autoplay loop playsinline webkit-playsinline preload="auto" poster="'+akproEscape(post.coverUrl||"")+'" onclick="toggleFeedPlayback(this)" aria-label="Connect Video"><source src="'+url+'">Dein Browser unterstützt dieses Video nicht.</video><div class="feed-seekbar-wrap" onclick="event.stopPropagation()"><span class="feed-current-time">0:00</span><input class="feed-seekbar" type="range" min="0" max="1000" value="0" step="1" aria-label="Video vor- und zurückspulen" oninput="seekFeedVideo(this)" onpointerdown="event.stopPropagation()" onpointerup="event.stopPropagation()"><span class="feed-total-time">0:00</span></div>'
     : '<img class="feed-media feed-photo" src="'+url+'" alt="Foto von '+user+'" loading="eager">';
+  const glassText=akproEscape(post.overlayText||"");
+  const glassX=Math.max(0,Math.min(100,Number(post.overlayX)||50));
+  const glassY=Math.max(0,Math.min(100,Number(post.overlayY)||82));
+  const glassOverlay=glassText?'<div class="feed-glass-overlay" style="left:'+glassX+'%;top:'+glassY+'%">'+glassText+'</div>':"";
 
   list.innerHTML=
     '<article class="feed-post" data-post-id="'+postId+'">'+
       '<div class="feed-player-screen">'+
-        videoHtml+
+        videoHtml+glassOverlay+
         '<div class="feed-short-top"><div class="feed-creator-profile">'+(post.avatarUrl?'<img class="feed-creator-avatar" src="'+akproEscape(post.avatarUrl)+'" alt="">':'<span class="feed-creator-avatar feed-creator-fallback">'+akproEscape((post.user||"C").slice(0,1).toUpperCase())+'</span>')+'<span class="feed-creator-meta"><strong>'+user+'</strong><small>CONNECT CREATOR</small></span></div><div class="feed-short-top-right"><button class="feed-live-entry" type="button" onclick="openConnectLivePanel()" aria-label="Connect Live öffnen"><i></i> LIVE</button><span class="feed-short-count">'+(akproFeedIndex+1)+' / '+posts.length+'</span></div></div>'+
       '<button class="feed-ai-promo" type="button" onclick="menuGo(\'ai\')" aria-label="KI Lounge entdecken"><span class="feed-ai-promo-mark">✧</span><span class="feed-ai-promo-title">KI LOUNGE</span><span class="feed-ai-promo-sub">ENTDECKEN</span></button>'+
         '<button id="feedAudioToggle" type="button" onclick="toggleFeedAudio()" aria-label="Ton ausschalten">♫</button>'+
@@ -4034,6 +4063,9 @@ async function publishFeedPost(){
   if(akproUploadInProgress)return;
   const field=document.getElementById("feedComposerText");
   const text=(field?.value||"").trim();
+  const overlayText=(document.getElementById("feedOverlayText")?.value||"").trim();
+  const overlayX=Math.max(0,Math.min(100,Number(document.getElementById("feedOverlayX")?.value||50)));
+  const overlayY=Math.max(0,Math.min(100,Number(document.getElementById("feedOverlayY")?.value||82)));
   const publishButton=document.querySelector(".feed-publish");
 
   if(!text&&!akproFeedMedia){
@@ -4074,25 +4106,26 @@ async function publishFeedPost(){
   akproUploadInProgress=true;
   if(publishButton){publishButton.disabled=true;publishButton.textContent="Wird hochgeladen …";}
 
-  let uploadCompleted=false;
+  let uploadCompleted=false,coverUploadedPath=null;
   try{
-    await uploadFeedVideo(file,uploadedPath);
-    uploadCompleted=true;
-
+    await uploadFeedVideo(file,uploadedPath);uploadCompleted=true;
     const {data:urlData}=db.storage.from("feed-media").getPublicUrl(uploadedPath);
-    const mediaUrl=urlData?.publicUrl;
-    if(!mediaUrl)throw new Error("Die öffentliche Video-Adresse konnte nicht erstellt werden.");
-
+    const mediaUrl=urlData?.publicUrl;if(!mediaUrl)throw new Error("Die öffentliche Video-Adresse konnte nicht erstellt werden.");
+    let coverUrl=null;
+    if(akproSelectedCoverBlob){
+      coverUploadedPath=currentUser.id+"/"+Date.now()+"-cover.jpg";
+      const {error:coverError}=await db.storage.from("feed-media").upload(coverUploadedPath,akproSelectedCoverBlob,{cacheControl:"3600",upsert:false,contentType:"image/jpeg"});
+      if(coverError)throw coverError;
+      coverUrl=db.storage.from("feed-media").getPublicUrl(coverUploadedPath).data?.publicUrl||null;
+    }
     const {error}=await db.from("feed_posts").insert({
-      user_id:currentUser.id,
-      username:username,
-      text:text,
-      media_url:mediaUrl,
-      media_type:"video"
+      user_id:currentUser.id,username:username,text:text,media_url:mediaUrl,media_type:"video",
+      cover_url:coverUrl,overlay_text:overlayText,overlay_x:overlayX,overlay_y:overlayY
     });
     if(error)throw error;
 
     if(field)field.value="";
+    resetFeedEditor();
     akproFeedMedia=null;
     const fileInput=document.getElementById("feedMediaInput");
     if(fileInput)fileInput.value="";
@@ -4104,9 +4137,8 @@ async function publishFeedPost(){
     alert("Dein Video wurde veröffentlicht und deinem Profil zugeordnet!");
   }catch(error){
     console.error("Connect Video-Upload:",error);
-    if(uploadCompleted){
-      try{await db.storage.from("feed-media").remove([uploadedPath]);}catch(cleanupError){console.warn("Upload-Aufräumen:",cleanupError);}
-    }
+    if(uploadCompleted){try{await db.storage.from("feed-media").remove([uploadedPath]);}catch(cleanupError){console.warn("Upload-Aufräumen:",cleanupError);}}
+    if(coverUploadedPath){try{await db.storage.from("feed-media").remove([coverUploadedPath]);}catch(cleanupError){console.warn("Cover-Aufräumen:",cleanupError);}}
     const detail=error?.message||String(error)||"Unbekannter Netzwerkfehler";
     alert("Video konnte nicht veröffentlicht werden: "+detail+"\nBitte prüfe deine Internetverbindung und versuche es erneut.");
   }finally{
@@ -4115,7 +4147,53 @@ async function publishFeedPost(){
   }
 }
 
-function previewFeedMedia(event){
+let akproCoverFrames=[],akproSelectedCoverBlob=null,akproEditorObjectUrl=null;
+function updateFeedOverlayPreview(){
+  const el=document.getElementById("feedEditorGlass");if(!el)return;
+  el.textContent=document.getElementById("feedOverlayText")?.value||"";
+  el.style.left=(document.getElementById("feedOverlayX")?.value||50)+"%";
+  el.style.top=(document.getElementById("feedOverlayY")?.value||82)+"%";
+}
+function selectFeedCover(index){
+  const frame=akproCoverFrames[index];if(!frame)return;
+  akproSelectedCoverBlob=frame.blob;
+  document.querySelectorAll("#feedCoverStrip .feed-cover-frame").forEach((b,i)=>b.classList.toggle("selected",i===index));
+}
+async function buildFeedCoverFrames(video){
+  const strip=document.getElementById("feedCoverStrip");if(!strip)return;
+  strip.innerHTML='<span class="feed-cover-hint">Standbilder werden vorbereitet …</span>';
+  const duration=Number.isFinite(video.duration)?video.duration:0;if(!duration)return;
+  akproCoverFrames=[];
+  for(const ratio of [.04,.22,.42,.62,.82]){
+    try{
+      const t=Math.max(0,Math.min(duration-.05,duration*ratio));
+      await new Promise((resolve,reject)=>{
+        const done=()=>resolve();video.addEventListener("seeked",done,{once:true});video.currentTime=t;
+        setTimeout(()=>reject(new Error("seek timeout")),5000);
+      });
+      const canvas=document.createElement("canvas"),w=Math.min(video.videoWidth||360,360);
+      canvas.width=w;canvas.height=Math.round(w*(video.videoHeight||640)/(video.videoWidth||360));
+      canvas.getContext("2d").drawImage(video,0,0,canvas.width,canvas.height);
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.86));
+      if(blob)akproCoverFrames.push({blob,url:canvas.toDataURL("image/jpeg",.72)});
+    }catch(e){console.warn("Cover-Frame nicht verfügbar:",e);}
+  }
+  if(!akproCoverFrames.length){strip.innerHTML='<span class="feed-cover-hint">Cover-Auswahl nicht verfügbar.</span>';return;}
+  strip.innerHTML='<span class="feed-cover-hint">Cover:</span>'+akproCoverFrames.map((f,i)=>'<button type="button" class="feed-cover-frame '+(i===0?"selected":"")+'" onclick="selectFeedCover('+i+')" aria-label="Coverbild '+(i+1)+'"><img src="'+f.url+'" alt=""></button>').join("");
+  selectFeedCover(0);video.currentTime=0;
+}
+function resetFeedEditor(){
+  akproCoverFrames=[];akproSelectedCoverBlob=null;
+  if(akproEditorObjectUrl){URL.revokeObjectURL(akproEditorObjectUrl);akproEditorObjectUrl=null;}
+  const stage=document.getElementById("feedEditorStage"),strip=document.getElementById("feedCoverStrip"),video=document.getElementById("feedEditorVideo");
+  if(stage)stage.hidden=true;if(strip)strip.innerHTML="";
+  if(video){video.pause();video.removeAttribute("src");video.load();}
+  const t=document.getElementById("feedOverlayText");if(t)t.value="";
+  const x=document.getElementById("feedOverlayX");if(x)x.value=50;
+  const y=document.getElementById("feedOverlayY");if(y)y.value=82;
+  updateFeedOverlayPreview();
+}
+async function previewFeedMedia(event){
   const file=event.target.files?.[0];
   const preview=document.getElementById("feedMediaPreview");
 
@@ -4137,14 +4215,14 @@ function previewFeedMedia(event){
     return;
   }
 
-  akproFeedMedia={
-    file:file,
-    type:"video",
-    name:file.name
-  };
-
-  preview.textContent="Ausgewählt: "+file.name;
-  preview.style.display="block";
+  akproFeedMedia={file:file,type:"video",name:file.name};
+  resetFeedEditor();
+  akproEditorObjectUrl=URL.createObjectURL(file);
+  const stage=document.getElementById("feedEditorStage"),video=document.getElementById("feedEditorVideo");
+  if(stage)stage.hidden=false;
+  if(video){video.src=akproEditorObjectUrl;video.load();video.addEventListener("loadedmetadata",()=>buildFeedCoverFrames(video),{once:true});}
+  preview.textContent="Video ausgewählt. Wähle dein Coverbild und gestalte den Glasttext.";
+  preview.style.display="block";updateFeedOverlayPreview();
 }
  async function toggleFeedLike(id){
   if(!currentUser){
