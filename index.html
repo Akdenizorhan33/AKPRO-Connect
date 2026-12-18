@@ -1798,10 +1798,11 @@ body:not(:has(#feed.page.active)) main{position:relative!important;inset:auto!im
 }
 
 .member-search-panel{margin:14px 0 18px;padding:14px;border:1px solid rgba(101,223,242,.22);border-radius:15px;background:linear-gradient(145deg,rgba(22,35,59,.96),rgba(16,27,46,.98))}.member-search-panel label{margin:0 0 7px;color:var(--cyan)}.member-search-panel input{margin:0 0 4px}.member-search-panel #memberSearchResults:empty{display:none}.member-search-panel #memberSearchResults{display:grid;gap:7px;margin-top:8px}.member-search-panel #memberSearchResults button{width:100%;text-align:left;color:#eef8ff;background:#172b43;border:1px solid rgba(101,223,242,.16)}
-.feed-video-search{position:absolute;top:66px;left:50%;transform:translateX(-50%);z-index:40;width:min(88%,520px);margin:0}.feed-video-search input{width:100%;height:42px;padding:0 16px;border:1px solid rgba(130,220,245,.35);border-radius:24px;background:rgba(13,27,45,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#f4f8ff;box-shadow:0 8px 26px rgba(0,0,0,.2);outline:none}.feed-video-search input::placeholder{color:#b4c9dc}.feed-video-search input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,223,242,.12)}
+.feed-video-search{position:fixed;top:130px;left:50%;transform:translateX(-50%);z-index:1101;width:min(88%,520px);margin:0;pointer-events:auto}.feed-video-search input{width:100%;height:42px;padding:0 16px;border:1px solid rgba(130,220,245,.35);border-radius:24px;background:rgba(13,27,45,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#f4f8ff;box-shadow:0 8px 26px rgba(0,0,0,.2);outline:none}.feed-video-search input::placeholder{color:#b4c9dc}.feed-video-search input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,223,242,.12)}
 
 /* CONNECT CREATOR EDITOR — mobile: preview above text, keyboard-ready */
 @media(max-width:600px){
+  body:has(#feed.page.active) .feed-video-search{top:116px!important;width:min(90%,520px)!important}
   #feedComposer.open{
     top:5px!important;
     transform:translateX(-50%)!important;
@@ -4146,15 +4147,8 @@ function feedEditorNext(){
   updateFeedOverlayPreview();
 }
 function feedEditorBack(){setFeedEditorStep(1);}
-async function openFeedComposer(){
-  // Supabase-Sitzung direkt prüfen, falls currentUser beim Klick noch nicht synchron ist.
-  if(!currentUser&&db){
-    try{
-      const {data,error}=await db.auth.getSession();
-      if(!error&&data?.session?.user)currentUser=data.session.user;
-    }catch(error){console.warn("Connect Sitzung prüfen:",error);}
-  }
-  if(!currentUser){showPage("login");return;}
+function openFeedComposer(){
+  // Plus öffnet immer zuerst den Creator-Editor und navigiert niemals weg.
   const composer=document.getElementById("feedComposer");
   if(!composer){console.error("Connect Creator-Editor fehlt.");alert("Der Video-Editor konnte nicht geöffnet werden. Bitte lade Connect neu.");return;}
   if(composer.parentElement!==document.body)document.body.appendChild(composer);
@@ -4176,6 +4170,10 @@ async function openFeedComposer(){
   setFeedEditorStep(1);
   document.getElementById("quickMenu")?.classList.remove("open");
   document.getElementById("menuToggle")?.setAttribute("aria-expanded","false");
+  // Sitzung im Hintergrund aktualisieren; die Editor-Öffnung wartet nicht darauf.
+  if(db)db.auth.getSession().then(({data,error})=>{
+    if(!error)currentUser=data?.session?.user||null;
+  }).catch(error=>console.warn("Connect Sitzung prüfen:",error));
 }
 function closeFeedComposer(){
   const composer=document.getElementById("feedComposer");
@@ -4262,23 +4260,28 @@ async function publishFeedPost(){
   const overlayY=Math.max(0,Math.min(100,Number(document.getElementById("feedOverlayY")?.value||82)));
   const publishButton=document.getElementById("feedPublishButton");
 
-  if(!text&&!akproFeedMedia){
-    alert("Bitte wähle ein Video aus.");
-    return;
-  }
-  if(!currentUser){
-    alert("Bitte melde dich an, um ein Video zu veröffentlichen.");
-    showPage("login");
+  const file=akproFeedMedia?.file;
+  if(!file){
+    alert("Bitte wähle zuerst ein Video aus.");
     return;
   }
   if(!db){
     alert("Keine Verbindung zu Supabase.");
     return;
   }
-
-  const file=akproFeedMedia?.file;
-  if(!file){
-    alert("Bitte wähle ein Video aus.");
+  // Vor dem Upload die echte Supabase-Sitzung abrufen, nicht auf einen verspäteten UI-Status vertrauen.
+  try{
+    const {data,error}=await db.auth.getSession();
+    if(error)throw error;
+    currentUser=data?.session?.user||null;
+  }catch(error){
+    console.error("Connect Anmeldung prüfen:",error);
+    alert("Deine Anmeldung konnte gerade nicht geprüft werden. Bitte versuche es erneut.");
+    return;
+  }
+  if(!currentUser){
+    alert("Bitte melde dich an, um ein Video zu veröffentlichen.");
+    showPage("login");
     return;
   }
   const fileName=(file.name||"video.mp4").toLowerCase();
