@@ -3967,6 +3967,19 @@ function closeFeedComposer(){
 }
 
 function setFeedTab(button,tab){akproFeedTab=tab;document.querySelectorAll(".feed-tab").forEach(b=>b.classList.remove("active"));button.classList.add("active");renderFeed();}
+async function uploadFeedVideoStandard(file,filePath){
+  const preview=document.getElementById("feedMediaPreview");
+  if(preview){preview.textContent="Video wird hochgeladen …";preview.style.display="block";}
+  const {error}=await db.storage.from("feed-media").upload(filePath,file,{
+    cacheControl:"3600",
+    upsert:false,
+    contentType:file.type||"video/mp4"
+  });
+  if(error)throw error;
+  if(preview)preview.textContent="Video erfolgreich übertragen.";
+  return true;
+}
+
 async function uploadFeedVideoResumable(file, filePath){
   const {data:{session},error:sessionError}=await db.auth.getSession();
   if(sessionError)throw sessionError;
@@ -4002,8 +4015,18 @@ async function uploadFeedVideoResumable(file, filePath){
       },
       onSuccess(){resolve(true);}
     });
-    upload.start();
+    upload.findPreviousUploads().then(previousUploads=>{
+      if(previousUploads.length)upload.resumeFromPreviousUpload(previousUploads[0]);
+      upload.start();
+    }).catch(reject);
   });
+}
+
+async function uploadFeedVideo(file,filePath){
+  // Supabase empfiehlt Standard-Uploads für kleine Dateien bis 6 MB.
+  // Größere Videos laufen weiterhin über den wiederaufnehmbaren TUS-Upload.
+  if(file.size<=6*1024*1024)return uploadFeedVideoStandard(file,filePath);
+  return uploadFeedVideoResumable(file,filePath);
 }
 
 let akproUploadInProgress=false;
@@ -4053,7 +4076,7 @@ async function publishFeedPost(){
 
   let uploadCompleted=false;
   try{
-    await uploadFeedVideoResumable(file,uploadedPath);
+    await uploadFeedVideo(file,uploadedPath);
     uploadCompleted=true;
 
     const {data:urlData}=db.storage.from("feed-media").getPublicUrl(uploadedPath);
