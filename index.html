@@ -4289,7 +4289,7 @@ async function publishFeedPost(){
     return;
   }
   if(file.size>52428800){
-    alert("Das Video darf maximal 50 MB groß sein.");
+    alert("Dieses Video ist zu groß. Bitte wähle eine kleinere Datei.");
     return;
   }
 
@@ -4301,20 +4301,14 @@ async function publishFeedPost(){
   akproUploadInProgress=true;
   if(publishButton){publishButton.disabled=true;publishButton.textContent="Wird veröffentlicht …";}
 
-  let uploadCompleted=false,postSaved=false,coverUploadedPath=null;
+  let uploadCompleted=false,postSaved=false;
   let publishStage="Video-Upload";
   try{
     await uploadFeedVideo(file,uploadedPath);uploadCompleted=true;
     publishStage="Beitrag speichern";
     const {data:urlData}=db.storage.from("feed-media").getPublicUrl(uploadedPath);
     const mediaUrl=urlData?.publicUrl;if(!mediaUrl)throw new Error("Die öffentliche Video-Adresse konnte nicht erstellt werden.");
-    let coverUrl=null;
-    if(akproSelectedCoverBlob){
-      coverUploadedPath=currentUser.id+"/"+Date.now()+"-cover.jpg";
-      const {error:coverError}=await db.storage.from("feed-media").upload(coverUploadedPath,akproSelectedCoverBlob,{cacheControl:"3600",upsert:false,contentType:"image/jpeg"});
-      if(coverError)throw coverError;
-      coverUrl=db.storage.from("feed-media").getPublicUrl(coverUploadedPath).data?.publicUrl||null;
-    }
+    const coverUrl=null; // Cover ist optional; Veröffentlichung hängt nicht an einem zweiten Datei-Upload.
     const {error}=await db.from("feed_posts").insert({
       user_id:currentUser.id,username:username,text:text,media_url:mediaUrl,media_type:"video",
       cover_url:coverUrl,overlay_text:null,overlay_x:50,overlay_y:82,allow_download:true
@@ -4339,7 +4333,6 @@ async function publishFeedPost(){
   }catch(error){
     console.error("Connect Video-Upload:",error);
     if(uploadCompleted&&!postSaved){try{await db.storage.from("feed-media").remove([uploadedPath]);}catch(cleanupError){console.warn("Upload-Aufräumen:",cleanupError);}}
-    if(coverUploadedPath){try{await db.storage.from("feed-media").remove([coverUploadedPath]);}catch(cleanupError){console.warn("Cover-Aufräumen:",cleanupError);}}
     const detail=error?.message||String(error)||"Unbekannter Netzwerkfehler";
     if(postSaved){
       console.warn("Connect Video gespeichert; Feed-Aktualisierung fehlgeschlagen:",error);
@@ -4453,7 +4446,7 @@ async function previewFeedMedia(event){
   }
 
   if(file.size>52428800){
-    alert("Die Datei darf maximal 50 MB groß sein.");
+    alert("Dieses Video ist zu groß. Bitte wähle eine kleinere Datei.");
     event.target.value="";
     return;
   }
@@ -4464,7 +4457,7 @@ async function previewFeedMedia(event){
   akproEditorObjectUrl=URL.createObjectURL(file);
   const stage=document.getElementById("feedEditorStage"),video=document.getElementById("feedEditorVideo");
   if(stage)stage.hidden=false;
-  if(video){video.src=akproEditorObjectUrl;video.addEventListener("loadedmetadata",()=>buildFeedCoverFrames(video),{once:true});video.load();}
+  if(video){video.src=akproEditorObjectUrl;video.load();}
   preview.textContent="Video bereit. Ergänze Überschrift und Hashtags.";
   preview.style.display="block";setFeedEditorStep(2);updateFeedOverlayPreview();
   const captionField=document.getElementById("feedComposerText");
