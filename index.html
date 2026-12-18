@@ -2593,6 +2593,7 @@ function renderProfileVideos(posts){
   if(!grid)return;
   if(!online.length){
     grid.innerHTML='<p class="profile-videos-empty">Noch keine öffentlichen Videos.<br>Deine Offline-Videos findest du in der Videoverwaltung.</p>';
+    renderArchivedVideos();
     return;
   }
   grid.innerHTML=online.map(post=>{
@@ -2651,8 +2652,7 @@ async function setFeedPostVisibility(id,isPublic){
   if(!isPublic){
     akproFeedPosts=akproFeedPosts.filter(post=>String(post.id)!==String(postId));
     if(akproFeedSource==="profile"){
-      akproProfilePlaybackPosts=akproProfilePlaybackPosts.filter(post=>post.isPublic);
-      akproFeedIndex=Math.max(0,Math.min(akproFeedIndex,akproProfilePlaybackPosts.length-1));
+      akproFeedIndex=Math.max(0,Math.min(akproFeedIndex,Math.max(0,akproProfilePlaybackPosts.filter(post=>post.isPublic).length-1)));
     }
   }
   renderFeed();
@@ -3622,7 +3622,7 @@ let akproFeedTouchY=0;
 function renderFeed(){
   const list=document.getElementById("feedList");
   if(!list)return;
-  let posts=(akproFeedSource==="profile"?akproProfilePlaybackPosts:akproFeedPosts).filter(post=>post.mediaUrl && (post.mediaType==="video" || post.mediaType==="image"));
+  let posts=(akproFeedSource==="profile"?akproProfilePlaybackPosts:akproFeedPosts).filter(post=>post.mediaUrl && (post.mediaType==="video" || post.mediaType==="image") && (akproFeedSource!=="profile" || post.isPublic!==false));
   if(akproFeedTab==="popular")posts.sort((a,b)=>(b.likes||0)-(a.likes||0));
   if(akproFeedTab==="new")posts.reverse();
 
