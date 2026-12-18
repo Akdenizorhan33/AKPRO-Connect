@@ -1187,21 +1187,25 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #feed .feed-empty strong{font-size:20px;letter-spacing:.3px}
 #feed .feed-empty span{font-size:12px;color:#a8c0d4;text-align:center;padding:0 22px}
 #feed .feed-empty button{margin-top:5px;padding:10px 15px}
-#feedComposer.open{display:block!important;position:fixed;z-index:1000;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,470px);max-height:84dvh;overflow-y:auto;margin:0;padding:16px;border:1px solid rgba(85,242,255,.42);border-radius:18px;background:linear-gradient(145deg,#102d49,#071426);box-shadow:0 20px 70px rgba(0,0,0,.65),0 0 25px rgba(85,242,255,.16)}
-#feedComposer.open:before{content:"";position:fixed;inset:-100vh -100vw;background:rgba(1,7,17,.72);backdrop-filter:blur(7px);z-index:-1}
-#feedComposer .composer-head{justify-content:space-between}
+#feedComposer.open{display:flex!important;position:fixed;z-index:1200;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,430px);height:min(790px,calc(100dvh - 82px));max-height:calc(100dvh - 82px);overflow:hidden;flex-direction:column;gap:9px;margin:0;padding:14px;border:1px solid rgba(85,242,255,.42);border-radius:24px;background:linear-gradient(155deg,#102d49,#071426 78%);box-shadow:0 24px 80px rgba(0,0,0,.72),0 0 30px rgba(85,242,255,.14)}
+#feedComposer.open:before{content:"";position:fixed;inset:-100vh -100vw;background:rgba(1,7,17,.78);backdrop-filter:blur(9px);z-index:-1}
+#feedComposer .composer-head{flex:0 0 auto;justify-content:space-between;margin:0}
+#feedComposer .composer-head strong{font-size:16px;letter-spacing:.2px}
 #feedComposer .composer-head button{padding:7px 10px}
-#feedComposer textarea{min-height:64px}
-#feedComposer .feed-editor-position{display:grid;gap:2px;margin:6px 0}
-#feedComposer .feed-editor-position input{margin:0 0 7px;padding:0;accent-color:#55f2ff}
-#feedComposer .feed-editor-stage{position:relative;width:min(100%,220px);aspect-ratio:9/16;margin:10px auto;overflow:hidden;border:1px solid rgba(85,242,255,.35);border-radius:13px;background:#000}
-#feedComposer .feed-editor-stage video{width:100%;height:100%;object-fit:contain;background:#000}
-#feedComposer .feed-glass-overlay{position:absolute;z-index:2;left:50%;top:82%;transform:translate(-50%,-50%);max-width:84%;padding:8px 11px;border:1px solid rgba(255,255,255,.24);border-radius:13px;background:rgba(12,22,38,.30);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:13px;font-weight:800;line-height:1.35;text-align:center;text-shadow:0 1px 5px #000;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none}
-#feedComposer .feed-cover-strip{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:7px 1px 10px}
-#feedComposer .feed-cover-frame{flex:0 0 52px;width:52px;height:82px;padding:2px;border:2px solid transparent;border-radius:8px;background:#0a1729;overflow:hidden}
-#feedComposer .feed-cover-frame.selected{border-color:#55f2ff;box-shadow:0 0 12px rgba(85,242,255,.35)}
-#feedComposer .feed-cover-frame img{width:100%;height:100%;object-fit:cover}
-#feedComposer .feed-cover-hint{font-size:10px;color:#a8bed6}
+#feedComposer .feed-select-video{width:100%;flex:0 0 auto;padding:10px 12px}
+#feedComposer textarea{flex:0 0 auto;min-height:42px;max-height:72px;resize:none;margin:0;padding:10px 12px;border:1px solid rgba(128,192,225,.2);border-radius:13px;background:rgba(4,12,25,.66);color:#f4f8ff}
+#feedComposer #feedOverlayText{min-height:52px}
+#feedComposer .feed-editor-stage{position:relative;flex:1 1 auto;min-height:150px;max-height:42dvh;width:auto;aspect-ratio:9/16;height:auto;margin:0 auto;overflow:hidden;border:1px solid rgba(85,242,255,.38);border-radius:16px;background:#000;touch-action:pan-y}
+#feedComposer .feed-editor-stage video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+#feedComposer .feed-glass-overlay{position:absolute;z-index:2;left:50%;top:82%;transform:translate(-50%,-50%);max-width:84%;padding:8px 12px;border:1px solid rgba(255,255,255,.28);border-radius:14px;background:rgba(12,22,38,.30);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);color:#fff;font-size:14px;font-weight:800;line-height:1.35;text-align:center;text-shadow:0 1px 6px #000;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:auto;cursor:grab;touch-action:none;user-select:none}
+#feedComposer .feed-glass-overlay:empty{display:none}
+#feedComposer .feed-emoji-row{display:flex;justify-content:space-between;align-items:center;gap:4px;flex:0 0 auto}
+#feedComposer .feed-emoji-row button{width:34px;height:34px;padding:0;border:1px solid rgba(130,197,225,.16);border-radius:10px;background:rgba(20,39,65,.82);font-size:17px}
+#feedComposer .composer-tools{flex:0 0 auto;margin:0}
+#feedComposer .feed-publish{width:100%;padding:13px 18px}
+#feedComposer #feedMediaPreview{flex:0 0 auto;margin:0;font-size:11px}
+#feedComposer #feedCoverStrip{display:none!important}
+@media(max-height:700px){#feedComposer.open{gap:6px;padding:10px}#feedComposer .feed-editor-stage{max-height:34dvh}#feedComposer #feedOverlayText{min-height:44px}}
 #feed .feed-glass-overlay{position:absolute;z-index:3;left:50%;top:82%;transform:translate(-50%,-50%);max-width:calc(100% - 92px);width:max-content;padding:9px 13px;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(12,22,38,.28);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);color:#fff;font-size:clamp(13px,3.4vw,17px);font-weight:800;line-height:1.35;text-align:center;text-shadow:0 2px 7px rgba(0,0,0,.9);white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none}
 #feed .feed-glass-overlay:empty{display:none}
 @media(max-width:600px){
@@ -1936,25 +1940,33 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 <section id="feed" class="page active">
   <div class="feed-composer" id="feedComposer" aria-label="Video veröffentlichen">
     <div class="composer-head">
-      <div><strong>Video veröffentlichen</strong><small style="display:block;color:#9eb2cc">Dein Moment auf Connect</small></div>
+      <div><strong>Dein Video</strong><small style="display:block;color:#9eb2cc">Ein Moment. Dein Stil. Connect.</small></div>
       <button type="button" class="secondary" onclick="closeFeedComposer()" aria-label="Schließen">✕</button>
     </div>
-    <label for="feedComposerText">Beitragsbeschreibung</label>
-    <textarea id="feedComposerText" placeholder="Beschreibe dein Video …"></textarea>
-    <label for="feedOverlayText">Text direkt auf dem Video · Emojis inklusive</label>
-    <textarea id="feedOverlayText" rows="2" placeholder="Dein Moment ❤️✨🥰" oninput="updateFeedOverlayPreview()"></textarea>
-    <div class="feed-editor-position">
-      <label for="feedOverlayX">Horizontal verschieben</label><input id="feedOverlayX" type="range" min="8" max="92" value="50" oninput="updateFeedOverlayPreview()">
-      <label for="feedOverlayY">Vertikal verschieben</label><input id="feedOverlayY" type="range" min="12" max="88" value="82" oninput="updateFeedOverlayPreview()">
+    <input type="file" id="feedMediaInput" accept="video/mp4,video/webm" onchange="previewFeedMedia(event)" hidden>
+    <button class="feed-tool feed-select-video" type="button" onclick="document.getElementById('feedMediaInput').click()">＋ Video auswählen</button>
+    <div id="feedEditorStage" class="feed-editor-stage" hidden>
+      <video id="feedEditorVideo" playsinline controls muted preload="metadata"></video>
+      <div id="feedEditorGlass" class="feed-glass-overlay" onpointerdown="startFeedOverlayDrag(event)" onpointermove="moveFeedOverlayDrag(event)" onpointerup="endFeedOverlayDrag(event)" onpointercancel="endFeedOverlayDrag(event)"></div>
     </div>
-    <input type="file" id="feedMediaInput" accept="video/mp4,video/webm" onchange="previewFeedMedia(event)">
+    <textarea id="feedOverlayText" rows="2" placeholder="Dein Text auf dem Video … ❤️✨🥰" oninput="updateFeedOverlayPreview()"></textarea>
+    <div class="feed-emoji-row" aria-label="Emojis einfügen">
+      <button type="button" onclick="addFeedEmoji('❤️')">❤️</button>
+      <button type="button" onclick="addFeedEmoji('✨')">✨</button>
+      <button type="button" onclick="addFeedEmoji('🥰')">🥰</button>
+      <button type="button" onclick="addFeedEmoji('🌹')">🌹</button>
+      <button type="button" onclick="addFeedEmoji('🔥')">🔥</button>
+      <button type="button" onclick="addFeedEmoji('😍')">😍</button>
+      <button type="button" onclick="addFeedEmoji('😂')">😂</button>
+      <button type="button" onclick="addFeedEmoji('👏')">👏</button>
+    </div>
+    <textarea id="feedComposerText" rows="1" placeholder="Beschreibung hinzufügen (optional)"></textarea>
+    <input id="feedOverlayX" type="hidden" value="50">
+    <input id="feedOverlayY" type="hidden" value="82">
+    <div id="feedMediaPreview"></div>
     <div class="composer-tools">
-      <button class="feed-tool" type="button" onclick="document.getElementById('feedMediaInput').click()">＋ Video auswählen</button>
       <button class="feed-publish" type="button" onclick="publishFeedPost()">Veröffentlichen</button>
     </div>
-    <div id="feedMediaPreview"></div>
-    <div id="feedEditorStage" class="feed-editor-stage" hidden><video id="feedEditorVideo" playsinline controls muted preload="metadata"></video><div id="feedEditorGlass" class="feed-glass-overlay"></div></div>
-    <div id="feedCoverStrip" class="feed-cover-strip" aria-label="Videotitelbild auswählen"></div>
   </div>
   <div class="feed-layout"><div class="feed-main"><div id="feedList" class="feed-list" aria-live="polite"></div></div></div>
 </section>
@@ -4054,9 +4066,8 @@ async function uploadFeedVideoResumable(file, filePath){
 }
 
 async function uploadFeedVideo(file,filePath){
-  // Supabase empfiehlt Standard-Uploads für kleine Dateien bis 6 MB.
-  // Größere Videos laufen weiterhin über den wiederaufnehmbaren TUS-Upload.
-  if(file.size<=6*1024*1024)return uploadFeedVideoStandard(file,filePath);
+  // Einheitlicher, wiederaufnehmbarer Upload für alle Videogrößen.
+  // Der TUS-Endpunkt wurde im Connect-Projekt bereits erfolgreich bestätigt.
   return uploadFeedVideoResumable(file,filePath);
 }
 
@@ -4151,10 +4162,43 @@ async function publishFeedPost(){
 
 let akproCoverFrames=[],akproSelectedCoverBlob=null,akproEditorObjectUrl=null;
 function updateFeedOverlayPreview(){
-  const el=document.getElementById("feedEditorGlass");if(!el)return;
+  const el=document.getElementById("feedEditorGlass");
+  if(!el)return;
   el.textContent=document.getElementById("feedOverlayText")?.value||"";
   el.style.left=(document.getElementById("feedOverlayX")?.value||50)+"%";
   el.style.top=(document.getElementById("feedOverlayY")?.value||82)+"%";
+}
+function addFeedEmoji(emoji){
+  const field=document.getElementById("feedOverlayText");
+  if(!field)return;
+  const start=field.selectionStart??field.value.length;
+  const end=field.selectionEnd??field.value.length;
+  field.setRangeText(emoji,start,end,"end");
+  field.focus();
+  updateFeedOverlayPreview();
+}
+function startFeedOverlayDrag(event){
+  const el=event.currentTarget;
+  el.setPointerCapture(event.pointerId);
+  el.dataset.dragging="true";
+  event.preventDefault();
+}
+function moveFeedOverlayDrag(event){
+  const el=event.currentTarget;
+  if(el.dataset.dragging!=="true")return;
+  const stage=document.getElementById("feedEditorStage");
+  const rect=stage?.getBoundingClientRect();
+  if(!rect)return;
+  const x=Math.max(8,Math.min(92,((event.clientX-rect.left)/rect.width)*100));
+  const y=Math.max(8,Math.min(92,((event.clientY-rect.top)/rect.height)*100));
+  document.getElementById("feedOverlayX").value=Math.round(x);
+  document.getElementById("feedOverlayY").value=Math.round(y);
+  el.style.left=x+"%";
+  el.style.top=y+"%";
+  event.preventDefault();
+}
+function endFeedOverlayDrag(event){
+  event.currentTarget.dataset.dragging="false";
 }
 function selectFeedCover(index){
   const frame=akproCoverFrames[index];if(!frame)return;
@@ -4162,27 +4206,31 @@ function selectFeedCover(index){
   document.querySelectorAll("#feedCoverStrip .feed-cover-frame").forEach((b,i)=>b.classList.toggle("selected",i===index));
 }
 async function buildFeedCoverFrames(video){
-  const strip=document.getElementById("feedCoverStrip");if(!strip)return;
-  strip.innerHTML='<span class="feed-cover-hint">Standbilder werden vorbereitet …</span>';
-  const duration=Number.isFinite(video.duration)?video.duration:0;if(!duration)return;
-  akproCoverFrames=[];
-  for(const ratio of [.04,.22,.42,.62,.82]){
-    try{
-      const t=Math.max(0,Math.min(duration-.05,duration*ratio));
-      await new Promise((resolve,reject)=>{
-        const done=()=>resolve();video.addEventListener("seeked",done,{once:true});video.currentTime=t;
-        setTimeout(()=>reject(new Error("seek timeout")),5000);
-      });
-      const canvas=document.createElement("canvas"),w=Math.min(video.videoWidth||360,360);
-      canvas.width=w;canvas.height=Math.round(w*(video.videoHeight||640)/(video.videoWidth||360));
-      canvas.getContext("2d").drawImage(video,0,0,canvas.width,canvas.height);
-      const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.86));
-      if(blob)akproCoverFrames.push({blob,url:canvas.toDataURL("image/jpeg",.72)});
-    }catch(e){console.warn("Cover-Frame nicht verfügbar:",e);}
+  const strip=document.getElementById("feedCoverStrip");
+  if(strip)strip.innerHTML="";
+  akproCoverFrames=[];akproSelectedCoverBlob=null;
+  const duration=Number.isFinite(video.duration)?video.duration:0;
+  if(!duration)return;
+  try{
+    const target=Math.max(0,Math.min(duration-.08,duration*.42));
+    await new Promise((resolve,reject)=>{
+      const done=()=>resolve();
+      video.addEventListener("seeked",done,{once:true});
+      video.currentTime=target;
+      setTimeout(()=>reject(new Error("Cover frame timeout")),5000);
+    });
+    const canvas=document.createElement("canvas");
+    const width=Math.min(video.videoWidth||480,480);
+    canvas.width=width;
+    canvas.height=Math.round(width*(video.videoHeight||854)/(video.videoWidth||480));
+    const context=canvas.getContext("2d");
+    context.drawImage(video,0,0,canvas.width,canvas.height);
+    akproSelectedCoverBlob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.88));
+    video.currentTime=0;
+  }catch(error){
+    console.warn("Automatisches Cover wird übersprungen:",error);
+    akproSelectedCoverBlob=null;
   }
-  if(!akproCoverFrames.length){strip.innerHTML='<span class="feed-cover-hint">Cover-Auswahl nicht verfügbar.</span>';return;}
-  strip.innerHTML='<span class="feed-cover-hint">Cover:</span>'+akproCoverFrames.map((f,i)=>'<button type="button" class="feed-cover-frame '+(i===0?"selected":"")+'" onclick="selectFeedCover('+i+')" aria-label="Coverbild '+(i+1)+'"><img src="'+f.url+'" alt=""></button>').join("");
-  selectFeedCover(0);video.currentTime=0;
 }
 function resetFeedEditor(){
   akproCoverFrames=[];akproSelectedCoverBlob=null;
