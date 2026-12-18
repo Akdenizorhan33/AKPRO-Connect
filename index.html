@@ -3906,6 +3906,7 @@ async function exportConnectEdit(){
     if(!editorAudioContext){editorAudioContext=new (window.AudioContext||window.webkitAudioContext)();editorVideoSource=editorAudioContext.createMediaElementSource(v);}
     ctx=editorAudioContext;
     const mix=ctx.createMediaStreamDestination();
+    editorVideoSource.disconnect();
     const originalGain=ctx.createGain();
     originalGain.gain.value=Number(document.getElementById("editorOriginalVolume").value);
     editorVideoSource.connect(originalGain);originalGain.connect(mix);originalGain.connect(ctx.destination);
