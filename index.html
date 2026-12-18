@@ -3675,8 +3675,8 @@ function renderFeed(){
   }
   const video=list.querySelector("video");
   if(video){
-    video.muted=false;
-    window.connectFeedMuted=false;
+    // Ton ist Connect-Standard: nur stummschalten, wenn der Nutzer es selbst gewählt hat.
+    video.muted=window.connectFeedMuted===true;
     video.volume=1;
     const syncSeek=()=>{
       const bar=list.querySelector(".feed-seekbar");
@@ -3701,7 +3701,7 @@ function renderFeed(){
       if(b){b.textContent="◖";b.setAttribute("aria-label","Ton einschalten");}
     });
     const audioButton=document.getElementById("feedAudioToggle");
-    if(audioButton){audioButton.textContent="♫";audioButton.setAttribute("aria-label","Ton ausschalten");}
+    if(audioButton){audioButton.textContent=video.muted?"◖":"♫";audioButton.setAttribute("aria-label",video.muted?"Ton einschalten":"Ton ausschalten");}
   }
 }
 
@@ -3791,7 +3791,7 @@ function seekFeedVideo(input){
   const current=document.querySelector("#feedList .feed-current-time");
   if(current)current.textContent=formatFeedTime(video.currentTime);
 }
-window.connectFeedMuted=false;
+if(typeof window.connectFeedMuted!=="boolean")window.connectFeedMuted=false;
 function updateFeedPlaybackButton(video){
   const button=document.querySelector("#feedList .feed-play-toggle");
   if(!button||!video)return;
