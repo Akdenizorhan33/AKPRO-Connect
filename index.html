@@ -1187,7 +1187,8 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #feed .feed-empty strong{font-size:20px;letter-spacing:.3px}
 #feed .feed-empty span{font-size:12px;color:#a8c0d4;text-align:center;padding:0 22px}
 #feed .feed-empty button{margin-top:5px;padding:10px 15px}
-body.composer-open{overflow:hidden!important;overscroll-behavior:none!important}\n#feedComposer.open{display:flex!important;position:fixed;z-index:1200;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,430px);height:min(790px,calc(100dvh - 82px));max-height:calc(100dvh - 82px);overflow:hidden;flex-direction:column;gap:9px;margin:0;padding:14px;border:1px solid rgba(85,242,255,.42);border-radius:24px;background:linear-gradient(155deg,#102d49,#071426 78%);box-shadow:0 24px 80px rgba(0,0,0,.72),0 0 30px rgba(85,242,255,.14)}
+body.composer-open{overflow:hidden!important;overscroll-behavior:none!important}
+#feedComposer.open{display:flex!important;position:fixed;z-index:1200;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,430px);height:min(790px,calc(100dvh - 82px));max-height:calc(100dvh - 82px);overflow:hidden;flex-direction:column;gap:9px;margin:0;padding:14px;border:1px solid rgba(85,242,255,.42);border-radius:24px;background:linear-gradient(155deg,#102d49,#071426 78%);box-shadow:0 24px 80px rgba(0,0,0,.72),0 0 30px rgba(85,242,255,.14)}
 #feedComposer.open:before{content:"";position:fixed;inset:-100vh -100vw;background:rgba(1,7,17,.78);backdrop-filter:blur(9px);z-index:-1}
 #feedComposer .composer-head{flex:0 0 auto;justify-content:space-between;margin:0}
 #feedComposer .composer-head strong{font-size:16px;letter-spacing:.2px}
@@ -1797,7 +1798,7 @@ body:not(:has(#feed.page.active)) main{position:relative!important;inset:auto!im
 }
 
 .member-search-panel{margin:14px 0 18px;padding:14px;border:1px solid rgba(101,223,242,.22);border-radius:15px;background:linear-gradient(145deg,rgba(22,35,59,.96),rgba(16,27,46,.98))}.member-search-panel label{margin:0 0 7px;color:var(--cyan)}.member-search-panel input{margin:0 0 4px}.member-search-panel #memberSearchResults:empty{display:none}.member-search-panel #memberSearchResults{display:grid;gap:7px;margin-top:8px}.member-search-panel #memberSearchResults button{width:100%;text-align:left;color:#eef8ff;background:#172b43;border:1px solid rgba(101,223,242,.16)}
-.feed-video-search{position:relative;z-index:5;width:min(92%,520px);margin:10px auto 12px}.feed-video-search input{width:100%;height:42px;padding:0 16px;border:1px solid rgba(130,220,245,.35);border-radius:24px;background:rgba(13,27,45,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#f4f8ff;box-shadow:0 8px 26px rgba(0,0,0,.2);outline:none}.feed-video-search input::placeholder{color:#b4c9dc}.feed-video-search input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,223,242,.12)}
+.feed-video-search{position:absolute;top:66px;left:50%;transform:translateX(-50%);z-index:40;width:min(88%,520px);margin:0}.feed-video-search input{width:100%;height:42px;padding:0 16px;border:1px solid rgba(130,220,245,.35);border-radius:24px;background:rgba(13,27,45,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#f4f8ff;box-shadow:0 8px 26px rgba(0,0,0,.2);outline:none}.feed-video-search input::placeholder{color:#b4c9dc}.feed-video-search input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,223,242,.12)}
 
 /* CONNECT CREATOR EDITOR — mobile: preview above text, keyboard-ready */
 @media(max-width:600px){
@@ -1823,6 +1824,8 @@ body:not(:has(#feed.page.active)) main{position:relative!important;inset:auto!im
     max-height:26dvh!important;
   }
   #feedComposer .feed-editor-left{width:100%!important}
+  #feedComposer .feed-upload-step[hidden],#feedComposer .feed-text-step[hidden]{display:none!important}
+  #feedComposer .feed-select-video{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;min-height:48px!important}
   #feedComposer #feedOverlayText{
     min-height:48px!important;
     max-height:76px!important;
@@ -4161,6 +4164,13 @@ async function openFeedComposer(){
   composer.style.setProperty("visibility","visible","important");
   composer.style.setProperty("pointer-events","auto","important");
   composer.style.setProperty("z-index","2000","important");
+  composer.style.setProperty("position","fixed","important");
+  composer.style.setProperty("left","50%","important");
+  composer.style.setProperty("top","50%","important");
+  composer.style.setProperty("transform","translate(-50%,-50%)","important");
+  composer.style.setProperty("width","min(94vw,430px)","important");
+  composer.style.setProperty("height","min(790px,calc(100dvh - 82px))","important");
+  composer.style.setProperty("max-height","calc(100dvh - 82px)","important");
   composer.setAttribute("aria-hidden","false");
   document.body.classList.add("composer-open");
   setFeedEditorStep(1);
