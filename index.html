@@ -1333,7 +1333,7 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #profile .profile-stat{padding:9px 5px;text-align:center;border-radius:12px;background:rgba(4,17,31,.6);border:1px solid rgba(85,242,255,.13)}
 #profile .profile-stat strong{display:block;color:#55f2ff;font-size:18px;line-height:1.2}
 #profile .profile-stat span{display:block;margin-top:3px;color:#a8bed2;font-size:10px}
-#feedAudioToggle{position:absolute;left:13px;bottom:115px;z-index:7;width:39px;height:39px;padding:0;border-radius:50%;border:1px solid rgba(85,242,255,.35);background:rgba(4,17,31,.76);color:#f4fbff;backdrop-filter:blur(12px);font-size:17px}
+#feedAudioToggle{position:absolute;left:13px;bottom:115px;z-index:7;width:39px;height:39px;padding:0;border:0;border-radius:50%;background:transparent;color:#f4fbff;backdrop-filter:none;box-shadow:none;font-size:20px;-webkit-tap-highlight-color:transparent;outline:none}#feedAudioToggle:focus,#feedAudioToggle:focus-visible,#feedAudioToggle:active{outline:none!important;box-shadow:none!important;background:transparent!important;border:0!important}
 @media(max-width:380px){#profile .profile-square-avatar{width:74px;height:74px;flex-basis:74px}#profile .profile-stats{gap:4px}#profile .profile-stat{padding:7px 2px}}
 
 /* CONNECT SHORTS PLAYER CONTROLS - final overrides */
@@ -1345,7 +1345,7 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #feed .feed-seekbar::-moz-range-track{height:3px;border-radius:9px;background:linear-gradient(90deg,#55f2ff 0%,#ff72c6 100%)}
 #feed .feed-seekbar::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4.5px;border-radius:50%;background:#fff;border:2px solid #55f2ff;box-shadow:0 0 8px #55f2ff}
 #feed .feed-seekbar::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #55f2ff}
-#feed #feedAudioToggle{position:absolute;left:13px;bottom:45px;z-index:9;width:39px;height:39px;padding:0;border-radius:50%;border:1px solid rgba(85,242,255,.5);background:rgba(4,17,31,.82);color:#f4fbff;backdrop-filter:blur(12px);font-size:18px}
+#feed #feedAudioToggle{position:absolute;left:13px;bottom:45px;z-index:9;width:39px;height:39px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;backdrop-filter:none;box-shadow:none;font-size:21px;-webkit-tap-highlight-color:transparent;outline:none}#feed #feedAudioToggle:focus,#feed #feedAudioToggle:focus-visible,#feed #feedAudioToggle:active{outline:none!important;box-shadow:none!important;background:transparent!important;border:0!important}
 #feed .feed-short-caption{bottom:42px}
 @media(max-width:600px){#feed .feed-player-screen{touch-action:none!important}#feed .feed-seekbar-wrap{bottom:5px}}
 
@@ -3684,8 +3684,10 @@ function renderFeed(){
   }
   const video=list.querySelector("video");
   if(video){
-    // Ton ist Connect-Standard: nur stummschalten, wenn der Nutzer es selbst gewählt hat.
-    video.muted=window.connectFeedMuted===true;
+    // Connect startet grundsätzlich mit Ton. Nur eine bewusst gespeicherte Stummschaltung bleibt aktiv.
+    if(typeof window.connectFeedMuted!=="boolean")window.connectFeedMuted=false;
+    video.defaultMuted=false;
+    video.muted=window.connectFeedMuted;
     video.volume=1;
     const syncSeek=()=>{
       const bar=list.querySelector(".feed-seekbar");
