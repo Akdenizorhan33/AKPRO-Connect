@@ -1619,6 +1619,12 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 .profile-video-open{position:relative;display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:#050d19;aspect-ratio:9/12}
 .profile-video-open video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .profile-video-play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:30px;text-shadow:0 2px 14px #000;background:rgba(0,0,0,.12)}
+#videoArchive .archive-video-tile{display:flex;flex-direction:column;gap:7px;aspect-ratio:auto;overflow:visible;padding:0 0 9px}
+#videoArchive .archive-video-preview{flex:none;width:100%;aspect-ratio:9/12;border-radius:11px}
+#videoArchive .archive-video-preview video{object-fit:cover}
+#videoArchive .archive-video-tile .profile-video-caption{position:static;margin:0 7px;padding:4px 5px;background:rgba(0,0,0,.28);font-size:10px}
+#videoArchive .archive-video-tile .archive-status{top:7px;left:7px;z-index:2}
+#videoArchive .archive-republish-button{display:block;width:calc(100% - 14px);min-height:42px;margin:0 7px;padding:10px;border:1px solid rgba(85,242,255,.4);border-radius:10px;background:linear-gradient(100deg,rgba(85,242,255,.18),rgba(255,114,198,.14));color:#f4fbff;font-size:11px;font-weight:900}
 .profile-video-delete{display:block;width:100%;margin-top:7px;padding:9px;border:1px solid rgba(255,110,140,.4);border-radius:10px;background:rgba(100,20,45,.22);color:#ffb5c5;font-weight:700}
 
 /* CONNECT FEINSCHLIFF — Geschenkabstand, LIVE-Einstieg und verständliche Player-Steuerung */
@@ -2614,7 +2620,7 @@ function renderArchivedVideos(){
   grid.innerHTML=offline.map(post=>{
     const id=akproEscape(post.id);
     const caption=akproEscape(post.text||"Connect Video");
-    return '<div class="profile-video-tile archive-video-tile" onpointerdown="startArchiveHold(event,\''+id+'\')" onpointerup="cancelArchiveHold()" onpointerleave="cancelArchiveHold()" onpointercancel="cancelArchiveHold()" oncontextmenu="event.preventDefault();deleteProfileVideo(\''+id+'\');return false;"><video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video><div class="profile-video-caption">'+caption+'</div><span class="profile-video-status archive-status">OFFLINE</span><button class="archive-republish-button" type="button" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation();setFeedPostVisibility(\''+id+'\',true)" style="display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:20!important;width:100%!important;min-height:48px!important;margin:10px 0 2px!important;padding:12px!important;border:2px solid #69edff!important;border-radius:12px!important;background:#123d56!important;color:#ffffff!important;font-size:14px!important;font-weight:900!important;line-height:1.3!important;">↻ Wieder online reinstellen</button></div>';
+    return '<div class="profile-video-tile archive-video-tile" onpointerdown="startArchiveHold(event,\\''+id+'\\')" onpointerup="cancelArchiveHold()" onpointerleave="cancelArchiveHold()" onpointercancel="cancelArchiveHold()" oncontextmenu="event.preventDefault();deleteProfileVideo(\\''+id+'\\');return false;"><div class="profile-video-open archive-video-preview"><video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video><span class="profile-video-play">▶</span></div><div class="profile-video-caption">'+caption+'</div><span class="profile-video-status archive-status">OFFLINE</span><button class="archive-republish-button" type="button" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation();setFeedPostVisibility(\\''+id+'\\',true)">↻ Wieder online reinstellen</button></div>';
   }).join("");
 }
 let archiveHoldTimer=null;
@@ -2671,7 +2677,7 @@ async function setFeedPostVisibility(id,isPublic){
     return;
   }
   await loadFeedPosts();
-  if(isPublic)alert("Dein Video ist wieder online und erscheint im öffentlichen Connect-Feed.");
+
 }
  
 /* PROFIL LADEN */
