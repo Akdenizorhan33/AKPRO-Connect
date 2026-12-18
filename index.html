@@ -2072,6 +2072,7 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
   </div>
   <div class="profile-videos-section">
     <div class="profile-videos-heading"><div><div class="eyebrow">DEIN CREATOR-BEREICH</div><h3>Meine Videos</h3></div><span id="profileVideoCount">0 ONLINE</span></div>
+    <button type="button" class="profile-archive-link" onclick="openFeedComposer()">＋ &nbsp; Video hochladen</button>
     <button type="button" class="profile-archive-link" onclick="showPage('videoArchive')">▣ &nbsp; Herausgenommene Videos verwalten <span id="profileArchiveCount">0</span></button>
     <div id="profileVideoGrid" class="profile-video-grid"><p class="profile-videos-empty">Deine veröffentlichten Videos erscheinen hier.</p></div>
   </div>
@@ -4313,9 +4314,8 @@ function focusFeedComment(id){document.getElementById("feedComment-"+id)?.focus(
 async function shareFeedPost(id){const post=akproFeedPosts.find(p=>p.id===id);if(!post)return;const shareText=`${post.user}: ${post.text||"Schau dir diesen AKPRO-Beitrag an."}`;try{if(navigator.share)await navigator.share({title:"AKPRO CONNECT",text:shareText,url:location.href});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);alert("Beitragstext kopiert.");}else alert(shareText);}catch(e){if(e.name!=="AbortError")alert("Teilen ist auf diesem Gerät gerade nicht verfügbar.");}}
 function dockGo(id){showPage(id);}
 function dockCreate(){
+  // Erst den Editor öffnen; die Dateiauswahl startet danach über den sichtbaren Button im Editor.
   openFeedComposer();
-  const picker=document.getElementById("feedMediaInput");
-  if(picker)picker.click();
 }
   // Der Upload-Dialog liegt global außerhalb der Seiten, damit er auch im Profil funktioniert.
   const globalComposer=document.getElementById("feedComposer");
