@@ -1393,8 +1393,8 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 @media(max-width:600px){#feed .feed-player-screen{touch-action:none!important}#feed .feed-seekbar-wrap{bottom:5px}}
 
 /* CONNECT CREATOR PROFILE + STABLE SHORTS DOCK */
-#feed .feed-short-top{position:absolute;top:12px;left:12px;right:12px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
-#feed .feed-creator-profile{display:flex;align-items:center;gap:9px;min-width:0;max-width:calc(100% - 65px);padding:6px 11px 6px 6px;border:1px solid rgba(85,242,255,.32);border-radius:15px;background:rgba(4,17,31,.76);backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(0,0,0,.24)}
+#feed .feed-short-top{position:absolute;top:12px;left:12px;right:12px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+#feed .feed-creator-profile{display:flex;flex:1 1 auto;align-items:center;gap:9px;min-width:0;max-width:calc(100% - 116px);padding:6px 11px 6px 6px;border:1px solid rgba(85,242,255,.32);border-radius:15px;background:rgba(4,17,31,.76);backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(0,0,0,.24)}
 #feed .feed-creator-avatar{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;overflow:hidden;border-radius:11px;border:1px solid rgba(85,242,255,.65);object-fit:cover;background:linear-gradient(135deg,#55f2ff,#ff72c6);color:#071827;font-weight:900;font-size:17px}
 #feed .feed-creator-meta{display:flex;flex-direction:column;min-width:0;gap:3px}
 #feed .feed-creator-meta strong{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-size:12px;line-height:1.15}
@@ -1404,6 +1404,7 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
  body{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
  main{padding-top:0!important;padding-bottom:0!important}
  .app-dock{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;left:8px!important;right:8px!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;height:64px!important;z-index:100!important}
+ #connectGlobalDock{display:grid!important;visibility:visible!important;pointer-events:auto!important}
  #feed.page.active{height:calc(100dvh - 52px - 82px - env(safe-area-inset-bottom))!important;overflow:hidden!important}
  #feed .feed-layout,#feed .feed-main,#feed #feedList,#feed .feed-post,#feed .feed-player-screen{height:100%!important;min-height:0!important;max-height:none!important}
  #feed .feed-player-screen{border-radius:0!important}
@@ -1680,8 +1681,8 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 @media(max-width:600px){
   #feed .feed-short-actions{bottom:132px!important}
 }
-#feed .feed-short-top-right{display:flex;align-items:center;gap:7px;pointer-events:auto}
-#feed .feed-live-entry{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid rgba(255,83,115,.55);border-radius:18px;background:rgba(35,8,22,.78);color:#fff;font-size:10px;font-weight:950;letter-spacing:1px;box-shadow:0 0 14px rgba(255,72,112,.18)}
+#feed .feed-short-top-right{position:relative;z-index:31;display:flex;flex:0 0 auto;align-items:center;gap:7px;pointer-events:auto;white-space:nowrap}
+#feed .feed-live-entry{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid rgba(255,83,115,.55);border-radius:18px;background:rgba(35,8,22,.78);color:#fff;font-size:10px;font-weight:950;letter-spacing:1px;box-shadow:0 0 14px rgba(255,72,112,.18)}
 #feed .feed-live-entry i{width:7px;height:7px;border-radius:50%;background:#ff526f;box-shadow:0 0 9px #ff526f}
 /* Pause-Overlay vollständig aus dem Shorts-Bild entfernt: Video direkt antippen. */
 #feed .feed-play-toggle{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
@@ -1702,6 +1703,10 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 
 /* Globale Feed-Navigation auch in Profilen und Unterseiten */
 .feed-player-dock{display:none!important}
+/* Unterseiten bleiben scrollbar; nur der Shorts-Feed sperrt den Dokument-Scroll. */
+body:not(:has(#feed.page.active)){position:relative!important;inset:auto!important;height:auto!important;min-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important}
+body:not(:has(#feed.page.active)) main{position:relative!important;inset:auto!important;height:auto!important;min-height:calc(100dvh - 56px)!important;overflow:visible!important}
+#profile.page.active{display:block!important;height:auto!important;min-height:0!important;overflow:visible!important}
 
 /* CONNECT VIDEO ARCHIVE */
 #profile .profile-archive-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:12px 14px;border:1px solid rgba(255,114,198,.34);border-radius:13px;background:rgba(255,114,198,.08);color:#ffd2ec;font-size:12px;font-weight:800;text-align:left}
@@ -2137,7 +2142,6 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
   </div>
   <div class="profile-videos-section">
     <div class="profile-videos-heading"><div><div class="eyebrow">DEIN CREATOR-BEREICH</div><h3>Meine Videos</h3></div><span id="profileVideoCount">0 ONLINE</span></div>
-    <button type="button" class="profile-archive-link" onclick="openFeedComposer()">＋ &nbsp; Video hochladen</button>
     <button type="button" class="profile-archive-link" onclick="showPage('videoArchive')">▣ &nbsp; Herausgenommene Videos verwalten <span id="profileArchiveCount">0</span></button>
     <div id="profileVideoGrid" class="profile-video-grid"><p class="profile-videos-empty">Deine veröffentlichten Videos erscheinen hier.</p></div>
   </div>
@@ -2509,7 +2513,7 @@ document.addEventListener("keydown", (event) => {
 /* NAVIGATION */
 function showPage(id) {
   closeMenu();
-  if(id!=="feed"){document.querySelectorAll("#feedList video").forEach(video=>video.pause());}
+  if(id!=="feed"){closeFeedComposer();document.querySelectorAll("#feedList video").forEach(video=>video.pause());}
   const page = document.getElementById(id);
   if (!page) return;
 
@@ -4111,6 +4115,7 @@ function feedEditorNext(){
 function feedEditorBack(){setFeedEditorStep(1);}
 function openFeedComposer(){
   if(!currentUser){showPage("login");return;}
+  if(document.querySelector(".page.active")?.id!=="feed")showPage("feed");
   document.getElementById("feedComposer")?.classList.add("open");
   document.body.classList.add("composer-open");
   setFeedEditorStep(1);
