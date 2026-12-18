@@ -1644,6 +1644,25 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #feed .feed-short-top-right{position:relative;z-index:12;display:flex;align-items:center;gap:8px;pointer-events:auto!important}
 #feed .feed-live-entry{position:relative;z-index:13;display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;padding:8px 12px!important;font-size:11px!important;box-shadow:0 0 16px rgba(255,72,112,.3)!important}
 
+
+/* CONNECT CREATOR STUDIO */
+#connectEditor{display:none;position:fixed;inset:0;z-index:100020;overflow:auto;padding:16px;background:rgba(2,8,19,.94);backdrop-filter:blur(16px)}
+#connectEditor.open{display:block}
+.editor-shell{width:min(100%,760px);margin:0 auto;padding:16px;border:1px solid rgba(105,237,255,.28);border-radius:22px;background:linear-gradient(145deg,#142640,#081426);box-shadow:0 20px 70px rgba(0,0,0,.5)}
+.editor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.editor-head strong{font-size:17px;color:#69edff;letter-spacing:.5px}
+.editor-preview-wrap{position:relative;width:min(100%,360px);height:min(53vh,520px);min-height:230px;margin:0 auto 14px;overflow:hidden;border:1px solid rgba(105,237,255,.25);border-radius:16px;background:#020711}
+#editorPreview{width:100%;height:100%;object-fit:contain;background:#020711}
+.editor-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.editor-control{min-width:0;padding:11px;border:1px solid rgba(125,190,220,.16);border-radius:13px;background:rgba(3,12,25,.55)}
+.editor-control label{display:block;margin:0 0 7px;color:#a9c5dc;font-size:11px}
+.editor-control input,.editor-control select{margin:0;padding:9px;font-size:12px}
+.editor-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.editor-actions button{flex:1}
+.editor-status{min-height:18px;margin:9px 2px 0;color:#9eb8d0;font-size:11px;line-height:1.45}
+.editor-hidden-input{display:none!important}
+@media(max-width:520px){#connectEditor{padding:8px}.editor-shell{padding:11px;border-radius:17px}.editor-controls{gap:7px}.editor-control{padding:9px}.editor-preview-wrap{height:42vh}}
+
 </style>
 </head>
 
@@ -1833,6 +1852,34 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
       <button class="feed-publish" type="button" onclick="publishFeedPost()">Veröffentlichen</button>
     </div>
     <div id="feedMediaPreview"></div>
+
+    <div class="editor-entry-row">
+      <button class="feed-tool" type="button" onclick="openConnectEditor()">✦ Video bearbeiten</button>
+    </div>
+    <div id="connectEditor" aria-hidden="true">
+      <section class="editor-shell" role="dialog" aria-modal="true" aria-label="Connect Video-Editor">
+        <div class="editor-head"><strong>✦ CONNECT CREATOR STUDIO</strong><button type="button" class="secondary" onclick="closeConnectEditor()">✕</button></div>
+        <div class="editor-preview-wrap"><video id="editorPreview" playsinline controls></video></div>
+        <div class="editor-actions">
+          <button type="button" class="feed-tool" onclick="document.getElementById('editorVideoInput').click()">＋ Video wählen</button>
+          <button type="button" class="feed-tool" onclick="document.getElementById('editorMusicInput').click()">♫ Musik hinzufügen</button>
+        </div>
+        <input id="editorVideoInput" class="editor-hidden-input" type="file" accept="video/mp4,video/webm,video/quicktime" onchange="loadEditorVideo(event)">
+        <input id="editorMusicInput" class="editor-hidden-input" type="file" accept="audio/*" onchange="loadEditorMusic(event)">
+        <div class="editor-controls" style="margin-top:11px">
+          <div class="editor-control"><label for="editorFilter">Bildlook / Effekt</label><select id="editorFilter" onchange="updateEditorPreview()"><option value="none">Original</option><option value="contrast(1.18) saturate(1.25)">Leuchtend</option><option value="grayscale(1)">Schwarz-Weiß</option><option value="sepia(.75) contrast(1.08)">Vintage</option><option value="hue-rotate(35deg) saturate(1.35)">Neon</option><option value="brightness(1.14) saturate(.8)">Soft Light</option></select></div>
+          <div class="editor-control"><label for="editorText">Text im Video</label><input id="editorText" type="text" maxlength="60" placeholder="Dein Text…" oninput="updateEditorPreview()"></div>
+          <div class="editor-control"><label for="editorStart">Start (Sekunden)</label><input id="editorStart" type="number" min="0" step=".1" value="0"></div>
+          <div class="editor-control"><label for="editorEnd">Ende (Sekunden)</label><input id="editorEnd" type="number" min="0" step=".1" placeholder="Videoende"></div>
+          <div class="editor-control"><label for="editorOriginalVolume">Originalton</label><input id="editorOriginalVolume" type="range" min="0" max="1" step=".05" value="1"></div>
+          <div class="editor-control"><label for="editorMusicVolume">Musiklautstärke</label><input id="editorMusicVolume" type="range" min="0" max="1" step=".05" value=".35"></div>
+        </div>
+        <p id="editorMusicName" class="editor-status">Noch keine Musik ausgewählt. Bitte nur eigene oder passend lizenzierte Musik verwenden.</p>
+        <div class="editor-actions"><button type="button" class="secondary" onclick="previewEditorMix()">▶ Vorschau</button><button type="button" class="feed-publish" id="editorExportButton" onclick="exportConnectEdit()">Video übernehmen</button></div>
+        <p id="editorStatus" class="editor-status" aria-live="polite">Wähle ein Video und gestalte deinen Clip. Der Export erfolgt auf deinem Gerät.</p>
+      </section>
+    </div>
+
   </div>
   <div class="feed-layout"><div class="feed-main"><div id="feedList" class="feed-list" aria-live="polite"></div></div></div>
 </section>
@@ -3789,6 +3836,115 @@ async function deleteProfileVideo(id){
 function toggleFeedComments(){
   document.getElementById("feedCommentsPanel")?.classList.toggle("open");
 }
+
+/* CONNECT CREATOR STUDIO — lokaler Schnitt, Filter, Text und Musikmix */
+let editorVideoUrl=null, editorMusicUrl=null, editorMusicFile=null, editorVideoFile=null, editorAudioContext=null, editorVideoSource=null, editorMusicSource=null;
+function openConnectEditor(){
+  if(!currentUser){showPage("login");return;}
+  const modal=document.getElementById("connectEditor");
+  if(!modal)return;
+  modal.classList.add("open");modal.setAttribute("aria-hidden","false");
+  document.getElementById("quickMenu")?.classList.remove("open");
+  document.getElementById("menuToggle")?.setAttribute("aria-expanded","false");
+  if(akproFeedMedia?.file&&!editorVideoFile){editorVideoFile=akproFeedMedia.file;setEditorVideo(editorVideoFile);}
+}
+function closeConnectEditor(){
+  const modal=document.getElementById("connectEditor");
+  if(modal){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");}
+  const v=document.getElementById("editorPreview");if(v)v.pause();
+}
+function loadEditorVideo(event){
+  const file=event.target.files?.[0];if(!file)return;
+  if(!/^video\/(mp4|webm|quicktime)$/.test(file.type)){alert("Bitte MP4, WebM oder MOV auswählen.");event.target.value="";return;}
+  if(file.size>150*1024*1024){alert("Das Video darf maximal 150 MB groß sein.");event.target.value="";return;}
+  editorVideoFile=file;setEditorVideo(file);
+}
+function setEditorVideo(file){
+  if(editorVideoUrl)URL.revokeObjectURL(editorVideoUrl);
+  editorVideoUrl=URL.createObjectURL(file);
+  const v=document.getElementById("editorPreview");v.src=editorVideoUrl;v.load();
+  document.getElementById("editorEnd").value="";
+  document.getElementById("editorStatus").textContent="Video geladen. Du kannst Filter, Text, Schnitt und Musik einstellen.";
+}
+function loadEditorMusic(event){
+  const file=event.target.files?.[0];if(!file)return;
+  if(!file.type.startsWith("audio/")){alert("Bitte eine Audiodatei auswählen.");return;}
+  if(editorMusicUrl)URL.revokeObjectURL(editorMusicUrl);
+  editorMusicFile=file;editorMusicUrl=URL.createObjectURL(file);
+  document.getElementById("editorMusicName").textContent="Musik ausgewählt: "+file.name;
+}
+function updateEditorPreview(){
+  const v=document.getElementById("editorPreview");
+  v.style.filter=document.getElementById("editorFilter").value;
+}
+function previewEditorMix(){
+  const v=document.getElementById("editorPreview");
+  if(!editorVideoFile){document.getElementById("editorStatus").textContent="Bitte zuerst ein Video auswählen.";return;}
+  const start=Math.max(0,Number(document.getElementById("editorStart").value)||0);
+  v.currentTime=start;v.play().catch(()=>{});
+  if(editorMusicUrl){
+    let audio=document.getElementById("editorMusicPreview");
+    if(!audio){audio=document.createElement("audio");audio.id="editorMusicPreview";audio.loop=true;audio.hidden=true;document.body.appendChild(audio);}
+    audio.src=editorMusicUrl;audio.volume=Number(document.getElementById("editorMusicVolume").value)||0;audio.currentTime=0;audio.play().catch(()=>{});
+  }
+  document.getElementById("editorStatus").textContent="Vorschau läuft. Für den Export bitte „Video übernehmen“ drücken.";
+}
+async function exportConnectEdit(){
+  const v=document.getElementById("editorPreview"),button=document.getElementById("editorExportButton"),status=document.getElementById("editorStatus");
+  if(!editorVideoFile){status.textContent="Bitte zuerst ein Video auswählen.";return;}
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){status.textContent="Dein Browser unterstützt den Videoexport leider nicht. Du kannst das Originalvideo weiterhin veröffentlichen.";return;}
+  const start=Math.max(0,Number(document.getElementById("editorStart").value)||0);
+  const endInput=Number(document.getElementById("editorEnd").value);
+  const end=Number.isFinite(endInput)&&endInput>start?Math.min(endInput,v.duration||endInput):(v.duration||0);
+  if(!end||end<=start){status.textContent="Bitte einen gültigen Start- und Endpunkt einstellen.";return;}
+  button.disabled=true;button.textContent="Export läuft …";status.textContent="Dein Video wird lokal verarbeitet. Bitte Connect geöffnet lassen.";
+  let ctx,stream,recorder,chunks=[],raf=0,music;
+  try{
+    const canvas=document.createElement("canvas"),w=v.videoWidth||720,h=v.videoHeight||1280;
+    canvas.width=Math.min(w,1080);canvas.height=Math.round(canvas.width*h/w);
+    const c=canvas.getContext("2d");stream=canvas.captureStream(30);
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const mix=ctx.createMediaStreamDestination();
+    const videoNode=ctx.createMediaElementSource(v),originalGain=ctx.createGain();
+    originalGain.gain.value=Number(document.getElementById("editorOriginalVolume").value);
+    videoNode.connect(originalGain);originalGain.connect(mix);originalGain.connect(ctx.destination);
+    if(editorMusicUrl){
+      music=new Audio(editorMusicUrl);music.loop=true;music.crossOrigin="anonymous";
+      const musicNode=ctx.createMediaElementSource(music),musicGain=ctx.createGain();
+      musicGain.gain.value=Number(document.getElementById("editorMusicVolume").value);
+      musicNode.connect(musicGain);musicGain.connect(mix);musicGain.connect(ctx.destination);
+      music.currentTime=0;await ctx.resume();await music.play();
+    }else await ctx.resume();
+    mix.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+    const mime=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));
+    recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);
+    recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};
+    const finished=new Promise((resolve,reject)=>{recorder.onerror=()=>reject(new Error("Videoexport fehlgeschlagen."));recorder.onstop=resolve;});
+    const draw=()=>{
+      if(v.currentTime>=end){if(recorder.state==="recording")recorder.stop();return;}
+      c.clearRect(0,0,canvas.width,canvas.height);c.filter=document.getElementById("editorFilter").value||"none";
+      const scale=Math.min(canvas.width/(v.videoWidth||canvas.width),canvas.height/(v.videoHeight||canvas.height));
+      const dw=(v.videoWidth||canvas.width)*scale,dh=(v.videoHeight||canvas.height)*scale;
+      c.drawImage(v,(canvas.width-dw)/2,(canvas.height-dh)/2,dw,dh);c.filter="none";
+      const caption=(document.getElementById("editorText").value||"").trim();
+      if(caption){c.font="bold "+Math.max(22,canvas.width*.045)+"px Arial";c.textAlign="center";c.lineWidth=5;c.strokeStyle="rgba(0,0,0,.75)";c.fillStyle="#fff";c.strokeText(caption,canvas.width/2,canvas.height*.12,canvas.width*.9);c.fillText(caption,canvas.width/2,canvas.height*.12,canvas.width*.9);}
+      raf=requestAnimationFrame(draw);
+    };
+    v.pause();v.currentTime=start;await new Promise(resolve=>v.addEventListener("seeked",resolve,{once:true}));
+    recorder.start(250);await v.play();draw();await finished;
+    cancelAnimationFrame(raf);if(music)music.pause();
+    const blob=new Blob(chunks,{type:recorder.mimeType||"video/webm"});
+    if(!blob.size)throw new Error("Der Export hat keine Videodaten erzeugt.");
+    const output=new File([blob],"connect-edit-"+Date.now()+".webm",{type:"video/webm"});
+    akproFeedMedia={file:output,type:"video",name:output.name};
+    const input=document.getElementById("feedMediaInput");if(input)input.value="";
+    const preview=document.getElementById("feedMediaPreview");if(preview){preview.textContent="Bearbeitetes Video bereit: "+output.name;preview.style.display="block";}
+    closeConnectEditor();status.textContent="Bearbeitetes Video wurde übernommen. Du kannst es jetzt veröffentlichen.";
+    alert("Dein bearbeitetes Video ist bereit. Füge noch eine Beschreibung hinzu und veröffentliche es.");
+  }catch(error){console.error("Connect Editor:",error);status.textContent="Export nicht möglich: "+(error.message||"Unbekannter Fehler")+". Das Original bleibt erhalten.";}
+  finally{cancelAnimationFrame(raf);if(music)music.pause();if(recorder&&recorder.state==="recording")recorder.stop();if(stream)stream.getTracks().forEach(t=>t.stop());if(ctx)await ctx.close().catch(()=>{});button.disabled=false;button.textContent="Video übernehmen";}
+}
+
 function openFeedComposer(){
   if(!currentUser){showPage("login");return;}
   document.getElementById("feedComposer")?.classList.add("open");
