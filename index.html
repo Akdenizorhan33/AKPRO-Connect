@@ -1644,6 +1644,9 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #feed .feed-short-top-right{position:relative;z-index:12;display:flex;align-items:center;gap:8px;pointer-events:auto!important}
 #feed .feed-live-entry{position:relative;z-index:13;display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;padding:8px 12px!important;font-size:11px!important;box-shadow:0 0 16px rgba(255,72,112,.3)!important}
 
+
+/* Globale Feed-Navigation auch in Profilen und Unterseiten */
+.feed-player-dock{display:none!important}
 </style>
 </head>
 
@@ -2338,6 +2341,11 @@ function showPage(id) {
   if (id === "inbox") loadInbox();
   if (id === "wallet") loadCoinBalance();
   if (id === "feed") renderFeed();
+
+  const dockKey = id==="feed"?"globalDockFeed":id==="members"?"globalDockDiscover":id==="inbox"?"globalDockChat":id==="profile"?"globalDockProfile":"";
+  document.querySelectorAll("#connectGlobalDock button").forEach(button=>button.classList.remove("active"));
+  const dockButton=document.getElementById(dockKey);
+  if(dockButton)dockButton.classList.add("active");
 
   updateHeader();
 }
@@ -4041,7 +4049,7 @@ async function addFeedComment(event,id){
 } 
 function focusFeedComment(id){document.getElementById("feedComment-"+id)?.focus();}
 async function shareFeedPost(id){const post=akproFeedPosts.find(p=>p.id===id);if(!post)return;const shareText=`${post.user}: ${post.text||"Schau dir diesen AKPRO-Beitrag an."}`;try{if(navigator.share)await navigator.share({title:"AKPRO CONNECT",text:shareText,url:location.href});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareText);alert("Beitragstext kopiert.");}else alert(shareText);}catch(e){if(e.name!=="AbortError")alert("Teilen ist auf diesem Gerät gerade nicht verfügbar.");}}
-function dockGo(id){showPage(id);document.querySelectorAll(".app-dock button").forEach(b=>b.classList.remove("active"));const key=id==="feed"?"dockFeed":id==="members"?"dockDiscover":id==="inbox"?"dockChat":id==="profile"?"dockProfile":"";const active=document.getElementById(key);if(active)active.classList.add("active");}
+function dockGo(id){showPage(id);}
 function dockCreate(){
   openFeedComposer();
   const picker=document.getElementById("feedMediaInput");
@@ -4055,6 +4063,15 @@ function dockCreate(){
 
 loadFeedPosts();
 </script>
+
+
+<nav class="app-dock connect-global-dock" id="connectGlobalDock" aria-label="Connect Hauptnavigation">
+  <button type="button" onclick="dockGo('feed')" id="globalDockFeed" aria-label="Social Feed"><span>⌂</span><small>FEED</small></button>
+  <button type="button" onclick="dockGo('members')" id="globalDockDiscover" aria-label="Mitglieder entdecken"><span>⌕</span><small>ENTDECKEN</small></button>
+  <button type="button" onclick="dockCreate()" id="globalDockCreate" aria-label="Video veröffentlichen"><span class="dock-create-icon">＋</span><small>ERSTELLEN</small></button>
+  <button type="button" onclick="dockGo('inbox')" id="globalDockChat" aria-label="Nachrichten"><span>▣</span><small>POST</small></button>
+  <button type="button" onclick="dockGo('profile')" id="globalDockProfile" aria-label="Mein Profil"><span>◉</span><small>PROFIL</small></button>
+</nav>
 
 </body>
 </html>
