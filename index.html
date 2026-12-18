@@ -1395,7 +1395,7 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 
 /* CONNECT CREATOR PROFILE + STABLE SHORTS DOCK */
 #feed .feed-short-top{position:absolute;top:12px;left:12px;right:12px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
-#feed .feed-creator-profile{display:flex;flex:1 1 auto;align-items:center;gap:9px;min-width:0;max-width:calc(100% - 116px);padding:6px 11px 6px 6px;border:1px solid rgba(85,242,255,.32);border-radius:15px;background:rgba(4,17,31,.76);backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(0,0,0,.24)}
+#feed .feed-creator-profile{display:flex;flex:1 1 auto;align-items:center;gap:9px;min-width:0;max-width:calc(100% - 164px);padding:6px 11px 6px 6px;border:1px solid rgba(85,242,255,.32);border-radius:15px;background:rgba(4,17,31,.76);backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(0,0,0,.24)}
 #feed .feed-creator-avatar{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;overflow:hidden;border-radius:11px;border:1px solid rgba(85,242,255,.65);object-fit:cover;background:linear-gradient(135deg,#55f2ff,#ff72c6);color:#071827;font-weight:900;font-size:17px}
 #feed .feed-creator-meta{display:flex;flex-direction:column;min-width:0;gap:3px}
 #feed .feed-creator-meta strong{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-size:12px;line-height:1.15}
@@ -1798,16 +1798,19 @@ body:not(:has(#feed.page.active)) main{position:relative!important;inset:auto!im
 }
 
 .member-search-panel{margin:14px 0 18px;padding:14px;border:1px solid rgba(101,223,242,.22);border-radius:15px;background:linear-gradient(145deg,rgba(22,35,59,.96),rgba(16,27,46,.98))}.member-search-panel label{margin:0 0 7px;color:var(--cyan)}.member-search-panel input{margin:0 0 4px}.member-search-panel #memberSearchResults:empty{display:none}.member-search-panel #memberSearchResults{display:grid;gap:7px;margin-top:8px}.member-search-panel #memberSearchResults button{width:100%;text-align:left;color:#eef8ff;background:#172b43;border:1px solid rgba(101,223,242,.16)}
-.feed-video-search{position:fixed;top:130px;left:50%;transform:translateX(-50%);z-index:1101;width:min(88%,520px);margin:0;pointer-events:auto}.feed-video-search input{width:100%;height:42px;padding:0 16px;border:1px solid rgba(130,220,245,.35);border-radius:24px;background:rgba(13,27,45,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#f4f8ff;box-shadow:0 8px 26px rgba(0,0,0,.2);outline:none}.feed-video-search input::placeholder{color:#b4c9dc}.feed-video-search input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,223,242,.12)}
+.feed-video-search{display:none;position:fixed;top:108px;left:50%;transform:translateX(-50%);z-index:1101;width:min(90%,420px);margin:0;padding:7px;gap:7px;align-items:center;border:1px solid rgba(130,220,245,.36);border-radius:22px;background:rgba(9,20,38,.68);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 12px 34px rgba(0,0,0,.34);pointer-events:auto}.feed-video-search.open{display:flex}.feed-video-search input{flex:1;min-width:0;width:100%;height:42px;padding:0 14px;border:1px solid rgba(130,220,245,.2);border-radius:16px;background:rgba(13,27,45,.34);color:#f4f8ff;outline:none}.feed-video-search input::placeholder{color:#b4c9dc}.feed-video-search input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,223,242,.12)}.feed-video-search button{width:36px;height:36px;flex:0 0 36px;border:1px solid rgba(130,220,245,.2);border-radius:12px;background:rgba(20,39,65,.72);color:#eafaff;font-size:15px}.feed-search-trigger{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;padding:0;border:1px solid rgba(130,220,245,.34);border-radius:13px;background:rgba(7,22,39,.72);backdrop-filter:blur(14px);color:#8cecff;pointer-events:auto;box-shadow:0 6px 18px rgba(0,0,0,.22)}.feed-search-trigger svg{width:20px;height:20px;display:block}.feed-search-trigger:active{transform:scale(.94)}
 
 /* CONNECT CREATOR EDITOR — mobile: preview above text, keyboard-ready */
 @media(max-width:600px){
-  body:has(#feed.page.active) .feed-video-search{top:116px!important;width:min(90%,520px)!important}
+  body:has(#feed.page.active) .feed-video-search{top:108px!important;width:min(90%,420px)!important}
   #feedComposer.open{
-    top:5px!important;
+    position:fixed!important;
+    top:calc(env(safe-area-inset-top) + 6px)!important;
+    bottom:calc(env(safe-area-inset-bottom) + 6px)!important;
+    left:50%!important;
     transform:translateX(-50%)!important;
-    height:calc(100dvh - 10px)!important;
-    max-height:calc(100dvh - 10px)!important;
+    height:auto!important;
+    max-height:none!important;
     overflow-y:auto!important;
     overscroll-behavior:contain;
   }
@@ -2019,7 +2022,7 @@ body:not(:has(#feed.page.active)) main{position:relative!important;inset:auto!im
     <div id="feedUploadStep" class="feed-upload-step">
       <div class="feed-step-number">SCHRITT 1 VON 2</div>
       <div class="feed-step-title">Wähle dein Video</div>
-      <div class="feed-step-subtitle">MP4 oder WebM · bis 50 MB</div>
+      <div class="feed-step-subtitle">MP4 oder WebM</div>
       <button class="feed-tool feed-select-video" type="button" onclick="document.getElementById('feedMediaInput').click()">＋ Video auswählen</button>
     </div>
     <div id="feedTextStep" class="feed-text-step" hidden>
@@ -2027,28 +2030,16 @@ body:not(:has(#feed.page.active)) main{position:relative!important;inset:auto!im
       <div class="feed-step-title">Text hinzufügen</div>
       <div class="feed-editor-workspace">
         <div class="feed-editor-left">
-          <label class="feed-editor-label" for="feedOverlayText">Dein Text im Video</label>
-          <textarea id="feedOverlayText" rows="4" placeholder="Schreib etwas Schönes … ❤️✨🥰" oninput="updateFeedOverlayPreview()"></textarea>
-          <div class="feed-emoji-row" aria-label="Emojis einfügen">
-            <button type="button" onclick="addFeedEmoji('❤️')">❤️</button>
-            <button type="button" onclick="addFeedEmoji('✨')">✨</button>
-            <button type="button" onclick="addFeedEmoji('🥰')">🥰</button>
-            <button type="button" onclick="addFeedEmoji('🌹')">🌹</button>
-            <button type="button" onclick="addFeedEmoji('🔥')">🔥</button>
-            <button type="button" onclick="addFeedEmoji('😍')">😍</button>
-            <button type="button" onclick="addFeedEmoji('😂')">😂</button>
-            <button type="button" onclick="addFeedEmoji('👏')">👏</button>
-          </div>
-          <label class="feed-editor-label" for="feedComposerText">Beschreibung (optional)</label>
-          <textarea id="feedComposerText" rows="2" placeholder="Kurze Videobeschreibung …"></textarea>
+          <label class="feed-editor-label" for="feedComposerText">Überschrift und Hashtags</label>
+          <textarea id="feedComposerText" rows="4" placeholder="Schreibe deine Überschrift und füge Hashtags hinzu …"></textarea>
         </div>
         <div class="feed-editor-right">
           <div class="feed-preview-label">VORSCHAU</div>
           <div id="feedEditorStage" class="feed-editor-stage" hidden>
             <video id="feedEditorVideo" playsinline controls muted preload="metadata"></video>
-            <div id="feedEditorGlass" class="feed-glass-overlay" onpointerdown="startFeedOverlayDrag(event)" onpointermove="moveFeedOverlayDrag(event)" onpointerup="endFeedOverlayDrag(event)" onpointercancel="endFeedOverlayDrag(event)"></div>
+            
           </div>
-          <div class="feed-preview-hint">Text im Video antippen und verschieben</div>
+          <div class="feed-preview-hint">Vorschau deines Videos</div>
         </div>
       </div>
       <input id="feedOverlayX" type="hidden" value="50">
@@ -2061,7 +2052,7 @@ body:not(:has(#feed.page.active)) main{position:relative!important;inset:auto!im
       <button id="feedPublishButton" class="feed-publish" type="button" onclick="publishFeedPost()" hidden>Video veröffentlichen</button>
     </div>
   </div>
-  <div class="feed-video-search"><input id="feedVideoSearch" type="search" placeholder="⌕ Videos und Creator suchen …" autocomplete="off" aria-label="Videos und Creator suchen"></div><div class="feed-layout"><div class="feed-main"><div id="feedList" class="feed-list" aria-live="polite"></div></div></div>
+  <div class="feed-video-search" id="feedVideoSearchPanel"><input id="feedVideoSearch" type="search" placeholder="Videos und Creator suchen …" autocomplete="off" aria-label="Videos und Creator suchen"><button type="button" onclick="toggleFeedSearch(false)" aria-label="Suche schließen">✕</button></div><div class="feed-layout"><div class="feed-main"><div id="feedList" class="feed-list" aria-live="polite"></div></div></div>
 </section>
 
 <section id="dashboard" class="page">
@@ -3866,6 +3857,16 @@ function saveFeedPosts(){try{localStorage.setItem(AKPRO_FEED_KEY,JSON.stringify(
 let akproFeedIndex=0;
 let akproFeedTouchY=0;
 let akproFeedSearchTerm="";
+function toggleFeedSearch(force){
+  const panel=document.getElementById("feedVideoSearchPanel");
+  const field=document.getElementById("feedVideoSearch");
+  if(!panel)return;
+  const open=typeof force==="boolean"?force:!panel.classList.contains("open");
+  panel.classList.toggle("open",open);
+  if(open){setTimeout(()=>field?.focus({preventScroll:true}),40);}
+  else if(field){field.value="";akproFeedSearchTerm="";renderFeed();}
+}
+document.addEventListener("keydown",event=>{if(event.key==="Escape")toggleFeedSearch(false);});
 document.addEventListener("input",function(event){
   if(event.target.id!=="feedVideoSearch")return;
   akproFeedSearchTerm=event.target.value.trim().toLocaleLowerCase("de");
@@ -3906,7 +3907,7 @@ function renderFeed(){
     '<article class="feed-post" data-post-id="'+postId+'">'+
       '<div class="feed-player-screen">'+
         videoHtml+glassOverlay+
-        '<div class="feed-short-top"><div class="feed-creator-profile">'+(post.avatarUrl?'<img class="feed-creator-avatar" src="'+akproEscape(post.avatarUrl)+'" alt="">':'<span class="feed-creator-avatar feed-creator-fallback">'+akproEscape((post.user||"C").slice(0,1).toUpperCase())+'</span>')+'<span class="feed-creator-meta"><strong>'+user+'</strong><small>CONNECT CREATOR</small></span></div><div class="feed-short-top-right"><button class="feed-live-entry" type="button" onclick="openConnectLivePanel()" aria-label="Connect Live öffnen"><i></i> LIVE</button><span class="feed-short-count">'+(akproFeedIndex+1)+' / '+posts.length+'</span></div></div>'+
+        '<div class="feed-short-top"><div class="feed-creator-profile">'+(post.avatarUrl?'<img class="feed-creator-avatar" src="'+akproEscape(post.avatarUrl)+'" alt="">':'<span class="feed-creator-avatar feed-creator-fallback">'+akproEscape((post.user||"C").slice(0,1).toUpperCase())+'</span>')+'<span class="feed-creator-meta"><strong>'+user+'</strong><small>CONNECT CREATOR</small></span></div><button class="feed-search-trigger" type="button" onclick="toggleFeedSearch()" aria-label="Videos und Creator suchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><div class="feed-short-top-right"><button class="feed-live-entry" type="button" onclick="openConnectLivePanel()" aria-label="Connect Live öffnen"><i></i> LIVE</button><span class="feed-short-count">'+(akproFeedIndex+1)+' / '+posts.length+'</span></div></div>'+
       '<button class="feed-ai-promo" type="button" onclick="menuGo(\'ai\')" aria-label="KI Lounge entdecken"><span class="feed-ai-promo-mark">✧</span><span class="feed-ai-promo-title">KI LOUNGE</span><span class="feed-ai-promo-sub">ENTDECKEN</span></button>'+
         '<button id="feedAudioToggle" type="button" onclick="toggleFeedAudio()" aria-label="Ton ausschalten">♫</button>'+
         '<button class="feed-play-toggle" type="button" onclick="event.stopPropagation();toggleCurrentFeedPlayback()" aria-label="Video fortsetzen" aria-hidden="true">▶</button>'+
@@ -4255,9 +4256,6 @@ async function publishFeedPost(){
   if(akproUploadInProgress)return;
   const field=document.getElementById("feedComposerText");
   const text=(field?.value||"").trim();
-  const overlayText=(document.getElementById("feedOverlayText")?.value||"").trim();
-  const overlayX=Math.max(0,Math.min(100,Number(document.getElementById("feedOverlayX")?.value||50)));
-  const overlayY=Math.max(0,Math.min(100,Number(document.getElementById("feedOverlayY")?.value||82)));
   const publishButton=document.getElementById("feedPublishButton");
 
   const file=akproFeedMedia?.file;
@@ -4303,9 +4301,11 @@ async function publishFeedPost(){
   akproUploadInProgress=true;
   if(publishButton){publishButton.disabled=true;publishButton.textContent="Wird veröffentlicht …";}
 
-  let uploadCompleted=false,coverUploadedPath=null;
+  let uploadCompleted=false,postSaved=false,coverUploadedPath=null;
+  let publishStage="Video-Upload";
   try{
     await uploadFeedVideo(file,uploadedPath);uploadCompleted=true;
+    publishStage="Beitrag speichern";
     const {data:urlData}=db.storage.from("feed-media").getPublicUrl(uploadedPath);
     const mediaUrl=urlData?.publicUrl;if(!mediaUrl)throw new Error("Die öffentliche Video-Adresse konnte nicht erstellt werden.");
     let coverUrl=null;
@@ -4317,13 +4317,14 @@ async function publishFeedPost(){
     }
     const {error}=await db.from("feed_posts").insert({
       user_id:currentUser.id,username:username,text:text,media_url:mediaUrl,media_type:"video",
-      cover_url:coverUrl,overlay_text:overlayText,overlay_x:overlayX,overlay_y:overlayY,allow_download:true
+      cover_url:coverUrl,overlay_text:null,overlay_x:50,overlay_y:82,allow_download:true
     });
     if(error)throw error;
+    postSaved=true;
+    publishStage="Feed aktualisieren";
 
     if(field)field.value="";
     resetFeedEditor();
-    const overlayField=document.getElementById("feedOverlayText");if(overlayField)overlayField.value="";
     const nextButton=document.getElementById("feedNextButton");if(nextButton)nextButton.disabled=true;
     setFeedEditorStep(1);
     akproFeedMedia=null;
@@ -4337,10 +4338,15 @@ async function publishFeedPost(){
     alert("Dein Video wurde veröffentlicht und deinem Profil zugeordnet!");
   }catch(error){
     console.error("Connect Video-Upload:",error);
-    if(uploadCompleted){try{await db.storage.from("feed-media").remove([uploadedPath]);}catch(cleanupError){console.warn("Upload-Aufräumen:",cleanupError);}}
+    if(uploadCompleted&&!postSaved){try{await db.storage.from("feed-media").remove([uploadedPath]);}catch(cleanupError){console.warn("Upload-Aufräumen:",cleanupError);}}
     if(coverUploadedPath){try{await db.storage.from("feed-media").remove([coverUploadedPath]);}catch(cleanupError){console.warn("Cover-Aufräumen:",cleanupError);}}
     const detail=error?.message||String(error)||"Unbekannter Netzwerkfehler";
-    alert("Video konnte nicht veröffentlicht werden: "+detail+"\nBitte prüfe deine Internetverbindung und versuche es erneut.");
+    if(postSaved){
+      console.warn("Connect Video gespeichert; Feed-Aktualisierung fehlgeschlagen:",error);
+      alert("Dein Video wurde veröffentlicht. Der Feed konnte gerade nicht aktualisiert werden. Bitte lade Connect neu.");
+    }else{
+      alert(publishStage+" fehlgeschlagen: "+detail+"\nDein Video ist noch nicht veröffentlicht. Bitte versuche es erneut.");
+    }
   }finally{
     akproUploadInProgress=false;
     if(publishButton){publishButton.disabled=false;publishButton.textContent="Video veröffentlichen";}
@@ -4459,10 +4465,10 @@ async function previewFeedMedia(event){
   const stage=document.getElementById("feedEditorStage"),video=document.getElementById("feedEditorVideo");
   if(stage)stage.hidden=false;
   if(video){video.src=akproEditorObjectUrl;video.addEventListener("loadedmetadata",()=>buildFeedCoverFrames(video),{once:true});video.load();}
-  preview.textContent="Video bereit. Jetzt Text hinzufügen.";
+  preview.textContent="Video bereit. Ergänze Überschrift und Hashtags.";
   preview.style.display="block";setFeedEditorStep(2);updateFeedOverlayPreview();
-  const overlayField=document.getElementById("feedOverlayText");
-  if(overlayField){setTimeout(()=>{overlayField.focus({preventScroll:true});overlayField.setSelectionRange(overlayField.value.length,overlayField.value.length);},250);}
+  const captionField=document.getElementById("feedComposerText");
+  if(captionField){setTimeout(()=>{captionField.focus({preventScroll:true});captionField.setSelectionRange(captionField.value.length,captionField.value.length);},250);}
 }
  async function toggleFeedLike(id){
   if(!currentUser){
