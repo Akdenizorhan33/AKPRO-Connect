@@ -1653,10 +1653,10 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #profile .profile-archive-link span{min-width:24px;padding:4px 7px;border-radius:8px;background:rgba(255,114,198,.16);text-align:center}
 #videoArchive .archive-intro{margin:0 0 16px;color:#a8bed2;font-size:13px;line-height:1.5}
 #videoArchive .archive-video-grid{margin-bottom:12px}
-#videoArchive .archive-video-tile{border-color:rgba(255,177,91,.55);touch-action:pan-y}
-#videoArchive .archive-video-tile video{display:block;width:100%;height:100%;object-fit:cover;opacity:.72;filter:saturate(.7)}
-#videoArchive .archive-status{top:7px;bottom:auto;left:6px;right:auto;background:rgba(255,155,62,.9);color:#201306;font-weight:900}
-#videoArchive .profile-video-visibility{position:absolute;left:5px;right:5px;bottom:29px;z-index:3;width:calc(100% - 10px);padding:7px 4px;border:1px solid rgba(105,237,255,.35);border-radius:8px;background:rgba(4,17,31,.9);color:#8cecff;font-size:9px;font-weight:900}
+#videoArchive .archive-video-tile{border-color:rgba(255,177,91,.55);touch-action:pan-y;aspect-ratio:auto!important;overflow:visible!important;padding:8px 8px 12px!important;display:flex;flex-direction:column;gap:8px}
+#videoArchive .archive-video-tile video{display:block;width:100%;height:auto!important;aspect-ratio:9/16;object-fit:contain;background:#050d19;opacity:.85;filter:saturate(.85);border-radius:9px}
+#videoArchive .archive-status{top:14px;bottom:auto;left:14px;right:auto;background:rgba(255,155,62,.95);color:#201306;font-weight:900}
+#videoArchive .profile-video-visibility{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;z-index:3;width:100%!important;min-height:42px;padding:10px 8px!important;margin-top:2px;border:1px solid rgba(105,237,255,.5);border-radius:10px;background:linear-gradient(100deg,rgba(18,74,94,.96),rgba(22,48,78,.96));color:#a7f4ff;font-size:12px!important;font-weight:900}
 #videoArchive .archive-hold-hint{margin:10px 0 16px;color:#9eb2ca;font-size:11px;text-align:center}
 </style>
 </head>
@@ -2614,7 +2614,7 @@ function renderArchivedVideos(){
   grid.innerHTML=offline.map(post=>{
     const id=akproEscape(post.id);
     const caption=akproEscape(post.text||"Connect Video");
-    return '<div class="profile-video-tile archive-video-tile" onpointerdown="startArchiveHold(event,\''+id+'\')" onpointerup="cancelArchiveHold()" onpointerleave="cancelArchiveHold()" onpointercancel="cancelArchiveHold()" oncontextmenu="event.preventDefault();deleteProfileVideo(\''+id+'\');return false;"><video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video><div class="profile-video-caption">'+caption+'</div><span class="profile-video-status archive-status">OFFLINE</span><button class="profile-video-visibility" type="button" onclick="setFeedPostVisibility(\''+id+'\',true)">↻ Wieder veröffentlichen</button></div>';
+    return '<div class="profile-video-tile archive-video-tile" onpointerdown="startArchiveHold(event,\''+id+'\')" onpointerup="cancelArchiveHold()" onpointerleave="cancelArchiveHold()" onpointercancel="cancelArchiveHold()" oncontextmenu="event.preventDefault();deleteProfileVideo(\''+id+'\');return false;"><video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video><div class="profile-video-caption">'+caption+'</div><span class="profile-video-status archive-status">OFFLINE</span><button class="profile-video-visibility" type="button" onclick="setFeedPostVisibility(\''+id+'\',true)">↻ Wieder online setzen</button></div>';
   }).join("");
 }
 let archiveHoldTimer=null;
@@ -2671,6 +2671,7 @@ async function setFeedPostVisibility(id,isPublic){
     return;
   }
   await loadFeedPosts();
+  if(isPublic)alert("Dein Video ist wieder online und erscheint im öffentlichen Connect-Feed.");
 }
  
 /* PROFIL LADEN */
