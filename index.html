@@ -3838,7 +3838,7 @@ function toggleFeedComments(){
 }
 
 /* CONNECT CREATOR STUDIO — lokaler Schnitt, Filter, Text und Musikmix */
-let editorVideoUrl=null, editorMusicUrl=null, editorMusicFile=null, editorVideoFile=null, editorAudioContext=null, editorVideoSource=null, editorMusicSource=null;
+let editorVideoUrl=null, editorMusicUrl=null, editorMusicFile=null, editorVideoFile=null, editorAudioContext=null, editorVideoSource=null;
 function openConnectEditor(){
   if(!currentUser){showPage("login");return;}
   const modal=document.getElementById("connectEditor");
@@ -3903,11 +3903,12 @@ async function exportConnectEdit(){
     const canvas=document.createElement("canvas"),w=v.videoWidth||720,h=v.videoHeight||1280;
     canvas.width=Math.min(w,1080);canvas.height=Math.round(canvas.width*h/w);
     const c=canvas.getContext("2d");stream=canvas.captureStream(30);
-    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    if(!editorAudioContext){editorAudioContext=new (window.AudioContext||window.webkitAudioContext)();editorVideoSource=editorAudioContext.createMediaElementSource(v);}
+    ctx=editorAudioContext;
     const mix=ctx.createMediaStreamDestination();
-    const videoNode=ctx.createMediaElementSource(v),originalGain=ctx.createGain();
+    const originalGain=ctx.createGain();
     originalGain.gain.value=Number(document.getElementById("editorOriginalVolume").value);
-    videoNode.connect(originalGain);originalGain.connect(mix);originalGain.connect(ctx.destination);
+    editorVideoSource.connect(originalGain);originalGain.connect(mix);originalGain.connect(ctx.destination);
     if(editorMusicUrl){
       music=new Audio(editorMusicUrl);music.loop=true;music.crossOrigin="anonymous";
       const musicNode=ctx.createMediaElementSource(music),musicGain=ctx.createGain();
@@ -3942,7 +3943,7 @@ async function exportConnectEdit(){
     closeConnectEditor();status.textContent="Bearbeitetes Video wurde übernommen. Du kannst es jetzt veröffentlichen.";
     alert("Dein bearbeitetes Video ist bereit. Füge noch eine Beschreibung hinzu und veröffentliche es.");
   }catch(error){console.error("Connect Editor:",error);status.textContent="Export nicht möglich: "+(error.message||"Unbekannter Fehler")+". Das Original bleibt erhalten.";}
-  finally{cancelAnimationFrame(raf);if(music)music.pause();if(recorder&&recorder.state==="recording")recorder.stop();if(stream)stream.getTracks().forEach(t=>t.stop());if(ctx)await ctx.close().catch(()=>{});button.disabled=false;button.textContent="Video übernehmen";}
+  finally{cancelAnimationFrame(raf);if(music)music.pause();if(recorder&&recorder.state==="recording")recorder.stop();if(stream)stream.getTracks().forEach(t=>t.stop());button.disabled=false;button.textContent="Video übernehmen";}
 }
 
 function openFeedComposer(){
