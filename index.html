@@ -1953,7 +1953,7 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
       <button class="feed-publish" type="button" onclick="publishFeedPost()">Veröffentlichen</button>
     </div>
     <div id="feedMediaPreview"></div>
-    <div id="feedEditorStage" class="feed-editor-stage" hidden><video id="feedEditorVideo" playsinline controls muted></video><div id="feedEditorGlass" class="feed-glass-overlay"></div></div>
+    <div id="feedEditorStage" class="feed-editor-stage" hidden><video id="feedEditorVideo" playsinline controls muted preload="metadata"></video><div id="feedEditorGlass" class="feed-glass-overlay"></div></div>
     <div id="feedCoverStrip" class="feed-cover-strip" aria-label="Videotitelbild auswählen"></div>
   </div>
   <div class="feed-layout"><div class="feed-main"><div id="feedList" class="feed-list" aria-live="polite"></div></div></div>
@@ -4221,7 +4221,7 @@ async function previewFeedMedia(event){
   akproEditorObjectUrl=URL.createObjectURL(file);
   const stage=document.getElementById("feedEditorStage"),video=document.getElementById("feedEditorVideo");
   if(stage)stage.hidden=false;
-  if(video){video.src=akproEditorObjectUrl;video.load();video.addEventListener("loadedmetadata",()=>buildFeedCoverFrames(video),{once:true});}
+  if(video){video.src=akproEditorObjectUrl;video.addEventListener("loadedmetadata",()=>buildFeedCoverFrames(video),{once:true});video.load();}
   preview.textContent="Video ausgewählt. Wähle dein Coverbild und gestalte den Glas-Text.";
   preview.style.display="block";updateFeedOverlayPreview();
 }
