@@ -4230,7 +4230,7 @@ async function publishFeedPost(){
     }
     const {error}=await db.from("feed_posts").insert({
       user_id:currentUser.id,username:username,text:text,media_url:mediaUrl,media_type:"video",
-      cover_url:coverUrl,overlay_text:overlayText,overlay_x:overlayX,overlay_y:overlayY,allow_download:false
+      cover_url:coverUrl,overlay_text:overlayText,overlay_x:overlayX,overlay_y:overlayY,allow_download:true
     });
     if(error)throw error;
 
