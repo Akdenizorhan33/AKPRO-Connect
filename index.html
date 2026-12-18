@@ -1206,6 +1206,33 @@ body.composer-open{overflow:hidden!important;overscroll-behavior:none!important}
 #feedComposer #feedMediaPreview{flex:0 0 auto;margin:0;font-size:11px}
 #feedComposer #feedCoverStrip{display:none!important}
 @media(max-height:700px){#feedComposer.open{gap:6px;padding:10px}#feedComposer .feed-editor-stage{max-height:34dvh}#feedComposer #feedOverlayText{min-height:44px}}
+#feedComposer.open{gap:12px}
+#feedComposer .feed-upload-step,#feedComposer .feed-text-step{min-height:0;flex:1 1 auto}
+#feedComposer .feed-upload-step{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+#feedComposer .feed-step-number{font-size:10px;letter-spacing:2px;font-weight:900;color:#65dff2}
+#feedComposer .feed-step-title{font-size:21px;font-weight:850;color:#f5f8ff}
+#feedComposer .feed-step-subtitle{font-size:12px;color:#a8bed6}
+#feedComposer .feed-select-video{width:min(100%,260px);padding:14px}
+#feedComposer .feed-text-step{display:flex;flex-direction:column;gap:12px}
+#feedComposer .feed-editor-workspace{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:start;min-height:0}
+#feedComposer .feed-editor-left{min-width:0;display:flex;flex-direction:column;gap:8px}
+#feedComposer .feed-editor-label{font-size:11px;font-weight:800;color:#b9d5e8;letter-spacing:.3px}
+#feedComposer #feedOverlayText{min-height:105px;max-height:140px}
+#feedComposer #feedComposerText{min-height:58px;max-height:80px}
+#feedComposer .feed-emoji-row{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:5px}
+#feedComposer .feed-emoji-row button{width:30px;height:30px;font-size:16px}
+#feedComposer .feed-editor-right{width:150px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px}
+#feedComposer .feed-preview-label{font-size:9px;letter-spacing:1.6px;font-weight:900;color:#65dff2}
+#feedComposer .feed-editor-stage{width:142px;height:253px;min-height:0;max-height:none;flex:none;aspect-ratio:9/16;margin:0 auto}
+#feedComposer .feed-editor-stage video{width:100%;height:100%;object-fit:contain}
+#feedComposer .feed-preview-hint{font-size:9px;line-height:1.35;color:#92a9c1;text-align:center}
+#feedComposer .feed-editor-actions{display:flex;flex:0 0 auto;gap:8px;margin:0}
+#feedComposer .feed-editor-actions button{flex:1 1 0;min-width:0}
+#feedComposer #feedBackButton{max-width:100px}
+#feedComposer #feedPublishButton{width:100%}
+#feedComposer #feedMediaPreview{font-size:10px;margin:0}
+#feedComposer [hidden]{display:none!important}
+@media(max-width:370px){#feedComposer .feed-editor-workspace{grid-template-columns:minmax(0,1fr) 124px;gap:8px}#feedComposer .feed-editor-right{width:124px}#feedComposer .feed-editor-stage{width:118px;height:210px}#feedComposer .feed-emoji-row{gap:3px}#feedComposer .feed-emoji-row button{width:27px;height:27px}}
 #feed .feed-glass-overlay{position:absolute;z-index:3;left:50%;top:82%;transform:translate(-50%,-50%);max-width:calc(100% - 92px);width:max-content;padding:9px 13px;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(12,22,38,.28);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);color:#fff;font-size:clamp(13px,3.4vw,17px);font-weight:800;line-height:1.35;text-align:center;text-shadow:0 2px 7px rgba(0,0,0,.9);white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none}
 #feed .feed-glass-overlay:empty{display:none}
 @media(max-width:600px){
@@ -1940,32 +1967,53 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 <section id="feed" class="page active">
   <div class="feed-composer" id="feedComposer" aria-label="Video veröffentlichen">
     <div class="composer-head">
-      <div><strong>Dein Video</strong><small style="display:block;color:#9eb2cc">Ein Moment. Dein Stil. Connect.</small></div>
+      <div><strong>Connect Creator</strong><small style="display:block;color:#9eb2cc">Dein Video. Dein Moment.</small></div>
       <button type="button" class="secondary" onclick="closeFeedComposer()" aria-label="Schließen">✕</button>
     </div>
     <input type="file" id="feedMediaInput" accept="video/mp4,video/webm" onchange="previewFeedMedia(event)" hidden>
-    <button class="feed-tool feed-select-video" type="button" onclick="document.getElementById('feedMediaInput').click()">＋ Video auswählen</button>
-    <div id="feedEditorStage" class="feed-editor-stage" hidden>
-      <video id="feedEditorVideo" playsinline controls muted preload="metadata"></video>
-      <div id="feedEditorGlass" class="feed-glass-overlay" onpointerdown="startFeedOverlayDrag(event)" onpointermove="moveFeedOverlayDrag(event)" onpointerup="endFeedOverlayDrag(event)" onpointercancel="endFeedOverlayDrag(event)"></div>
+    <div id="feedUploadStep" class="feed-upload-step">
+      <div class="feed-step-number">SCHRITT 1 VON 2</div>
+      <div class="feed-step-title">Wähle dein Video</div>
+      <div class="feed-step-subtitle">MP4 oder WebM · bis 50 MB</div>
+      <button class="feed-tool feed-select-video" type="button" onclick="document.getElementById('feedMediaInput').click()">＋ Video auswählen</button>
     </div>
-    <textarea id="feedOverlayText" rows="2" placeholder="Dein Text auf dem Video … ❤️✨🥰" oninput="updateFeedOverlayPreview()"></textarea>
-    <div class="feed-emoji-row" aria-label="Emojis einfügen">
-      <button type="button" onclick="addFeedEmoji('❤️')">❤️</button>
-      <button type="button" onclick="addFeedEmoji('✨')">✨</button>
-      <button type="button" onclick="addFeedEmoji('🥰')">🥰</button>
-      <button type="button" onclick="addFeedEmoji('🌹')">🌹</button>
-      <button type="button" onclick="addFeedEmoji('🔥')">🔥</button>
-      <button type="button" onclick="addFeedEmoji('😍')">😍</button>
-      <button type="button" onclick="addFeedEmoji('😂')">😂</button>
-      <button type="button" onclick="addFeedEmoji('👏')">👏</button>
+    <div id="feedTextStep" class="feed-text-step" hidden>
+      <div class="feed-step-number">SCHRITT 2 VON 2</div>
+      <div class="feed-step-title">Text hinzufügen</div>
+      <div class="feed-editor-workspace">
+        <div class="feed-editor-left">
+          <label class="feed-editor-label" for="feedOverlayText">Dein Text im Video</label>
+          <textarea id="feedOverlayText" rows="4" placeholder="Schreib etwas Schönes … ❤️✨🥰" oninput="updateFeedOverlayPreview()"></textarea>
+          <div class="feed-emoji-row" aria-label="Emojis einfügen">
+            <button type="button" onclick="addFeedEmoji('❤️')">❤️</button>
+            <button type="button" onclick="addFeedEmoji('✨')">✨</button>
+            <button type="button" onclick="addFeedEmoji('🥰')">🥰</button>
+            <button type="button" onclick="addFeedEmoji('🌹')">🌹</button>
+            <button type="button" onclick="addFeedEmoji('🔥')">🔥</button>
+            <button type="button" onclick="addFeedEmoji('😍')">😍</button>
+            <button type="button" onclick="addFeedEmoji('😂')">😂</button>
+            <button type="button" onclick="addFeedEmoji('👏')">👏</button>
+          </div>
+          <label class="feed-editor-label" for="feedComposerText">Beschreibung (optional)</label>
+          <textarea id="feedComposerText" rows="2" placeholder="Kurze Videobeschreibung …"></textarea>
+        </div>
+        <div class="feed-editor-right">
+          <div class="feed-preview-label">VORSCHAU</div>
+          <div id="feedEditorStage" class="feed-editor-stage" hidden>
+            <video id="feedEditorVideo" playsinline controls muted preload="metadata"></video>
+            <div id="feedEditorGlass" class="feed-glass-overlay" onpointerdown="startFeedOverlayDrag(event)" onpointermove="moveFeedOverlayDrag(event)" onpointerup="endFeedOverlayDrag(event)" onpointercancel="endFeedOverlayDrag(event)"></div>
+          </div>
+          <div class="feed-preview-hint">Text im Video antippen und verschieben</div>
+        </div>
+      </div>
+      <input id="feedOverlayX" type="hidden" value="50">
+      <input id="feedOverlayY" type="hidden" value="82">
     </div>
-    <textarea id="feedComposerText" rows="1" placeholder="Beschreibung hinzufügen (optional)"></textarea>
-    <input id="feedOverlayX" type="hidden" value="50">
-    <input id="feedOverlayY" type="hidden" value="82">
     <div id="feedMediaPreview"></div>
-    <div class="composer-tools">
-      <button class="feed-publish" type="button" onclick="publishFeedPost()">Veröffentlichen</button>
+    <div class="composer-tools feed-editor-actions">
+      <button id="feedBackButton" class="feed-tool" type="button" onclick="feedEditorBack()">Zurück</button>
+      <button id="feedNextButton" class="feed-publish" type="button" onclick="feedEditorNext()" disabled>Weiter</button>
+      <button id="feedPublishButton" class="feed-publish" type="button" onclick="publishFeedPost()" hidden>Video veröffentlichen</button>
     </div>
   </div>
   <div class="feed-layout"><div class="feed-main"><div id="feedList" class="feed-list" aria-live="polite"></div></div></div>
@@ -3999,10 +4047,31 @@ async function deleteProfileVideo(id){
 function toggleFeedComments(){
   document.getElementById("feedCommentsPanel")?.classList.toggle("open");
 }
+function setFeedEditorStep(step){
+  const first=document.getElementById("feedUploadStep");
+  const second=document.getElementById("feedTextStep");
+  const back=document.getElementById("feedBackButton");
+  const next=document.getElementById("feedNextButton");
+  const publish=document.getElementById("feedPublishButton");
+  if(first)first.hidden=step!==1;
+  if(second)second.hidden=step!==2;
+  if(back)back.hidden=step===1;
+  if(next)next.hidden=step!==1;
+  if(publish)publish.hidden=step!==2;
+  const composer=document.getElementById("feedComposer");
+  if(composer)composer.dataset.step=String(step);
+}
+function feedEditorNext(){
+  if(!akproFeedMedia?.file){document.getElementById("feedMediaInput")?.click();return;}
+  setFeedEditorStep(2);
+  updateFeedOverlayPreview();
+}
+function feedEditorBack(){setFeedEditorStep(1);}
 function openFeedComposer(){
   if(!currentUser){showPage("login");return;}
   document.getElementById("feedComposer")?.classList.add("open");
   document.body.classList.add("composer-open");
+  setFeedEditorStep(1);
   document.getElementById("quickMenu")?.classList.remove("open");
   document.getElementById("menuToggle")?.setAttribute("aria-expanded","false");
 }
@@ -4141,6 +4210,9 @@ async function publishFeedPost(){
 
     if(field)field.value="";
     resetFeedEditor();
+    const overlayField=document.getElementById("feedOverlayText");if(overlayField)overlayField.value="";
+    const nextButton=document.getElementById("feedNextButton");if(nextButton)nextButton.disabled=true;
+    setFeedEditorStep(1);
     akproFeedMedia=null;
     const fileInput=document.getElementById("feedMediaInput");
     if(fileInput)fileInput.value="";
@@ -4238,7 +4310,7 @@ function resetFeedEditor(){
   akproCoverFrames=[];akproSelectedCoverBlob=null;
   if(akproEditorObjectUrl){URL.revokeObjectURL(akproEditorObjectUrl);akproEditorObjectUrl=null;}
   const stage=document.getElementById("feedEditorStage"),strip=document.getElementById("feedCoverStrip"),video=document.getElementById("feedEditorVideo");
-  if(stage)stage.hidden=true;if(strip)strip.innerHTML="";
+  if(stage)stage.hidden=false;if(strip)strip.innerHTML="";
   if(video){video.pause();video.removeAttribute("src");video.load();}
   const t=document.getElementById("feedOverlayText");if(t)t.value="";
   const x=document.getElementById("feedOverlayX");if(x)x.value=50;
@@ -4268,13 +4340,14 @@ async function previewFeedMedia(event){
   }
 
   akproFeedMedia={file:file,type:"video",name:file.name};
+  const nextButton=document.getElementById("feedNextButton");if(nextButton)nextButton.disabled=false;
   resetFeedEditor();
   akproEditorObjectUrl=URL.createObjectURL(file);
   const stage=document.getElementById("feedEditorStage"),video=document.getElementById("feedEditorVideo");
   if(stage)stage.hidden=false;
   if(video){video.src=akproEditorObjectUrl;video.addEventListener("loadedmetadata",()=>buildFeedCoverFrames(video),{once:true});video.load();}
-  preview.textContent="Video ausgewählt. Wähle dein Coverbild und gestalte den Glas-Text.";
-  preview.style.display="block";updateFeedOverlayPreview();
+  preview.textContent="Video bereit. Jetzt Text hinzufügen.";
+  preview.style.display="block";setFeedEditorStep(2);updateFeedOverlayPreview();
 }
  async function toggleFeedLike(id){
   if(!currentUser){
