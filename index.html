@@ -2154,6 +2154,11 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
   <div class="eyebrow">Menschen kennenlernen</div>
   <h2>Mitglieder entdecken</h2>
   <p>Entdecke echte Mitglieder, ihre Interessen und ihren aktuellen Online-Status.</p>
+  <div class="member-search-panel">
+    <label for="memberSearch">Mitglied suchen</label>
+    <input id="memberSearch" type="search" placeholder="Namen eingeben …" autocomplete="off" aria-label="Mitglieder nach Namen suchen">
+    <div id="memberSearchResults" aria-live="polite"></div>
+  </div>
   <div id="memberList"></div>
 </section>
 
@@ -3065,6 +3070,8 @@ async function uploadProfileImage() {
       "Upload-Fehler: " + error.message;
   }
 }
+
+.member-search-panel{margin:14px 0 18px;padding:14px;border:1px solid rgba(101,223,242,.22);border-radius:15px;background:linear-gradient(145deg,rgba(22,35,59,.96),rgba(16,27,46,.98))}.member-search-panel label{margin:0 0 7px;color:var(--cyan)}.member-search-panel input{margin:0 0 4px}.member-search-panel #memberSearchResults:empty{display:none}.member-search-panel #memberSearchResults{display:grid;gap:7px;margin-top:8px}.member-search-panel #memberSearchResults button{width:100%;text-align:left;color:#eef8ff;background:#172b43;border:1px solid rgba(101,223,242,.16)}
 
 /* MITGLIEDER LADEN */
   /* CONNECT MITGLIEDER-SUCHE */
