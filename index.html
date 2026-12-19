@@ -2195,7 +2195,7 @@ html:has(body.composer-open),body.composer-open{overflow:hidden!important;oversc
 <div class="menu-divider"></div>
 <div class="menu-caption">Mein Bereich</div>
 <button type="button" onclick="menuGo('dashboard')">✦ &nbsp;Übersicht</button>
-<button type="button" onclick="menuGo('wallet')">🪙 &nbsp;AKPRO Coins</button>
+<button type="button" onclick="menuGo('wallet')">🪙 &nbsp;Wallet Connect Coins</button>
 <button type="button" onclick="menuGo('profile')">👤 &nbsp;Mein Profil</button>
 <div class="menu-divider"></div>
 <div class="menu-caption">Rechtliches</div>
@@ -2441,7 +2441,7 @@ html:has(body.composer-open),body.composer-open{overflow:hidden!important;oversc
 
 <section id="wallet" class="page">
   <div class="eyebrow">Dein virtuelles Guthaben</div>
-  <h2 class="gold">🪙 AKPRO COINS</h2>
+  <h2 class="gold">🪙 Wallet Connect Coins</h2>
   <div class="balance-card">
     <h3>Verfügbare Coins</h3>
     <div class="balance-number"><span id="coinBalance">0</span></div>
@@ -4776,9 +4776,15 @@ async function publishFeedPost(){
   const safeName=(file.name||"video.mp4").replace(/[^a-zA-Z0-9._-]/g,"_");
 
   akproUploadInProgress=true;
-  const progressPanel=document.getElementById("feedUploadProgress");
-  if(progressPanel&&progressPanel.parentElement!==document.body)document.body.appendChild(progressPanel);
   closeFeedComposer();
+  document.body.classList.remove("composer-open");
+  const siteHeader=document.querySelector("body > header");
+  if(siteHeader){
+    siteHeader.style.removeProperty("display");
+    siteHeader.style.removeProperty("visibility");
+    siteHeader.style.removeProperty("opacity");
+    siteHeader.style.removeProperty("pointer-events");
+  }
   showPage("feed");
   setFeedUploadProgress(0,"Video wird vorbereitet …");
   if(publishButton){publishButton.disabled=true;publishButton.textContent="Wird veröffentlicht …";}
