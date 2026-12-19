@@ -2683,6 +2683,50 @@ main>.page:not(#feed) .panel{
   #home .grid .tile::before{transition:none}
 }
 
+
+/* CONNECT FIXED FRAME — header fixed, only the active page can scroll internally */
+@media(min-width:601px){
+  body:not(:has(#feed.page.active)){
+    position:relative!important;inset:auto!important;width:100%!important;height:100dvh!important;
+    min-height:0!important;overflow:hidden!important;padding:0!important;
+  }
+  body:not(:has(#feed.page.active))>header{
+    position:fixed!important;top:0!important;left:0!important;right:0!important;
+    height:62px!important;min-height:62px!important;z-index:100!important;
+  }
+  body:not(:has(#feed.page.active))>main{
+    position:fixed!important;top:62px!important;left:0!important;right:0!important;bottom:0!important;
+    height:auto!important;min-height:0!important;margin:0 auto!important;
+    padding:14px 0 16px!important;overflow:hidden!important;
+  }
+}
+@media(max-width:600px){
+  body:not(:has(#feed.page.active)){
+    position:relative!important;inset:auto!important;width:100%!important;height:100dvh!important;
+    min-height:0!important;overflow:hidden!important;padding:0!important;
+  }
+  body:not(:has(#feed.page.active))>header{
+    position:fixed!important;top:0!important;left:0!important;right:0!important;
+    height:56px!important;min-height:56px!important;z-index:100!important;
+  }
+  body:not(:has(#feed.page.active))>main{
+    position:fixed!important;top:56px!important;left:0!important;right:0!important;
+    bottom:calc(76px + env(safe-area-inset-bottom))!important;
+    width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;
+    margin:0!important;padding:10px 12px 8px!important;overflow:hidden!important;
+  }
+  body:not(:has(#feed.page.active)) .connect-global-dock{
+    position:fixed!important;left:10px!important;right:10px!important;
+    bottom:calc(9px + env(safe-area-inset-bottom))!important;z-index:120!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  }
+}
+body:not(:has(#feed.page.active))>main>.page.active{
+  display:block!important;height:100%!important;max-height:100%!important;min-height:0!important;
+  overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+  scrollbar-width:thin;scrollbar-color:rgba(101,223,242,.35) transparent;
+}
+
 </style>
 
 
