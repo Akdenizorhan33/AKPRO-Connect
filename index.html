@@ -2222,6 +2222,24 @@ body.composer-open header{z-index:6000!important;position:fixed!important;top:0!
 .member-profile-link{display:block;color:inherit;text-decoration:none}
 .member-profile-link:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
 @media(max-width:420px){.public-profile-avatar{width:70px;height:70px;flex-basis:70px}.public-profile-name{font-size:17px}.public-profile-card{padding:14px}}
+
+/* CONNECT KOSMOS */
+.kosmos-hero{position:relative;overflow:hidden;padding:24px 20px;border:1px solid rgba(101,223,242,.2);border-radius:20px;background:radial-gradient(ellipse at 82% 25%,rgba(119,87,169,.25),transparent 42%),linear-gradient(130deg,#101d36,#17162f 65%,#211a38);margin-bottom:14px}
+.kosmos-hero h2{position:relative;z-index:1;margin:7px 0;font-size:clamp(23px,5vw,31px)}
+.kosmos-hero p{position:relative;z-index:1;max-width:570px;color:#c0cce0;font-size:13px;line-height:1.55}
+.kosmos-orbit{position:absolute;right:24px;top:15px;width:112px;height:112px;border:1px solid rgba(194,174,255,.25);border-radius:50%;color:#e8c98c;font-size:23px}
+.kosmos-orbit span{position:absolute;left:42px;top:35px;font-size:37px}.kosmos-orbit i,.kosmos-orbit b,.kosmos-orbit em{position:absolute;font-style:normal}.kosmos-orbit i{left:10px;top:12px}.kosmos-orbit b{right:5px;top:42px}.kosmos-orbit em{left:47px;bottom:2px}
+.kosmos-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.kosmos-panel{min-width:0;background:linear-gradient(155deg,rgba(17,31,54,.96),rgba(22,20,43,.96));border-color:rgba(143,151,216,.2)}
+.kosmos-panel h3{margin:6px 0 15px;font-size:18px}.kosmos-panel label{display:block;margin:0 0 6px;color:#b9c9dc;font-size:12px}
+.kosmos-panel select{width:100%;margin-bottom:12px}.kosmos-reading{min-height:86px;padding:13px;border:1px solid rgba(101,223,242,.16);border-radius:12px;background:rgba(5,13,28,.46);color:#e4eaf5;font-size:13px;line-height:1.55}
+.kosmos-disclaimer{margin:10px 0 0;color:#8495ad;font-size:10px;line-height:1.45}
+.tarot-panel{text-align:center}.tarot-card{width:128px;height:184px;margin:0 auto 13px;padding:7px;border-radius:13px;background:linear-gradient(145deg,#d9bd80,#6d4d85 48%,#162b4c);box-shadow:0 9px 24px rgba(0,0,0,.32);transition:transform .35s ease}
+.tarot-card.revealed{transform:rotateY(360deg)}.tarot-card-inner{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 7px;border:1px solid rgba(255,230,174,.75);border-radius:9px;background:radial-gradient(circle at 50% 45%,rgba(170,139,204,.45),transparent 42%),linear-gradient(160deg,#17233e,#241b3d);color:#f3dba7}
+.tarot-card-inner strong{font-size:12px;letter-spacing:3px}.tarot-stars{font-size:17px}.tarot-card-mark{font-size:55px;line-height:1}.tarot-card-inner small{font-size:8px;letter-spacing:2px}
+.tarot-reading{min-height:70px;margin-bottom:12px;text-align:left}.kosmos-footer{margin-top:13px;background:rgba(12,26,45,.8)}.kosmos-footer p{font-size:12px;color:#aab8cc}
+@media(max-width:620px){.kosmos-grid{grid-template-columns:1fr}.kosmos-hero{padding:21px 16px}.kosmos-orbit{right:10px;opacity:.65}.tarot-card{width:112px;height:164px}}
+
 </style>
 </head>
 
@@ -2247,6 +2265,9 @@ body.composer-open header{z-index:6000!important;position:fixed!important;top:0!
 </div>
 <button type="button" onclick="openFeedComposer()">＋ &nbsp;Video veröffentlichen</button>
 
+<div class="menu-divider"></div>
+<div class="menu-caption">Entdecken</div>
+<button type="button" onclick="menuGo('kosmos')">🌙 &nbsp;Connect Kosmos</button>
 <div class="menu-divider"></div>
 <div class="menu-caption">Kommunikation</div>
 <button type="button" onclick="menuGo('ai')">🤖 &nbsp;KI-Chat</button>
@@ -2597,6 +2618,16 @@ body.composer-open header{z-index:6000!important;position:fixed!important;top:0!
   <div id="archiveVideoGrid" class="profile-video-grid archive-video-grid"><p class="profile-videos-empty">Deine Offline-Videos werden geladen …</p></div>
   <p class="archive-hold-hint">Tipp: Halte ein Video länger gedrückt, um es endgültig zu löschen.</p>
   <button type="button" class="secondary" onclick="showPage('profile')">← Zurück zum Profil</button>
+</section>
+
+
+<section id="kosmos" class="page">
+ <div class="kosmos-hero"><div class="eyebrow">CONNECT · DEIN KLEINER KOSMOS</div><h2>Ein Moment nur für dich. <span class="cyan">✨</span></h2><p>Entdecke deinen Tagesimpuls, dein Sternzeichen und eine Tarotkarte als kleine Inspiration für den Tag.</p><div class="kosmos-orbit" aria-hidden="true"><span>☾</span><i>✦</i><b>✧</b><em>✶</em></div></div>
+ <div class="kosmos-grid">
+  <article class="panel kosmos-panel"><div class="eyebrow">✦ DEIN TAGESHOROSKOP</div><h3>Was hält der Tag bereit?</h3><label for="kosmosZodiac">Wähle dein Sternzeichen</label><select id="kosmosZodiac" onchange="updateKosmosHoroscope()"><option value="widder">♈ Widder</option><option value="stier">♉ Stier</option><option value="zwillinge">♊ Zwillinge</option><option value="krebs">♋ Krebs</option><option value="loewe">♌ Löwe</option><option value="jungfrau">♍ Jungfrau</option><option value="waage">♎ Waage</option><option value="skorpion">♏ Skorpion</option><option value="schuetze">♐ Schütze</option><option value="steinbock">♑ Steinbock</option><option value="wassermann">♒ Wassermann</option><option value="fische">♓ Fische</option></select><div class="kosmos-reading" id="kosmosHoroscope" aria-live="polite">Wähle dein Sternzeichen für deinen Tagesimpuls.</div><p class="kosmos-disclaimer">Ein spielerischer Impuls zur Unterhaltung und Selbstreflexion.</p></article>
+  <article class="panel kosmos-panel tarot-panel"><div class="eyebrow">☾ DEINE TAGESKARTE</div><h3>Eine Karte für deinen Moment</h3><div class="tarot-card" id="kosmosTarotCard"><div class="tarot-card-inner"><span class="tarot-stars">✦　✧　☾</span><strong>CONNECT</strong><span class="tarot-card-mark">✧</span><small>DEIN KOSMOS</small></div></div><p id="kosmosTarotText" class="kosmos-reading tarot-reading" aria-live="polite">Ziehe deine Tageskarte und entdecke ihre symbolische Botschaft.</p><button type="button" onclick="drawKosmosCard()">✦ Tageskarte ziehen</button><p class="kosmos-disclaimer">Tarot ist hier Inspiration und Unterhaltung – keine sichere Vorhersage.</p></article>
+ </div>
+ <div class="kosmos-footer panel"><strong>Dein Connect Kosmos wächst mit dir.</strong><p>Weitere kleine Erlebnisse können später dazukommen. Heute starten wir bewusst mit Horoskop und Tarot.</p><button type="button" class="outline" onclick="showPage('feed')">← Zurück zum Feed</button></div>
 </section>
 
 <section id="members" class="page">
@@ -2953,6 +2984,34 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+
+/* CONNECT KOSMOS — tägliche Impulse ohne externe Daten */
+const kosmosHoroscopes={
+widder:"Heute darfst du deinen Tatendrang mit etwas Geduld verbinden. Ein offenes Gespräch kann mehr bewegen als ein schneller Entschluss.",
+stier:"Nimm dir Zeit für das, was dir Sicherheit und Freude gibt. Ein kleiner Schritt in Richtung Veränderung kann sich überraschend gut anfühlen.",
+zwillinge:"Neugier ist heute deine Stärke. Hör aufmerksam zu – aus einem lockeren Austausch kann eine schöne neue Verbindung entstehen.",
+krebs:"Achte auf deine Gefühle und gib ihnen Raum. Ein ehrlicher, freundlicher Kontakt tut dir heute besonders gut.",
+loewe:"Zeig dich, wie du bist, ohne etwas beweisen zu müssen. Deine Wärme wirkt am stärksten, wenn sie von Herzen kommt.",
+jungfrau:"Ein klarer Gedanke bringt heute Ordnung in etwas, das dich beschäftigt. Bleib offen für eine Perspektive, die du noch nicht bedacht hast.",
+waage:"Begegnung und Ausgleich stehen im Mittelpunkt. Sag freundlich, was du brauchst, und lass auch andere zu Wort kommen.",
+skorpion:"Vertraue deiner Wahrnehmung, aber gib neuen Menschen Zeit. Nicht jede Antwort muss heute gefunden werden.",
+schuetze:"Ein frischer Impuls kann deinen Tag heller machen. Sei offen für neue Ideen und einen spontanen Austausch.",
+steinbock:"Du musst nicht alles allein tragen. Ein Gespräch auf Augenhöhe kann dir heute eine neue Sicht eröffnen.",
+wassermann:"Deine eigene Art ist eine Stärke. Teile eine Idee oder ein Interesse – vielleicht entdeckst du eine Gemeinsamkeit.",
+fische:"Lass deiner Fantasie Raum und bleib zugleich gut bei dir. Eine kleine freundliche Geste kann viel bedeuten."
+};
+const kosmosTarotCards=[
+{name:"Die Sonne",symbol:"☼",meaning:"Die Sonne steht symbolisch für Klarheit, Lebensfreude und Offenheit. Erlaube dir heute, schöne Momente bewusst wahrzunehmen."},
+{name:"Der Stern",symbol:"✧",meaning:"Der Stern erinnert an Hoffnung und neue Zuversicht. Ein kleiner Schritt kann reichen, um wieder nach vorne zu schauen."},
+{name:"Die Liebenden",symbol:"♡",meaning:"Diese Karte steht für Verbindung und bewusste Entscheidungen. Achte darauf, was sich ehrlich und gegenseitig anfühlt."},
+{name:"Die Kraft",symbol:"♌",meaning:"Kraft bedeutet auch Sanftheit und Geduld. Du darfst klar sein, ohne hart zu werden."},
+{name:"Der Eremit",symbol:"☾",meaning:"Ein Moment Ruhe kann dir helfen, deine eigenen Wünsche besser zu verstehen. Nimm dir heute bewusst Zeit für dich."},
+{name:"Das Rad",symbol:"✥",meaning:"Das Rad symbolisiert Wandel und neue Möglichkeiten. Bleib beweglich und begegne Veränderungen mit Neugier."}
+];
+function updateKosmosHoroscope(){const select=document.getElementById("kosmosZodiac");const output=document.getElementById("kosmosHoroscope");if(!select||!output)return;output.textContent=kosmosHoroscopes[select.value]||"Wähle dein Sternzeichen für deinen Tagesimpuls.";}
+function drawKosmosCard(){const card=document.getElementById("kosmosTarotCard");const output=document.getElementById("kosmosTarotText");if(!card||!output)return;const today=new Date();const dayKey=Number(today.getFullYear()+String(today.getMonth()+1).padStart(2,"0")+String(today.getDate()).padStart(2,"0"));const chosen=kosmosTarotCards[(dayKey*7)%kosmosTarotCards.length];card.classList.remove("revealed");card.innerHTML='<div class="tarot-card-inner"><span class="tarot-stars">✦　✧　☾</span><strong>'+chosen.name+'</strong><span class="tarot-card-mark">'+chosen.symbol+'</span><small>DEINE TAGESKARTE</small></div>';void card.offsetWidth;card.classList.add("revealed");output.textContent=chosen.meaning;}
+function loadKosmos(){updateKosmosHoroscope();}
+
 /* NAVIGATION */
 function showPage(id) {
   closeMenu();
@@ -2992,6 +3051,7 @@ function showPage(id) {
     loadCoinTransactions();
   }
   if (id === "feed") renderFeed();
+  if (id === "kosmos") loadKosmos();
 
   const dockKey = id==="feed"?"globalDockFeed":id==="members"?"globalDockDiscover":id==="inbox"?"globalDockChat":id==="profile"?"globalDockProfile":"";
   document.querySelectorAll("#connectGlobalDock button").forEach(button=>button.classList.remove("active"));
