@@ -3194,6 +3194,101 @@ body:not(:has(#feed.page.active)) main button:hover{
 /* Brand marks and symbolic emblems are intentionally not restyled in this pass. */
 </style>
 
+
+
+<style>
+/* CONNECT HOME — let the photograph lead; feed and brand emblems stay untouched */
+body:not(:has(#feed.page.active)) #home .hero{
+  position:relative!important;
+  isolation:isolate;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-end!important;
+  text-align:left!important;
+  width:100%!important;
+  min-height:min(76vh,720px)!important;
+  margin:0 0 34px!important;
+  padding:clamp(26px,5vw,68px)!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:0!important;
+  background:
+    linear-gradient(0deg,rgba(5,9,22,.86) 0%,rgba(5,9,22,.40) 34%,rgba(5,9,22,.04) 72%),
+    linear-gradient(90deg,rgba(5,9,22,.30),transparent 72%),
+    url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=2200&q=90') center 42%/cover no-repeat!important;
+  box-shadow:0 28px 70px rgba(0,0,0,.24)!important;
+  filter:none!important;
+}
+body:not(:has(#feed.page.active)) #home .hero::after{display:none!important}
+body:not(:has(#feed.page.active)) #home .hero-logo{
+  width:54px!important;height:54px!important;
+  margin:0 0 16px!important;
+}
+body:not(:has(#feed.page.active)) #home .hero .eyebrow{
+  margin:0 0 10px!important;
+  color:rgba(255,235,247,.94)!important;
+  letter-spacing:.18em!important;
+}
+body:not(:has(#feed.page.active)) #home .hero h1{
+  max-width:900px!important;
+  margin:0 0 12px!important;
+  font-size:clamp(34px,6.8vw,76px)!important;
+  line-height:.98!important;
+  letter-spacing:-.045em!important;
+  text-shadow:0 5px 28px rgba(0,0,0,.55)!important;
+}
+body:not(:has(#feed.page.active)) #home .hero-subtitle{
+  max-width:570px!important;
+  margin:0 0 20px!important;
+  color:#fff!important;
+  font-size:clamp(15px,2vw,19px)!important;
+  line-height:1.55!important;
+  text-shadow:0 2px 18px rgba(0,0,0,.75)!important;
+}
+body:not(:has(#feed.page.active)) #home .hero button{
+  min-width:154px!important;
+  margin:4px 10px 0 0!important;
+}
+body:not(:has(#feed.page.active)) #home .panel[style*="AKPRO SOCIAL"]{
+  margin:0 0 32px!important;
+  padding:12px 0 18px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body:not(:has(#feed.page.active)) #home .section-heading{
+  margin:30px 0 16px!important;
+}
+body:not(:has(#feed.page.active)) #home .grid{
+  gap:clamp(18px,3vw,34px)!important;
+}
+body:not(:has(#feed.page.active)) #home .grid .tile{
+  min-height:0!important;
+  padding:10px 0 18px!important;
+}
+@media(max-width:600px){
+  body:not(:has(#feed.page.active)) #home .hero{
+    min-height:68vh!important;
+    padding:24px 20px 30px!important;
+    background-position:54% center!important;
+  }
+  body:not(:has(#feed.page.active)) #home .hero-logo{
+    width:44px!important;height:44px!important;margin-bottom:12px!important;
+  }
+  body:not(:has(#feed.page.active)) #home .hero h1{
+    font-size:clamp(34px,10vw,48px)!important;
+  }
+  body:not(:has(#feed.page.active)) #home .hero-subtitle{
+    max-width:340px!important;font-size:15px!important;
+  }
+  body:not(:has(#feed.page.active)) #home .hero button{
+    min-width:132px!important;font-size:12px!important;
+  }
+}
+</style>
+
 </head>
 
 <body>
