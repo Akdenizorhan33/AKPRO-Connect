@@ -2192,6 +2192,26 @@ body.composer-open header{z-index:6000!important;position:fixed!important;top:0!
 .settings-option input{width:20px;height:20px;flex:0 0 20px;margin:0;accent-color:var(--cyan)}
 .settings-note{font-size:11px;line-height:1.55}
 .connect-reduced-motion *,html.connect-reduced-motion{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+
+/* CONNECT MITGLIEDSPROFILE */
+.public-profile-card{padding:18px;margin:16px 0;background:linear-gradient(145deg,#172b46,#0d192d);border:1px solid rgba(101,223,242,.2);border-radius:18px}
+.public-profile-head{display:flex;align-items:center;gap:14px}
+.public-profile-avatar{width:86px;height:86px;flex:0 0 86px;display:grid;place-items:center;overflow:hidden;border-radius:17px;background:linear-gradient(145deg,var(--cyan),var(--pink));color:#081522;font-size:30px;font-weight:850}
+.public-profile-avatar img{width:100%;height:100%;object-fit:cover}
+.public-profile-name{font-size:20px;margin:0 0 7px;overflow-wrap:anywhere}
+.public-profile-stats{display:flex;gap:15px;flex-wrap:wrap}
+.public-profile-stats span{display:flex;flex-direction:column;gap:2px;color:var(--muted);font-size:10px}
+.public-profile-stats strong{color:var(--white);font-size:15px}
+.public-profile-bio{font-size:13px;white-space:pre-wrap;margin:13px 0 4px}
+.public-profile-interests{font-size:12px;color:var(--cyan);margin:7px 0}
+.public-profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.public-profile-actions button{flex:1 1 130px}
+.public-profile-section{margin:22px 0}
+.public-profile-section h3{margin-bottom:12px}
+.public-profile-empty{padding:18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px;text-align:center}
+.member-profile-link{display:block;color:inherit;text-decoration:none}
+.member-profile-link:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+@media(max-width:420px){.public-profile-avatar{width:70px;height:70px;flex-basis:70px}.public-profile-name{font-size:17px}.public-profile-card{padding:14px}}
 </style>
 </head>
 
@@ -2534,6 +2554,11 @@ body.composer-open header{z-index:6000!important;position:fixed!important;top:0!
     <button type="button" class="profile-archive-link" onclick="showPage('videoArchive')">▣ &nbsp; Herausgenommene Videos verwalten <span id="profileArchiveCount">0</span></button>
     <div id="profileVideoGrid" class="profile-video-grid"><p class="profile-videos-empty">Deine veröffentlichten Videos erscheinen hier.</p></div>
   </div>
+</section>
+
+<section id="publicProfile" class="page">
+  <button type="button" class="secondary" onclick="showPage('members')">← Zurück zu Entdecken</button>
+  <div id="publicProfileContent" class="public-profile-content"><p>Profil wird geladen …</p></div>
 </section>
 
 <section id="settings" class="page">
@@ -2926,7 +2951,7 @@ function showPage(id) {
   if (!page) return;
 
   const protectedPages = [
-    "dashboard", "profile", "settings", "videoArchive", "members", "inbox", "chat", "wallet", "ai"
+    "dashboard", "profile", "publicProfile", "settings", "videoArchive", "members", "inbox", "chat", "wallet", "ai"
   ];
 
   if (protectedPages.includes(id) && !currentUser) {
@@ -3229,8 +3254,10 @@ function startArchiveHold(event,id){
 function cancelArchiveHold(){
   if(archiveHoldTimer){clearTimeout(archiveHoldTimer);archiveHoldTimer=null;}
 }
+let akproProfileReturnPage="profile";
 function openProfileVideoInFeed(index){
   if(!akproProfilePlaybackPosts.length)return;
+  akproProfileReturnPage=document.querySelector(".page.active")?.id==="publicProfile"?"publicProfile":"profile";
   akproFeedSource="profile";
   akproFeedIndex=Math.max(0,Math.min(Number(index)||0,akproProfilePlaybackPosts.length-1));
   showPage("feed");
@@ -3239,7 +3266,7 @@ function openProfileVideoInFeed(index){
 function closeProfileVideoPlayer(){
   akproFeedSource="public";
   akproFeedIndex=0;
-  showPage("profile");
+  showPage(akproProfileReturnPage||"profile");
 }
 
 async function setFeedPostVisibility(id,isPublic){
@@ -3292,6 +3319,61 @@ function saveConnectSettings(){
   const settings={autoplay:!!document.getElementById("settingAutoplay")?.checked,showOnline:!!document.getElementById("settingOnline")?.checked,reducedMotion:!!document.getElementById("settingMotion")?.checked};
   try{localStorage.setItem("connect_settings_v1",JSON.stringify(settings));document.documentElement.classList.toggle("connect-reduced-motion",settings.reducedMotion);if(document.getElementById("feed")?.classList.contains("active"))renderFeed();}
   catch(error){alert("Die Einstellungen konnten auf diesem Gerät nicht gespeichert werden.");}
+}
+
+/* ÖFFENTLICHES MITGLIEDSPROFIL */
+let akproViewedProfileId=null;
+async function openMemberProfile(userId){
+  const id=String(userId||"").trim();
+  if(!id)return;
+  if(currentUser&&id===String(currentUser.id)){showPage("profile");return;}
+  if(!db){alert("Das Profil kann gerade nicht geladen werden.");return;}
+  akproViewedProfileId=id;
+  showPage("publicProfile");
+  const root=document.getElementById("publicProfileContent");
+  if(!root)return;
+  root.innerHTML='<p>Profil wird geladen …</p>';
+  try{
+    const [{data:profile,error:profileError},{data:posts,error:postsError}]=await Promise.all([
+      db.from("profiles").select("id,username,about,interests,avatar_url").eq("id",id).maybeSingle(),
+      db.from("feed_posts").select("id,created_at,user_id,username,text,media_url,media_type,is_public,cover_url,overlay_text,overlay_x,overlay_y").eq("user_id",id).eq("is_public",true).order("created_at",{ascending:false})
+    ]);
+    if(profileError)throw profileError;
+    if(postsError)throw postsError;
+    if(!profile){root.innerHTML='<div class="public-profile-empty">Dieses Profil ist nicht verfügbar.</div>';return;}
+    const name=profile.username||"Connect Mitglied";
+    const avatar=profile.avatar_url?'<img src="'+akproEscape(profile.avatar_url)+'" alt="">':akproEscape(name.slice(0,1).toUpperCase());
+    const allPosts=(posts||[]).filter(post=>post.media_url&&["video","image"].includes(post.media_type));
+    const postIds=allPosts.map(post=>post.id);
+    let likesCount=0;
+    if(postIds.length){
+      const result=await db.from("feed_likes").select("id",{count:"exact",head:true}).in("post_id",postIds);
+      if(!result.error)likesCount=result.count||0;
+    }
+    const follows=await refreshConnectFollows();
+    const followerCount=follows.filter(row=>String(row.following_id)===id).length;
+    const followingCount=follows.filter(row=>String(row.follower_id)===id).length;
+    const isFollowing=akproFollowedUserIds.has(id);
+    akproProfilePlaybackPosts=allPosts.map(post=>({
+      id:String(post.id),user:name,userId:id,avatarUrl:profile.avatar_url||"",initial:name.slice(0,1).toUpperCase(),
+      time:new Date(post.created_at).toLocaleString("de-DE"),text:post.text||"",likes:0,liked:false,comments:[],
+      mediaUrl:post.media_url,mediaType:post.media_type,coverUrl:post.cover_url||"",
+      overlayText:post.overlay_text||"",overlayX:Number(post.overlay_x??50),overlayY:Number(post.overlay_y??82),isPublic:true
+    }));
+    const tiles=akproProfilePlaybackPosts.map((post,index)=>{
+      const media=post.coverUrl?'<img src="'+akproEscape(post.coverUrl)+'" alt="Beitragsbild">':post.mediaType==="image"?'<img src="'+akproEscape(post.mediaUrl)+'" alt="Beitragsbild">':'<video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video>';
+      return '<div class="profile-video-tile"><button class="profile-video-open" type="button" onclick="openProfileVideoInFeed('+index+')" aria-label="Beitrag öffnen">'+media+'<span class="profile-video-play">▶</span></button><div class="profile-video-caption">'+akproEscape(post.text||"Connect Beitrag")+'</div></div>';
+    }).join("");
+    root.innerHTML=
+      '<div class="public-profile-card"><div class="public-profile-head"><div class="public-profile-avatar">'+avatar+'</div><div style="min-width:0;flex:1"><h2 class="public-profile-name">'+akproEscape(name)+'</h2><div class="public-profile-stats"><span><strong>'+likesCount.toLocaleString("de-DE")+'</strong>Likes</span><span><strong>'+followerCount.toLocaleString("de-DE")+'</strong>Follower</span><span><strong>'+followingCount.toLocaleString("de-DE")+'</strong>Folgt</span></div></div></div>'+
+      (profile.about?'<p class="public-profile-bio">'+akproEscape(profile.about)+'</p>':'')+
+      (profile.interests?'<p class="public-profile-interests">Interessen: '+akproEscape(profile.interests)+'</p>':'')+
+      '<div class="public-profile-actions"><button type="button" class="'+(isFollowing?"secondary":"")+'" data-user-id="'+akproEscape(id)+'" onclick="toggleFollowCreator(this.dataset.userId,this)">'+(isFollowing?"Gefolgt":"Folgen")+'</button><button type="button" class="outline" data-user-id="'+akproEscape(id)+'" data-user-name="'+akproEscape(name)+'" onclick="openChat(this.dataset.userId,this.dataset.userName)">Nachricht schreiben</button></div></div>'+
+      '<div class="public-profile-section"><h3>Beiträge von '+akproEscape(name)+'</h3>'+(tiles?'<div class="profile-video-grid">'+tiles+'</div>':'<div class="public-profile-empty">Diese Person hat noch keine öffentlichen Videos oder Beiträge veröffentlicht.</div>')+'</div>';
+  }catch(error){
+    console.error("Mitgliedsprofil laden:",error);
+    root.innerHTML='<div class="public-profile-empty">Das Profil konnte gerade nicht geladen werden. Bitte versuche es erneut.</div>';
+  }
 }
 
 /* PROFIL LADEN */
@@ -3658,6 +3740,9 @@ async function loadMembers() {
 
       const title = document.createElement("strong");
       title.textContent = member.username || "Mitglied";
+      title.classList.add("member-profile-link");
+      title.style.cursor="pointer";
+      title.addEventListener("click",()=>openMemberProfile(member.id));
       info.appendChild(title);
 
       const status = document.createElement("div");
@@ -3684,6 +3769,11 @@ async function loadMembers() {
         self.textContent = "DEIN PROFIL";
         info.appendChild(self);
       } else {
+        const profileButton = document.createElement("button");
+        profileButton.className = "outline";
+        profileButton.textContent = "Profil ansehen";
+        profileButton.addEventListener("click",()=>openMemberProfile(member.id));
+        info.appendChild(profileButton);
         const button = document.createElement("button");
         button.textContent = "Nachricht schreiben";
         button.addEventListener("click", () => {
