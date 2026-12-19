@@ -2762,6 +2762,126 @@ body:not(:has(#feed.page.active)) main>.page.active::-webkit-scrollbar-thumb{bac
   }
   body:not(:has(#feed.page.active)) main>.page.active{padding-bottom:8px!important}
 }
+
+/* CONNECT DATING EXPERIENCE — people first, visual-only redesign */
+:root{
+ --connect-rose:#ff9fc9;
+ --connect-lilac:#b8a5ff;
+ --connect-warm:#f3c9a8;
+}
+body:not(:has(#feed.page.active)){
+ background:
+  radial-gradient(ellipse at 12% 18%,rgba(190,92,150,.22),transparent 36%),
+  radial-gradient(ellipse at 88% 8%,rgba(88,174,205,.18),transparent 34%),
+  linear-gradient(145deg,#100d20 0%,#11172b 48%,#171025 100%)!important;
+}
+body:not(:has(#feed.page.active)) header{
+ background:rgba(12,13,29,.82)!important;
+ border-bottom:1px solid rgba(255,185,216,.18)!important;
+ backdrop-filter:blur(22px) saturate(145%)!important;
+}
+body:not(:has(#feed.page.active)) .brand span{
+ background:linear-gradient(100deg,#a8f3ff,#f6b6d7 55%,#d9c5ff);
+ -webkit-background-clip:text;background-clip:text;color:transparent!important;
+}
+#home .hero{
+ min-height:clamp(390px,58vh,610px);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:clamp(30px,5vw,64px) 22px;
+ border:1px solid rgba(255,202,225,.26);border-radius:34px;
+ text-align:center;isolation:isolate;
+ background:
+  linear-gradient(90deg,rgba(12,12,29,.86),rgba(17,15,34,.55) 54%,rgba(16,18,37,.34)),
+  linear-gradient(0deg,rgba(12,13,29,.55),transparent 55%),
+  url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1900&q=88') center 43%/cover,
+  #17152a!important;
+ box-shadow:0 28px 80px rgba(0,0,0,.32),0 0 55px rgba(226,130,184,.08);
+}
+#home .hero::after{
+ content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.13);
+ border-radius:25px;pointer-events:none;z-index:-1;
+}
+#home .hero-visual{display:none!important}
+#home .hero-logo{width:78px;height:78px;margin:0 0 18px;filter:drop-shadow(0 8px 24px rgba(255,180,220,.25))}
+#home .hero .eyebrow{color:#ffd2e6;text-shadow:0 2px 18px #1a1025}
+#home .hero h1{font-size:clamp(36px,7vw,68px);letter-spacing:-.045em;text-shadow:0 5px 30px rgba(0,0,0,.48)}
+#home .hero-subtitle{max-width:620px;color:#fff0f7;font-size:clamp(15px,2vw,19px);line-height:1.65;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+#home .hero button{min-width:170px;margin:7px 5px;border-radius:999px;background:linear-gradient(110deg,#ffb4d4,#d8c2ff);box-shadow:0 10px 28px rgba(222,133,185,.24)}
+#home .hero button.outline{color:#fff;background:rgba(12,17,35,.52);border:1px solid rgba(255,221,238,.5);box-shadow:none}
+#home .panel[style*="AKPRO SOCIAL"]{
+ margin-top:20px!important;padding:24px clamp(20px,4vw,38px)!important;
+ border:1px solid rgba(155,205,235,.22)!important;border-radius:26px!important;
+ background:linear-gradient(100deg,rgba(20,35,60,.88),rgba(55,30,58,.78))!important;
+}
+#home .section-heading{margin:38px 4px 16px}
+#home .section-heading h2{color:#fff0f7}
+#home .grid{gap:16px}
+#home .grid .tile{
+ position:relative;isolation:isolate;overflow:hidden;min-height:230px;
+ align-items:flex-start;justify-content:flex-end;text-align:left;
+ padding:22px;border:1px solid rgba(255,220,239,.18);
+ background-position:center;background-size:cover;
+ box-shadow:0 20px 46px rgba(0,0,0,.25);
+}
+#home .grid .tile::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(0deg,rgba(10,12,28,.94),rgba(13,16,34,.18) 78%);
+ transition:opacity .25s ease;
+}
+#home .grid .tile:nth-child(1){
+ background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85');
+}
+#home .grid .tile:nth-child(2){
+ background-image:url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=85');
+}
+#home .grid .tile:nth-child(3){
+ background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85');
+}
+#home .grid .tile:nth-child(4){
+ background-image:url('https://images.unsplash.com/photo-1517457373958-b7find?auto=format&fit=crop&w=900&q=85');
+}
+#home .grid .tile .symbol{
+ width:42px;height:42px;margin-bottom:8px;border-radius:50%;
+ color:#fff;background:rgba(14,18,36,.48);border:1px solid rgba(255,224,240,.3);
+ backdrop-filter:blur(12px);
+}
+#home .grid .tile h3{margin:4px 0;color:#fff;font-size:18px}
+#home .grid .tile p{color:#f2eaf2;margin:0 0 12px}
+#home .grid .tile button{align-self:flex-start;border-radius:999px;color:#fff;background:rgba(10,15,31,.7);border:1px solid rgba(255,218,237,.4)}
+#members>h2{max-width:760px}
+#members>p{max-width:720px}
+#members .member-search-panel input{
+ border-radius:999px!important;padding:15px 19px!important;
+ background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,190,220,.24)!important;
+}
+#members .member{
+ overflow:hidden;border-radius:24px!important;
+ background:linear-gradient(135deg,rgba(28,43,66,.9),rgba(51,30,57,.82))!important;
+ border:1px solid rgba(255,193,221,.2)!important;
+ box-shadow:0 18px 44px rgba(0,0,0,.22)!important;
+}
+.public-profile-card{
+ border-radius:28px!important;padding:clamp(20px,4vw,34px)!important;
+ background:linear-gradient(135deg,rgba(34,48,72,.92),rgba(59,34,61,.86))!important;
+ border:1px solid rgba(255,190,220,.24)!important;
+}
+.public-profile-avatar{border-radius:50%!important;width:104px!important;height:104px!important;flex-basis:104px!important;border:3px solid rgba(255,210,231,.55);box-shadow:0 8px 28px rgba(0,0,0,.28)}
+@media(max-width:600px){
+ #home .hero{min-height:390px;border-radius:25px;background-position:54% center}
+ #home .hero-logo{width:62px;height:62px}
+ #home .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #home .grid .tile{min-height:205px;padding:14px;border-radius:20px}
+ #home .grid .tile h3{font-size:15px}
+ #home .grid .tile p{font-size:12px;line-height:1.4}
+ #home .grid .tile button{font-size:11px;padding:10px 12px}
+ .public-profile-head{align-items:flex-start}
+ .public-profile-avatar{width:78px!important;height:78px!important;flex-basis:78px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ #home .grid .tile{transition:transform .28s ease,box-shadow .28s ease}
+ #home .grid .tile:hover{transform:translateY(-5px);box-shadow:0 26px 56px rgba(0,0,0,.34)}
+}
+
 </style>
 
 </head>
@@ -2821,9 +2941,9 @@ body:not(:has(#feed.page.active)) main>.page.active::-webkit-scrollbar-thumb{bac
       <span class="hero-person">♙</span>
     </div>
     <img class="logo hero-logo" src="./masterlogo.jpg" alt="AKPROMEDIA Masterlogo" onerror="this.style.display='none'">
-    <div class="eyebrow">Willkommen in einer neuen Community</div>
+    <div class="eyebrow">CONNECT · ECHTES KENNENLERNEN BEGINNT HIER</div>
     <h1>AKPRO <span class="cyan">CONNECT</span></h1>
-    <p class="hero-subtitle">Menschen verbinden. Interessen teilen. Gemeinsam entdecken.</p>
+    <p class="hero-subtitle">Entdecke Menschen mit Herz, Humor und Interessen, die zu deinen passen. Vielleicht beginnt hier eure Geschichte.</p>
     <button onclick="showPage('register')">Account erstellen</button>
     <button class="outline" onclick="showPage('login')">Login</button>
   </div>
