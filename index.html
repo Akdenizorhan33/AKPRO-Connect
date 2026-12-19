@@ -4000,12 +4000,20 @@ modal.addEventListener("touchend", (event) => {
 }
 
 async function sendFeedGift(name, price) {
-  if (!currentUser || !feedGiftRecipientId || !db) return;
+  if (!currentUser || !feedGiftRecipientId || !db) {
+    alert("Bitte melde dich zuerst an und wähle einen Empfänger aus.");
+    return;
+  }
 
-  const euroPrice = (price / 100).toLocaleString("de-DE", {minimumFractionDigits:2, maximumFractionDigits:2});
-  if (!confirm(name + " für " + price.toLocaleString("de-DE") + " Coins (" + euroPrice + " €) senden?")) return;
+  const euroPrice = (price / 100).toLocaleString("de-DE", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
 
-  const { error } = await db.rpc("send_coin_gift", {
+  if (!confirm(name + " für " + price.toLocaleString("de-DE") +
+      " Coins (" + euroPrice + " €) an " + feedGiftRecipientName + " senden?")) return;
+
+  const { error } = await db.rpc("send_test_coin_gift", {
     p_recipient_id: feedGiftRecipientId,
     p_amount: price
   });
@@ -4017,9 +4025,10 @@ async function sendFeedGift(name, price) {
 
   document.getElementById("feedGiftModal")?.remove();
   await loadCoinBalance();
+  alert(name + " wurde versendet! Die Test-Coins wurden abgebucht und dem Empfänger gutgeschrieben.");
+}
 
-  alert(name + " wurde gesendet!");
-}/* LOGOUT */
+/* LOGOUT */
 async function logoutUser() {
   if (!db) return;
 
