@@ -1996,6 +1996,7 @@ html:has(body.composer-open),body.composer-open{overflow:hidden!important;oversc
 }
 
 
+body.composer-open header{z-index:2100}
 /* CONNECT STUDIO — vollflächiger Creator-Player */
 #feedComposer.open{
  display:flex!important;position:fixed!important;inset:0!important;z-index:5000!important;
@@ -4687,17 +4688,20 @@ function openFeedComposer(){
   composer.style.setProperty("display","flex","important");
   composer.style.setProperty("visibility","visible","important");
   composer.style.setProperty("pointer-events","auto","important");
+  const compactCreatorHeader=window.matchMedia("(max-width: 600px)").matches;
+  const creatorTop=compactCreatorHeader?"50px":"0";
+  const creatorHeight=compactCreatorHeader?"calc(100dvh - 50px)":"100dvh";
   composer.style.setProperty("z-index","2000","important");
   composer.style.setProperty("position","fixed","important");
-  composer.style.setProperty("inset","0","important");
+  composer.style.setProperty("inset",compactCreatorHeader?"50px 0 0 0":"0","important");
   composer.style.setProperty("left","0","important");
-  composer.style.setProperty("top","0","important");
+  composer.style.setProperty("top",creatorTop,"important");
   composer.style.setProperty("right","0","important");
   composer.style.setProperty("bottom","0","important");
   composer.style.setProperty("transform","none","important");
   composer.style.setProperty("width","100vw","important");
-  composer.style.setProperty("height","100dvh","important");
-  composer.style.setProperty("max-height","100dvh","important");
+  composer.style.setProperty("height",creatorHeight,"important");
+  composer.style.setProperty("max-height",creatorHeight,"important");
   showCreatorStage();
   composer.setAttribute("aria-hidden","false");
   document.body.classList.add("composer-open");
