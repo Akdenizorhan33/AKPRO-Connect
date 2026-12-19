@@ -3289,6 +3289,90 @@ body:not(:has(#feed.page.active)) #home .grid .tile{
 }
 </style>
 
+
+<style>
+/* CONNECT TAROT + COMPACT AI PORTRAITS — 2026-12-19 */
+#tarot .tarot-panel{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important}
+#tarot .tarot-card{
+  width:clamp(170px,22vw,218px)!important;height:auto!important;aspect-ratio:5/7!important;min-height:0!important;
+  margin:8px auto 10px!important;padding:7px!important;perspective:1100px!important;
+  transform-style:preserve-3d!important;box-shadow:0 20px 46px rgba(0,0,0,.4),0 0 30px rgba(190,133,255,.2)!important;
+}
+#tarot .tarot-card.revealed{animation:connectTarotFlip .85s cubic-bezier(.2,.72,.25,1) both!important;transform:none!important}
+#tarot .tarot-card-inner{width:100%;height:100%;min-height:0!important;padding:clamp(12px,2vw,20px)!important;backface-visibility:hidden!important}
+#tarot .tarot-card-mark{width:clamp(78px,11vw,116px)!important;height:clamp(78px,11vw,116px)!important}
+#tarot .tarot-card-mark svg{width:100%!important;height:100%!important}
+#tarot .tarot-card-inner strong{font-size:clamp(12px,1.5vw,16px)!important}
+#tarot .tarot-card-inner small{font-size:9px!important}
+#tarot .tarot-reading{max-height:92px!important;overflow:auto!important;width:min(100%,620px)!important;margin:2px auto 7px!important}
+@keyframes connectTarotFlip{
+  0%{transform:rotateY(0) scale(.94);filter:brightness(.7)}
+  45%{transform:rotateY(90deg) scale(1.04);filter:brightness(1.35)}
+  100%{transform:rotateY(360deg) scale(1);filter:brightness(1)}
+}
+#ai .ai-intro{padding:18px 22px!important;min-height:0!important}
+#ai .ai-intro h2{font-size:clamp(23px,3vw,34px)!important;margin:5px 0 7px!important}
+#ai .ai-intro p{margin:0!important;font-size:12px!important;line-height:1.45!important}
+#ai .section-heading{margin:14px 0 8px!important}
+#ai .section-heading h2{font-size:clamp(18px,2.4vw,25px)!important;margin:3px 0!important}
+#ai .ai-character-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important;margin-top:8px!important}
+#ai .ai-character{
+  min-width:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;text-align:left!important;overflow:visible!important;
+  transition:transform .24s ease!important;
+}
+#ai .ai-character:hover{transform:translateY(-4px) scale(1.015)!important;border:0!important;box-shadow:none!important}
+#ai .ai-portrait{
+  width:100%!important;height:auto!important;aspect-ratio:5/7!important;margin:0 0 6px!important;
+  border:0!important;border-radius:13px!important;background-size:cover!important;background-position:center 30%!important;
+  box-shadow:0 9px 22px rgba(0,0,0,.28)!important;cursor:pointer!important;
+  animation:connectPortraitFloat 5s ease-in-out infinite;
+}
+#ai .ai-character:nth-child(2n) .ai-portrait{animation-delay:-1.7s}
+#ai .ai-character:nth-child(3n) .ai-portrait{animation-delay:-3.1s}
+#ai .ai-character h3{margin:0 0 1px!important;font-size:13px!important;line-height:1.2!important}
+#ai .ai-character small{margin:0!important;font-size:9px!important;line-height:1.2!important}
+#ai .ai-character-tag{display:none!important}
+#ai .ai-character button{width:100%!important;margin:5px 0 0!important;padding:6px 4px!important;min-height:28px!important;border:0!important;border-radius:999px!important;background:rgba(255,255,255,.08)!important;box-shadow:none!important;color:#d9faff!important;font-size:9px!important}
+@keyframes connectPortraitFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.ai-profile-modal{display:none;position:fixed;inset:0;z-index:2500;align-items:center;justify-content:center;padding:18px}
+.ai-profile-modal.open{display:flex}
+.ai-profile-modal-backdrop{position:absolute;inset:0;background:rgba(2,6,17,.82);backdrop-filter:blur(14px)}
+.ai-profile-modal-card{position:relative;z-index:1;display:grid;grid-template-columns:minmax(150px,.8fr) minmax(0,1.2fr);gap:20px;width:min(620px,94vw);max-height:min(82dvh,720px);overflow:auto;padding:18px;border-radius:22px;background:linear-gradient(145deg,#17263e,#101629 70%,#251a35);box-shadow:0 28px 80px rgba(0,0,0,.55),0 0 34px rgba(101,223,242,.12);animation:aiModalIn .28s ease both}
+.ai-profile-modal-close{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(5,12,25,.75);color:#fff;font-size:24px}
+.ai-profile-modal-photo{min-height:260px;border-radius:16px;background-size:cover;background-position:center 28%;box-shadow:inset 0 -45px 55px rgba(3,8,18,.2)}
+.ai-profile-modal-copy{align-self:center;min-width:0;padding:8px 4px}
+.ai-profile-modal-copy .ai-character-tag{position:static;display:inline-flex!important;margin:0 0 8px!important}
+.ai-profile-modal-copy h3{margin:5px 0 8px;font-size:clamp(23px,4vw,32px)}
+.ai-profile-modal-copy p{color:#d1dceb;font-size:13px;line-height:1.6}
+.ai-profile-modal-facts{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.ai-profile-modal-facts span{padding:7px 9px;border-radius:999px;background:rgba(255,255,255,.07);color:#bfeefa;font-size:10px}
+.ai-profile-modal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ai-profile-modal-actions button{flex:1 1 140px;min-height:42px}
+@keyframes aiModalIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+body.ai-profile-open{overflow:hidden!important}
+@media(max-width:700px){
+  #ai .ai-character-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+  #ai .ai-intro{padding:13px 15px!important}
+  #ai .ai-profile-modal{padding:12px}
+  #ai .ai-profile-modal-card{grid-template-columns:minmax(0,1fr);gap:10px;width:min(420px,96vw);padding:13px;max-height:88dvh}
+  #ai .ai-profile-modal-photo{min-height:0;height:min(42dvh,300px);aspect-ratio:5/4}
+  #ai .ai-profile-modal-copy{padding:4px 3px}
+  #ai .ai-profile-modal-copy h3{font-size:24px}
+  #ai .ai-profile-modal-actions button{flex:1 1 100%;min-height:40px}
+  #tarot .tarot-card{width:min(178px,48vw)!important}
+}
+@media(max-width:380px){
+  #ai .ai-character-grid{gap:7px!important}
+  #ai .ai-character h3{font-size:12px!important}
+  #ai .ai-character small{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #ai .ai-portrait{animation:none!important}
+  #ai .ai-character,#tarot .tarot-card{transition:none!important}
+}
+</style>
+
 </head>
 
 <body>
@@ -3748,16 +3832,33 @@ body:not(:has(#feed.page.active)) #home .grid .tile{
   </div>
   <div class="section-heading"><div class="eyebrow">CONNECT VIRTUAL COMPANIONS</div><h2>Finde deine Gesprächspartnerin</h2></div>
   <div class="ai-character-grid">
-    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" style="--portrait-a:#a56c91;--portrait-b:#273b65"><span>M</span></div><h3>Mia</h3><small>22 · Blonde Beauty</small><button onclick="selectAICharacter('Mia')">Kennenlernen</button></article>
-    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" style="--portrait-a:#c07d71;--portrait-b:#51375c"><span>S</span></div><h3>Sevda</h3><small>20 · Warmherzig</small><button onclick="selectAICharacter('Sevda')">Kennenlernen</button></article>
-    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" style="--portrait-a:#6c83a8;--portrait-b:#26324f"><span>L</span></div><h3>Lena</h3><small>26 · Brünette</small><button onclick="selectAICharacter('Lena')">Kennenlernen</button></article>
-    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" style="--portrait-a:#b85f65;--portrait-b:#4c3159"><span>N</span></div><h3>Nadine</h3><small>19 · Rotschopf</small><button onclick="selectAICharacter('Nadine')">Kennenlernen</button></article>
-    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" style="--portrait-a:#bd6d79;--portrait-b:#3c315b"><span>C</span></div><h3>Claudia</h3><small>KI-Persönlichkeit</small><button onclick="selectAICharacter('Claudia')">Kennenlernen</button></article>
-    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" style="--portrait-a:#d0a16c;--portrait-b:#384d68"><span>A</span></div><h3>Aylin</h3><small>KI-Persönlichkeit</small><button onclick="selectAICharacter('Aylin')">Kennenlernen</button></article>
-    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" style="--portrait-a:#d6a86e;--portrait-b:#665078"><span>M</span></div><h3>Michelle</h3><small>Blonde Model-Edition</small><button onclick="selectAICharacter('Michelle')">Kennenlernen</button></article>
-    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" style="--portrait-a:#8e7db4;--portrait-b:#314b63"><span>S</span></div><h3>Sarah</h3><small>KI-Persönlichkeit</small><button onclick="selectAICharacter('Sarah')">Kennenlernen</button></article>
-    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" style="--portrait-a:#e0a76e;--portrait-b:#674a69"><span>V</span></div><h3>Vanessa</h3><small>Blonde KI-Persönlichkeit</small><button onclick="selectAICharacter('Vanessa')">Kennenlernen</button></article>
-    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" style="--portrait-a:#719da9;--portrait-b:#3b416e"><span>C</span></div><h3>Chen</h3><small>Chinesische KI-Künstlerin</small><button onclick="selectAICharacter('Chen')">Kennenlernen</button></article>
+    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" role="button" tabindex="0" aria-label="Profil Mia vergrößern" onclick="openAIProfile('Mia')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIProfile('Mia')} " style="--portrait-a:#a56c91;--portrait-b:#273b65"><span>M</span></div><h3>Mia</h3><small>22 · Blonde Beauty</small><button type="button" onclick="openAIProfile('Mia')">Profil ansehen</button></article>
+    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" role="button" tabindex="0" aria-label="Profil Sevda vergrößern" onclick="openAIProfile('Sevda')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIProfile('Sevda')} " style="--portrait-a:#c07d71;--portrait-b:#51375c"><span>S</span></div><h3>Sevda</h3><small>20 · Warmherzig</small><button type="button" onclick="openAIProfile('Sevda')">Profil ansehen</button></article>
+    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" role="button" tabindex="0" aria-label="Profil Lena vergrößern" onclick="openAIProfile('Lena')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIProfile('Lena')} " style="--portrait-a:#6c83a8;--portrait-b:#26324f"><span>L</span></div><h3>Lena</h3><small>26 · Brünette</small><button type="button" onclick="openAIProfile('Lena')">Profil ansehen</button></article>
+    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" role="button" tabindex="0" aria-label="Profil Nadine vergrößern" onclick="openAIProfile('Nadine')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIProfile('Nadine')} " style="--portrait-a:#b85f65;--portrait-b:#4c3159"><span>N</span></div><h3>Nadine</h3><small>19 · Rotschopf</small><button type="button" onclick="openAIProfile('Nadine')">Profil ansehen</button></article>
+    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" role="button" tabindex="0" aria-label="Profil Claudia vergrößern" onclick="openAIProfile('Claudia')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIProfile('Claudia')} " style="--portrait-a:#bd6d79;--portrait-b:#3c315b"><span>C</span></div><h3>Claudia</h3><small>KI-Persönlichkeit</small><button type="button" onclick="openAIProfile('Claudia')">Profil ansehen</button></article>
+    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" role="button" tabindex="0" aria-label="Profil Aylin vergrößern" onclick="openAIProfile('Aylin')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIProfile('Aylin')} " style="--portrait-a:#d0a16c;--portrait-b:#384d68"><span>A</span></div><h3>Aylin</h3><small>KI-Persönlichkeit</small><button type="button" onclick="openAIProfile('Aylin')">Profil ansehen</button></article>
+    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" role="button" tabindex="0" aria-label="Profil Michelle vergrößern" onclick="openAIProfile('Michelle')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIProfile('Michelle')} " style="--portrait-a:#d6a86e;--portrait-b:#665078"><span>M</span></div><h3>Michelle</h3><small>Blonde Model-Edition</small><button type="button" onclick="openAIProfile('Michelle')">Profil ansehen</button></article>
+    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" role="button" tabindex="0" aria-label="Profil Sarah vergrößern" onclick="openAIProfile('Sarah')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIProfile('Sarah')} " style="--portrait-a:#8e7db4;--portrait-b:#314b63"><span>S</span></div><h3>Sarah</h3><small>KI-Persönlichkeit</small><button type="button" onclick="openAIProfile('Sarah')">Profil ansehen</button></article>
+    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" role="button" tabindex="0" aria-label="Profil Vanessa vergrößern" onclick="openAIProfile('Vanessa')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIProfile('Vanessa')} " style="--portrait-a:#e0a76e;--portrait-b:#674a69"><span>V</span></div><h3>Vanessa</h3><small>Blonde KI-Persönlichkeit</small><button type="button" onclick="openAIProfile('Vanessa')">Profil ansehen</button></article>
+    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" role="button" tabindex="0" aria-label="Profil Chen vergrößern" onclick="openAIProfile('Chen')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIProfile('Chen')} " style="--portrait-a:#719da9;--portrait-b:#3b416e"><span>C</span></div><h3>Chen</h3><small>Chinesische KI-Künstlerin</small><button type="button" onclick="openAIProfile('Chen')">Profil ansehen</button></article>
+  </div>
+  <div class="ai-profile-modal" id="aiProfileModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="ai-profile-modal-backdrop" onclick="closeAIProfile()"></div>
+    <section class="ai-profile-modal-card">
+      <button type="button" class="ai-profile-modal-close" onclick="closeAIProfile()" aria-label="Profil schließen">×</button>
+      <div class="ai-profile-modal-photo" id="aiModalPhoto"></div>
+      <div class="ai-profile-modal-copy">
+        <span class="ai-character-tag">VIRTUELLE KI-PERSÖNLICHKEIT</span>
+        <h3 id="aiModalTitle">Profil</h3>
+        <p id="aiModalTagline"></p>
+        <div class="ai-profile-modal-facts"><span>Virtuelles Profil</span><span>Connect KI-Chat</span><span>10 Nachrichten kostenlos</span></div>
+        <div class="ai-profile-modal-actions">
+          <button type="button" class="secondary" id="aiBookmarkButton" onclick="toggleAICharacterBookmark()">♡ Vormerken</button>
+          <button type="button" onclick="meetAICharacter()">💗 Will ich kennenlernen</button>
+        </div>
+      </div>
+    </section>
   </div>
   <div class="ai-chat-preview ai-profile-panel" id="aiCharacterPreview" aria-live="polite">
     <div class="eyebrow">CONNECT VIRTUAL COMPANION · MEMBER PROFILE</div>
@@ -3960,6 +4061,66 @@ function updateAIConsent() {
   if (consent?.checked && status) status.textContent = "Kostenpflichtige Fortsetzung bestätigt · 5 Coins (0,05 €) je KI-Antwort. Die Abbuchung erfolgt erst bei erfolgreicher Antwort.";
 }
 
+let activeAIProfileName="";
+function getAIProfileDetails(name){
+  const profiles={
+    Mia:{age:"22",tagline:"Blonde Beauty"},
+    Sevda:{age:"20",tagline:"Warmherzig"},
+    Lena:{age:"26",tagline:"Brünette"},
+    Nadine:{age:"19",tagline:"Rotschopf"},
+    Claudia:{age:"",tagline:"Virtuelle KI-Persönlichkeit"},
+    Aylin:{age:"",tagline:"Virtuelle KI-Persönlichkeit"},
+    Michelle:{age:"",tagline:"Blonde Model-Edition"},
+    Sarah:{age:"",tagline:"Virtuelle KI-Persönlichkeit"},
+    Vanessa:{age:"",tagline:"Blonde KI-Persönlichkeit"},
+    Chen:{age:"",tagline:"Chinesische KI-Künstlerin"}
+  };
+  return profiles[name]||{age:"",tagline:"Virtuelle KI-Persönlichkeit"};
+}
+function getAICharacterBookmarks(){
+  try{return JSON.parse(localStorage.getItem("connect_ai_bookmarks_v1")||"[]");}
+  catch(error){return [];}
+}
+function openAIProfile(name){
+  const card=[...document.querySelectorAll("#ai .ai-character")].find(item=>item.querySelector("h3")?.textContent.trim()===name);
+  if(!card)return;
+  activeAIProfileName=name;
+  const portrait=card.querySelector(".ai-portrait");
+  const photo=document.getElementById("aiModalPhoto");
+  const title=document.getElementById("aiModalTitle");
+  const tagline=document.getElementById("aiModalTagline");
+  const bookmark=document.getElementById("aiBookmarkButton");
+  const details=getAIProfileDetails(name);
+  if(photo&&portrait){
+    const image=getComputedStyle(portrait).backgroundImage;
+    photo.style.backgroundImage=image;
+    photo.style.backgroundPosition=getComputedStyle(portrait).backgroundPosition||"center";
+  }
+  if(title)title.textContent=name+(details.age?" · "+details.age:"");
+  if(tagline)tagline.textContent=details.tagline+". Dieses Profil gehört zu einer virtuellen KI-Persönlichkeit von Connect.";
+  if(bookmark)bookmark.textContent=getAICharacterBookmarks().includes(name)?"♥ Vorgemerkt":"♡ Vormerken";
+  const modal=document.getElementById("aiProfileModal");
+  if(modal){modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("ai-profile-open");}
+}
+function closeAIProfile(){
+  const modal=document.getElementById("aiProfileModal");
+  if(modal){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");}
+  document.body.classList.remove("ai-profile-open");
+}
+function toggleAICharacterBookmark(){
+  if(!activeAIProfileName)return;
+  const saved=getAICharacterBookmarks();
+  const next=saved.includes(activeAIProfileName)?saved.filter(name=>name!==activeAIProfileName):[...saved,activeAIProfileName];
+  try{localStorage.setItem("connect_ai_bookmarks_v1",JSON.stringify(next));}
+  catch(error){alert("Vormerken ist auf diesem Gerät gerade nicht verfügbar.");return;}
+  const button=document.getElementById("aiBookmarkButton");
+  if(button)button.textContent=next.includes(activeAIProfileName)?"♥ Vorgemerkt":"♡ Vormerken";
+}
+function meetAICharacter(){
+  const name=activeAIProfileName;
+  closeAIProfile();
+  if(name)selectAICharacter(name);
+}
 function selectAICharacter(name) {
   selectedAICharacter = name;
   aiConversation = [];
