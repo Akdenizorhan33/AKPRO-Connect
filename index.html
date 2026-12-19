@@ -3761,6 +3761,7 @@ async function loadMembers() {
     "<p>Mitglieder werden geladen ...</p>";
 
   try {
+    await refreshConnectFollows();
     const { data, error } = await db
       .from("profiles")
       .select("id, username, created_at, avatar_url, about, interests")
@@ -3826,23 +3827,48 @@ async function loadMembers() {
         info.appendChild(about);
       }
 
+      const memberId = String(member.id);
+      const followerCount = akproFollowRows.filter(row => String(row.following_id) === memberId).length;
+      const mutualFollow = isConnectFriend(memberId);
+      const followInfo = document.createElement("div");
+      followInfo.className = "member-interests";
+      followInfo.textContent = followerCount + (followerCount === 1 ? " Follower" : " Follower");
+      info.appendChild(followInfo);
+
       if (member.id === currentUser.id) {
         const self = document.createElement("div");
         self.className = "member-self";
         self.textContent = "DEIN PROFIL";
         info.appendChild(self);
       } else {
+        if (mutualFollow) {
+          const mutual = document.createElement("div");
+          mutual.className = "member-self";
+          mutual.textContent = "✓ Ihr folgt euch gegenseitig";
+          info.appendChild(mutual);
+        }
         const profileButton = document.createElement("button");
         profileButton.className = "outline";
         profileButton.textContent = "Profil ansehen";
         profileButton.addEventListener("click",()=>openMemberProfile(member.id));
         info.appendChild(profileButton);
-        const button = document.createElement("button");
-        button.textContent = "Nachricht schreiben";
-        button.addEventListener("click", () => {
+
+        const followButton = document.createElement("button");
+        const alreadyFollowing = akproFollowedUserIds.has(memberId);
+        followButton.className = alreadyFollowing ? "outline is-following" : "secondary";
+        followButton.textContent = alreadyFollowing ? "✓ Folge ich" : "+ Folgen";
+        followButton.setAttribute("aria-pressed", alreadyFollowing ? "true" : "false");
+        followButton.addEventListener("click", async () => {
+          await toggleFollowCreator(memberId, followButton);
+        });
+        info.appendChild(followButton);
+
+        const messageButton = document.createElement("button");
+        messageButton.textContent = "Nachricht schreiben";
+        messageButton.addEventListener("click", () => {
           openChat(member.id, member.username || "Mitglied");
         });
-        info.appendChild(button);
+        info.appendChild(messageButton);
       }
 
       card.appendChild(avatar);
@@ -4481,6 +4507,7 @@ async function toggleFollowCreator(userId,button){
     await refreshConnectFollows();
     renderFeed();
     if(document.getElementById("profile")?.classList.contains("active"))await loadProfile();
+    if(document.getElementById("members")?.classList.contains("active"))await loadMembers();
   }catch(error){
     console.error("Connect Folgen:",error);
     alert("Folgen konnte nicht gespeichert werden: "+error.message);
