@@ -3083,8 +3083,10 @@ function closeProfileVideoPlayer(){
 
 async function setFeedPostVisibility(id,isPublic){
   if(!currentUser||!db)return;
-  const postId=Number(id);
-  if(!Number.isSafeInteger(postId))return;
+  // Beitrags-IDs können UUIDs oder Zahlen sein. Als String behandeln,
+  // damit Likes in beiden Fällen zuverlässig gespeichert werden.
+  const postId=String(id??"").trim();
+  if(!postId)return;
   const index=akproProfilePlaybackPosts.findIndex(post=>String(post.id)===String(postId));
   if(index<0)return;
   const previous=akproProfilePlaybackPosts[index].isPublic;
