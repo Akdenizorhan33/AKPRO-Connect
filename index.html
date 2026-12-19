@@ -2208,6 +2208,16 @@ body.composer-open header{z-index:6000!important;position:fixed!important;top:0!
 .public-profile-actions button{flex:1 1 130px}
 .public-profile-section{margin:22px 0}
 .public-profile-section h3{margin-bottom:12px}
+.public-review-summary{display:flex;align-items:center;gap:12px;margin:10px 0 14px;padding:12px;border-radius:12px;background:rgba(101,223,242,.07)}
+.public-review-score{font-size:27px;font-weight:850;color:var(--gold)}
+.public-review-list{display:flex;flex-direction:column;gap:9px}
+.public-review-item{padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(8,18,34,.45)}
+.public-review-stars{color:var(--gold);letter-spacing:2px}
+.public-review-item p{font-size:12px;margin:6px 0 0;white-space:pre-wrap}
+.public-review-form,.public-report-form{display:grid;gap:9px;margin-top:12px;padding:13px;border:1px solid var(--line);border-radius:13px;background:rgba(8,18,34,.45)}
+.public-review-form label,.public-report-form label{margin:0}
+.public-review-form select,.public-review-form textarea,.public-report-form select,.public-report-form textarea{margin:5px 0 0}
+.public-report-form[hidden]{display:none}
 .public-profile-empty{padding:18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px;text-align:center}
 .member-profile-link{display:block;color:inherit;text-decoration:none}
 .member-profile-link:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
@@ -3368,12 +3378,64 @@ async function openMemberProfile(userId){
       '<div class="public-profile-card"><div class="public-profile-head"><div class="public-profile-avatar">'+avatar+'</div><div style="min-width:0;flex:1"><h2 class="public-profile-name">'+akproEscape(name)+'</h2><div class="public-profile-stats"><span><strong>'+likesCount.toLocaleString("de-DE")+'</strong>Likes</span><span><strong>'+followerCount.toLocaleString("de-DE")+'</strong>Follower</span><span><strong>'+followingCount.toLocaleString("de-DE")+'</strong>Folgt</span></div></div></div>'+
       (profile.about?'<p class="public-profile-bio">'+akproEscape(profile.about)+'</p>':'')+
       (profile.interests?'<p class="public-profile-interests">Interessen: '+akproEscape(profile.interests)+'</p>':'')+
+    const {data:reviewRows,error:reviewError}=await db.from("connect_member_reviews").select("reviewer_id,rating,comment,status,created_at").eq("reviewed_user_id",id).order("created_at",{ascending:false});
+    if(reviewError)console.warn("Bewertungen konnten nicht geladen werden:",reviewError);
+    const reviews=reviewRows||[];
+    const approvedReviews=reviews.filter(review=>review.status==="approved");
+    const ownReview=reviews.find(review=>String(review.reviewer_id)===String(currentUser?.id));
+    const average=approvedReviews.length?approvedReviews.reduce((sum,review)=>sum+Number(review.rating||0),0)/approvedReviews.length:0;
+    const [sentMessages,receivedMessages]=currentUser?await Promise.all([
+      db.from("messages").select("id").eq("sender_id",currentUser.id).eq("recipient_id",id).limit(1),
+      db.from("messages").select("id").eq("sender_id",id).eq("recipient_id",currentUser.id).limit(1)
+    ]):[{data:[]},{data:[]}];
+    const mutualContact=!!(sentMessages.data?.length&&receivedMessages.data?.length);
+    const reviewItems=approvedReviews.map(review=>'<article class="public-review-item"><div class="public-review-stars" aria-label="'+Number(review.rating)+' von 5 Sternen">'+("★".repeat(Number(review.rating))+"☆".repeat(5-Number(review.rating)))+'</div>'+(review.comment?'<p>'+akproEscape(review.comment)+'</p>':'')+'<small>'+new Date(review.created_at).toLocaleDateString("de-DE")+'</small></article>').join("");
+    const reviewAction=ownReview
+      ? '<p class="settings-note">Deine Bewertung wurde bereits abgegeben. Sie wird vor einer öffentlichen Anzeige geprüft.</p>'
+      : mutualContact
+        ? '<form class="public-review-form" onsubmit="submitMemberReview(event)"><label for="memberReviewRating">Deine Bewertung</label><select id="memberReviewRating" required><option value="5">★★★★★ · Sehr gut</option><option value="4">★★★★☆ · Gut</option><option value="3">★★★☆☆ · In Ordnung</option><option value="2">★★☆☆☆ · Eher schlecht</option><option value="1">★☆☆☆☆ · Sehr schlecht</option></select><label for="memberReviewComment">Deine Erfahrung (optional)</label><textarea id="memberReviewComment" maxlength="500" rows="3" placeholder="Sachlich und respektvoll beschreiben …"></textarea><button type="submit">Bewertung einreichen</button><small>Nur nach gegenseitigem Nachrichtenaustausch möglich. Jede Bewertung wird vor Veröffentlichung geprüft.</small></form>'
+        : '<p class="settings-note">Bewerten kannst du erst, wenn ihr euch beide mindestens eine Nachricht geschrieben habt.</p>';
+    const reviewMarkup='<div class="public-profile-section"><h3>Erfahrungen & Bewertungen</h3><div class="public-review-summary"><strong class="public-review-score">'+(approvedReviews.length?average.toFixed(1).replace(".",",")+"/5":"—")+'</strong><span>'+approvedReviews.length+' freigegebene Bewertung'+(approvedReviews.length===1?"":"en")+'</span></div><div class="public-review-list">'+(reviewItems||'<div class="public-profile-empty">Noch keine freigegebenen Bewertungen.</div>')+'</div>'+reviewAction+'</div>';
+    const reportMarkup='<div class="public-profile-section"><button type="button" class="secondary" onclick="toggleMemberReport()">⚑ Profil melden</button><form id="memberReportForm" class="public-report-form" hidden onsubmit="submitMemberReport(event)"><label for="memberReportReason">Worum geht es?</label><select id="memberReportReason" required><option value="harassment">Belästigung</option><option value="fake_profile">Verdächtiges oder falsches Profil</option><option value="scam">Betrug oder Geldforderung</option><option value="threats">Drohungen</option><option value="hate">Hass oder Beleidigungen</option><option value="other">Sonstiges</option></select><label for="memberReportDetails">Weitere Angaben (optional)</label><textarea id="memberReportDetails" rows="3" maxlength="1000" placeholder="Was ist passiert?"></textarea><button type="submit">Meldung vertraulich senden</button></form></div>';
+    root.innerHTML=
+      '<div class="public-profile-card"><div class="public-profile-head"><div class="public-profile-avatar">'+avatar+'</div><div style="min-width:0;flex:1"><h2 class="public-profile-name">'+akproEscape(name)+'</h2><div class="public-profile-stats"><span><strong>'+likesCount.toLocaleString("de-DE")+'</strong>Likes</span><span><strong>'+followerCount.toLocaleString("de-DE")+'</strong>Follower</span><span><strong>'+followingCount.toLocaleString("de-DE")+'</strong>Folgt</span></div></div></div>'+
+      (profile.about?'<p class="public-profile-bio">'+akproEscape(profile.about)+'</p>':'')+
+      (profile.interests?'<p class="public-profile-interests">Interessen: '+akproEscape(profile.interests)+'</p>':'')+
       '<div class="public-profile-actions"><button type="button" class="'+(isFollowing?"secondary":"")+'" data-user-id="'+akproEscape(id)+'" onclick="toggleFollowCreator(this.dataset.userId,this)">'+(isFollowing?"Gefolgt":"Folgen")+'</button><button type="button" class="outline" data-user-id="'+akproEscape(id)+'" data-user-name="'+akproEscape(name)+'" onclick="openChat(this.dataset.userId,this.dataset.userName)">Nachricht schreiben</button></div></div>'+
-      '<div class="public-profile-section"><h3>Beiträge von '+akproEscape(name)+'</h3>'+(tiles?'<div class="profile-video-grid">'+tiles+'</div>':'<div class="public-profile-empty">Diese Person hat noch keine öffentlichen Videos oder Beiträge veröffentlicht.</div>')+'</div>';
+      '<div class="public-profile-section"><h3>Beiträge von '+akproEscape(name)+'</h3>'+(tiles?'<div class="profile-video-grid">'+tiles+'</div>':'<div class="public-profile-empty">Diese Person hat noch keine öffentlichen Videos oder Beiträge veröffentlicht.</div>')+'</div>'+reviewMarkup+reportMarkup;
   }catch(error){
     console.error("Mitgliedsprofil laden:",error);
     root.innerHTML='<div class="public-profile-empty">Das Profil konnte gerade nicht geladen werden. Bitte versuche es erneut.</div>';
   }
+}
+
+function toggleMemberReport(){
+  const form=document.getElementById("memberReportForm");
+  if(form)form.hidden=!form.hidden;
+}
+async function submitMemberReport(event){
+  event.preventDefault();
+  if(!currentUser||!akproViewedProfileId||!db)return;
+  const reason=document.getElementById("memberReportReason")?.value||"other";
+  const details=(document.getElementById("memberReportDetails")?.value||"").trim().slice(0,1000);
+  const {error}=await db.from("connect_member_reports").insert({reporter_id:currentUser.id,reported_user_id:akproViewedProfileId,reason,details});
+  if(error){console.error("Connect-Mitglied melden:",error);alert("Die Meldung konnte nicht gesendet werden. Bitte versuche es später erneut.");return;}
+  const form=document.getElementById("memberReportForm");
+  if(form)form.innerHTML='<p>Danke. Deine Meldung wurde vertraulich an Connect übermittelt.</p>';
+}
+async function submitMemberReview(event){
+  event.preventDefault();
+  if(!currentUser||!akproViewedProfileId||!db)return;
+  const rating=Number(document.getElementById("memberReviewRating")?.value||5);
+  const comment=(document.getElementById("memberReviewComment")?.value||"").trim().slice(0,500);
+  const {error}=await db.from("connect_member_reviews").insert({reviewer_id:currentUser.id,reviewed_user_id:akproViewedProfileId,rating,comment});
+  if(error){
+    console.error("Connect-Bewertung:",error);
+    alert(error.code==="23505"?"Du hast dieses Mitglied bereits bewertet.":"Die Bewertung ist nur nach gegenseitigem Nachrichtenaustausch möglich.");
+    return;
+  }
+  alert("Danke. Deine Bewertung wurde eingereicht und wird vor einer öffentlichen Anzeige geprüft.");
+  await openMemberProfile(akproViewedProfileId);
 }
 
 /* PROFIL LADEN */
