@@ -3805,8 +3805,9 @@ async function loadMembers() {
 
       const status = document.createElement("div");
       const isOnline = window.akproOnlineMemberIds?.has(member.id) || false;
-      status.className = "member-status" + (isOnline ? " online" : "");
-      status.textContent = connectSetting("showOnline",true) ? (isOnline ? "Online" : "Offline") : "Mitglied";
+      const showOnline=connectSetting("showOnline",true);
+      status.className = "member-status" + (showOnline && isOnline ? " online" : "");
+      status.textContent = showOnline ? (isOnline ? "Online" : "Offline") : "Mitglied";
       info.appendChild(status);
 
       if (member.interests) {
