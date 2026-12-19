@@ -4103,18 +4103,52 @@ function isConnectFriend(userId){
   const id=String(userId||"");
   return !!id&&akproFollowRows.some(row=>String(row.follower_id)===String(currentUser?.id)&&String(row.following_id)===id)&&akproFollowRows.some(row=>String(row.follower_id)===id&&String(row.following_id)===String(currentUser?.id));
 }
-async function toggleFollowCreator(userId){
+let akproFollowPendingIds = new Set();
+async function toggleFollowCreator(userId,button){
   const creatorId=String(userId||"");
   if(!currentUser){alert("Bitte melde dich an, um Creatorn zu folgen.");showPage("login");return;}
-  if(!creatorId||creatorId===String(currentUser.id))return;
-  const wasFollowing=akproFollowedUserIds.has(creatorId);
-  const result=wasFollowing
-    ? await db.from("connect_follows").delete().eq("follower_id",currentUser.id).eq("following_id",creatorId)
-    : await db.from("connect_follows").insert({follower_id:currentUser.id,following_id:creatorId});
-  if(result.error){console.error("Connect Folgen:",result.error);alert("Das Folgen konnte nicht gespeichert werden: "+result.error.message);return;}
-  await refreshConnectFollows();
-  renderFeed();
-  if(document.getElementById("profile")?.classList.contains("active"))await loadProfile();
+  if(!creatorId||creatorId===String(currentUser.id)||akproFollowPendingIds.has(creatorId))return;
+  akproFollowPendingIds.add(creatorId);
+  if(button)button.disabled=true;
+  try{
+    const wantsFollow=button?!button.classList.contains("is-following"):!akproFollowedUserIds.has(creatorId);
+    const {data:existing,error:checkError}=await db.from("connect_follows")
+      .select("follower_id")
+      .eq("follower_id",currentUser.id)
+      .eq("following_id",creatorId)
+      .maybeSingle();
+    if(checkError)throw checkError;
+    if(wantsFollow&&existing){
+      await refreshConnectFollows();
+      renderFeed();
+      return;
+    }
+    if(!wantsFollow&&!existing){
+      await refreshConnectFollows();
+      renderFeed();
+      return;
+    }
+    const result=wantsFollow
+      ? await db.from("connect_follows").insert({follower_id:currentUser.id,following_id:creatorId})
+      : await db.from("connect_follows").delete().eq("follower_id",currentUser.id).eq("following_id",creatorId);
+    if(result.error){
+      if(result.error.code==="23505"){
+        await refreshConnectFollows();
+        renderFeed();
+        return;
+      }
+      throw result.error;
+    }
+    await refreshConnectFollows();
+    renderFeed();
+    if(document.getElementById("profile")?.classList.contains("active"))await loadProfile();
+  }catch(error){
+    console.error("Connect Folgen:",error);
+    alert("Folgen konnte nicht gespeichert werden: "+error.message);
+  }finally{
+    akproFollowPendingIds.delete(creatorId);
+    if(button)button.disabled=false;
+  }
 }
 async function openFollowList(type){
   if(!currentUser){alert("Bitte melde dich zuerst an.");return;}
@@ -4281,7 +4315,7 @@ function renderFeed(){
   const isOwnPost=!!currentUser&&creatorId===String(currentUser.id);
   const followsCreator=akproFollowedUserIds.has(creatorId);
   const creatorFollowerCount=akproFollowRows.filter(row=>String(row.following_id)===creatorId).length;
-  const followMarkup=(!isOwnPost&&creatorId) ? "<div class=\"feed-follow-line\"><button class=\"feed-follow-button "+(followsCreator?"is-following":"")+"\" type=\"button\" onclick=\"toggleFollowCreator('" + akproEscape(creatorId) + "')\">" + (followsCreator?"Gefolgt":"Folgen") + "</button><small>"+creatorFollowerCount.toLocaleString("de-DE")+" Follower"+(isConnectFriend(creatorId)?" · Freund":"")+"</small></div>" : "";
+  const followMarkup=(!isOwnPost&&creatorId) ? "<div class=\"feed-follow-line\"><button class=\"feed-follow-button "+(followsCreator?"is-following":"")+"\" type=\"button\" onclick=\"toggleFollowCreator('" + akproEscape(creatorId) + "',this)\">" + (followsCreator?"Gefolgt":"Folgen") + "</button><small>"+creatorFollowerCount.toLocaleString("de-DE")+" Follower"+(isConnectFriend(creatorId)?" · Freund":"")+"</small></div>" : "";
   const caption=post.text?'<p>'+akproEscape(String(post.text).slice(0,100))+'</p>':"";
   const isVideo=post.mediaType==="video";
   const videoHtml=isVideo
