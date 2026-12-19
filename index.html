@@ -2884,6 +2884,109 @@ body:not(:has(#feed.page.active)) .brand span{
 
 </style>
 
+
+<style>
+/* CONNECT HOROSCOPE & TAROT — one-screen glass layout */
+#horoscope.page.active,#tarot.page.active{
+  display:flex!important;flex-direction:column!important;gap:10px!important;
+  height:100%!important;max-height:100%!important;min-height:0!important;
+  overflow:hidden!important;padding:0 0 2px!important;
+}
+#horoscope .kosmos-hero,#tarot .kosmos-hero{
+  flex:0 0 auto!important;min-height:0!important;height:auto!important;
+  padding:15px 20px!important;border-radius:22px!important;
+  background-position:center 46%!important;box-shadow:0 12px 30px rgba(0,0,0,.24)!important;
+}
+#horoscope .kosmos-hero h2,#tarot .kosmos-hero h2{
+  max-width:76%!important;margin:5px 0!important;font-size:clamp(21px,3vw,31px)!important;
+  line-height:1.12!important;letter-spacing:-.035em!important;
+}
+#horoscope .kosmos-hero p,#tarot .kosmos-hero p{
+  max-width:76%!important;margin:3px 0 0!important;font-size:12px!important;line-height:1.4!important;
+}
+#horoscope .kosmos-orbit,#tarot .kosmos-orbit{
+  width:104px!important;height:104px!important;right:18px!important;top:50%!important;
+  opacity:.72!important;
+}
+#horoscope .kosmos-orbit span,#tarot .kosmos-orbit span{font-size:38px!important}
+#horoscope .kosmos-grid,#tarot .kosmos-grid{
+  display:block!important;flex:1 1 auto!important;min-height:0!important;
+  width:100%!important;max-width:760px!important;margin:0 auto!important;
+}
+#horoscope .kosmos-panel,#tarot .kosmos-panel{
+  height:100%!important;min-height:0!important;overflow:hidden!important;
+  padding:12px 18px!important;border-radius:22px!important;
+  border:1px solid rgba(220,232,255,.24)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035))!important;
+  -webkit-backdrop-filter:blur(18px) saturate(135%)!important;
+  backdrop-filter:blur(18px) saturate(135%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 12px 32px rgba(0,0,0,.2)!important;
+}
+#horoscope .kosmos-panel h3,#tarot .kosmos-panel h3{
+  margin:3px 0 7px!important;font-size:18px!important;letter-spacing:-.02em!important;
+}
+#horoscope .kosmos-panel label,#tarot .kosmos-panel label{margin:4px 0!important;font-size:11px!important}
+#horoscope .kosmos-panel select,#tarot .kosmos-panel select{
+  width:100%!important;max-width:100%!important;margin:3px 0 8px!important;
+  min-height:39px!important;padding:8px 13px!important;border-radius:14px!important;
+  color:#fff!important;background:rgba(255,255,255,.10)!important;
+  border:1px solid rgba(230,239,255,.32)!important;
+  -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+}
+#horoscope .kosmos-reading,#tarot .kosmos-reading{
+  min-height:0!important;margin:5px 0!important;padding:10px 12px!important;
+  border-radius:15px!important;border:1px solid rgba(226,237,255,.19)!important;
+  background:rgba(5,12,29,.28)!important;font-size:13px!important;line-height:1.48!important;
+}
+#tarot .tarot-card{
+  width:88px!important;height:126px!important;min-height:126px!important;
+  margin:5px auto 7px!important;padding:5px!important;border-radius:14px!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.28),0 0 18px rgba(191,133,255,.12)!important;
+}
+#tarot .tarot-card-inner{padding:7px 5px!important}
+#tarot .tarot-card-inner strong{font-size:9px!important;letter-spacing:2px!important}
+#tarot .tarot-card-mark{width:50px!important;height:50px!important}
+#tarot .tarot-card-mark svg{width:48px!important;height:48px!important}
+#tarot .tarot-card-inner small{font-size:7px!important}
+#tarot .tarot-stars{font-size:11px!important}
+#tarot .tarot-reading{max-height:66px!important;overflow:auto!important}
+#horoscope .kosmos-disclaimer,#tarot .kosmos-disclaimer{margin:4px 0 0!important;font-size:9px!important;line-height:1.25!important}
+#horoscope .kosmos-footer,#tarot .kosmos-footer{
+  flex:0 0 auto!important;display:flex!important;justify-content:center!important;
+  max-width:760px!important;width:100%!important;margin:0 auto!important;padding:0!important;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+}
+#horoscope .kosmos-footer strong,#horoscope .kosmos-footer p,
+#tarot .kosmos-footer strong,#tarot .kosmos-footer p{display:none!important}
+#horoscope .kosmos-footer button,#tarot .kosmos-footer button,
+#horoscope .kosmos-panel button,#tarot .kosmos-panel button{
+  min-height:38px!important;padding:8px 17px!important;border-radius:999px!important;
+  color:#f8fbff!important;font-weight:600!important;letter-spacing:.01em!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.07))!important;
+  border:1px solid rgba(239,246,255,.48)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(145%)!important;
+  backdrop-filter:blur(16px) saturate(145%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 18px rgba(0,0,0,.18)!important;
+}
+@media(max-width:600px){
+  #horoscope.page.active,#tarot.page.active{gap:8px!important}
+  #horoscope .kosmos-hero,#tarot .kosmos-hero{padding:12px 14px!important;border-radius:18px!important}
+  #horoscope .kosmos-hero h2,#tarot .kosmos-hero h2{max-width:78%!important;font-size:21px!important}
+  #horoscope .kosmos-hero p,#tarot .kosmos-hero p{max-width:78%!important;font-size:11px!important}
+  #horoscope .kosmos-orbit,#tarot .kosmos-orbit{width:78px!important;height:78px!important;right:8px!important}
+  #horoscope .kosmos-orbit span,#tarot .kosmos-orbit span{font-size:29px!important}
+  #horoscope .kosmos-panel,#tarot .kosmos-panel{padding:10px 13px!important;border-radius:18px!important}
+  #horoscope .kosmos-panel h3,#tarot .kosmos-panel h3{font-size:16px!important;margin:2px 0 5px!important}
+  #horoscope .kosmos-reading,#tarot .kosmos-reading{font-size:12px!important;line-height:1.4!important;padding:8px 10px!important}
+  #tarot .tarot-card{width:76px!important;height:108px!important;min-height:108px!important;margin:3px auto 5px!important}
+  #tarot .tarot-card-mark{width:43px!important;height:43px!important}
+  #tarot .tarot-card-mark svg{width:41px!important;height:41px!important}
+  #tarot .tarot-reading{max-height:56px!important}
+  #horoscope .kosmos-footer button,#tarot .kosmos-footer button,
+  #horoscope .kosmos-panel button,#tarot .kosmos-panel button{min-height:34px!important;padding:7px 14px!important;font-size:12px!important}
+}
+</style>
+
 </head>
 
 <body>
