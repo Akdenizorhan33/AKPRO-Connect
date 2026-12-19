@@ -2487,7 +2487,8 @@ footer{color:#94a4c1}
   background-image:linear-gradient(180deg,rgba(7,14,28,.02),rgba(7,14,28,.18)),url("https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=85");
 }
 #ai .ai-character:nth-child(5) .ai-portrait{
-  background-image:linear-gradient(180deg,rgba(7,14,28,.02),rgba(7,14,28,.18)),url("https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=700&q=85");
+  background-image:linear-gradient(180deg,rgba(7,14,28,.02),rgba(7,14,28,.18)),url("https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=700&q=85");
+  background-position:center 28%;
 }
 #ai .ai-character:nth-child(6) .ai-portrait{
   background-image:linear-gradient(180deg,rgba(7,14,28,.02),rgba(7,14,28,.18)),url("https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=700&q=85");
@@ -2982,7 +2983,7 @@ footer{color:#94a4c1}
     <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" style="--portrait-a:#d6a86e;--portrait-b:#665078"><span>M</span></div><h3>Michelle</h3><small>Blonde Model-Edition</small><button onclick="selectAICharacter('Michelle')">Kennenlernen</button></article>
     <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" style="--portrait-a:#8e7db4;--portrait-b:#314b63"><span>S</span></div><h3>Sarah</h3><small>KI-Persönlichkeit</small><button onclick="selectAICharacter('Sarah')">Kennenlernen</button></article>
     <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" style="--portrait-a:#e0a76e;--portrait-b:#674a69"><span>V</span></div><h3>Vanessa</h3><small>Blonde KI-Persönlichkeit</small><button onclick="selectAICharacter('Vanessa')">Kennenlernen</button></article>
-    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" style="--portrait-a:#719da9;--portrait-b:#3b416e"><span>C</span></div><h3>Chen</h3><small>Chinese KI-Persönlichkeit</small><button onclick="selectAICharacter('Chen')">Kennenlernen</button></article>
+    <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" style="--portrait-a:#719da9;--portrait-b:#3b416e"><span>C</span></div><h3>Chen</h3><small>Chinesische KI-Künstlerin</small><button onclick="selectAICharacter('Chen')">Kennenlernen</button></article>
   </div>
   <div class="ai-chat-preview ai-profile-panel" id="aiCharacterPreview" aria-live="polite">
     <div class="eyebrow">CONNECT VIRTUAL COMPANION · MEMBER PROFILE</div>
@@ -3203,7 +3204,7 @@ function selectAICharacter(name) {
     Michelle:{age:"",tagline:"Blonde Model-Edition",icon:"M"},
     Sarah:{age:"",tagline:"KI-Persönlichkeit",icon:"S"},
     Vanessa:{age:"",tagline:"Blonde KI-Persönlichkeit",icon:"V"},
-    Chen:{age:"",tagline:"Chinese KI-Persönlichkeit",icon:"C"}
+    Chen:{age:"",tagline:"Chinesische KI-Künstlerin",icon:"C"}
   };
   const profile = profiles[name] || {age:"",tagline:"KI-Persönlichkeit",icon:"✨"};
   const title = document.getElementById("aiPreviewTitle");
