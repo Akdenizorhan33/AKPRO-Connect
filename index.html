@@ -3798,14 +3798,48 @@ async function loadMessages() {
     }
 
     data.forEach(message => {
+      if (message.content && message.content.startsWith("__CONNECT_GIFT__")) {
+        let gift = null;
+        try {
+          gift = JSON.parse(message.content.slice("__CONNECT_GIFT__".length));
+        } catch (parseError) {
+          console.warn("Geschenk-Nachricht konnte nicht gelesen werden:", parseError);
+        }
+
+        if (gift && gift.name) {
+          const item = document.createElement("div");
+          item.style.cssText = "margin:10px 0;padding:12px;border:1px solid #65dff277;border-radius:14px;background:linear-gradient(145deg,#102d49,#091629);color:#fff;text-align:center;box-shadow:0 0 14px #65dff222";
+
+          const sender = document.createElement("div");
+          sender.style.cssText = "font-size:12px;color:#a9dce8;margin-bottom:7px";
+          sender.textContent = message.sender_id === currentUser.id
+            ? "Du hast ein Geschenk gesendet"
+            : chatUsername + " hat dir ein Geschenk gesendet";
+
+          const symbol = {
+            "Herz":"❤️","Rose":"🌹","Stern":"⭐","Blumenstrauß":"💐",
+            "Teddybär":"🧸","Diamant":"💎","Krone":"👑",
+            "Supersportwagen":"🏎️","Luxusyacht":"🛥️","AKPRO Hypertech":"🚀"
+          }[gift.name] || "🎁";
+
+          const giftTitle = document.createElement("div");
+          giftTitle.style.cssText = "font-size:25px;font-weight:700;color:#65dff2";
+          giftTitle.textContent = symbol + " " + gift.name;
+
+          const amount = document.createElement("div");
+          amount.style.cssText = "font-size:12px;color:#d5e8f2;margin-top:5px";
+          amount.textContent = Number(gift.amount || 0).toLocaleString("de-DE") + " Coins";
+
+          item.append(sender, giftTitle, amount);
+          box.appendChild(item);
+          return;
+        }
+      }
+
       const item = document.createElement("p");
-
       item.textContent =
-        (message.sender_id === currentUser.id
-          ? "Du: "
-          : chatUsername + ": ") +
+        (message.sender_id === currentUser.id ? "Du: " : chatUsername + ": ") +
         message.content;
-
       box.appendChild(item);
     });
 
@@ -3922,9 +3956,10 @@ async function selectGift(name, price) {
 
   if (!confirmed) return;
 
-  const { error } = await db.rpc("send_test_coin_gift", {
+  const { error } = await db.rpc("send_test_coin_gift_with_message", {
     p_recipient_id: activeChatUser.id,
-    p_amount: price
+    p_amount: price,
+    p_gift_name: name
   });
 
   if (error) {
@@ -3934,7 +3969,8 @@ async function selectGift(name, price) {
 
   closeGiftShop();
   await loadCoinBalance();
-  alert(name + " wurde versendet! Die Test-Coins wurden abgebucht und dem Empfänger gutgeschrieben.");
+  await loadMessages();
+  alert(name + " wurde gesendet und ist jetzt im Chat sichtbar.");
 }
 /* GESCHENKE DIREKT AUS DEM FEED */
 let feedGiftRecipientId = null;
