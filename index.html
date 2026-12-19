@@ -3904,24 +3904,37 @@ function closeGiftShop() {
 }
 
 /* GESCHENK AUSWÄHLEN */
-function selectGift(name, price) {
-  if (!activeChatUser) {
-    alert("Bitte zuerst ein Mitglied auswählen.");
+async function selectGift(name, price) {
+  if (!currentUser || !activeChatUser || !db) {
+    alert("Bitte zuerst anmelden und ein Mitglied auswählen.");
     return;
   }
 
-  const euroPrice = (price / 100).toLocaleString("de-DE", {minimumFractionDigits:2, maximumFractionDigits:2});
+  const euroPrice = (price / 100).toLocaleString("de-DE", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
   const confirmed = confirm(
     name + " für " + price.toLocaleString("de-DE") + " Coins (" + euroPrice + " €) an " +
-    (activeChatUser.username || "Mitglied") + " auswählen?"
+    (activeChatUser.username || "Mitglied") + " senden?"
   );
 
   if (!confirmed) return;
 
+  const { error } = await db.rpc("send_test_coin_gift", {
+    p_recipient_id: activeChatUser.id,
+    p_amount: price
+  });
+
+  if (error) {
+    alert("Geschenk konnte nicht gesendet werden: " + error.message);
+    return;
+  }
+
   closeGiftShop();
-  alert(
-    "Geschenk ausgewählt! Der echte Versand mit Coin-Abbuchung wird im nächsten Schritt eingerichtet."
-  );
+  await loadCoinBalance();
+  alert(name + " wurde versendet! Die Test-Coins wurden abgebucht und dem Empfänger gutgeschrieben.");
 }
 /* GESCHENKE DIREKT AUS DEM FEED */
 let feedGiftRecipientId = null;
