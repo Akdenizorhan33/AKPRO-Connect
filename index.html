@@ -2550,7 +2550,8 @@ footer{color:#94a4c1}
 
 <div class="menu-divider"></div>
 <div class="menu-caption">Entdecken</div>
-<button type="button" onclick="menuGo('kosmos')">🌙 &nbsp;Connect Horoskop</button>
+<button type="button" onclick="menuGo('horoscope')">☼ &nbsp;Connect Horoskop</button>
+<button type="button" onclick="menuGo('tarot')">✦ &nbsp;Connect Tarot</button>
 <div class="menu-divider"></div>
 <div class="menu-caption">Kommunikation</div>
 <button type="button" onclick="menuGo('ai')">🤖 &nbsp;KI-Chat</button>
@@ -2904,13 +2905,16 @@ footer{color:#94a4c1}
 </section>
 
 
-<section id="kosmos" class="page">
- <div class="kosmos-hero"><div class="eyebrow">CONNECT · HOROSKOP & TAROT</div><h2>Ein Moment nur für dich. <span class="cyan">✨</span></h2><p>Entdecke deinen Tagesimpuls, dein Sternzeichen und eine Tarotkarte als kleine Inspiration für den Tag.</p><div class="kosmos-orbit" aria-hidden="true"><span>☾</span><i>✦</i><b>✧</b><em>✶</em></div></div>
- <div class="kosmos-grid">
-  <article class="panel kosmos-panel"><div class="eyebrow">✦ DEIN TAGESHOROSKOP</div><h3>Was hält der Tag bereit?</h3><label for="kosmosZodiac">Wähle dein Sternzeichen</label><select id="kosmosZodiac" onchange="updateKosmosHoroscope()"><option value="widder">♈ Widder</option><option value="stier">♉ Stier</option><option value="zwillinge">♊ Zwillinge</option><option value="krebs">♋ Krebs</option><option value="loewe">♌ Löwe</option><option value="jungfrau">♍ Jungfrau</option><option value="waage">♎ Waage</option><option value="skorpion">♏ Skorpion</option><option value="schuetze">♐ Schütze</option><option value="steinbock">♑ Steinbock</option><option value="wassermann">♒ Wassermann</option><option value="fische">♓ Fische</option></select><div class="kosmos-reading" id="kosmosHoroscope" aria-live="polite">Wähle dein Sternzeichen für deinen Tagesimpuls.</div><p class="kosmos-disclaimer">Ein spielerischer Impuls zur Unterhaltung und Selbstreflexion.</p></article>
-  <article class="panel kosmos-panel tarot-panel"><div class="eyebrow">☾ DEINE TAROT-LEGUNG</div><h3>Eine Karte für deinen Moment</h3><label for="kosmosTarotTheme">Thema deiner Legung</label><select id="kosmosTarotTheme" onchange="updateKosmosTarotTheme()"><option value="day">✦ Tageskarte</option><option value="love">♡ Liebe</option><option value="partnership">♧ Partnerschaft</option><option value="decision">✧ Persönliche Entscheidung</option></select><div class="tarot-card" id="kosmosTarotCard"><div class="tarot-card-inner"><span class="tarot-stars" aria-hidden="true"></span><strong>CONNECT</strong><span class="tarot-card-mark"></span><small>DEIN TAGESIMPULS</small></div></div><p id="kosmosTarotText" class="kosmos-reading tarot-reading" aria-live="polite">Wähle ein Thema und ziehe deine Karte. Jede Legung ist ein kleiner Impuls zum Nachdenken.</p><button type="button" id="kosmosTarotButton" onclick="drawKosmosCard()">✦ Tageskarte ziehen</button><p class="kosmos-disclaimer">Tarot ist hier Inspiration und Unterhaltung – keine sichere Vorhersage. Alle Legungen sind im Testbetrieb kostenlos.</p></article>
- </div>
- <div class="kosmos-footer panel"><strong>Dein Connect Horoskop begleitet dich durch den Tag.</strong><p>Weitere kleine Erlebnisse können später dazukommen. Heute starten wir bewusst mit Horoskop und Tarot.</p><button type="button" class="outline" onclick="showPage('feed')">← Zurück zum Feed</button></div>
+<section id="horoscope" class="page">
+ <div class="kosmos-hero"><div class="eyebrow">CONNECT · HOROSKOP</div><h2>Dein Sternenhimmel. Dein Tagesimpuls. <span class="cyan">✨</span></h2><p>Wähle dein Sternzeichen und entdecke einen kleinen Impuls für deinen Tag.</p><div class="kosmos-orbit" aria-hidden="true"><span>☾</span><i>✦</i><b>✧</b><em>✶</em></div></div>
+ <div class="kosmos-grid"><article class="panel kosmos-panel"><div class="eyebrow">✦ DEIN TAGESHOROSKOP</div><h3>Was hält der Tag bereit?</h3><label for="kosmosZodiac">Wähle dein Sternzeichen</label><select id="kosmosZodiac" onchange="updateKosmosHoroscope()"><option value="widder">♈ Widder</option><option value="stier">♉ Stier</option><option value="zwillinge">♊ Zwillinge</option><option value="krebs">♋ Krebs</option><option value="loewe">♌ Löwe</option><option value="jungfrau">♍ Jungfrau</option><option value="waage">♎ Waage</option><option value="skorpion">♏ Skorpion</option><option value="schuetze">♐ Schütze</option><option value="steinbock">♑ Steinbock</option><option value="wassermann">♒ Wassermann</option><option value="fische">♓ Fische</option></select><div class="kosmos-reading" id="kosmosHoroscope" aria-live="polite">Wähle dein Sternzeichen für deinen Tagesimpuls.</div><p class="kosmos-disclaimer">Ein spielerischer Impuls zur Unterhaltung und Selbstreflexion.</p></article></div>
+ <div class="kosmos-footer panel"><strong>Dein Connect Horoskop begleitet dich durch den Tag.</strong><p>Das Horoskop ist ein spielerischer Impuls zur Unterhaltung und Selbstreflexion.</p><button type="button" class="outline" onclick="showPage('tarot')">Weiter zu Connect Tarot →</button></div>
+</section>
+
+<section id="tarot" class="page">
+ <div class="kosmos-hero"><div class="eyebrow">CONNECT · TAROT</div><h2>Eine Karte. Ein neuer Gedanke. <span class="pink">✦</span></h2><p>Nimm dir einen Moment für dich und ziehe eine Karte als Inspiration.</p><div class="kosmos-orbit" aria-hidden="true"><span>☾</span><i>✦</i><b>✧</b><em>✶</em></div></div>
+ <div class="kosmos-grid"><article class="panel kosmos-panel tarot-panel"><div class="eyebrow">☾ DEINE TAROT-LEGUNG</div><h3>Eine Karte für deinen Moment</h3><label for="kosmosTarotTheme">Thema deiner Legung</label><select id="kosmosTarotTheme" onchange="updateKosmosTarotTheme()"><option value="day">✦ Tageskarte</option><option value="love">♡ Liebe</option><option value="partnership">♧ Partnerschaft</option><option value="decision">✧ Persönliche Entscheidung</option></select><div class="tarot-card" id="kosmosTarotCard"><div class="tarot-card-inner"><span class="tarot-stars" aria-hidden="true"></span><strong>CONNECT</strong><span class="tarot-card-mark"></span><small>DEIN TAGESIMPULS</small></div></div><p id="kosmosTarotText" class="kosmos-reading tarot-reading" aria-live="polite">Wähle ein Thema und ziehe deine Karte. Jede Legung ist ein kleiner Impuls zum Nachdenken.</p><button type="button" id="kosmosTarotButton" onclick="drawKosmosCard()">✦ Tageskarte ziehen</button><p class="kosmos-disclaimer">Tarot ist hier Inspiration und Unterhaltung – keine sichere Vorhersage. Alle Legungen sind im Testbetrieb kostenlos.</p></article></div>
+ <div class="kosmos-footer panel"><strong>Dein Moment mit Connect Tarot.</strong><p>Die Karten sind Inspiration und Unterhaltung – keine sichere Vorhersage.</p><button type="button" class="outline" onclick="showPage('horoscope')">← Zurück zum Horoskop</button></div>
 </section>
 
 <section id="members" class="page">
@@ -3354,7 +3358,8 @@ function showPage(id) {
     loadCoinTransactions();
   }
   if (id === "feed") renderFeed();
-  if (id === "kosmos") loadKosmos();
+  if (id === "horoscope") updateKosmosHoroscope();
+  if (id === "tarot") updateKosmosTarotTheme();
 
   const dockKey = id==="feed"?"globalDockFeed":id==="members"?"globalDockDiscover":id==="inbox"?"globalDockChat":id==="profile"?"globalDockProfile":"";
   document.querySelectorAll("#connectGlobalDock button").forEach(button=>button.classList.remove("active"));
