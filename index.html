@@ -3084,7 +3084,7 @@ function closeProfileVideoPlayer(){
 async function setFeedPostVisibility(id,isPublic){
   if(!currentUser||!db)return;
   // Beitrags-IDs können UUIDs oder Zahlen sein. Als String behandeln,
-  // damit Likes in beiden Fällen zuverlässig gespeichert werden.
+  // damit UUIDs und numerische IDs unterstützt werden.
   const postId=String(id??"").trim();
   if(!postId)return;
   const index=akproProfilePlaybackPosts.findIndex(post=>String(post.id)===String(postId));
@@ -4727,8 +4727,9 @@ function previewFeedMedia(event){
     return;
   }
 
-  const postId=Number(id);
-  if(!Number.isSafeInteger(postId))return;
+  // UUIDs und numerische Beitrags-IDs als String unterstützen.
+  const postId=String(id??"").trim();
+  if(!postId)return;
 
   const {data:existing,error:checkError}=await db
     .from("feed_likes")
