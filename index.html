@@ -2393,6 +2393,30 @@ footer{color:#94a4c1}
   body::before{animation:none}
 }
 
+
+/* CONNECT LIVING IMAGE WORLD — step 2 */
+#home .hero{min-height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(5,8,20,.48),rgba(5,8,20,.84) 76%,rgba(5,8,20,.94)),linear-gradient(110deg,rgba(255,45,199,.16),rgba(35,210,255,.16)),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1800&q=85') center 42%/cover,#070d1d}
+#home .hero-logo{filter:drop-shadow(0 8px 22px rgba(0,0,0,.7))}
+#home .hero h1,#home .hero .eyebrow,#home .hero .hero-subtitle{position:relative;z-index:2}
+#home .hero .hero-subtitle{max-width:560px;font-size:clamp(15px,2.4vw,19px);line-height:1.55}
+#home .hero .hero-visual{z-index:2}
+#home .panel[style*="linear-gradient(110deg"]{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(6,12,27,.96),rgba(6,12,27,.78) 58%,rgba(6,12,27,.42)),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=82') center/cover,#101a31!important}
+#home .grid .tile{position:relative;isolation:isolate;overflow:hidden;min-height:220px;justify-content:flex-end;align-items:flex-start;text-align:left;padding:18px;border-color:rgba(95,222,255,.32);background:#0b1428}
+#home .grid .tile::before{content:"";position:absolute;inset:0;z-index:-2;background-position:center;background-size:cover;transform:scale(1.015);transition:transform .45s ease,filter .45s ease}
+#home .grid .tile::after{content:"";position:absolute;inset:0;z-index:-1;opacity:1;background:linear-gradient(180deg,rgba(5,8,20,.04),rgba(5,8,20,.20) 32%,rgba(5,8,20,.94)),linear-gradient(120deg,rgba(255,54,201,.10),rgba(57,229,255,.10))}
+#home .grid .tile:nth-child(1)::before{background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=82')}
+#home .grid .tile:nth-child(2)::before{background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=82')}
+#home .grid .tile:nth-child(3)::before{background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=82')}
+#home .grid .tile:nth-child(4)::before{background-image:url('https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=900&q=82')}
+#home .grid .tile>*{position:relative;z-index:1}
+#home .grid .tile .symbol{width:42px;height:42px;margin-bottom:auto;align-self:flex-end;background:rgba(5,12,28,.58);backdrop-filter:blur(12px);border:1px solid rgba(108,231,255,.48)}
+#home .grid .tile h3{margin:12px 0 5px;color:#fff!important;text-shadow:0 2px 12px #020611;letter-spacing:.7px}
+#home .grid .tile p{color:#e5edf9;text-shadow:0 2px 10px #020611;line-height:1.45}
+#home .grid .tile button{align-self:flex-start;margin-top:8px}
+#home .grid .tile:hover::before{transform:scale(1.07);filter:saturate(1.12)}
+@media(max-width:600px){#home .hero{min-height:350px;padding:32px 16px}#home .grid .tile{min-height:190px;padding:14px}}
+@media(prefers-reduced-motion:reduce){#home .grid .tile::before{transition:none}}
+
 </style>
 </head>
 
