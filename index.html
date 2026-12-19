@@ -3867,6 +3867,39 @@ body:has(#horoscope.page.active) #horoscope .kosmos-reading{
 }
 @media(prefers-reduced-motion:reduce){.horoscope-glass-orbit,.horoscope-glass-star{animation:none!important}}
 
+/* CONNECT TAROT PHOTO DECK + COSMIC NAV BUTTONS — 2026-12-19 */
+#tarot .tarot-immersive-hero{margin-top:-10px!important;padding-top:18px!important;padding-bottom:14px!important}
+#tarot .tarot-panel{gap:9px!important}
+#tarot .tarot-card{width:min(218px,58vw)!important;height:auto!important;min-height:0!important;aspect-ratio:5/7!important;margin:5px auto 12px!important;padding:6px!important;overflow:hidden!important;position:relative!important;transform-style:preserve-3d!important}
+#tarot .tarot-card-inner{position:relative!important;width:100%!important;height:100%!important;min-height:0!important;padding:0!important;overflow:hidden!important;border-radius:8px!important;background:#151b34!important}
+#tarot .tarot-card-art{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;border-radius:8px!important;filter:saturate(1.05) contrast(1.02)!important}
+#tarot .tarot-card-caption{position:absolute!important;left:0!important;right:0!important;bottom:0!important;padding:24px 8px 10px!important;display:flex!important;flex-direction:column!important;gap:3px!important;text-align:center!important;background:linear-gradient(transparent,rgba(8,10,26,.92))!important;color:#fff4d6!important;text-shadow:0 2px 8px #000!important}
+#tarot .tarot-card-caption span{font-size:clamp(12px,2vw,16px)!important;font-weight:850!important;letter-spacing:.7px!important}
+#tarot .tarot-card-caption small{font-size:8px!important;letter-spacing:2px!important;color:#f2d89d!important}
+#tarot .tarot-card.revealed{animation:connectTarotFlip .9s cubic-bezier(.2,.72,.25,1) both!important;box-shadow:0 20px 48px rgba(0,0,0,.42),0 0 34px rgba(212,166,255,.36)!important}
+#tarot .tarot-card.revealed .tarot-card-art{animation:tarotPhotoBloom .9s ease both}
+@keyframes tarotPhotoBloom{0%{transform:scale(1.12);filter:brightness(.5) blur(2px)}55%{filter:brightness(1.3) saturate(1.2)}100%{transform:scale(1);filter:brightness(1) saturate(1.05)}}
+#tarot .tarot-card-back{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-around!important;padding:18px 10px!important;color:#f7dca8!important;background:radial-gradient(circle at 50% 45%,rgba(195,142,255,.26),transparent 42%),repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 8px),linear-gradient(145deg,#172448,#302047 55%,#111b36)!important;border:1px solid rgba(255,226,169,.8)!important;box-shadow:inset 0 0 0 5px rgba(255,221,157,.12),inset 0 0 30px rgba(213,166,255,.16)!important}
+#tarot .tarot-card-back strong{font-size:16px!important;letter-spacing:4px!important}
+#tarot .tarot-card-back small{font-size:8px!important;letter-spacing:2px!important}
+#tarot .tarot-back-moon{font-size:38px!important;text-shadow:0 0 20px #f4c9ff!important;animation:horoscopePulse 3s ease-in-out infinite}
+#tarot .tarot-back-sigil{font-size:76px!important;line-height:1!important;text-shadow:0 0 24px rgba(232,201,140,.7)!important}
+#tarot .tarot-result-glass{scroll-margin-top:78px!important}
+#tarot .tarot-reading{max-height:none!important;min-height:0!important;height:auto!important;overflow:visible!important;white-space:normal!important}
+#tarot .tarot-result-arrive{animation:tarotResultGlow .9s ease both}
+@keyframes tarotResultGlow{0%{box-shadow:0 0 0 rgba(207,155,255,0)}45%{box-shadow:0 0 34px rgba(207,155,255,.28)}100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 15px 34px rgba(0,0,0,.16)}}
+.cosmic-portal-button,.cosmic-action-button{position:relative!important;isolation:isolate!important;overflow:hidden!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-height:48px!important;padding:12px 23px 12px 54px!important;border-radius:999px!important;color:#fff8e9!important;font-weight:850!important;letter-spacing:.35px!important;border:1px solid rgba(255,232,185,.48)!important;background:linear-gradient(110deg,rgba(68,47,105,.98),rgba(130,70,128,.94) 48%,rgba(44,119,143,.96))!important;box-shadow:0 9px 26px rgba(8,8,24,.28),inset 0 1px 0 rgba(255,255,255,.25),0 0 22px rgba(183,139,255,.16)!important;text-shadow:0 1px 5px rgba(0,0,0,.42)!important;transition:transform .22s ease,filter .22s ease,box-shadow .22s ease!important}
+.cosmic-portal-button::before,.cosmic-action-button::before{content:attr(data-symbol)!important;position:absolute!important;left:10px!important;top:50%!important;transform:translateY(-50%)!important;width:32px!important;height:32px!important;display:grid!important;place-items:center!important;border-radius:50%!important;color:#fff0c2!important;font-size:19px!important;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(232,201,140,.12) 65%,rgba(255,255,255,.05))!important;border:1px solid rgba(255,236,190,.48)!important;box-shadow:0 0 17px rgba(255,216,151,.2)!important}
+.cosmic-portal-button:hover,.cosmic-action-button:hover{transform:translateY(-3px) scale(1.015)!important;filter:brightness(1.13)!important;box-shadow:0 13px 32px rgba(8,8,24,.34),0 0 28px rgba(195,149,255,.27)!important}
+.tarot-draw-button{align-self:center!important;min-width:min(100%,270px)!important;background:linear-gradient(110deg,#7350a2,#b66b9c 52%,#b58a4d)!important}
+.tarot-email-button{width:100%!important;min-height:46px!important;margin-top:3px!important;background:linear-gradient(110deg,#1d6b83,#72539b 54%,#9b668e)!important}
+.tarot-email-button:disabled{opacity:.5!important;filter:saturate(.55)!important;cursor:not-allowed!important;transform:none!important}
+.cosmic-tarot-link{background:linear-gradient(110deg,#69449b,#a34f83 55%,#b48a51)!important}
+.cosmic-horoscope-link{background:linear-gradient(110deg,#1c6685,#69549a 55%,#a56a9a)!important}
+#horoscope .kosmos-footer{transform:translateY(-1mm)!important}
+#horoscope .kosmos-footer .cosmic-portal-button{margin-top:5px!important}
+@media(max-width:700px){#tarot .tarot-immersive-hero{padding:15px 14px 10px!important;margin-top:-8px!important}#tarot .tarot-immersive-hero h2{font-size:clamp(21px,6vw,27px)!important;line-height:1.15!important}#tarot .tarot-immersive-hero p{margin:6px 0 0!important;font-size:12px!important}#tarot .tarot-oracle-scene{transform:scale(.88);transform-origin:center right}#tarot .tarot-card{width:min(190px,52vw)!important}#tarot .tarot-result-glass{padding:15px!important}#tarot .tarot-email-offer{align-items:stretch!important;flex-direction:column!important}#tarot .tarot-email-offer button{width:100%!important}.cosmic-portal-button,.cosmic-action-button{min-height:46px!important;padding:11px 17px 11px 50px!important;font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){#tarot .tarot-card.revealed,#tarot .tarot-card.revealed .tarot-card-art,#tarot .tarot-back-moon,#tarot .tarot-result-arrive{animation:none!important}.cosmic-portal-button,.cosmic-action-button{transition:none!important}}
 </style>
 </head>
 
