@@ -4606,9 +4606,9 @@ async function uploadFeedVideoResumable(file, filePath){
         apikey:SUPABASE_KEY,
         "x-upsert":"false"
       },
-      uploadDataDuringCreation:false,
+      uploadDataDuringCreation:true,
       removeFingerprintOnSuccess:true,
-      chunkSize:2*1024*1024,
+      chunkSize:6*1024*1024,
       metadata:{
         bucketName:"feed-media",
         objectName:filePath,
@@ -4699,7 +4699,8 @@ async function publishFeedPost(){
   try{
     let mediaUrl=akproFeedMedia.uploadedUrl||null;
     if(!mediaUrl){
-      const uploadedPath=akproFeedMedia.path||(akproFeedMedia.path=currentUser.id+"/"+Date.now()+"-"+safeName);
+      const uploadedPath=currentUser.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,10)+"-"+safeName;
+      akproFeedMedia.path=uploadedPath;
       await uploadFeedVideo(file,uploadedPath);
       uploadCompleted=true;
       akproFeedMedia.uploadedPath=uploadedPath;
