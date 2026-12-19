@@ -4733,9 +4733,82 @@ const kosmosTarotCards=[
 ]
 function updateKosmosHoroscope(){const select=document.getElementById("kosmosZodiac");const output=document.getElementById("kosmosHoroscope");if(!select||!output)return;output.textContent=kosmosHoroscopes[select.value]||"Wähle dein Sternzeichen für deinen Tagesimpuls.";}
 const kosmosTarotThemes={love:{label:"LIEBE",button:"♡ Liebeskarte ziehen",messages:["Die Karte lädt dich ein, offen für Zuneigung zu sein und zugleich auf deine eigenen Bedürfnisse zu achten.","Ein ehrliches Wort kann Nähe schaffen. Zeige Interesse, ohne dich zu verstellen.","Liebe beginnt auch mit Selbstachtung. Nimm deine Gefühle ernst und gib ihnen Zeit.","Achte auf kleine Zeichen von Wärme und Respekt. Gegenseitigkeit ist wichtiger als große Versprechen.","Ein neuer Blick auf eine Begegnung kann dir helfen, Herz und Verstand in Einklang zu bringen.","Du musst nichts erzwingen. Was wachsen soll, braucht Offenheit, Vertrauen und seinen eigenen Rhythmus."]},partnership:{label:"PARTNERSCHAFT",button:"♧ Partnerschaftskarte ziehen",messages:["Gute Verbindung entsteht, wenn beide zuhören. Ein ruhiges Gespräch kann heute mehr bewirken als eine schnelle Antwort.","Die Karte erinnert an Vertrauen und gegenseitigen Respekt. Grenzen dürfen liebevoll und klar sein.","Gemeinsame Zeit muss nicht spektakulär sein. Kleine Gesten können Verbundenheit stärken.","Unterschiede müssen keine Gegensätze sein. Neugier auf die Sicht des anderen öffnet neue Wege.","Achte darauf, ob Geben und Nehmen im Gleichgewicht bleiben. Eine gute Partnerschaft trägt beide Seiten.","Geduld kann helfen, Missverständnisse zu lösen. Sprich aus, was dir wichtig ist, ohne Vorwürfe."]},decision:{label:"DEINE ENTSCHEIDUNG",button:"✧ Entscheidungskarte ziehen",messages:["Nimm dir einen Moment und trenne das, was du wirklich möchtest, von dem, was andere erwarten.","Du musst nicht alles heute entscheiden. Ein kleiner, klarer nächster Schritt kann genügen.","Betrachte deine Möglichkeiten in Ruhe. Welche Entscheidung passt am besten zu deinen Werten?","Die Karte lädt dich ein, Chancen und Grenzen ehrlich abzuwägen, statt aus Druck zu handeln.","Manchmal wird Klarheit leichter, wenn du eine vertraute Person um eine zweite Perspektive bittest.","Vertraue deinem Urteilsvermögen und bleib offen für neue Informationen. Du darfst deinen Weg anpassen."]}};
-function updateKosmosTarotTheme(){const theme=document.getElementById("kosmosTarotTheme")?.value||"day";const button=document.getElementById("kosmosTarotButton");const card=document.getElementById("kosmosTarotCard");const output=document.getElementById("kosmosTarotText");const selected=kosmosTarotThemes[theme];if(button)button.textContent=selected?.button||"✦ Tageskarte ziehen";if(card){card.classList.remove("revealed");card.innerHTML='<div class="tarot-card-inner"><span class="tarot-stars" aria-hidden="true"></span><strong>CONNECT</strong><span class="tarot-card-mark">'+kosmosTarotArt("star")+'</span><small>'+(selected?.label||"DEIN TAGESIMPULS")+'</small></div>';}if(output)output.textContent="Ziehe deine Karte für "+(theme==="day"?"den Tag":theme==="love"?"das Thema Liebe":theme==="partnership"?"deine Partnerschaft":"deine persönliche Entscheidung")+". Nach dem Aufdecken erscheint hier die ausführliche Deutung.";const title=document.getElementById("kosmosTarotResultTitle");const advice=document.getElementById("kosmosTarotAdvice");if(title)title.textContent="Dein Ergebnis erscheint hier";if(advice)advice.textContent="Dein persönlicher Impuls folgt nach dem Aufdecken.";}
-function drawKosmosCard(){const card=document.getElementById("kosmosTarotCard");const output=document.getElementById("kosmosTarotText");if(!card||!output)return;const theme=document.getElementById("kosmosTarotTheme")?.value||"day";const today=new Date();const dayKey=Number(today.getFullYear()+String(today.getMonth()+1).padStart(2,"0")+String(today.getDate()).padStart(2,"0"));const index=theme==="day"?(dayKey*7)%kosmosTarotCards.length:Math.floor(Math.random()*kosmosTarotCards.length);const chosen=kosmosTarotCards[index];const themed=kosmosTarotThemes[theme];const baseMeaning=theme==="day"?chosen.meaning:themed.messages[index];const meaning=baseMeaning+" Nimm diese Botschaft als Einladung, deine Situation aus einem neuen Blickwinkel zu betrachten. Du entscheidest selbst, was davon zu deinem Leben passt.";const adviceText=theme==="love"?"Dein Impuls: Achte auf Ehrlichkeit, gegenseitigen Respekt und darauf, was sich für dich stimmig anfühlt.":theme==="partnership"?"Dein Impuls: Suche das offene Gespräch und achte darauf, dass Geben und Nehmen im Gleichgewicht bleiben.":theme==="decision"?"Dein Impuls: Wäge deine Möglichkeiten in Ruhe ab und wähle einen nächsten Schritt, der zu deinen Werten passt.":"Dein Impuls: Nimm dir heute einen bewussten Moment für das, was dir Kraft, Klarheit und Freude gibt.";card.classList.remove("revealed");card.innerHTML='<div class="tarot-card-inner"><span class="tarot-stars" aria-hidden="true"></span><strong>'+chosen.name+'</strong><span class="tarot-card-mark">'+kosmosTarotArt(chosen.art)+'</span><small>'+(themed?.label||"DEIN TAGESIMPULS")+'</small></div>';void card.offsetWidth;card.classList.add("revealed");const title=document.getElementById("kosmosTarotResultTitle");const advice=document.getElementById("kosmosTarotAdvice");if(title)title.textContent=chosen.name+" · "+(themed?.label||"TAGESIMPULS");output.textContent=meaning;if(advice)advice.textContent=adviceText;}
-function loadKosmos(){updateKosmosHoroscope();updateKosmosTarotTheme();}
+let connectTarotCurrentReading=null;
+function resetTarotEmailState(){
+ const emailButton=document.getElementById("tarotEmailButton");
+ const emailNote=document.getElementById("tarotEmailNote");
+ if(emailButton){emailButton.disabled=true;emailButton.textContent="Ergebnis per E-Mail · 30 Coins";}
+ if(emailNote)emailNote.textContent="Ziehe zuerst deine Karte. Danach kannst du dein Ergebnis sicher an deine registrierte Connect-Adresse senden.";
+}
+function updateKosmosTarotTheme(){
+ const theme=document.getElementById("kosmosTarotTheme")?.value||"day";
+ const button=document.getElementById("kosmosTarotButton");
+ const card=document.getElementById("kosmosTarotCard");
+ const output=document.getElementById("kosmosTarotText");
+ const selected=kosmosTarotThemes[theme];
+ connectTarotCurrentReading=null;
+ if(button)button.textContent=(selected?.button||"✦ Tageskarte ziehen").replace(/^[^ ]+ /,"");
+ if(card){card.classList.remove("revealed");card.innerHTML="<div class=\"tarot-card-inner tarot-card-back\"><span class=\"tarot-back-moon\">☾</span><strong>CONNECT</strong><span class=\"tarot-back-sigil\">✦</span><small>DEIN TAROT-DECK</small></div>";}
+ if(output)output.textContent="Ziehe deine Karte für "+(theme==="day"?"den Tag":theme==="love"?"das Thema Liebe":theme==="partnership"?"deine Partnerschaft":"deine persönliche Entscheidung")+". Nach dem Aufdecken erscheint hier die ausführliche Deutung.";
+ const title=document.getElementById("kosmosTarotResultTitle");
+ const advice=document.getElementById("kosmosTarotAdvice");
+ if(title)title.textContent="Dein Ergebnis erscheint hier";
+ if(advice)advice.textContent="Dein persönlicher Impuls folgt nach dem Aufdecken.";
+ resetTarotEmailState();
+}
+function drawKosmosCard(){
+ const card=document.getElementById("kosmosTarotCard");
+ const output=document.getElementById("kosmosTarotText");
+ if(!card||!output)return;
+ const theme=document.getElementById("kosmosTarotTheme")?.value||"day";
+ const today=new Date();
+ const dayKey=Number(today.getFullYear()+String(today.getMonth()+1).padStart(2,"0")+String(today.getDate()).padStart(2,"0"));
+ const index=theme==="day"?(dayKey*7)%kosmosTarotCards.length:Math.floor(Math.random()*kosmosTarotCards.length);
+ const chosen=kosmosTarotCards[index];
+ const themed=kosmosTarotThemes[theme];
+ const baseMeaning=theme==="day"?chosen.meaning:themed.messages[index];
+ const meaning=baseMeaning+" Nimm diese Botschaft als Einladung, deine Situation aus einem neuen Blickwinkel zu betrachten. Du entscheidest selbst, was davon zu deinem Leben passt.";
+ const adviceText=theme==="love"?"Dein Impuls: Achte auf Ehrlichkeit, gegenseitigen Respekt und darauf, was sich für dich stimmig anfühlt.":theme==="partnership"?"Dein Impuls: Suche das offene Gespräch und achte darauf, dass Geben und Nehmen im Gleichgewicht bleiben.":theme==="decision"?"Dein Impuls: Wäge deine Möglichkeiten in Ruhe ab und wähle einen nächsten Schritt, der zu deinen Werten passt.":"Dein Impuls: Nimm dir heute einen bewussten Moment für das, was dir Kraft, Klarheit und Freude gibt.";
+ card.classList.remove("revealed");
+ card.innerHTML="<div class=\"tarot-card-inner tarot-card-front\"><img class=\"tarot-card-art\" src=\""+chosen.image+"\" alt=\""+chosen.name+" – Tarotkarte\" loading=\"eager\" referrerpolicy=\"no-referrer\"><div class=\"tarot-card-caption\"><span>"+chosen.name+"</span><small>CONNECT · TAROT</small></div></div>";
+ void card.offsetWidth;
+ card.classList.add("revealed");
+ connectTarotCurrentReading={card_name:chosen.name,theme:themed?.label||"TAGESIMPULS",meaning:meaning,advice:adviceText};
+ const title=document.getElementById("kosmosTarotResultTitle");
+ const advice=document.getElementById("kosmosTarotAdvice");
+ if(title)title.textContent=chosen.name+" · "+(themed?.label||"TAGESIMPULS");
+ output.textContent=meaning;
+ if(advice)advice.textContent=adviceText;
+ const emailButton=document.getElementById("tarotEmailButton");
+ const emailNote=document.getElementById("tarotEmailNote");
+ if(emailButton){emailButton.disabled=false;emailButton.textContent="Ergebnis per E-Mail · 30 Coins";}
+ if(emailNote)emailNote.textContent="An deine bestätigte Connect-Adresse · 30 Coins. Abgebucht wird nur, wenn der Versand erfolgreich ist.";
+ const result=document.getElementById("kosmosTarotResult");
+ if(result){result.classList.remove("tarot-result-arrive");void result.offsetWidth;result.classList.add("tarot-result-arrive");setTimeout(()=>result.scrollIntoView({behavior:"smooth",block:"start"}),420);}
+}
+async function sendKosmosTarotEmail(){
+ const reading=connectTarotCurrentReading;
+ const button=document.getElementById("tarotEmailButton");
+ const note=document.getElementById("tarotEmailNote");
+ if(!reading){if(note)note.textContent="Bitte ziehe zuerst eine Tarotkarte.";return;}
+ if(!currentUser){if(note)note.textContent="Bitte melde dich an, damit Connect deine registrierte E-Mail-Adresse verwenden kann.";return;}
+ if(!button)return;
+ button.disabled=true;button.textContent="Wird sicher versendet …";
+ if(note)note.textContent="Connect bereitet dein persönliches Ergebnis vor.";
+ const requestId=crypto.randomUUID();
+ try{
+  const {data,error}=await db.functions.invoke("connect-tarot-email",{body:{request_id:requestId,card_name:reading.card_name,theme:reading.theme,meaning:reading.meaning,advice:reading.advice}});
+  if(error)throw error;
+  if(!data?.success)throw new Error(data?.error||"Der E-Mail-Versand konnte nicht bestätigt werden.");
+  button.textContent="Ergebnis gesendet ✓";
+  if(note)note.textContent="Dein Tarot-Ergebnis wurde an deine registrierte Connect-Adresse gesendet. 30 Coins wurden abgebucht.";
+ }catch(error){
+  console.error("Connect Tarot E-Mail:",error);
+  button.disabled=false;button.textContent="Erneut versuchen · 30 Coins";
+  const message=error?.message||"Der Versanddienst ist noch nicht eingerichtet.";
+  if(note)note.textContent=message.includes("EMAIL_PROVIDER_NOT_CONFIGURED")||message.includes("not configured")||message.includes("not fully configured")?"Der sichere E-Mail-Dienst benötigt noch den Versand-Schlüssel und eine bestätigte Absenderadresse. Es wurden keine Coins abgebucht.":message+" Falls der Versanddienst nicht erreichbar war, wurden keine Coins berechnet.";
+ }
+}function loadKosmos(){updateKosmosHoroscope();updateKosmosTarotTheme();}
 
 /* NAVIGATION */
 function showPage(id) {
