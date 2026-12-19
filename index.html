@@ -2878,7 +2878,7 @@ async function sendAIMessage() {
         message,
         history:aiConversation.slice(0,-1).slice(-12),
         paid_consent:document.getElementById("aiPaidConsent")?.checked === true,
-        request_id:crypto.randomUUID()
+        request_id:(crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, ch => { const n=Math.random()*16|0; return (ch==="x"?n:(n&3|8)).toString(16); }))
       }
     });
     if (error) {
@@ -2892,13 +2892,16 @@ async function sendAIMessage() {
       ? "Kostenlos · noch " + data.free_remaining + " freie Nachrichten · Guthaben " + data.balance + " Coins"
       : "5 Coins berechnet · verbleibendes Guthaben " + data.balance + " Coins";
   } catch (error) {
-    aiConversation.pop();
-    const detail = error?.message || "Bitte versuche es später erneut.";
-    aiConversation.push({role:"assistant",content:detail});
+    // Bei einem Server-/Abrechnungsfehler bleibt der Text im Eingabefeld,
+    // damit das Mitglied ihn nach Behebung erneut senden kann.
+    const failedUserIndex = aiConversation.map(entry => entry.role).lastIndexOf("user");
+    if (failedUserIndex >= 0) aiConversation.splice(failedUserIndex, 1);
+    if (input && !input.value.trim()) input.value = message;
+    const detail = error?.message || "Die KI ist gerade nicht erreichbar. Es wurden keine Connect Coins berechnet. Bitte später erneut versuchen.";
     if (status) status.textContent = detail;
   } finally {
     aiRequestPending = false;
-    button.disabled = false;
+    button.disabled = !selectedAICharacter;
     renderAIConversation();
   }
 }
@@ -2981,6 +2984,10 @@ document.addEventListener("keydown", (event) => {
   if (event.target?.id === "chatInput" && event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
     sendMessage();
+  }
+  if (event.target?.id === "aiLiveInput" && event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendAIMessage();
   }
 });
 
