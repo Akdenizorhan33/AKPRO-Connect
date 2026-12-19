@@ -2887,7 +2887,8 @@ body:not(:has(#feed.page.active)) .brand span{
 
 <style>
 /* CONNECT HOROSCOPE & TAROT — one-screen glass layout */
-#horoscope.page.active,#tarot.page.active{
+body:not(:has(#feed.page.active)) main>#horoscope.page.active,
+body:not(:has(#feed.page.active)) main>#tarot.page.active{
   display:flex!important;flex-direction:column!important;gap:10px!important;
   height:100%!important;max-height:100%!important;min-height:0!important;
   overflow:hidden!important;padding:0 0 2px!important;
