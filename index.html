@@ -3373,6 +3373,65 @@ body.ai-profile-open{overflow:hidden!important}
 }
 </style>
 
+
+<style>
+/* CONNECT AI CLEAN LEFT ALIGN — 2026-12-19 */
+#ai.page.active{
+  display:block!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;
+  padding-top:0!important;
+}
+#ai .ai-intro{
+  display:block!important;
+  width:100%!important;max-width:none!important;
+  margin:0 0 12px!important;padding:5px 0 10px!important;
+  text-align:left!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+#ai .ai-intro .eyebrow,#ai .ai-intro h2,#ai .ai-intro p{
+  width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;
+  text-align:left!important;
+}
+#ai .ai-intro h2{margin-top:3px!important;margin-bottom:5px!important;font-size:clamp(21px,3vw,30px)!important;line-height:1.12!important}
+#ai .ai-intro p{font-size:11px!important;line-height:1.4!important}
+#ai .section-heading{
+  width:100%!important;margin:8px 0 7px!important;padding:0!important;
+  text-align:left!important;display:block!important;
+}
+#ai .section-heading .eyebrow,#ai .section-heading h2{
+  text-align:left!important;margin-left:0!important;margin-right:0!important;
+}
+#ai .section-heading h2{font-size:clamp(17px,2.2vw,22px)!important;line-height:1.15!important}
+#ai .ai-character-grid{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  width:100%!important;max-width:none!important;margin:0!important;
+  justify-content:start!important;align-content:start!important;align-items:start!important;
+  gap:10px 12px!important;
+}
+#ai .ai-character{justify-self:stretch!important;align-self:start!important;text-align:left!important}
+#ai .ai-character h3,#ai .ai-character small{text-align:left!important}
+#ai .ai-portrait{margin-left:0!important;margin-right:0!important}
+#ai #aiCharacterPreview{
+  display:none!important;width:100%!important;max-width:none!important;
+  margin:14px 0 0!important;text-align:left!important;
+}
+#ai #aiCharacterPreview.is-visible{display:block!important}
+#ai #aiCharacterPreview .ai-profile-layout{justify-content:flex-start!important;align-items:flex-start!important}
+#ai #aiCharacterPreview .ai-profile-info{text-align:left!important}
+@media(max-width:700px){
+  #ai .ai-intro{padding:0 0 8px!important;margin-bottom:8px!important}
+  #ai .ai-character-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px 10px!important}
+  #ai .ai-portrait{width:100%!important;aspect-ratio:5/7!important}
+  #ai .ai-character h3{font-size:12px!important}
+  #ai .ai-character small{font-size:8px!important}
+  #ai .ai-character button{font-size:8px!important;padding:5px 2px!important}
+}
+@media(max-width:360px){
+  #ai .ai-character-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+</style>
+
 </head>
 
 <body>
@@ -4148,6 +4207,7 @@ function selectAICharacter(name) {
   if (title) title.textContent = name + (profile.age ? " · " + profile.age : "");
   if (copy) copy.textContent = profile.tagline + ". Dieses Profil gehört zu einer virtuellen KI-Persönlichkeit von Connect. Starte mit 10 kostenlosen Nachrichten pro Konto; danach kostet jede KI-Antwort 5 Coins (0,05 €).";
   if (avatar) avatar.textContent = profile.icon;
+  document.getElementById("aiCharacterPreview")?.classList.add("is-visible");
   document.getElementById("aiCharacterPreview")?.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
