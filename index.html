@@ -2223,7 +2223,7 @@ body.composer-open header{z-index:6000!important;position:fixed!important;top:0!
 .member-profile-link:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
 @media(max-width:420px){.public-profile-avatar{width:70px;height:70px;flex-basis:70px}.public-profile-name{font-size:17px}.public-profile-card{padding:14px}}
 
-/* CONNECT KOSMOS */
+/* CONNECT HOROSKOP & TAROT */
 .kosmos-hero{position:relative;overflow:hidden;padding:24px 20px;border:1px solid rgba(101,223,242,.2);border-radius:20px;background:radial-gradient(ellipse at 82% 25%,rgba(119,87,169,.25),transparent 42%),linear-gradient(130deg,#101d36,#17162f 65%,#211a38);margin-bottom:14px}
 .kosmos-hero h2{position:relative;z-index:1;margin:7px 0;font-size:clamp(23px,5vw,31px)}
 .kosmos-hero p{position:relative;z-index:1;max-width:570px;color:#c0cce0;font-size:13px;line-height:1.55}
@@ -2267,7 +2267,7 @@ body.composer-open header{z-index:6000!important;position:fixed!important;top:0!
 
 <div class="menu-divider"></div>
 <div class="menu-caption">Entdecken</div>
-<button type="button" onclick="menuGo('kosmos')">🌙 &nbsp;Connect Kosmos</button>
+<button type="button" onclick="menuGo('kosmos')">🌙 &nbsp;Connect Horoskop</button>
 <div class="menu-divider"></div>
 <div class="menu-caption">Kommunikation</div>
 <button type="button" onclick="menuGo('ai')">🤖 &nbsp;KI-Chat</button>
@@ -2622,12 +2622,12 @@ body.composer-open header{z-index:6000!important;position:fixed!important;top:0!
 
 
 <section id="kosmos" class="page">
- <div class="kosmos-hero"><div class="eyebrow">CONNECT · DEIN KLEINER KOSMOS</div><h2>Ein Moment nur für dich. <span class="cyan">✨</span></h2><p>Entdecke deinen Tagesimpuls, dein Sternzeichen und eine Tarotkarte als kleine Inspiration für den Tag.</p><div class="kosmos-orbit" aria-hidden="true"><span>☾</span><i>✦</i><b>✧</b><em>✶</em></div></div>
+ <div class="kosmos-hero"><div class="eyebrow">CONNECT · HOROSKOP & TAROT</div><h2>Ein Moment nur für dich. <span class="cyan">✨</span></h2><p>Entdecke deinen Tagesimpuls, dein Sternzeichen und eine Tarotkarte als kleine Inspiration für den Tag.</p><div class="kosmos-orbit" aria-hidden="true"><span>☾</span><i>✦</i><b>✧</b><em>✶</em></div></div>
  <div class="kosmos-grid">
   <article class="panel kosmos-panel"><div class="eyebrow">✦ DEIN TAGESHOROSKOP</div><h3>Was hält der Tag bereit?</h3><label for="kosmosZodiac">Wähle dein Sternzeichen</label><select id="kosmosZodiac" onchange="updateKosmosHoroscope()"><option value="widder">♈ Widder</option><option value="stier">♉ Stier</option><option value="zwillinge">♊ Zwillinge</option><option value="krebs">♋ Krebs</option><option value="loewe">♌ Löwe</option><option value="jungfrau">♍ Jungfrau</option><option value="waage">♎ Waage</option><option value="skorpion">♏ Skorpion</option><option value="schuetze">♐ Schütze</option><option value="steinbock">♑ Steinbock</option><option value="wassermann">♒ Wassermann</option><option value="fische">♓ Fische</option></select><div class="kosmos-reading" id="kosmosHoroscope" aria-live="polite">Wähle dein Sternzeichen für deinen Tagesimpuls.</div><p class="kosmos-disclaimer">Ein spielerischer Impuls zur Unterhaltung und Selbstreflexion.</p></article>
-  <article class="panel kosmos-panel tarot-panel"><div class="eyebrow">☾ DEINE TAGESKARTE</div><h3>Eine Karte für deinen Moment</h3><div class="tarot-card" id="kosmosTarotCard"><div class="tarot-card-inner"><span class="tarot-stars">✦　✧　☾</span><strong>CONNECT</strong><span class="tarot-card-mark">✧</span><small>DEIN KOSMOS</small></div></div><p id="kosmosTarotText" class="kosmos-reading tarot-reading" aria-live="polite">Ziehe deine Tageskarte und entdecke ihre symbolische Botschaft.</p><button type="button" onclick="drawKosmosCard()">✦ Tageskarte ziehen</button><p class="kosmos-disclaimer">Tarot ist hier Inspiration und Unterhaltung – keine sichere Vorhersage.</p></article>
+  <article class="panel kosmos-panel tarot-panel"><div class="eyebrow">☾ DEINE TAGESKARTE</div><h3>Eine Karte für deinen Moment</h3><div class="tarot-card" id="kosmosTarotCard"><div class="tarot-card-inner"><span class="tarot-stars">✦　✧　☾</span><strong>CONNECT</strong><span class="tarot-card-mark">✧</span><small>DEIN TAGESIMPULS</small></div></div><p id="kosmosTarotText" class="kosmos-reading tarot-reading" aria-live="polite">Ziehe deine Tageskarte und entdecke ihre symbolische Botschaft.</p><button type="button" onclick="drawKosmosCard()">✦ Tageskarte ziehen</button><p class="kosmos-disclaimer">Tarot ist hier Inspiration und Unterhaltung – keine sichere Vorhersage.</p></article>
  </div>
- <div class="kosmos-footer panel"><strong>Dein Connect Kosmos wächst mit dir.</strong><p>Weitere kleine Erlebnisse können später dazukommen. Heute starten wir bewusst mit Horoskop und Tarot.</p><button type="button" class="outline" onclick="showPage('feed')">← Zurück zum Feed</button></div>
+ <div class="kosmos-footer panel"><strong>Dein Connect Horoskop begleitet dich durch den Tag.</strong><p>Weitere kleine Erlebnisse können später dazukommen. Heute starten wir bewusst mit Horoskop und Tarot.</p><button type="button" class="outline" onclick="showPage('feed')">← Zurück zum Feed</button></div>
 </section>
 
 <section id="members" class="page">
@@ -2985,7 +2985,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 
-/* CONNECT KOSMOS — tägliche Impulse ohne externe Daten */
+/* CONNECT HOROSKOP & TAROT — tägliche Impulse ohne externe Daten */
 const kosmosHoroscopes={
 widder:"Heute darfst du deinen Tatendrang mit etwas Geduld verbinden. Ein offenes Gespräch kann mehr bewegen als ein schneller Entschluss.",
 stier:"Nimm dir Zeit für das, was dir Sicherheit und Freude gibt. Ein kleiner Schritt in Richtung Veränderung kann sich überraschend gut anfühlen.",
