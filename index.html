@@ -3074,6 +3074,81 @@ body:not(:has(#feed.page.active))>footer a{color:#d8eaff!important;text-decorati
 }
 </style>
 
+
+<style>
+/* CONNECT FASCINATION CLEAN 3D — visual-only polish */
+body:not(:has(#feed.page.active)){
+  background:
+    radial-gradient(ellipse at 14% 12%,rgba(101,223,242,.13),transparent 34%),
+    radial-gradient(ellipse at 88% 20%,rgba(233,154,203,.12),transparent 33%),
+    radial-gradient(ellipse at 52% 82%,rgba(126,105,205,.12),transparent 42%),
+    radial-gradient(circle at 18% 24%,rgba(255,255,255,.32) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 76% 38%,rgba(255,255,255,.22) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 42% 72%,rgba(101,223,242,.30) 0 1px,transparent 2px),
+    #090f20;
+  background-size:auto,auto,auto,170px 170px,230px 230px,290px 290px,auto;
+}
+body:not(:has(#feed.page.active)) main{position:relative}
+body:not(:has(#feed.page.active)) .hero{
+  border-color:rgba(164,205,238,.20);
+  box-shadow:0 24px 60px rgba(0,0,0,.26),0 0 34px rgba(101,223,242,.09),inset 0 1px 0 rgba(255,255,255,.13);
+  transform:perspective(1200px) translateZ(0);
+}
+body:not(:has(#feed.page.active)) .section-heading,
+body:not(:has(#feed.page.active)) .dashboard-heading{position:relative;padding-bottom:11px}
+body:not(:has(#feed.page.active)) .section-heading::after,
+body:not(:has(#feed.page.active)) .dashboard-heading::after{
+  content:"";display:block;width:min(180px,42%);height:1px;margin-top:12px;
+  background:linear-gradient(90deg,rgba(101,223,242,.85),rgba(233,154,203,.62),transparent);
+  box-shadow:0 0 10px rgba(101,223,242,.35);
+}
+body:not(:has(#feed.page.active)) .panel,
+body:not(:has(#feed.page.active)) .tile,
+body:not(:has(#feed.page.active)) .member{
+  border:1px solid rgba(188,205,235,.10);
+  background:linear-gradient(145deg,rgba(34,48,76,.48),rgba(15,24,45,.38));
+  box-shadow:0 14px 34px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.09);
+  backdrop-filter:blur(16px);
+}
+body:not(:has(#feed.page.active)) .tile{
+  border-color:transparent;
+  background:linear-gradient(145deg,rgba(42,57,88,.43),rgba(17,26,48,.30));
+  transition:transform .28s ease,box-shadow .28s ease,background .28s ease;
+}
+body:not(:has(#feed.page.active)) .tile:hover{
+  transform:perspective(900px) translateY(-5px) rotateX(1deg);
+  border-color:rgba(101,223,242,.22);
+  box-shadow:0 20px 42px rgba(0,0,0,.23),0 0 24px rgba(101,223,242,.10),inset 0 1px 0 rgba(255,255,255,.17);
+}
+body:not(:has(#feed.page.active)) .symbol{
+  background:linear-gradient(145deg,rgba(101,223,242,.23),rgba(116,107,184,.16),rgba(233,154,203,.19));
+  border:1px solid rgba(210,225,255,.20);
+  box-shadow:0 9px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.26),0 0 18px rgba(101,223,242,.10);
+  transform:translateZ(18px);
+}
+body:not(:has(#feed.page.active)) main button{
+  border:1px solid rgba(211,231,255,.27);
+  color:#f7fbff;
+  background:linear-gradient(145deg,rgba(123,224,240,.32),rgba(106,122,184,.28) 54%,rgba(224,150,202,.28));
+  box-shadow:0 8px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 8px rgba(5,12,28,.18),0 0 16px rgba(101,223,242,.09);
+  backdrop-filter:blur(14px);
+}
+body:not(:has(#feed.page.active)) main button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 13px 25px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.42),0 0 22px rgba(101,223,242,.18);
+}
+body:not(:has(#feed.page.active)) h2{ text-shadow:0 2px 18px rgba(101,223,242,.12) }
+body:not(:has(#feed.page.active)) .eyebrow{ text-shadow:0 0 14px rgba(101,223,242,.35) }
+@media(prefers-reduced-motion:no-preference){
+  body:not(:has(#feed.page.active)) .hero{animation:connectHeroLift 7s ease-in-out infinite}
+  @keyframes connectHeroLift{0%,100%{filter:drop-shadow(0 0 0 rgba(101,223,242,0))}50%{filter:drop-shadow(0 0 14px rgba(101,223,242,.09))}}
+}
+@media(max-width:600px){
+  body:not(:has(#feed.page.active)) .panel{backdrop-filter:blur(12px)}
+  body:not(:has(#feed.page.active)) .tile{box-shadow:0 9px 22px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.08)}
+}
+</style>
+
 </head>
 
 <body>
