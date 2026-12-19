@@ -4828,7 +4828,7 @@ async function sendKosmosTarotEmail(){
  if(!button)return;
  button.disabled=true;button.textContent="Wird sicher versendet …";
  if(note)note.textContent="Connect bereitet dein persönliches Ergebnis vor.";
- const requestId=crypto.randomUUID();
+ const requestId=crypto.randomUUID?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16);});
  try{
   const {data,error}=await db.functions.invoke("connect-tarot-email",{body:{request_id:requestId,card_name:reading.card_name,theme:reading.theme,meaning:reading.meaning,advice:reading.advice}});
   if(error)throw error;
@@ -4838,8 +4838,15 @@ async function sendKosmosTarotEmail(){
  }catch(error){
   console.error("Connect Tarot E-Mail:",error);
   button.disabled=false;button.textContent="Erneut versuchen · 30 Coins";
-  const message=error?.message||"Der Versanddienst ist noch nicht eingerichtet.";
-  if(note)note.textContent=message.includes("EMAIL_PROVIDER_NOT_CONFIGURED")||message.includes("not configured")||message.includes("not fully configured")?"Der sichere E-Mail-Dienst benötigt noch den Versand-Schlüssel und eine bestätigte Absenderadresse. Es wurden keine Coins abgebucht.":message+" Falls der Versanddienst nicht erreichbar war, wurden keine Coins berechnet.";
+  let payload=null;
+  try{if(error?.context?.json)payload=await error.context.json();}catch(e){}
+  const message=payload?.error||error?.message||"Der Versanddienst ist noch nicht eingerichtet.";
+  if(note){
+   if(payload?.code==="EMAIL_PROVIDER_NOT_CONFIGURED")note.textContent="Der sichere E-Mail-Dienst benötigt noch einen Resend-Versandschlüssel und eine bestätigte Absenderadresse. Es wurden keine Coins abgebucht.";
+   else if(payload?.refunded===true)note.textContent=message+" Die 30 Coins wurden zurückerstattet.";
+   else if(payload?.refunded===false)note.textContent=message+" Bitte prüfe die Wallet-Aktivität; die Rückerstattung konnte nicht automatisch bestätigt werden.";
+   else note.textContent=message;
+  }
  }
 }function loadKosmos(){updateKosmosHoroscope();updateKosmosTarotTheme();}
 
