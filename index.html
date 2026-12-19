@@ -3374,10 +3374,6 @@ async function openMemberProfile(userId){
       const media=post.coverUrl?'<img src="'+akproEscape(post.coverUrl)+'" alt="Beitragsbild">':post.mediaType==="image"?'<img src="'+akproEscape(post.mediaUrl)+'" alt="Beitragsbild">':'<video src="'+akproEscape(post.mediaUrl)+'" muted playsinline preload="metadata"></video>';
       return '<div class="profile-video-tile"><button class="profile-video-open" type="button" onclick="openProfileVideoInFeed('+index+')" aria-label="Beitrag öffnen">'+media+'<span class="profile-video-play">▶</span></button><div class="profile-video-caption">'+akproEscape(post.text||"Connect Beitrag")+'</div></div>';
     }).join("");
-    root.innerHTML=
-      '<div class="public-profile-card"><div class="public-profile-head"><div class="public-profile-avatar">'+avatar+'</div><div style="min-width:0;flex:1"><h2 class="public-profile-name">'+akproEscape(name)+'</h2><div class="public-profile-stats"><span><strong>'+likesCount.toLocaleString("de-DE")+'</strong>Likes</span><span><strong>'+followerCount.toLocaleString("de-DE")+'</strong>Follower</span><span><strong>'+followingCount.toLocaleString("de-DE")+'</strong>Folgt</span></div></div></div>'+
-      (profile.about?'<p class="public-profile-bio">'+akproEscape(profile.about)+'</p>':'')+
-      (profile.interests?'<p class="public-profile-interests">Interessen: '+akproEscape(profile.interests)+'</p>':'')+
     const {data:reviewRows,error:reviewError}=await db.from("connect_member_reviews").select("reviewer_id,rating,comment,status,created_at").eq("reviewed_user_id",id).order("created_at",{ascending:false});
     if(reviewError)console.warn("Bewertungen konnten nicht geladen werden:",reviewError);
     const reviews=reviewRows||[];
