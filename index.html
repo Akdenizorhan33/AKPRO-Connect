@@ -3603,6 +3603,197 @@ body:has(#activities.page.active) #activities .grid{max-width:1000px}
 }
 </style>
 
+
+<style id="connect-colorful-connections-tarot-magic">
+/* CONNECT COLORFUL CONNECTIONS + TAROT MAGIC — 2026-12-19
+   Premium dating imagery + a distinct animated tarot world. Feed stays untouched. */
+body:not(:has(#feed.page.active)){
+ background:#101020!important;
+ background-image:
+  radial-gradient(ellipse at 12% 10%,rgba(255,111,157,.20),transparent 36%),
+  radial-gradient(ellipse at 86% 22%,rgba(89,210,239,.18),transparent 36%),
+  linear-gradient(135deg,#17132e 0%,#1d1738 46%,#101b31 100%)!important;
+}
+body:not(:has(#feed.page.active)) .page.active{
+ min-height:calc(100vh - 116px);height:auto;max-height:none;overflow:visible;
+ padding:clamp(16px,3vw,34px) clamp(14px,4vw,46px) 42px;
+ text-align:left;
+}
+body:not(:has(#feed.page.active)) .page.active .panel,
+body:not(:has(#feed.page.active)) .page.active .tile,
+body:not(:has(#feed.page.active)) .page.active .member-search-panel{
+ border:0!important;outline:0!important;
+ background:rgba(20,24,49,.38)!important;
+ box-shadow:0 16px 48px rgba(0,0,0,.18)!important;
+ backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);
+}
+body:not(:has(#feed.page.active)) .page.active button{
+ border:0!important;border-radius:999px!important;
+ background:linear-gradient(110deg,rgba(239,111,164,.94),rgba(112,111,226,.96),rgba(67,190,218,.94))!important;
+ box-shadow:0 8px 26px rgba(126,91,201,.24)!important;
+}
+body:not(:has(#feed.page.active)) .page.active .outline,
+body:not(:has(#feed.page.active)) .page.active button.outline{
+ background:rgba(255,255,255,.10)!important;box-shadow:none!important;
+}
+body:not(:has(#feed.page.active)) .page.active input,
+body:not(:has(#feed.page.active)) .page.active select,
+body:not(:has(#feed.page.active)) .page.active textarea{
+ border:0!important;border-bottom:1px solid rgba(255,255,255,.25)!important;
+ border-radius:8px 8px 3px 3px!important;background:rgba(10,14,34,.48)!important;
+ color:#fff!important;
+}
+
+/* Home: Connect is a colorful, human dating world, not a generic dashboard. */
+body:has(#home.page.active) #home.page.active{
+ background:
+  linear-gradient(90deg,rgba(18,12,34,.80) 0%,rgba(24,16,43,.48) 48%,rgba(20,17,40,.16) 100%),
+  linear-gradient(0deg,rgba(17,14,35,.95),transparent 62%),
+  url('https://cdn.shopify.com/s/files/1/0690/8474/1844/files/ChatGPT_Image_Jun_10_2025_03_40_21_AM.png?v=1749541241') center 35%/cover no-repeat!important;
+ min-height:calc(100vh - 112px);padding-top:clamp(34px,8vh,84px);
+}
+body:has(#home.page.active) #home .hero{
+ max-width:790px;margin:0 0 34px!important;padding:clamp(20px,4vw,44px);
+ background:linear-gradient(110deg,rgba(19,14,38,.68),rgba(22,18,44,.20))!important;
+ border:0!important;box-shadow:none!important;border-radius:0 28px 28px 0!important;
+ text-align:left;backdrop-filter:blur(3px);
+}
+body:has(#home.page.active) #home .hero-visual{display:none!important}
+body:has(#home.page.active) #home .hero h1{font-size:clamp(2.5rem,6vw,5.3rem);letter-spacing:-.04em;text-shadow:0 8px 34px rgba(0,0,0,.5)}
+body:has(#home.page.active) #home .hero-subtitle{max-width:570px;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.65}
+body:has(#home.page.active) #home > .panel{
+ max-width:920px;margin:24px 0 34px!important;padding:24px 28px!important;
+ background:linear-gradient(100deg,rgba(218,74,135,.25),rgba(80,131,213,.24),rgba(56,189,190,.18))!important;
+ border-radius:0 24px 24px 0!important;
+}
+body:has(#home.page.active) #home .grid{max-width:1100px;gap:18px}
+body:has(#home.page.active) #home .tile{background:linear-gradient(140deg,rgba(236,91,149,.17),rgba(90,119,221,.15),rgba(70,199,210,.13))!important;border-radius:22px!important}
+
+/* Horoscope: warm human connection meets a bright star map. Not the tarot look. */
+body:has(#horoscope.page.active) #horoscope.page.active{
+ background:
+  linear-gradient(100deg,rgba(30,18,48,.84),rgba(30,24,54,.54) 54%,rgba(22,32,55,.24)),
+  linear-gradient(0deg,rgba(20,19,45,.96),transparent 75%),
+  url('https://static.wixstatic.com/media/858b71_1a3b3b3ce8d4475287b3bdca54e0184b~mv2.jpg/v1/fill/w_1600%2Ch_900%2Cal_c%2Cq_85/858b71_1a3b3b3ce8d4475287b3bdca54e0184b~mv2.jpg') center/cover fixed!important;
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-hero{
+ max-width:980px;margin:0 0 20px!important;padding:22px 0 18px!important;
+ text-align:left;background:transparent!important;box-shadow:none!important;
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-hero h2{
+ font-size:clamp(2rem,4.7vw,4rem);max-width:740px;line-height:1.08;
+ text-shadow:0 6px 30px rgba(0,0,0,.5);
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-orbit{
+ right:4%;top:2%;width:clamp(130px,20vw,250px);height:clamp(130px,20vw,250px);
+ opacity:.9;filter:drop-shadow(0 0 28px rgba(244,153,220,.45));
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-grid{
+ display:block!important;width:min(100%,900px);max-width:900px;margin:18px 0 20px!important;
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-panel{
+ padding:clamp(20px,3vw,34px)!important;border-radius:26px!important;
+ background:linear-gradient(110deg,rgba(48,28,69,.65),rgba(32,44,77,.55),rgba(73,35,75,.38))!important;
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-reading{
+ min-height:115px;padding:20px!important;margin:18px 0!important;
+ background:linear-gradient(110deg,rgba(238,117,166,.18),rgba(111,126,222,.18),rgba(65,195,205,.14))!important;
+ border:0!important;border-radius:18px!important;line-height:1.8;
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-footer{
+ display:block!important;width:min(100%,900px);margin:18px 0 0!important;
+ padding:20px 0!important;background:transparent!important;border:0!important;
+ border-top:1px solid rgba(255,255,255,.16)!important;border-radius:0!important;box-shadow:none!important;
+}
+
+/* Tarot: its own enchanted illustrated world with a visible sorceress and moving magic. */
+body:has(#tarot.page.active) #tarot.page.active{
+ background:
+  linear-gradient(90deg,rgba(20,10,42,.90),rgba(35,15,62,.63) 52%,rgba(25,13,48,.20)),
+  linear-gradient(0deg,rgba(17,12,38,.98),transparent 78%),
+  url('https://mysticpull.com/images/cards/tarot-spreads-guide.webp') center/cover fixed!important;
+}
+body:has(#tarot.page.active) #tarot .tarot-immersive-hero{
+ position:relative;min-height:clamp(240px,36vh,390px);max-width:1100px;
+ display:flex;flex-direction:column;justify-content:center;overflow:visible;
+ margin:0 0 10px!important;padding:22px 0!important;text-align:left;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body:has(#tarot.page.active) #tarot .tarot-immersive-hero h2{
+ max-width:620px;font-size:clamp(2.1rem,5vw,4.4rem);line-height:1.04;
+ text-shadow:0 8px 38px rgba(0,0,0,.65);position:relative;z-index:2;
+}
+body:has(#tarot.page.active) #tarot .tarot-immersive-hero p{
+ max-width:520px;position:relative;z-index:2;font-size:1.1rem;line-height:1.7;
+}
+.tarot-oracle-scene{
+ position:absolute;right:2%;top:0;width:clamp(210px,34vw,420px);height:100%;
+ display:flex;align-items:center;justify-content:center;pointer-events:none;
+}
+.tarot-oracle-scene>img{
+ width:78%;height:100%;max-height:380px;object-fit:contain;object-position:center;
+ filter:drop-shadow(0 15px 38px rgba(0,0,0,.48));
+ mask-image:radial-gradient(ellipse at center,#000 48%,transparent 80%);
+}
+.magic-orbit,.floating-card{position:absolute;display:grid;place-items:center;pointer-events:none}
+.magic-orbit{font-size:clamp(1.2rem,3vw,2.4rem);color:#ffe7a0;text-shadow:0 0 18px #f4a8ff,0 0 32px #8bdcff}
+.orbit-one{top:12%;left:18%;animation:tarotSpark 3.2s ease-in-out infinite}
+.orbit-two{right:7%;top:36%;animation:tarotSpark 4s ease-in-out infinite reverse}
+.orbit-three{bottom:8%;left:28%;animation:tarotSpark 4.8s ease-in-out infinite}
+.floating-card{
+ width:clamp(28px,4vw,54px);height:clamp(42px,6vw,78px);border-radius:8px;
+ color:#ffe8b1;font-size:1.4rem;
+ background:linear-gradient(145deg,rgba(255,208,130,.92),rgba(135,74,190,.95) 52%,rgba(36,65,136,.95));
+ box-shadow:0 0 22px rgba(248,168,255,.48),inset 0 0 0 2px rgba(255,255,255,.30);
+}
+.card-one{left:4%;top:36%;animation:tarotFloatA 7s ease-in-out infinite}
+.card-two{right:0;top:8%;animation:tarotFloatB 8s ease-in-out infinite}
+.card-three{right:12%;bottom:6%;animation:tarotFloatA 9s ease-in-out infinite reverse}
+body:has(#tarot.page.active) #tarot .kosmos-grid{
+ display:block!important;width:min(100%,960px);max-width:960px;margin:0 0 20px!important;
+}
+body:has(#tarot.page.active) #tarot .tarot-panel{
+ padding:clamp(18px,3vw,30px)!important;border-radius:24px!important;
+ background:linear-gradient(120deg,rgba(42,21,65,.66),rgba(23,31,67,.57),rgba(72,34,78,.44))!important;
+}
+body:has(#tarot.page.active) #tarot .tarot-card{
+ margin:18px auto!important;transform:scale(1.10);filter:drop-shadow(0 16px 30px rgba(0,0,0,.55));
+}
+body:has(#tarot.page.active) #tarot .kosmos-reading{
+ background:linear-gradient(100deg,rgba(232,133,187,.17),rgba(131,117,221,.19),rgba(64,186,207,.14))!important;
+ border:0!important;border-radius:18px!important;padding:18px!important;line-height:1.8;
+}
+body:has(#tarot.page.active) #tarot .kosmos-footer{
+ display:block!important;background:transparent!important;border:0!important;
+ border-top:1px solid rgba(255,255,255,.15)!important;border-radius:0!important;
+ box-shadow:none!important;padding:18px 0!important;width:min(100%,960px);margin:14px 0 0!important;
+}
+@keyframes tarotSpark{0%,100%{transform:translateY(0) scale(.9);opacity:.65}50%{transform:translateY(-13px) scale(1.18);opacity:1}}
+@keyframes tarotFloatA{0%,100%{transform:translate(0,0) rotate(-13deg)}50%{transform:translate(12px,-17px) rotate(8deg)}}
+@keyframes tarotFloatB{0%,100%{transform:translate(0,0) rotate(13deg)}50%{transform:translate(-12px,15px) rotate(-9deg)}}
+
+/* Search/back controls: discreet, functional, not outlined like admin UI. */
+body:not(:has(#feed.page.active)) .page.active .secondary,
+body:not(:has(#feed.page.active)) .page.active .back-button{
+ background:rgba(255,255,255,.09)!important;box-shadow:none!important;
+}
+@media(max-width:700px){
+ body:has(#home.page.active) #home.page.active{background-position:58% center;padding-top:24px}
+ body:has(#home.page.active) #home .hero{padding:22px 16px;border-radius:0 20px 20px 0!important}
+ body:has(#horoscope.page.active) #horoscope.page.active,
+ body:has(#tarot.page.active) #tarot.page.active{background-attachment:scroll!important}
+ body:has(#horoscope.page.active) #horoscope .kosmos-orbit{right:0;top:4%;opacity:.48}
+ body:has(#tarot.page.active) #tarot .tarot-immersive-hero{min-height:245px;padding-top:14px!important}
+ .tarot-oracle-scene{right:-22px;width:52vw;opacity:.82}
+ body:has(#tarot.page.active) #tarot .tarot-immersive-hero h2{max-width:68%;font-size:clamp(1.8rem,8vw,2.8rem)}
+ body:has(#tarot.page.active) #tarot .tarot-immersive-hero p{max-width:62%;font-size:.95rem}
+ body:has(#tarot.page.active) #tarot .tarot-panel{padding:18px 14px!important}
+ body:has(#tarot.page.active) #tarot .tarot-card{transform:scale(1.04)}
+}
+@media(prefers-reduced-motion:reduce){
+ .magic-orbit,.floating-card{animation:none!important}
+}
+</style>
 </head>
 
 <body>
@@ -3987,7 +4178,7 @@ body:has(#activities.page.active) #activities .grid{max-width:1000px}
 </section>
 
 <section id="tarot" class="page">
- <div class="kosmos-hero"><div class="eyebrow">CONNECT · TAROT</div><h2>Eine Karte. Ein neuer Gedanke. <span class="pink">✦</span></h2><p>Nimm dir einen Moment für dich und ziehe eine Karte als Inspiration.</p><div class="kosmos-orbit" aria-hidden="true"><span>☾</span><i>✦</i><b>✧</b><em>✶</em></div></div>
+ <div class="kosmos-hero tarot-immersive-hero"><div class="eyebrow">CONNECT · TAROT-MAGIE</div><h2>Öffne das Tor zu deiner Intuition <span class="pink">✦</span></h2><p>Eine Karte, ein Symbol, ein neuer Blick auf deinen Weg.</p><div class="tarot-oracle-scene" aria-hidden="true"><img src="https://www.soulsticetarot.com/calliope-moon.png" alt=""><span class="magic-orbit orbit-one">✧</span><span class="magic-orbit orbit-two">✦</span><span class="magic-orbit orbit-three">☾</span><span class="floating-card card-one">✶</span><span class="floating-card card-two">☼</span><span class="floating-card card-three">☽</span></div></div>
  <div class="kosmos-grid"><article class="panel kosmos-panel tarot-panel"><div class="eyebrow">☾ DEINE TAROT-LEGUNG</div><h3>Eine Karte für deinen Moment</h3><label for="kosmosTarotTheme">Thema deiner Legung</label><select id="kosmosTarotTheme" onchange="updateKosmosTarotTheme()"><option value="day">✦ Tageskarte</option><option value="love">♡ Liebe</option><option value="partnership">♧ Partnerschaft</option><option value="decision">✧ Persönliche Entscheidung</option></select><div class="tarot-card" id="kosmosTarotCard"><div class="tarot-card-inner"><span class="tarot-stars" aria-hidden="true"></span><strong>CONNECT</strong><span class="tarot-card-mark"></span><small>DEIN TAGESIMPULS</small></div></div><p id="kosmosTarotText" class="kosmos-reading tarot-reading" aria-live="polite">Wähle ein Thema und ziehe deine Karte. Jede Legung ist ein kleiner Impuls zum Nachdenken.</p><button type="button" id="kosmosTarotButton" onclick="drawKosmosCard()">✦ Tageskarte ziehen</button><p class="kosmos-disclaimer">Tarot ist hier Inspiration und Unterhaltung – keine sichere Vorhersage. Alle Legungen sind im Testbetrieb kostenlos.</p></article></div>
  <div class="kosmos-footer panel"><strong>Dein Moment mit Connect Tarot.</strong><p>Die Karten sind Inspiration und Unterhaltung – keine sichere Vorhersage.</p><button type="button" class="outline" onclick="showPage('horoscope')">← Zurück zum Horoskop</button></div>
 </section>
