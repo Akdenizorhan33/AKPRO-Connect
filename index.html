@@ -2184,6 +2184,12 @@ html:has(body.composer-open),body.composer-open{overflow:hidden!important;oversc
       <nav class="quick-menu" id="quickMenu" aria-label="Hauptmenü">
        
 <button type="button" onclick="menuGo('feed')">✦ &nbsp;Social Feed</button>
+<div id="guestMenuActions">
+  <div class="menu-divider"></div>
+  <div class="menu-caption">Willkommen bei Connect</div>
+  <button type="button" onclick="menuGo('login')">↪ &nbsp;Anmelden</button>
+  <button type="button" onclick="menuGo('register')">＋ &nbsp;Kostenlos registrieren</button>
+</div>
 <button type="button" onclick="openFeedComposer()">＋ &nbsp;Video veröffentlichen</button>
 
 <div class="menu-divider"></div>
@@ -2197,6 +2203,9 @@ html:has(body.composer-open),body.composer-open{overflow:hidden!important;oversc
 <button type="button" onclick="menuGo('dashboard')">✦ &nbsp;Übersicht</button>
 <button type="button" onclick="menuGo('wallet')">🪙 &nbsp;Wallet Connect Coins</button>
 <button type="button" onclick="menuGo('profile')">👤 &nbsp;Mein Profil</button>
+<div id="memberMenuActions" hidden>
+  <button type="button" onclick="logoutUser()">↪ &nbsp;Abmelden</button>
+</div>
 <div class="menu-divider"></div>
 <div class="menu-caption">Rechtliches</div>
 <button type="button" onclick="menuGo('agb')">AGB</button>
@@ -2949,6 +2958,11 @@ function updateHeader() {
     accountButton.textContent =
       currentUser ? "Mein Bereich" : "Anmelden";
   }
+
+  const guestMenuActions = document.getElementById("guestMenuActions");
+  const memberMenuActions = document.getElementById("memberMenuActions");
+  if (guestMenuActions) guestMenuActions.hidden = !!currentUser;
+  if (memberMenuActions) memberMenuActions.hidden = !currentUser;
 
   if (logoutButton) {
     logoutButton.style.display =
