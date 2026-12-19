@@ -4606,7 +4606,7 @@ async function uploadFeedVideoResumable(file, filePath){
         apikey:SUPABASE_KEY,
         "x-upsert":"false"
       },
-      uploadDataDuringCreation:true,
+      uploadDataDuringCreation:false,
       removeFingerprintOnSuccess:true,
       chunkSize:2*1024*1024,
       metadata:{
