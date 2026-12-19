@@ -4815,7 +4815,7 @@ function drawKosmosCard(){
  const emailButton=document.getElementById("tarotEmailButton");
  const emailNote=document.getElementById("tarotEmailNote");
  if(emailButton){emailButton.disabled=false;emailButton.textContent="Ergebnis per E-Mail · 30 Coins";}
- if(emailNote)emailNote.textContent="An deine bestätigte Connect-Adresse · 30 Coins. Abgebucht wird nur, wenn der Versand erfolgreich ist.";
+ if(emailNote)emailNote.textContent="An deine bestätigte Connect-Adresse · 30 Coins. Der Versand wird aktiv, sobald die Mail-Zugangsdaten hinterlegt sind; ohne erfolgreichen Versand keine Abbuchung." ;
  const result=document.getElementById("kosmosTarotResult");
  if(result){result.classList.remove("tarot-result-arrive");void result.offsetWidth;result.classList.add("tarot-result-arrive");setTimeout(()=>result.scrollIntoView({behavior:"smooth",block:"start"}),420);}
 }
