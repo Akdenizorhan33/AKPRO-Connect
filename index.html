@@ -2068,6 +2068,51 @@ html:has(body.composer-open),body.composer-open{overflow:hidden!important;oversc
 .feed-upload-progress-track{height:5px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
 .feed-upload-progress-track span{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff405d,#35d9eb);transition:width .2s}
 .feed-upload-progress.is-done .feed-upload-progress-track span{background:#65e8c1}
+
+/* CONNECT CREATOR STUDIO — immer innerhalb des Handybildschirms */
+#feedComposer.open{overflow:hidden!important;overflow-y:hidden!important;gap:7px!important}
+#feedComposer .creator-screen-head{flex:0 0 42px!important;min-height:42px!important}
+#feedComposer .creator-stage-wrap{flex:1 1 auto!important;min-height:0!important;justify-content:center!important;gap:7px!important}
+#feedComposer .feed-editor-stage{width:min(100%,235px)!important;height:min(42dvh,370px)!important;min-height:125px!important;max-height:42dvh!important;flex:0 1 auto!important}
+#feedComposer .creator-stage-tools{flex:0 0 auto!important}
+#feedComposer .creator-tool{min-height:38px!important}
+#feedComposer .creator-effects{flex:0 0 auto!important;padding:7px 9px!important}
+#feedComposer .creator-section-line{margin-bottom:6px!important}
+#feedComposer .creator-effect{min-height:31px!important}
+#feedComposer #feedComposerText{height:58px!important;min-height:58px!important;max-height:58px!important;flex:0 0 auto!important}
+#feedComposer .creator-upload-status{min-height:12px!important;flex:0 0 auto!important}
+#feedComposer .creator-next.feed-publish{min-height:44px!important;flex:0 0 auto!important}
+@media(max-height:700px){
+ #feedComposer.open{gap:5px!important;padding-top:calc(7px + env(safe-area-inset-top))!important;padding-bottom:calc(7px + env(safe-area-inset-bottom))!important}
+ #feedComposer .feed-editor-stage{height:30dvh!important;max-height:30dvh!important;min-height:112px!important;width:min(100%,170px)!important}
+ #feedComposer .creator-tool{min-height:34px!important}
+ #feedComposer .creator-effects{padding:5px 7px!important}
+ #feedComposer .creator-effect{min-height:28px!important}
+ #feedComposer #feedComposerText{height:48px!important;min-height:48px!important;max-height:48px!important}
+ #feedComposer .creator-next.feed-publish{min-height:40px!important}
+}
+.feed-upload-progress{position:fixed!important;top:50px!important;left:0!important;right:0!important;z-index:1500!important;margin:0!important;padding:7px 12px!important;border-radius:0 0 10px 10px!important;box-shadow:0 5px 18px rgba(0,0,0,.32)!important}
+.feed-upload-progress-copy{margin-bottom:5px!important;font-size:10px!important}
+.feed-upload-progress-track{height:4px!important}
+#feed .feed-short-caption{bottom:76px!important}
+#feed .feed-follow-line{display:flex;align-items:center;gap:8px;margin-top:7px}
+#feed .feed-follow-button{min-width:76px;min-height:29px;padding:5px 12px;border:1px solid rgba(85,242,255,.72);border-radius:9px;background:linear-gradient(100deg,#55e5f5,#b1f5fb);color:#061b29;font-size:10px;font-weight:900}
+#feed .feed-follow-button.is-following{border-color:rgba(255,255,255,.32);background:rgba(8,24,40,.82);color:#eafaff}
+#feed .feed-follow-line small{color:#d8eaf4;font-size:9px;text-shadow:0 1px 5px #000}
+.profile-stat-button{border:0!important;background:transparent!important;color:inherit!important;cursor:pointer;padding:0!important;font:inherit!important}
+.profile-stat-button:active{transform:scale(.97)}
+.profile-follow-modal[hidden]{display:none!important}
+.profile-follow-modal{position:fixed;inset:0;z-index:6000;display:grid;place-items:center;padding:18px;background:rgba(0,6,16,.78);backdrop-filter:blur(8px)}
+.profile-follow-dialog{width:min(100%,390px);max-height:min(72dvh,560px);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(85,242,255,.34);border-radius:18px;background:#0a1a2c;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.profile-follow-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.1);color:#f3fbff}
+.profile-follow-head button{width:32px;height:32px;border:1px solid rgba(255,255,255,.15);border-radius:9px;background:rgba(255,255,255,.07);color:#fff}
+.profile-follow-list{overflow-y:auto;padding:8px 14px}
+.follow-list-member{display:flex;align-items:center;gap:10px;min-height:54px;border-bottom:1px solid rgba(255,255,255,.07);color:#eef8ff}
+.follow-list-member img,.follow-list-member>span{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;object-fit:cover;border-radius:11px;background:linear-gradient(135deg,#55e5f5,#ff72c6);color:#071827;font-weight:900}
+.follow-list-member strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.follow-list-member small{margin-left:auto;color:#63e8f5;font-size:8px;font-weight:900;letter-spacing:1px}
+.follow-list-empty{padding:16px 6px;color:#a8bed2;text-align:center;font-size:12px}
+
 </style>
 </head>
 
@@ -2373,13 +2418,14 @@ html:has(body.composer-open),body.composer-open{overflow:hidden!important;oversc
         <h3 id="profileDisplayName" style="font-size:18px;margin:4px 0 9px;overflow-wrap:anywhere">Connect Member</h3>
         <div class="profile-stats">
           <div class="profile-stat"><strong id="profileLikesCount">—</strong><span>Likes</span></div>
-          <div class="profile-stat"><strong id="profileFollowersCount">—</strong><span>Follower</span></div>
-          <div class="profile-stat"><strong id="profileFollowingCount">—</strong><span>Folgt</span></div>
+          <button type="button" class="profile-stat profile-stat-button" onclick="openFollowList('followers')"><strong id="profileFollowersCount">0</strong><span>Follower</span></button>
+          <button type="button" class="profile-stat profile-stat-button" onclick="openFollowList('following')"><strong id="profileFollowingCount">0</strong><span>Folgt</span></button>
         </div>
       </div>
     </div>
     <p style="font-size:11px;margin:12px 0 0">Dein Profil auf Connect.</p>
   </div>
+  <div id="profileFollowListModal" class="profile-follow-modal" hidden role="dialog" aria-modal="true" aria-labelledby="profileFollowListTitle"><div class="profile-follow-dialog"><div class="profile-follow-head"><strong id="profileFollowListTitle">Follower</strong><button type="button" onclick="closeFollowList()" aria-label="Schließen">✕</button></div><div id="profileFollowList" class="profile-follow-list"></div></div></div>
   <button type="button" class="profile-edit-toggle" onclick="toggleProfileEditor()" aria-controls="profileEditorPanel" aria-expanded="false" id="profileEditToggle">✎ &nbsp; PROFIL BEARBEITEN</button>
   <div class="panel profile-editor-panel" id="profileEditorPanel" hidden>
     <h3>Profil bearbeiten</h3>
@@ -3178,11 +3224,13 @@ async function loadProfile() {
     const likesNode=document.getElementById("profileLikesCount");
     if(likesNode)likesNode.textContent=totalLikes.toLocaleString("de-DE");
   }
-  // Follower-/Folgt-Zahlen bleiben bewusst als Platzhalter, bis das Follow-System mit eigener Tabelle live ist.
+  const followRows=await refreshConnectFollows();
+  const followersCount=followRows.filter(row=>String(row.following_id)===String(currentUser.id)).length;
+  const followingCount=followRows.filter(row=>String(row.follower_id)===String(currentUser.id)).length;
   const followersNode=document.getElementById("profileFollowersCount");
   const followingNode=document.getElementById("profileFollowingCount");
-  if(followersNode)followersNode.textContent="—";
-  if(followingNode)followingNode.textContent="—";
+  if(followersNode)followersNode.textContent=followersCount.toLocaleString("de-DE");
+  if(followingNode)followingNode.textContent=followingCount.toLocaleString("de-DE");
 }
 
 /* PROFIL SPEICHERN */
@@ -3985,8 +4033,59 @@ let akproProfilePlaybackPosts = [];
 let akproFeedSource = "public";
 let akproFeedMedia = null;
 let akproFeedTab = "all";
+let akproFollowRows = [];
+let akproFollowedUserIds = new Set();
 const akproSeedPosts = [];
 function akproEscape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+async function refreshConnectFollows(){
+  if(!db||!currentUser){akproFollowRows=[];akproFollowedUserIds=new Set();return akproFollowRows;}
+  const {data,error}=await db.from("connect_follows").select("follower_id,following_id");
+  if(error){console.warn("Connect-Follows konnten nicht geladen werden:",error);return akproFollowRows;}
+  akproFollowRows=data||[];
+  akproFollowedUserIds=new Set(akproFollowRows.filter(row=>String(row.follower_id)===String(currentUser.id)).map(row=>String(row.following_id)));
+  return akproFollowRows;
+}
+function isConnectFriend(userId){
+  const id=String(userId||"");
+  return !!id&&akproFollowRows.some(row=>String(row.follower_id)===String(currentUser?.id)&&String(row.following_id)===id)&&akproFollowRows.some(row=>String(row.follower_id)===id&&String(row.following_id)===String(currentUser?.id));
+}
+async function toggleFollowCreator(userId){
+  const creatorId=String(userId||"");
+  if(!currentUser){alert("Bitte melde dich an, um Creatorn zu folgen.");showPage("login");return;}
+  if(!creatorId||creatorId===String(currentUser.id))return;
+  const wasFollowing=akproFollowedUserIds.has(creatorId);
+  const result=wasFollowing
+    ? await db.from("connect_follows").delete().eq("follower_id",currentUser.id).eq("following_id",creatorId)
+    : await db.from("connect_follows").insert({follower_id:currentUser.id,following_id:creatorId});
+  if(result.error){console.error("Connect Folgen:",result.error);alert("Das Folgen konnte nicht gespeichert werden: "+result.error.message);return;}
+  await refreshConnectFollows();
+  renderFeed();
+  if(document.getElementById("profile")?.classList.contains("active"))await loadProfile();
+}
+async function openFollowList(type){
+  if(!currentUser){alert("Bitte melde dich zuerst an.");return;}
+  const modal=document.getElementById("profileFollowListModal");
+  const title=document.getElementById("profileFollowListTitle");
+  const list=document.getElementById("profileFollowList");
+  if(!modal||!list)return;
+  await refreshConnectFollows();
+  const following=type==="following";
+  const ids=akproFollowRows.filter(row=>String(following?row.follower_id:row.following_id)===String(currentUser.id)).map(row=>String(following?row.following_id:row.follower_id));
+  title.textContent=following?"Folgt":"Follower";
+  modal.hidden=false;
+  list.innerHTML=ids.length?'<p class="follow-list-empty">Mitglieder werden geladen …</p>':'<p class="follow-list-empty">Hier ist noch niemand eingetragen.</p>';
+  if(!ids.length)return;
+  const {data,error}=await db.from("profiles").select("id,username,avatar_url").in("id",ids);
+  if(error){list.innerHTML='<p class="follow-list-empty">Die Liste konnte nicht geladen werden.</p>';console.warn("Follow-Liste:",error);return;}
+  const byId=new Map((data||[]).map(profile=>[String(profile.id),profile]));
+  list.innerHTML=ids.map(id=>{
+    const profile=byId.get(id);if(!profile)return "";
+    const name=akproEscape(profile.username||"Connect Mitglied");
+    const avatar=profile.avatar_url?'<img src="'+akproEscape(profile.avatar_url)+'" alt="">':'<span>'+akproEscape(name.slice(0,1).toUpperCase())+'</span>';
+    return '<div class="follow-list-member">'+avatar+'<strong>'+name+'</strong>'+(isConnectFriend(id)?'<small>FREUND</small>':'')+'</div>';
+  }).join("")||'<p class="follow-list-empty">Noch keine Profile verfügbar.</p>';
+}
+function closeFollowList(){const modal=document.getElementById("profileFollowListModal");if(modal)modal.hidden=true;}
 async function loadFeedPosts(){
 
   if(!db){
@@ -3995,6 +4094,7 @@ async function loadFeedPosts(){
     return;
   }
 
+  await refreshConnectFollows();
   const {data,error}=await db
     .from("feed_posts")
     .select("id,created_at,user_id,username,text,media_url,media_type,likes_count,is_public,cover_url,overlay_text,overlay_x,overlay_y,allow_download")
@@ -4123,6 +4223,10 @@ function renderFeed(){
   const postId=akproEscape(post.id);
   const userId=akproEscape(post.userId);
   const user=akproEscape(post.user||"Connect Mitglied");
+  const isOwnPost=!!currentUser&&String(post.userId)===String(currentUser.id);
+  const followsCreator=akproFollowedUserIds.has(String(post.userId||""));
+  const creatorFollowerCount=akproFollowRows.filter(row=>String(row.following_id)===String(post.userId||"")).length;
+  const followMarkup=(!isOwnPost&&post.userId) ? "<div class=\"feed-follow-line\"><button class=\"feed-follow-button "+(followsCreator?"is-following":"")+"\" type=\"button\" onclick=\"toggleFollowCreator('" + akproEscape(post.userId) + "')\">" + (followsCreator?"Gefolgt":"Folgen") + "</button><small>"+creatorFollowerCount.toLocaleString("de-DE")+" Follower"+(isConnectFriend(post.userId)?" · Freund":"")+"</small></div>" : "";
   const caption=post.text?'<p>'+akproEscape(post.text)+'</p>':"";
   const isVideo=post.mediaType==="video";
   const videoHtml=isVideo
@@ -4148,7 +4252,7 @@ function renderFeed(){
           '<button class="feed-action" type="button" onclick="openFeedGiftShop(\''+userId+'\',\''+user+'\')" aria-label="Geschenk senden"><span class="short-action-icon">🎁</span><span>Geschenk</span></button>'+
           (akproFeedSource==="profile" ? '<button class="feed-action" type="button" onclick="closeProfileVideoPlayer()" aria-label="Zurück zum Profil"><span class="short-action-icon">←</span><span>Profil</span></button>' : '')+
         '</div>'+
-        '<div class="feed-short-caption"><strong>'+user+'</strong>'+caption+'<small>'+akproEscape(post.time||"Gerade eben")+'</small></div>'+
+        '<div class="feed-short-caption"><strong>'+user+'</strong>'+caption+'<small>'+akproEscape(post.time||"Gerade eben")+'</small>'+followMarkup+'</div>'+
         '<div class="feed-swipe-hint" aria-hidden="true">↑ WISCHEN FÜR NÄCHSTES VIDEO</div>'+
         '<nav class="app-dock feed-player-dock" aria-label="Connect Navigation"><button type="button" onclick="dockGo(\'feed\')" id="dockFeed" aria-label="Feed"><span>⌂</span><small>FEED</small></button><button type="button" onclick="dockGo(\'members\')" id="dockDiscover" aria-label="Entdecken"><span>⌕</span><small>ENTDECKEN</small></button><button type="button" onclick="dockCreate()" id="dockCreate" aria-label="Video veröffentlichen"><span class="dock-create-icon">＋</span><small>ERSTELLEN</small></button><button type="button" onclick="dockGo(\'inbox\')" id="dockChat" aria-label="Posteingang"><span>▣</span><small>POST</small></button><button type="button" onclick="dockGo(\'profile\')" id="dockProfile" aria-label="Profil"><span>◉</span><small>PROFIL</small></button></nav>' +
       '</div>'+
@@ -4400,17 +4504,20 @@ function closeFeedComposer(){
 }
 
 function setFeedTab(button,tab){akproFeedTab=tab;document.querySelectorAll(".feed-tab").forEach(b=>b.classList.remove("active"));button.classList.add("active");renderFeed();}
+let feedUploadProgressTimer=null;
 function setFeedUploadProgress(percent,message,done=false){
   const panel=document.getElementById("feedUploadProgress");
   const text=document.getElementById("feedUploadProgressText");
   const value=document.getElementById("feedUploadPercent");
   const bar=document.getElementById("feedUploadProgressBar");
   if(!panel)return;
+  if(feedUploadProgressTimer){clearTimeout(feedUploadProgressTimer);feedUploadProgressTimer=null;}
   panel.hidden=false;
   if(text)text.textContent=message||"Video wird hochgeladen …";
   if(value)value.textContent=percent+" %";
   if(bar)bar.style.width=Math.max(0,Math.min(100,percent))+"%";
   panel.classList.toggle("is-done",done);
+  if(done)feedUploadProgressTimer=setTimeout(()=>{panel.hidden=true;panel.classList.remove("is-done");feedUploadProgressTimer=null;},1800);
 }
 async function uploadFeedVideoStandard(file,filePath){
   const preview=document.getElementById("feedMediaPreview");
