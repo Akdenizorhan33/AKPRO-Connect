@@ -3748,7 +3748,7 @@ async function loadMembers() {
       const status = document.createElement("div");
       const isOnline = window.akproOnlineMemberIds?.has(member.id) || false;
       status.className = "member-status" + (isOnline ? " online" : "");
-      status.textContent = isOnline ? "Online" : "Offline";
+      status.textContent = connectSetting("showOnline",true) ? (isOnline ? "Online" : "Offline") : "Mitglied";
       info.appendChild(status);
 
       if (member.interests) {
@@ -4590,8 +4590,9 @@ function renderFeed(){
   const followMarkup=(!isOwnPost&&creatorId) ? "<div class=\"feed-follow-line\"><button class=\"feed-follow-button "+(followsCreator?"is-following":"")+"\" type=\"button\" onclick=\"toggleFollowCreator('" + akproEscape(creatorId) + "',this)\">" + (followsCreator?"Gefolgt":"Folgen") + "</button><small>"+creatorFollowerCount.toLocaleString("de-DE")+" Follower"+(isConnectFriend(creatorId)?" · Freund":"")+"</small></div>" : "";
   const caption=post.text?'<p>'+akproEscape(String(post.text).slice(0,100))+'</p>':"";
   const isVideo=post.mediaType==="video";
+  const autoplayAttr=connectSetting("autoplay",true)?" autoplay":"";
   const videoHtml=isVideo
-    ? '<video class="feed-media" autoplay loop playsinline webkit-playsinline preload="auto" poster="'+akproEscape(post.coverUrl||"")+'" onclick="toggleFeedPlayback(this)" aria-label="Connect Video"><source src="'+url+'">Dein Browser unterstützt dieses Video nicht.</video><div class="feed-seekbar-wrap" onclick="event.stopPropagation()"><span class="feed-current-time">0:00</span><input class="feed-seekbar" type="range" min="0" max="1000" value="0" step="1" aria-label="Video vor- und zurückspulen" oninput="seekFeedVideo(this)" onpointerdown="event.stopPropagation()" onpointerup="event.stopPropagation()"><span class="feed-total-time">0:00</span></div>'
+    ? '<video class="feed-media"'+autoplayAttr+' loop playsinline webkit-playsinline preload="auto" poster="'+akproEscape(post.coverUrl||"")+'" onclick="toggleFeedPlayback(this)" aria-label="Connect Video"><source src="'+url+'">Dein Browser unterstützt dieses Video nicht.</video><div class="feed-seekbar-wrap" onclick="event.stopPropagation()"><span class="feed-current-time">0:00</span><input class="feed-seekbar" type="range" min="0" max="1000" value="0" step="1" aria-label="Video vor- und zurückspulen" oninput="seekFeedVideo(this)" onpointerdown="event.stopPropagation()" onpointerup="event.stopPropagation()"><span class="feed-total-time">0:00</span></div>'
     : '<img class="feed-media feed-photo" src="'+url+'" alt="Foto von '+user+'" loading="eager">';
   const glassText=akproEscape(post.overlayText||"");
   const glassX=Math.max(0,Math.min(100,Number(post.overlayX)||50));
@@ -4602,7 +4603,7 @@ function renderFeed(){
     '<article class="feed-post" data-post-id="'+postId+'">'+
       '<div class="feed-player-screen">'+
         videoHtml+glassOverlay+
-        '<div class="feed-short-top"><div class="feed-creator-profile">'+(post.avatarUrl?'<img class="feed-creator-avatar" src="'+akproEscape(post.avatarUrl)+'" alt="">':'<span class="feed-creator-avatar feed-creator-fallback">'+akproEscape((post.user||"C").slice(0,1).toUpperCase())+'</span>')+'<span class="feed-creator-meta"><strong>'+user+'</strong><small>CONNECT CREATOR</small></span></div><button class="feed-search-trigger" type="button" onclick="toggleFeedSearch()" aria-label="Videos und Creator suchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><div class="feed-short-top-right"><button class="feed-live-entry" type="button" onclick="openConnectLivePanel()" aria-label="Connect Live öffnen"><i></i> LIVE</button><span class="feed-short-count">'+(akproFeedIndex+1)+' / '+posts.length+'</span></div></div>'+
+        '<div class="feed-short-top"><div class="feed-creator-profile" role="button" tabindex="0" data-user-id="'+userId+'" onclick="openMemberProfile(this.dataset.userId)">'+(post.avatarUrl?'<img class="feed-creator-avatar" src="'+akproEscape(post.avatarUrl)+'" alt="">':'<span class="feed-creator-avatar feed-creator-fallback">'+akproEscape((post.user||"C").slice(0,1).toUpperCase())+'</span>')+'<span class="feed-creator-meta"><strong>'+user+'</strong><small>CONNECT CREATOR</small></span></div><button class="feed-search-trigger" type="button" onclick="toggleFeedSearch()" aria-label="Videos und Creator suchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><div class="feed-short-top-right"><button class="feed-live-entry" type="button" onclick="openConnectLivePanel()" aria-label="Connect Live öffnen"><i></i> LIVE</button><span class="feed-short-count">'+(akproFeedIndex+1)+' / '+posts.length+'</span></div></div>'+
       '<button class="feed-ai-promo" type="button" onclick="menuGo(\'ai\')" aria-label="KI Lounge entdecken"><span class="feed-ai-promo-mark">✧</span><span class="feed-ai-promo-title">KI LOUNGE</span><span class="feed-ai-promo-sub">ENTDECKEN</span></button>'+
         '<button id="feedAudioToggle" type="button" onclick="toggleFeedAudio()" aria-label="Ton ausschalten">🔊</button>'+
         '<button class="feed-play-toggle" type="button" onclick="event.stopPropagation();toggleCurrentFeedPlayback()" aria-label="Video fortsetzen" aria-hidden="true">▶</button>'+
