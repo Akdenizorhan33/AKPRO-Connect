@@ -4298,7 +4298,7 @@ function renderFeed(){
         videoHtml+glassOverlay+
         '<div class="feed-short-top"><div class="feed-creator-profile">'+(post.avatarUrl?'<img class="feed-creator-avatar" src="'+akproEscape(post.avatarUrl)+'" alt="">':'<span class="feed-creator-avatar feed-creator-fallback">'+akproEscape((post.user||"C").slice(0,1).toUpperCase())+'</span>')+'<span class="feed-creator-meta"><strong>'+user+'</strong><small>CONNECT CREATOR</small></span></div><button class="feed-search-trigger" type="button" onclick="toggleFeedSearch()" aria-label="Videos und Creator suchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><div class="feed-short-top-right"><button class="feed-live-entry" type="button" onclick="openConnectLivePanel()" aria-label="Connect Live öffnen"><i></i> LIVE</button><span class="feed-short-count">'+(akproFeedIndex+1)+' / '+posts.length+'</span></div></div>'+
       '<button class="feed-ai-promo" type="button" onclick="menuGo(\'ai\')" aria-label="KI Lounge entdecken"><span class="feed-ai-promo-mark">✧</span><span class="feed-ai-promo-title">KI LOUNGE</span><span class="feed-ai-promo-sub">ENTDECKEN</span></button>'+
-        '<button id="feedAudioToggle" type="button" onclick="toggleFeedAudio()" aria-label="Ton ausschalten">♫</button>'+
+        '<button id="feedAudioToggle" type="button" onclick="toggleFeedAudio()" aria-label="Ton ausschalten">🔊</button>'+
         '<button class="feed-play-toggle" type="button" onclick="event.stopPropagation();toggleCurrentFeedPlayback()" aria-label="Video fortsetzen" aria-hidden="true">▶</button>'+
         '<div class="feed-short-actions">'+
           '<button class="feed-action '+(post.liked?"liked":"")+'" type="button" onclick="toggleFeedLike(\''+postId+'\')" aria-label="Gefällt mir"><span class="short-action-icon"><svg viewBox="0 0 24 24" fill="'+(post.liked?"#ff72c6":"none")+'" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg></span><span>'+(Number(post.likes)||0)+'</span></button>'+
@@ -4341,17 +4341,17 @@ function renderFeed(){
     video.addEventListener("loadedmetadata",syncSeek);
     video.addEventListener("timeupdate",syncSeek);
     video.addEventListener("durationchange",syncSeek);
-    video.addEventListener("play",()=>{const b=document.getElementById("feedAudioToggle");if(b){b.textContent=video.muted?"◖":"♫";b.setAttribute("aria-label",video.muted?"Ton einschalten":"Ton ausschalten");}updateFeedPlaybackButton(video);});
+    video.addEventListener("play",()=>{const b=document.getElementById("feedAudioToggle");if(b){b.textContent=video.muted?"🔇":"🔊";b.setAttribute("aria-label",video.muted?"Ton einschalten":"Ton ausschalten");}updateFeedPlaybackButton(video);});
     video.addEventListener("pause",()=>updateFeedPlaybackButton(video));
     const playPromise=video.play();
     if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(()=>{
       // Browser blockiert Autoplay mit Ton: Ton bleibt gewünscht und wird bei erster Player-Berührung aktiviert.
       video.muted=true;
       const b=document.getElementById("feedAudioToggle");
-      if(b){b.textContent="◖";b.setAttribute("aria-label","Ton einschalten");}
+      if(b){b.textContent="🔇";b.setAttribute("aria-label","Ton einschalten");}
     });
     const audioButton=document.getElementById("feedAudioToggle");
-    if(audioButton){audioButton.textContent=video.muted?"◖":"♫";audioButton.setAttribute("aria-label",video.muted?"Ton einschalten":"Ton ausschalten");}
+    if(audioButton){audioButton.textContent=video.muted?"🔇":"🔊";audioButton.setAttribute("aria-label",video.muted?"Ton einschalten":"Ton ausschalten");}
   }
 }
 
@@ -4419,7 +4419,7 @@ function feedPointerEnd(event){
 function feedPointerCancel(){akproFeedPointerStart=null;}
 function updateFeedAudioButton(video){
   const button=document.getElementById("feedAudioToggle");
-  if(button){button.textContent=video.muted?"◖":"♫";button.setAttribute("aria-label",video.muted?"Ton einschalten":"Ton ausschalten");}
+  if(button){button.textContent=video.muted?"🔇":"🔊";button.setAttribute("aria-label",video.muted?"Ton einschalten":"Ton ausschalten");}
 }
 function toggleFeedAudio(){
   const video=document.querySelector("#feedList video");
