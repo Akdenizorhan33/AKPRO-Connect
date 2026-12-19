@@ -3432,6 +3432,177 @@ body.ai-profile-open{overflow:hidden!important}
 }
 </style>
 
+
+<style id="connect-experience-world-2026">
+/* CONNECT EXPERIENCE WORLD — visual pass 2026-12-19
+   Feed deliberately excluded; this layer changes presentation only. */
+body:not(:has(#feed.page.active)){
+  background:#080d1b;
+  background-image:
+    radial-gradient(ellipse at 18% 8%,rgba(82,80,170,.20),transparent 42%),
+    radial-gradient(ellipse at 88% 22%,rgba(37,161,190,.16),transparent 38%),
+    linear-gradient(145deg,#080d1b 0%,#10152c 52%,#090f20 100%);
+}
+body:not(:has(#feed.page.active)) main{position:relative;isolation:isolate}
+body:not(:has(#feed.page.active)) .page.active{
+  position:relative;
+  min-height:calc(100vh - 118px);
+  padding:clamp(18px,3vw,34px) clamp(14px,4vw,48px) 42px;
+  overflow:visible;
+  text-align:left;
+}
+body:not(:has(#feed.page.active)) .page.active:before{
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(109,93,214,.13),transparent 28%),
+    radial-gradient(circle at 86% 34%,rgba(76,207,224,.10),transparent 30%);
+}
+body:not(:has(#feed.page.active)) .page.active > .eyebrow,
+body:not(:has(#feed.page.active)) .page.active > h2,
+body:not(:has(#feed.page.active)) .page.active > p{max-width:920px;margin-left:0;margin-right:auto}
+body:not(:has(#feed.page.active)) .page.active .section-heading{text-align:left;margin:28px 0 16px}
+body:not(:has(#feed.page.active)) .page.active .panel,
+body:not(:has(#feed.page.active)) .page.active .tile,
+body:not(:has(#feed.page.active)) .page.active .member-search-panel{
+  background:linear-gradient(135deg,rgba(20,30,58,.68),rgba(17,25,48,.48));
+  border:1px solid rgba(181,205,255,.10);
+  box-shadow:0 20px 55px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+body:not(:has(#feed.page.active)) .page.active .tile{border-color:transparent}
+body:not(:has(#feed.page.active)) .page.active button{
+  border-radius:14px;box-shadow:0 8px 24px rgba(23,197,225,.13),inset 0 1px 0 rgba(255,255,255,.22);
+}
+body:not(:has(#feed.page.active)) footer{background:rgba(7,12,26,.76);backdrop-filter:blur(18px)}
+
+/* Homepage: cinematic image-led welcome, no card-wall feeling. */
+body:has(#home.page.active) #home.page.active{
+  background:
+    linear-gradient(90deg,rgba(5,10,24,.92) 0%,rgba(7,13,28,.68) 48%,rgba(7,13,28,.12) 100%),
+    linear-gradient(0deg,rgba(7,12,25,.92),transparent 55%),
+    url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=2200&q=88') center 24%/cover no-repeat;
+  border-radius:0 0 30px 30px;
+  min-height:calc(100vh - 120px);
+  padding-top:clamp(44px,9vh,100px);
+}
+body:has(#home.page.active) #home .hero{
+  max-width:760px;margin:0 auto 34px 0;text-align:left;
+  background:linear-gradient(100deg,rgba(7,13,28,.74),rgba(7,13,28,.18));
+  border:0;border-radius:26px;padding:clamp(22px,4vw,46px);
+  box-shadow:0 25px 80px rgba(0,0,0,.24);backdrop-filter:blur(5px);
+}
+body:has(#home.page.active) #home .hero-visual{display:none}
+body:has(#home.page.active) #home .hero-logo{margin-left:0}
+body:has(#home.page.active) #home .panel{max-width:900px;margin-left:0!important}
+body:has(#home.page.active) #home .section-heading{margin-top:42px}
+body:has(#home.page.active) #home .grid{max-width:1050px}
+
+/* Horoscope and Tarot: immersive cosmic image world, full-height natural flow. */
+body:has(#horoscope.page.active) #horoscope.page.active,
+body:has(#tarot.page.active) #tarot.page.active{
+  min-height:calc(100vh - 118px);height:auto;max-height:none;overflow:visible;
+  display:block!important;
+  padding:clamp(18px,3vw,38px) clamp(14px,4vw,52px) 46px;
+  border-radius:0 0 30px 30px;
+}
+body:has(#horoscope.page.active) #horoscope.page.active{
+  background:
+    linear-gradient(90deg,rgba(5,9,24,.88),rgba(7,13,30,.56) 58%,rgba(8,12,27,.24)),
+    linear-gradient(0deg,rgba(8,13,29,.92),transparent 72%),
+    url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2200&q=88') center/cover fixed;
+}
+body:has(#tarot.page.active) #tarot.page.active{
+  background:
+    linear-gradient(90deg,rgba(7,8,26,.88),rgba(18,12,39,.58) 58%,rgba(8,12,27,.25)),
+    linear-gradient(0deg,rgba(8,13,29,.94),transparent 72%),
+    url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=2200&q=88') center/cover fixed;
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-hero,
+body:has(#tarot.page.active) #tarot .kosmos-hero{
+  position:relative;max-width:900px;margin:0 0 24px;padding:clamp(22px,4vw,42px) 0 18px;
+  text-align:left;background:transparent;border:0;box-shadow:none;
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-hero h2,
+body:has(#tarot.page.active) #tarot .kosmos-hero h2{
+  max-width:760px;font-size:clamp(2rem,4.8vw,3.8rem);line-height:1.08;
+  text-shadow:0 5px 35px rgba(0,0,0,.55);margin:10px 0 14px;
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-hero p,
+body:has(#tarot.page.active) #tarot .kosmos-hero p{
+  max-width:640px;font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.7;color:#e0e7fa;
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-orbit,
+body:has(#tarot.page.active) #tarot .kosmos-orbit{
+  position:absolute;right:5%;top:10%;width:clamp(110px,18vw,220px);height:clamp(110px,18vw,220px);
+  opacity:.72;filter:drop-shadow(0 0 28px rgba(137,121,255,.55));
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-grid,
+body:has(#tarot.page.active) #tarot .kosmos-grid{
+  display:block!important;width:min(100%,900px);max-width:900px;margin:18px 0 24px;
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-panel,
+body:has(#tarot.page.active) #tarot .kosmos-panel{
+  width:100%;padding:clamp(20px,3vw,34px);border:1px solid rgba(201,211,255,.17);
+  border-radius:26px;background:linear-gradient(120deg,rgba(13,22,48,.76),rgba(24,22,55,.52));
+  box-shadow:0 25px 75px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.10);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-reading,
+body:has(#tarot.page.active) #tarot .kosmos-reading{
+  min-height:90px;padding:18px 20px;margin:18px 0;
+  background:linear-gradient(110deg,rgba(85,106,177,.20),rgba(164,103,181,.14));
+  border:1px solid rgba(211,211,255,.12);border-radius:18px;line-height:1.75;
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-footer,
+body:has(#tarot.page.active) #tarot .kosmos-footer{
+  display:block!important;width:min(100%,900px);margin:18px 0 0;padding:20px 24px;
+  background:rgba(12,20,43,.48);border:0;border-top:1px solid rgba(195,207,255,.18);
+  border-radius:0;box-shadow:none;
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-disclaimer,
+body:has(#tarot.page.active) #tarot .kosmos-disclaimer{color:#c3cce2;font-size:.84rem;line-height:1.55}
+body:has(#horoscope.page.active) #horoscope select,
+body:has(#tarot.page.active) #tarot select{
+  max-width:100%;min-height:48px;border-radius:13px;background:rgba(9,16,36,.88);
+  border:1px solid rgba(185,205,255,.24);color:#fff;padding:10px 14px;
+}
+body:has(#tarot.page.active) #tarot .tarot-card{margin:22px auto 18px;filter:drop-shadow(0 18px 34px rgba(0,0,0,.45))}
+body:has(#horoscope.page.active) #horoscope .kosmos-panel h3,
+body:has(#tarot.page.active) #tarot .kosmos-panel h3{font-size:clamp(1.25rem,2.4vw,1.8rem)}
+
+/* Other discovery pages share the same photographic, spacious visual language. */
+body:has(#ai.page.active) #ai.page.active,
+body:has(#members.page.active) #members.page.active,
+body:has(#activities.page.active) #activities.page.active{
+  background:
+    linear-gradient(115deg,rgba(7,13,29,.91),rgba(9,16,35,.70)),
+    url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85') center/cover fixed;
+}
+body:has(#ai.page.active) #ai .ai-intro{max-width:980px;text-align:left;margin:0 0 28px;padding:clamp(18px,3vw,30px) 0;background:transparent}
+body:has(#ai.page.active) #ai .section-heading{margin:20px 0}
+body:has(#ai.page.active) #ai .ai-character-grid{justify-content:flex-start;gap:clamp(12px,2vw,22px)}
+body:has(#members.page.active) #members .member-search-panel{max-width:900px;padding:22px;border-radius:22px}
+body:has(#activities.page.active) #activities .grid{max-width:1000px}
+@media(max-width:700px){
+ body:not(:has(#feed.page.active)) .page.active{padding:16px 14px 34px}
+ body:has(#home.page.active) #home.page.active{background-position:58% center;padding-top:34px}
+ body:has(#home.page.active) #home .hero{padding:22px 18px;margin-bottom:22px}
+ body:has(#horoscope.page.active) #horoscope .kosmos-orbit,
+ body:has(#tarot.page.active) #tarot .kosmos-orbit{right:1%;top:4%;opacity:.42}
+ body:has(#horoscope.page.active) #horoscope .kosmos-hero,
+ body:has(#tarot.page.active) #tarot .kosmos-hero{padding-top:18px}
+ body:has(#horoscope.page.active) #horoscope .kosmos-panel,
+ body:has(#tarot.page.active) #tarot .kosmos-panel{padding:20px 16px;border-radius:20px}
+ body:has(#horoscope.page.active) #horoscope .kosmos-reading,
+ body:has(#tarot.page.active) #tarot .kosmos-reading{padding:15px;min-height:76px}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:has(#horoscope.page.active) #horoscope .kosmos-orbit,
+ body:has(#tarot.page.active) #tarot .kosmos-orbit{animation:connectCosmicDrift 18s ease-in-out infinite alternate}
+ @keyframes connectCosmicDrift{from{transform:translate3d(0,0,0) rotate(-5deg)}to{transform:translate3d(0,10px,0) rotate(5deg)}}
+}
+</style>
+
 </head>
 
 <body>
