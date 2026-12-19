@@ -2600,12 +2600,12 @@ body.composer-open header{z-index:6000!important;position:fixed!important;top:0!
 </section>
 
 <section id="members" class="page">
-  <div class="eyebrow">Menschen kennenlernen</div>
-  <h2>Mitglieder entdecken</h2>
-  <p>Entdecke echte Mitglieder, ihre Interessen und ihren aktuellen Online-Status.</p>
+  <div class="eyebrow">CONNECT · MENSCHEN KENNENLERNEN</div>
+  <h2>Finde Menschen, die zu dir passen</h2>
+  <p>Entdecke echte Mitglieder, lerne ihre Interessen kennen und schau dir ihre öffentlichen Beiträge an. Ein gutes Gespräch beginnt oft mit einer gemeinsamen Leidenschaft.</p>
   <div class="member-search-panel">
-    <label for="memberSearch">Mitglied suchen</label>
-    <input id="memberSearch" type="search" placeholder="Namen eingeben …" autocomplete="off" aria-label="Mitglieder nach Namen suchen">
+    <label for="memberSearch">Nach Namen, Hobbys oder Interessen suchen</label>
+    <input id="memberSearch" type="search" placeholder="Name, Hobby oder Interesse …" autocomplete="off" aria-label="Mitglieder nach Namen, Hobbys oder Interessen suchen">
     <div id="memberSearchResults" aria-live="polite"></div>
   </div>
   <div id="memberList"></div>
@@ -3677,20 +3677,24 @@ document.addEventListener("input", async function(event) {
 
   results.textContent = "Suche läuft ...";
 
-  const { data, error } = await db
-    .from("profiles")
-    .select("id, username, avatar_url, about, interests")
-    .ilike("username", `%${term}%`)
-    .limit(8);
-
-  if (error) {
+  const searches = await Promise.all(["username", "about", "interests"].map(column =>
+    db.from("profiles")
+      .select("id, username, avatar_url, about, interests")
+      .ilike(column, `%${term}%`)
+      .limit(8)
+  ));
+  const searchError = searches.find(result => result.error)?.error;
+  if (searchError) {
     results.textContent = "Suche momentan nicht möglich.";
     return;
   }
+  const data = Array.from(new Map(
+    searches.flatMap(result => result.data || []).map(member => [member.id, member])
+  ).values()).slice(0, 12);
 
   results.innerHTML = "";
 
-  if (!data || data.length === 0) {
+  if (data.length === 0) {
     results.textContent = "Keine Mitglieder gefunden.";
     return;
   }
