@@ -2024,6 +2024,10 @@ body.composer-open header{z-index:6000!important;position:fixed!important;top:0!
 #feedComposer .feed-stage-empty small{color:#8fa9c0;font-size:11px}
 #feedComposer .creator-pick-video{pointer-events:auto!important;margin-top:8px;padding:11px 20px;border:1px solid rgba(101,223,242,.65);border-radius:12px;background:linear-gradient(100deg,#65dff2,#b0eaff);color:#061321;font-size:12px;font-weight:900;box-shadow:0 6px 20px rgba(85,242,255,.18)}
 #feedComposer .creator-pick-video:active{transform:scale(.98)}
+#feedComposer .feed-stage-empty{pointer-events:auto!important;z-index:5!important}
+#feedComposer .creator-pick-video-icon{display:grid;place-items:center;width:68px;height:68px;border:0;border-radius:22px;background:linear-gradient(135deg,#ff435d,#23d9ec);color:#07111d;font-size:43px;font-weight:400;line-height:1;box-shadow:0 7px 22px rgba(85,242,255,.2)}
+#feedComposer .creator-pick-video-icon:active{transform:scale(.95)}
+#feedComposer .connect-video-file-input{position:fixed!important;left:1px!important;bottom:1px!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important;z-index:-1!important;pointer-events:none!important}
 .creator-stage-tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:min(100%,430px)}
 .creator-tool{min-height:44px;border:1px solid rgba(255,255,255,.18);border-radius:13px;background:rgba(255,255,255,.07);color:#eef8ff;font-size:12px;font-weight:800}
 .creator-tool-primary{border-color:transparent;background:linear-gradient(105deg,#ff405d,#ff6472 48%,#35d9eb);color:#06121e}
@@ -2362,7 +2366,7 @@ body.composer-open header{z-index:6000!important;position:fixed!important;top:0!
 
 <section id="feed" class="page active">
   <div class="feed-composer" id="feedComposer" aria-label="Connect Creator">
-    <input type="file" id="feedMediaInput" accept="video/mp4,video/webm" onchange="previewFeedMedia(event)" hidden>
+    <input type="file" id="feedMediaInput" class="connect-video-file-input" accept="video/mp4,video/webm" onchange="previewFeedMedia(event)" aria-label="Video auswählen">
     <div class="creator-screen-head">
       <button type="button" class="creator-close" onclick="closeFeedComposer()" aria-label="Schließen">✕</button>
       <div><strong>CONNECT STUDIO</strong><small id="creatorStepLabel">1 · DEIN VIDEO</small></div>
@@ -2371,7 +2375,7 @@ body.composer-open header{z-index:6000!important;position:fixed!important;top:0!
     <div class="creator-stage-wrap" id="creatorStageStep">
       <div id="feedEditorStage" class="feed-editor-stage">
         <video id="feedEditorVideo" playsinline controls muted preload="metadata"></video>
-        <div id="feedStageEmpty" class="feed-stage-empty"><span>＋</span><strong>Dein Moment beginnt hier</strong><small>Wähle ein Video aus deinem Gerät</small><button type="button" class="creator-pick-video" onclick="dockCreate()">Video auswählen</button></div>
+        <div id="feedStageEmpty" class="feed-stage-empty"><button type="button" class="creator-pick-video-icon" onclick="dockCreate()" aria-label="Video auswählen">＋</button><strong>Dein Moment beginnt hier</strong><small>Wähle ein Video aus deinem Gerät</small><button type="button" class="creator-pick-video" onclick="dockCreate()">Video auswählen</button></div>
       </div>
       <div class="creator-stage-tools">
         
