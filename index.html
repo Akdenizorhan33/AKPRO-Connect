@@ -4627,10 +4627,8 @@ async function uploadFeedVideoResumable(file, filePath){
       },
       onSuccess(){setFeedUploadProgress(100,"Video übertragen · Beitrag wird gespeichert");resolve(true);}
     });
-    upload.findPreviousUploads().then(previousUploads=>{
-      if(previousUploads.length)upload.resumeFromPreviousUpload(previousUploads[0]);
-      upload.start();
-    }).catch(reject);
+    // Immer eine frische TUS-Sitzung starten; keine alte, möglicherweise festhängende Sitzung übernehmen.
+    upload.start();
   });
 }
 
