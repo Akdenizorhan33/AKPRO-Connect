@@ -2095,10 +2095,14 @@ html:has(body.composer-open),body.composer-open{overflow:hidden!important;oversc
 .feed-upload-progress-copy{margin-bottom:5px!important;font-size:10px!important}
 .feed-upload-progress-track{height:4px!important}
 #feed .feed-short-caption{bottom:76px!important}
-#feed .feed-follow-line{display:flex;align-items:center;gap:8px;margin-top:7px}
-#feed .feed-follow-button{min-width:76px;min-height:29px;padding:5px 12px;border:1px solid rgba(85,242,255,.72);border-radius:9px;background:linear-gradient(100deg,#55e5f5,#b1f5fb);color:#061b29;font-size:10px;font-weight:900}
-#feed .feed-follow-button.is-following{border-color:rgba(255,255,255,.32);background:rgba(8,24,40,.82);color:#eafaff}
-#feed .feed-follow-line small{color:#d8eaf4;font-size:9px;text-shadow:0 1px 5px #000}
+#feed .feed-follow-line{position:absolute;left:60px;bottom:150px;z-index:10;display:flex;align-items:center;gap:7px}
+#feed .feed-follow-button{min-width:78px;min-height:32px;padding:6px 13px;border:1px solid rgba(255,255,255,.68);border-radius:12px;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 4px 18px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.7);color:#102235;font-size:11px;font-weight:900}
+#feed .feed-follow-button.is-following{border-color:rgba(255,255,255,.48);background:rgba(235,244,250,.32);color:#fff}
+#feed .feed-follow-line small{color:#fff;font-size:9px;text-shadow:0 1px 5px #000}
+#profile .profile-image-input{display:none!important}
+#profile .profile-image-picker{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;margin:7px 0 4px;padding:10px 12px;border:1px solid rgba(255,255,255,.24);border-radius:11px;background:rgba(255,255,255,.08);color:#effaff;font-size:12px;font-weight:800;text-align:center;cursor:pointer}
+#profile #profileImageName{display:block;min-height:0;margin:0;color:#9ebbd0;font-size:10px;overflow-wrap:anywhere}
+#profile #profileImageName:empty{display:none}
 .profile-stat-button{border:0!important;background:transparent!important;color:inherit!important;cursor:pointer;padding:0!important;font:inherit!important}
 .profile-stat-button:active{transform:scale(.97)}
 .profile-follow-modal[hidden]{display:none!important}
@@ -2375,7 +2379,7 @@ html:has(body.composer-open),body.composer-open{overflow:hidden!important;oversc
         </div>
       </section>
       <label class="creator-caption-label" for="feedComposerText">TEXT ZUM VIDEO</label>
-      <textarea id="feedComposerText" rows="3" maxlength="600" placeholder="Überschrift, Beschreibung und Hashtags …"></textarea>
+      <textarea id="feedComposerText" rows="3" maxlength="100" placeholder="Text zum Video (max. 100 Zeichen) …"></textarea>
       <div id="feedMediaPreview" class="creator-upload-status" aria-live="polite"></div>
       <button id="feedPublishButton" class="creator-next feed-publish" type="button" onclick="publishFeedPost()" disabled>Veröffentlichen <span>→</span></button>
     </div>
@@ -2484,7 +2488,7 @@ html:has(body.composer-open),body.composer-open{overflow:hidden!important;oversc
   <div class="panel profile-editor-panel" id="profileEditorPanel" hidden>
     <h3>Profil bearbeiten</h3>
     <label>Mein Profilbild</label>
-    <input id="profileImage" type="file" accept="image/*">
+    <input id="profileImage" class="profile-image-input" type="file" accept="image/*" onchange="document.getElementById('profileImageName').textContent=this.files?.[0]?.name||''"><label class="profile-image-picker" for="profileImage">＋ Profilbild auswählen</label><small id="profileImageName"></small>
     <button onclick="uploadProfileImage()">Profilbild hochladen</button>
     <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
     <label>Benutzername</label>
@@ -4277,11 +4281,12 @@ function renderFeed(){
   const postId=akproEscape(post.id);
   const userId=akproEscape(post.userId);
   const user=akproEscape(post.user||"Connect Mitglied");
-  const isOwnPost=!!currentUser&&String(post.userId)===String(currentUser.id);
-  const followsCreator=akproFollowedUserIds.has(String(post.userId||""));
-  const creatorFollowerCount=akproFollowRows.filter(row=>String(row.following_id)===String(post.userId||"")).length;
-  const followMarkup=(!isOwnPost&&post.userId) ? "<div class=\"feed-follow-line\"><button class=\"feed-follow-button "+(followsCreator?"is-following":"")+"\" type=\"button\" onclick=\"toggleFollowCreator('" + akproEscape(post.userId) + "')\">" + (followsCreator?"Gefolgt":"Folgen") + "</button><small>"+creatorFollowerCount.toLocaleString("de-DE")+" Follower"+(isConnectFriend(post.userId)?" · Freund":"")+"</small></div>" : "";
-  const caption=post.text?'<p>'+akproEscape(post.text)+'</p>':"";
+  const creatorId=String(post.userId||post.user_id||post.creatorId||"");
+  const isOwnPost=!!currentUser&&creatorId===String(currentUser.id);
+  const followsCreator=akproFollowedUserIds.has(creatorId);
+  const creatorFollowerCount=akproFollowRows.filter(row=>String(row.following_id)===creatorId).length;
+  const followMarkup=(!isOwnPost&&creatorId) ? "<div class=\"feed-follow-line\"><button class=\"feed-follow-button "+(followsCreator?"is-following":"")+"\" type=\"button\" onclick=\"toggleFollowCreator('" + akproEscape(creatorId) + "')\">" + (followsCreator?"Gefolgt":"Folgen") + "</button><small>"+creatorFollowerCount.toLocaleString("de-DE")+" Follower"+(isConnectFriend(creatorId)?" · Freund":"")+"</small></div>" : "";
+  const caption=post.text?'<p>'+akproEscape(String(post.text).slice(0,100))+'</p>':"";
   const isVideo=post.mediaType==="video";
   const videoHtml=isVideo
     ? '<video class="feed-media" autoplay loop playsinline webkit-playsinline preload="auto" poster="'+akproEscape(post.coverUrl||"")+'" onclick="toggleFeedPlayback(this)" aria-label="Connect Video"><source src="'+url+'">Dein Browser unterstützt dieses Video nicht.</video><div class="feed-seekbar-wrap" onclick="event.stopPropagation()"><span class="feed-current-time">0:00</span><input class="feed-seekbar" type="range" min="0" max="1000" value="0" step="1" aria-label="Video vor- und zurückspulen" oninput="seekFeedVideo(this)" onpointerdown="event.stopPropagation()" onpointerup="event.stopPropagation()"><span class="feed-total-time">0:00</span></div>'
@@ -4306,7 +4311,7 @@ function renderFeed(){
           '<button class="feed-action" type="button" onclick="openFeedGiftShop(\''+userId+'\',\''+user+'\')" aria-label="Geschenk senden"><span class="short-action-icon">🎁</span><span>Geschenk</span></button>'+
           (akproFeedSource==="profile" ? '<button class="feed-action" type="button" onclick="closeProfileVideoPlayer()" aria-label="Zurück zum Profil"><span class="short-action-icon">←</span><span>Profil</span></button>' : '')+
         '</div>'+
-        '<div class="feed-short-caption"><strong>'+user+'</strong>'+caption+'<small>'+akproEscape(post.time||"Gerade eben")+'</small>'+followMarkup+'</div>'+
+        '<div class="feed-short-caption"><strong>'+user+'</strong>'+caption+'<small>'+akproEscape(post.time||"Gerade eben")+'</small></div>'+followMarkup+
         '<div class="feed-swipe-hint" aria-hidden="true">↑ WISCHEN FÜR NÄCHSTES VIDEO</div>'+
         '<nav class="app-dock feed-player-dock" aria-label="Connect Navigation"><button type="button" onclick="dockGo(\'feed\')" id="dockFeed" aria-label="Feed"><span>⌂</span><small>FEED</small></button><button type="button" onclick="dockGo(\'members\')" id="dockDiscover" aria-label="Entdecken"><span>⌕</span><small>ENTDECKEN</small></button><button type="button" onclick="dockCreate()" id="dockCreate" aria-label="Video veröffentlichen"><span class="dock-create-icon">＋</span><small>ERSTELLEN</small></button><button type="button" onclick="dockGo(\'inbox\')" id="dockChat" aria-label="Posteingang"><span>▣</span><small>POST</small></button><button type="button" onclick="dockGo(\'profile\')" id="dockProfile" aria-label="Profil"><span>◉</span><small>PROFIL</small></button></nav>' +
       '</div>'+
@@ -4641,7 +4646,7 @@ let akproUploadInProgress=false;
 async function publishFeedPost(){
   if(akproUploadInProgress)return;
   const field=document.getElementById("feedComposerText");
-  const text=(field?.value||"").trim();
+  const text=(field?.value||"").trim().slice(0,100);
   const title=(text.split("\n").map(line=>line.trim()).find(Boolean)||"").slice(0,90);
   const publishButton=document.getElementById("feedPublishButton");
   const file=akproFeedMedia?.file;
