@@ -84,6 +84,13 @@ header::after{
   font-size:13px;font-weight:650;
 }
 .quick-menu button:hover{background:rgba(101,223,242,.09);border-color:rgba(101,223,242,.16)}
+.coin-transaction-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.coin-transaction-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.coin-transaction-copy strong{font-size:13px;color:#f2f6ff}
+.coin-transaction-copy small{font-size:11px;color:#9eacc2}
+.coin-transaction-amount{font-size:13px;white-space:nowrap}
+.coin-transaction-amount.is-credit{color:#65dff2}
+.coin-transaction-amount.is-debit{color:#e99acb}
 .menu-caption{
   padding:10px 12px 4px;margin-top:3px;
   color:#7f9ab6;font-size:9px;font-weight:800;
@@ -2203,9 +2210,7 @@ html:has(body.composer-open),body.composer-open{overflow:hidden!important;oversc
 <button type="button" onclick="menuGo('dashboard')">✦ &nbsp;Übersicht</button>
 <button type="button" onclick="menuGo('wallet')">🪙 &nbsp;Wallet Connect Coins</button>
 <button type="button" onclick="menuGo('profile')">👤 &nbsp;Mein Profil</button>
-<div id="memberMenuActions" hidden>
-  <button type="button" onclick="logoutUser()">↪ &nbsp;Abmelden</button>
-</div>
+<button type="button" id="memberLogoutButton" style="display:none" onclick="logoutUser()">↪ &nbsp;Abmelden</button>
 <div class="menu-divider"></div>
 <div class="menu-caption">Rechtliches</div>
 <button type="button" onclick="menuGo('agb')">AGB</button>
@@ -2463,7 +2468,7 @@ html:has(body.composer-open),body.composer-open{overflow:hidden!important;oversc
   </div>
   <div class="panel">
     <h3>Coin-Aktivitäten</h3>
-    <div id="coinTransactions">Noch keine Coin-Bewegungen vorhanden.</div>
+    <div id="coinTransactions" aria-live="polite">Coin-Bewegungen werden geladen …</div>
   </div>
 </section>
 
@@ -2908,7 +2913,10 @@ function showPage(id) {
   if (id === "profile" || id === "videoArchive") loadProfile();
   if (id === "members") loadMembers();
   if (id === "inbox") loadInbox();
-  if (id === "wallet") loadCoinBalance();
+  if (id === "wallet") {
+    loadCoinBalance();
+    loadCoinTransactions();
+  }
   if (id === "feed") renderFeed();
 
   const dockKey = id==="feed"?"globalDockFeed":id==="members"?"globalDockDiscover":id==="inbox"?"globalDockChat":id==="profile"?"globalDockProfile":"";
@@ -2960,9 +2968,9 @@ function updateHeader() {
   }
 
   const guestMenuActions = document.getElementById("guestMenuActions");
-  const memberMenuActions = document.getElementById("memberMenuActions");
-  if (guestMenuActions) guestMenuActions.hidden = !!currentUser;
-  if (memberMenuActions) memberMenuActions.hidden = !currentUser;
+  const memberLogoutButton = document.getElementById("memberLogoutButton");
+  if (guestMenuActions) guestMenuActions.style.display = currentUser ? "none" : "block";
+  if (memberLogoutButton) memberLogoutButton.style.display = currentUser ? "flex" : "none";
 
   if (logoutButton) {
     logoutButton.style.display =
@@ -3929,6 +3937,56 @@ async function loadCoinBalance() {
   }
 
   balanceField.textContent = data?.balance ?? 0;
+}
+
+/* COIN-AKTIVITÄTEN LADEN – echte Testbuchungen aus dem Wallet-Ledger */
+async function loadCoinTransactions() {
+  const list = document.getElementById("coinTransactions");
+  if (!list) return;
+  if (!currentUser || !db) {
+    list.textContent = "Bitte melde dich an, um deine Coin-Aktivitäten zu sehen.";
+    return;
+  }
+  list.textContent = "Coin-Bewegungen werden geladen …";
+  const { data, error } = await db
+    .from("coin_transactions")
+    .select("id, created_at, amount, type, description")
+    .eq("user_id", currentUser.id)
+    .order("created_at", { ascending: false })
+    .limit(30);
+  if (error) {
+    console.error("Coin-Aktivitäten:", error.message);
+    list.textContent = "Coin-Aktivitäten konnten gerade nicht geladen werden.";
+    return;
+  }
+  if (!data || data.length === 0) {
+    list.textContent = "Noch keine Coin-Bewegungen vorhanden.";
+    return;
+  }
+  const rows = data.map((item) => {
+    const row = document.createElement("div");
+    row.className = "coin-transaction-row";
+    const copy = document.createElement("div");
+    copy.className = "coin-transaction-copy";
+    const title = document.createElement("strong");
+    title.textContent = item.description || (
+      item.type === "test_gift_sent" ? "Testgeschenk versendet" :
+      item.type === "test_gift_received" ? "Testgeschenk erhalten" :
+      item.type === "test_credit" ? "Testgutschrift" : "Coin-Bewegung"
+    );
+    const date = document.createElement("small");
+    date.textContent = new Date(item.created_at).toLocaleString("de-DE", {
+      dateStyle: "short", timeStyle: "short", timeZone: "Europe/Berlin"
+    }) + " · Testbuchung";
+    copy.append(title, date);
+    const amount = document.createElement("b");
+    const value = Number(item.amount) || 0;
+    amount.className = "coin-transaction-amount " + (value >= 0 ? "is-credit" : "is-debit");
+    amount.textContent = (value > 0 ? "+" : "") + value.toLocaleString("de-DE") + " Coins";
+    row.append(copy, amount);
+    return row;
+  });
+  list.replaceChildren(...rows);
 }
 
 /* GESCHENKESHOP ÖFFNEN */
