@@ -4205,6 +4205,7 @@ async function loadFeedPosts(){
   }
 
   await refreshConnectFollows();
+
   const {data,error}=await db
     .from("feed_posts")
     .select("id,created_at,user_id,username,text,media_url,media_type,likes_count,is_public,cover_url,overlay_text,overlay_x,overlay_y,allow_download")
@@ -4213,40 +4214,30 @@ async function loadFeedPosts(){
 
   if(error){
     console.error("Feed laden:",error);
-    alert("Feed-fehler: " + error.message);
+    const list=document.getElementById("feedList");
+    if(list)list.innerHTML='<div class="feed-empty"><p>Der Feed konnte gerade nicht geladen werden. Bitte versuche es später erneut.</p></div>';
     return;
   }
 
-  const {data:likes,error:likesError}=await db
-    .from("feed_likes")
-    .select("post_id,user_id");
+  // Zusatzdaten dürfen den eigentlichen Feed nicht blockieren.
+  const [likesResult,commentsResult,profilesResult]=await Promise.all([
+    db.from("feed_likes").select("post_id,user_id"),
+    db.from("feed_comments").select("post_id,username,text,created_at").order("created_at",{ascending:true}),
+    db.from("profiles").select("id,username,avatar_url")
+  ]);
 
-  if(likesError){
-    console.error("Likes laden:",likesError);
-    alert("Likes-fehler; " + likesError.message );
-    return;
-  }
+  if(likesResult.error)console.warn("Likes konnten nicht geladen werden:",likesResult.error);
+  if(commentsResult.error)console.warn("Kommentare konnten nicht geladen werden:",commentsResult.error);
+  if(profilesResult.error)console.warn("Creator-Profile konnten nicht geladen werden:",profilesResult.error);
 
-  const {data:comments,error:commentsError}=await db
-    .from("feed_comments")
-    .select("post_id,username,text,created_at")
-    .order("created_at",{ascending:true});
-
-  if(commentsError){
-    console.error("Kommentare laden:",commentsError);
-    alert("Kommentare konnten nicht geladen werden.");
-    return;
-  }
-
-  const {data:creatorProfiles,error:profilesError}=await db
-    .from("profiles")
-    .select("id,username,avatar_url");
-  if(profilesError)console.warn("Creator-Profile konnten nicht geladen werden:",profilesError);
-  const creatorById=new Map((creatorProfiles||[]).map(profile=>[String(profile.id),profile]));
+  const likes=likesResult.data||[];
+  const comments=commentsResult.data||[];
+  const creatorProfiles=profilesResult.data||[];
+  const creatorById=new Map(creatorProfiles.map(profile=>[String(profile.id),profile]));
 
   akproFeedPosts=(data||[]).map(row=>{
-    const postLikes=(likes||[]).filter(l=>String(l.post_id)===String(row.id));
-    const postComments=(comments||[])
+    const postLikes=likes.filter(l=>String(l.post_id)===String(row.id));
+    const postComments=comments
       .filter(c=>String(c.post_id)===String(row.id))
       .map(c=>({
         user:c.username||"Mitglied",
@@ -4256,17 +4247,22 @@ async function loadFeedPosts(){
     return {
       id:String(row.id),
       user:row.username||creatorById.get(String(row.user_id))?.username||"AKPRO Mitglied",
-      userId: row.user_id,
+      userId:row.user_id,
       avatarUrl:creatorById.get(String(row.user_id))?.avatar_url||"",
       initial:(row.username||"A").slice(0,1).toUpperCase(),
       time:new Date(row.created_at).toLocaleString("de-DE"),
       text:row.text||"",
-      likes:postLikes.length,
-      liked:!!currentUser&&postLikes.some(l=>l.user_id===currentUser.id),
+      likes:likesResult.error?Number(row.likes_count||0):postLikes.length,
+      liked:!!currentUser&&postLikes.some(l=>String(l.user_id)===String(currentUser.id)),
       comments:postComments,
-      mediaUrl:row.media_url,mediaType:row.media_type,coverUrl:row.cover_url||"",
-      overlayText:row.overlay_text||"",overlayX:Number(row.overlay_x??50),overlayY:Number(row.overlay_y??82),
-      allowDownload:row.allow_download===true,isPublic:row.is_public!==false
+      mediaUrl:row.media_url,
+      mediaType:row.media_type,
+      coverUrl:row.cover_url||"",
+      overlayText:row.overlay_text||"",
+      overlayX:Number(row.overlay_x??50),
+      overlayY:Number(row.overlay_y??82),
+      allowDownload:row.allow_download===true,
+      isPublic:row.is_public!==false
     };
   });
 
