@@ -2113,6 +2113,60 @@ html:has(body.composer-open),body.composer-open{overflow:hidden!important;oversc
 .follow-list-member small{margin-left:auto;color:#63e8f5;font-size:8px;font-weight:900;letter-spacing:1px}
 .follow-list-empty{padding:16px 6px;color:#a8bed2;text-align:center;font-size:12px}
 
+
+
+/* CONNECT FIX: Studio ist ein echter, nicht scrollender Vollbild-Arbeitsbereich. */
+#feedComposer.open{
+  position:fixed!important;inset:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;
+  transform:none!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;
+  box-sizing:border-box!important;overflow:hidden!important;overflow-y:hidden!important;
+  display:flex!important;flex-direction:column!important;
+  padding:calc(8px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom))!important;
+  gap:6px!important;border:0!important;border-radius:0!important;
+}
+#feedComposer .creator-screen-head{flex:0 0 40px!important;min-height:40px!important}
+#feedComposer .creator-stage-wrap{
+  flex:1 1 0!important;min-height:0!important;width:100%!important;
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+  gap:6px!important;overflow:hidden!important;
+}
+#feedComposer .feed-editor-stage{
+  flex:1 1 0!important;min-height:72px!important;max-height:none!important;height:auto!important;
+  width:min(100%,220px)!important;aspect-ratio:9/16!important;
+  margin:0 auto!important;overflow:hidden!important;
+}
+#feedComposer .feed-editor-stage video{width:100%!important;height:100%!important;object-fit:contain!important}
+#feedComposer .creator-stage-tools{flex:0 0 auto!important;min-height:34px!important}
+#feedComposer .creator-tool{min-height:34px!important}
+#feedComposer .creator-effects{flex:0 0 auto!important;padding:6px 8px!important}
+#feedComposer .creator-section-line{margin-bottom:4px!important}
+#feedComposer .creator-effect{min-height:28px!important}
+#feedComposer .creator-caption-label{flex:0 0 auto!important;margin:0!important}
+#feedComposer #feedComposerText{flex:0 0 54px!important;height:54px!important;min-height:54px!important;max-height:54px!important}
+#feedComposer .creator-upload-status{flex:0 0 auto!important;min-height:11px!important}
+#feedComposer .creator-next.feed-publish{flex:0 0 42px!important;min-height:42px!important}
+#feedComposer .creator-music-panel{max-height:54px!important;overflow:hidden!important;padding:6px 8px!important}
+.feed-upload-progress{
+  position:fixed!important;top:calc(48px + env(safe-area-inset-top))!important;
+  left:0!important;right:0!important;z-index:5000!important;
+  margin:0!important;padding:7px 12px!important;border-radius:0 0 10px 10px!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.32)!important;
+}
+.feed-upload-progress-copy{margin-bottom:5px!important;font-size:10px!important}
+.feed-upload-progress-track{height:5px!important}
+.feed-upload-progress-track span{transition:width .18s linear!important}
+.feed-upload-progress.is-error{border-color:rgba(255,83,104,.65)!important;background:rgba(54,13,25,.97)!important}
+.feed-upload-progress.is-error .feed-upload-progress-copy span{color:#ff8798!important}
+@media(max-height:560px){
+  #feedComposer.open{gap:4px!important;padding-top:calc(5px + env(safe-area-inset-top))!important;padding-bottom:calc(5px + env(safe-area-inset-bottom))!important}
+  #feedComposer .creator-screen-head{flex-basis:34px!important;min-height:34px!important}
+  #feedComposer .feed-editor-stage{min-height:54px!important;width:min(100%,170px)!important}
+  #feedComposer .creator-tool{min-height:29px!important}
+  #feedComposer .creator-effects{padding:4px 6px!important}
+  #feedComposer .creator-effect{min-height:24px!important}
+  #feedComposer #feedComposerText{flex-basis:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important}
+  #feedComposer .creator-next.feed-publish{flex-basis:36px!important;min-height:36px!important}
+}
 </style>
 </head>
 
@@ -4474,9 +4528,12 @@ function openFeedComposer(){
   composer.style.setProperty("pointer-events","auto","important");
   composer.style.setProperty("z-index","2000","important");
   composer.style.setProperty("position","fixed","important");
-  composer.style.setProperty("left","50%","important");
-  composer.style.setProperty("top","50%","important");
-  composer.style.setProperty("transform","translate(-50%,-50%)","important");
+  composer.style.setProperty("inset","0","important");
+  composer.style.setProperty("left","0","important");
+  composer.style.setProperty("top","0","important");
+  composer.style.setProperty("right","0","important");
+  composer.style.setProperty("bottom","0","important");
+  composer.style.setProperty("transform","none","important");
   composer.style.setProperty("width","100vw","important");
   composer.style.setProperty("height","100dvh","important");
   composer.style.setProperty("max-height","100dvh","important");
@@ -4517,7 +4574,8 @@ function setFeedUploadProgress(percent,message,done=false){
   if(value)value.textContent=percent+" %";
   if(bar)bar.style.width=Math.max(0,Math.min(100,percent))+"%";
   panel.classList.toggle("is-done",done);
-  if(done)feedUploadProgressTimer=setTimeout(()=>{panel.hidden=true;panel.classList.remove("is-done");feedUploadProgressTimer=null;},1800);
+  panel.classList.toggle("is-error",/fehlgeschlagen|fehler/i.test(message||""));
+  if(done)feedUploadProgressTimer=setTimeout(()=>{panel.hidden=true;panel.classList.remove("is-done","is-error");feedUploadProgressTimer=null;},1800);
 }
 async function uploadFeedVideoStandard(file,filePath){
   const preview=document.getElementById("feedMediaPreview");
@@ -4550,7 +4608,7 @@ async function uploadFeedVideoResumable(file, filePath){
       },
       uploadDataDuringCreation:true,
       removeFingerprintOnSuccess:true,
-      chunkSize:6*1024*1024,
+      chunkSize:2*1024*1024,
       metadata:{
         bucketName:"feed-media",
         objectName:filePath,
@@ -4559,10 +4617,10 @@ async function uploadFeedVideoResumable(file, filePath){
       },
       onError(error){reject(error);},
       onProgress(bytesUploaded,bytesTotal){
+        const percent=bytesTotal>0?Math.round(bytesUploaded/bytesTotal*100):0;
+        setFeedUploadProgress(percent,"Video wird hochgeladen …");
         const preview=document.getElementById("feedMediaPreview");
         if(preview){
-          const percent=Math.round(bytesUploaded/bytesTotal*100);
-          setFeedUploadProgress(percent,"Video wird hochgeladen …");
           preview.textContent="Upload läuft im Feed … "+percent+" %";
           preview.style.display="block";
         }
@@ -4631,8 +4689,11 @@ async function publishFeedPost(){
   const safeName=(file.name||"video.mp4").replace(/[^a-zA-Z0-9._-]/g,"_");
 
   akproUploadInProgress=true;
-  setFeedUploadProgress(0,"Video wird vorbereitet …");
+  const progressPanel=document.getElementById("feedUploadProgress");
+  if(progressPanel&&progressPanel.parentElement!==document.body)document.body.appendChild(progressPanel);
   closeFeedComposer();
+  showPage("feed");
+  setFeedUploadProgress(0,"Video wird vorbereitet …");
   if(publishButton){publishButton.disabled=true;publishButton.textContent="Wird veröffentlicht …";}
 
   let uploadCompleted=!!akproFeedMedia.uploadedUrl;
@@ -4681,11 +4742,10 @@ async function publishFeedPost(){
     console.error("Connect Video-Upload:",error);
     const detail=error?.message||String(error)||"Unbekannter Netzwerkfehler";
     setFeedUploadProgress(0,publishStage+" fehlgeschlagen: "+detail,false);
-    // Bei Fehlern bleibt der ausgewählte Clip erhalten und kann erneut gesendet werden.
-    openFeedComposer();
+    // Fehler bleibt sichtbar im Feed; der Creator-Editor wird nicht ungefragt wieder geöffnet.
     const preview=document.getElementById("feedMediaPreview");
     if(preview){
-      preview.textContent=publishStage+" fehlgeschlagen: "+detail+" · Du kannst es erneut versuchen.";
+      preview.textContent=publishStage+" fehlgeschlagen: "+detail+" · Du kannst den Upload später erneut versuchen.";
       preview.style.display="block";
     }
   }finally{
