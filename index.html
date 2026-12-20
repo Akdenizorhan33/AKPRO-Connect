@@ -4915,58 +4915,50 @@ body:not(:has(#feed.page.active)) footer a{color:#b5dce7}
  body:not(:has(#feed.page.active)) main>.page.active .grid{gap:9px}
  body:not(:has(#feed.page.active)) main>.page.active .tile{min-height:132px;padding:13px 9px}
 }
-/* BRANDS is a discreet edge tab. Its drawer overlays the page instead of resizing it. */
+
+/* BRANDS: original premium ad panel folds into a narrow edge tab. */
 #connectAdRail.connect-ad-rail{
- display:flex!important;position:fixed!important;z-index:85!important;
+ display:flex!important;position:fixed!important;z-index:999!important;
  top:42%!important;right:0!important;left:auto!important;
- width:48px!important;max-width:min(330px,calc(100vw - 52px))!important;
- max-height:72vh!important;overflow:hidden!important;
- padding:7px!important;gap:10px!important;
- border:1px solid rgba(204,229,241,.22)!important;border-right:0!important;
- border-radius:17px 0 0 17px!important;
- background:linear-gradient(155deg,rgba(188,218,234,.17),rgba(24,43,61,.88) 52%,rgba(8,18,31,.94))!important;
- box-shadow:0 12px 38px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.15)!important;
+ width:min(320px,calc(100vw - 48px))!important;max-width:320px!important;
+ max-height:72vh!important;overflow-y:auto!important;overflow-x:hidden!important;
+ padding:12px!important;gap:12px!important;
+ border:1px solid rgba(206,226,238,.22)!important;border-right:0!important;
+ border-radius:20px 0 0 20px!important;
+ background:linear-gradient(155deg,rgba(198,222,236,.15),rgba(70,99,124,.12) 54%,rgba(9,18,31,.94))!important;
+ box-shadow:0 18px 46px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.14)!important;
  -webkit-backdrop-filter:blur(24px) saturate(135%)!important;backdrop-filter:blur(24px) saturate(135%)!important;
- transition:width .24s ease,transform .24s ease!important;
+ transform:translateX(calc(100% - 48px))!important;transition:transform .28s cubic-bezier(.2,.75,.25,1)!important;
 }
+#connectAdRail.connect-ad-rail.is-open{transform:translateX(0)!important}
 #connectAdRail .connect-ad-heading{
- flex:0 0 auto!important;width:32px!important;min-height:124px!important;
- display:flex!important;flex-direction:column!important;justify-content:center!important;gap:10px!important;
- padding:9px 5px!important;margin:0!important;border:0!important;border-radius:10px!important;
- background:rgba(205,231,241,.09)!important;color:#d5edf3!important;
- writing-mode:vertical-rl!important;text-orientation:mixed!important;
- letter-spacing:2px!important;font-size:10px!important;
+ flex:0 0 auto!important;width:100%!important;min-height:44px!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+ gap:9px!important;padding:10px 11px!important;margin:0!important;border-radius:12px!important;
+ border:1px solid rgba(205,231,241,.13)!important;background:rgba(205,231,241,.08)!important;color:#d5edf3!important;
+ writing-mode:horizontal-tb!important;text-orientation:initial!important;letter-spacing:1.7px!important;font-size:10px!important;
 }
 #connectAdRail .connect-ad-live{flex:0 0 7px!important}
 #connectAdRail .connect-ad-heading-label{display:inline!important}
-#connectAdRail .connect-ad-toggle-mark{font-size:14px!important}
-#connectAdRail .connect-ad-card,#connectAdRail .connect-ad-foot{display:none!important}
-#connectAdRail.is-open{
- width:min(318px,calc(100vw - 52px))!important;right:0!important;
- padding:10px!important;overflow-y:auto!important;
-}
-#connectAdRail.is-open .connect-ad-heading{
- width:100%!important;min-height:39px!important;flex-direction:row!important;
- writing-mode:horizontal-tb!important;text-orientation:initial!important;
- justify-content:flex-start!important;padding:9px 11px!important;
-}
-#connectAdRail.is-open .connect-ad-toggle-mark{margin-left:auto!important}
-#connectAdRail.is-open .connect-ad-card{display:block!important}
-#connectAdRail.is-open .connect-ad-foot{display:block!important}
-#connectAdRail .connect-ad-art{height:105px!important}
-#connectAdRail .connect-ad-secondary{display:flex!important}
+#connectAdRail .connect-ad-toggle-mark{font-size:16px!important;margin-left:auto!important}
+#connectAdRail .connect-ad-card,#connectAdRail .connect-ad-foot{display:block!important}
+#connectAdRail .connect-ad-art{height:118px!important}
+#connectAdRail .connect-ad-copy{padding:14px!important}
+#connectAdRail .connect-ad-copy h3{font-size:16px!important}
+#connectAdRail .connect-ad-copy p{font-size:11px!important}
+#connectAdRail .connect-ad-secondary{display:flex!important;align-items:flex-start!important;padding:13px!important}
+#connectAdRail .connect-ad-mini-icon{margin:0!important}
+#connectAdRail .connect-ad-foot{padding:5px 4px 2px!important}
 @media(max-width:650px){
- #connectAdRail.connect-ad-rail{
-  top:39%!important;left:0!important;right:auto!important;
-  border-left:0!important;border-right:1px solid rgba(204,229,241,.22)!important;
-  border-radius:0 17px 17px 0!important;
- }
- #connectAdRail.is-open{left:0!important;right:auto!important}
- #connectAdRail .connect-ad-heading{border-radius:0 10px 10px 0!important}
- #connectAdRail .connect-ad-copy{padding:11px!important}
+ #connectAdRail.connect-ad-rail{top:calc(42% + 3px)!important;left:0!important;right:auto!important;
+ border:1px solid rgba(206,226,238,.22)!important;border-left:0!important;border-radius:0 20px 20px 0!important;
+ transform:translateX(calc(-100% + 48px))!important}
+ #connectAdRail.connect-ad-rail.is-open{transform:translateX(0)!important}
+ #connectAdRail .connect-ad-heading{border-radius:0 12px 12px 0!important}
+ #connectAdRail .connect-ad-copy{padding:12px!important}
  #connectAdRail .connect-ad-copy h3{font-size:14px!important}
  #connectAdRail .connect-ad-copy p{font-size:10px!important}
- #connectAdRail .connect-ad-secondary{display:flex!important}
+ #connectAdRail .connect-ad-art{height:105px!important}
 }
 @media(prefers-reduced-motion:reduce){#connectAdRail.connect-ad-rail{transition:none!important}}
 </style>
@@ -9041,7 +9033,12 @@ body:has(#tarot.page.active) #tarot .tarot-ritual-status{
 </style>
 
 <script id="connect-brand-drawer-toggle">
-(()=>{const rail=document.getElementById('connectAdRail');const toggle=document.getElementById('connectAdToggle');if(!rail||!toggle)return;toggle.addEventListener('click',()=>{const open=rail.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));const mark=toggle.querySelector('.connect-ad-toggle-mark');if(mark)mark.textContent=open?'−':'＋';});document.addEventListener('click',event=>{if(rail.classList.contains('is-open')&&!rail.contains(event.target)){rail.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');const mark=toggle.querySelector('.connect-ad-toggle-mark');if(mark)mark.textContent='＋';}});})();
+(()=>{const rail=document.getElementById('connectAdRail');const toggle=document.getElementById('connectAdToggle');if(!rail||!toggle||rail.dataset.drawerReady==='1')return;rail.dataset.drawerReady='1';
+const setOpen=open=>{rail.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));const mark=toggle.querySelector('.connect-ad-toggle-mark');if(mark)mark.textContent=open?'−':'＋';};
+toggle.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();setOpen(!rail.classList.contains('is-open'));});
+document.addEventListener('click',event=>{if(rail.classList.contains('is-open')&&!rail.contains(event.target))setOpen(false);});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&rail.classList.contains('is-open'))setOpen(false);});
+})();
 </script>
 </body>
 </html>
