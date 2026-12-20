@@ -4402,6 +4402,108 @@ body.tarot-cinema-active{overflow:hidden!important}
  #tarot-cinema .tc-status{padding:9px 13px;min-height:36px;font-size:11px}
 }
 </style>
+
+<style id="connect-horoscope-glass-oracle-fix">
+/* Horoskop: Zauberin sichtbar, Kontrast und echte Glasoberflächen */
+body:has(#horoscope.page.active) #horoscope .kosmos-hero{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ min-height:clamp(300px,42vw,430px)!important;
+ padding:clamp(22px,4vw,42px)!important;
+ background:linear-gradient(90deg,rgba(5,12,25,.86) 0%,rgba(7,15,29,.68) 47%,rgba(7,15,29,.12) 100%),radial-gradient(ellipse at 82% 48%,rgba(86,174,207,.2),transparent 42%)!important;
+ border:1px solid rgba(208,235,255,.32)!important;
+ -webkit-backdrop-filter:blur(20px) saturate(145%)!important;backdrop-filter:blur(20px) saturate(145%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 22px 55px rgba(0,0,0,.28)!important;
+}
+body:has(#horoscope.page.active) #horoscope .horoscope-oracle-scene{
+ display:flex!important;position:absolute!important;z-index:1!important;right:1%!important;top:0!important;
+ width:48%!important;height:100%!important;opacity:1!important;visibility:visible!important;
+ transform:none!important;filter:none!important;align-items:flex-end!important;justify-content:center!important;
+}
+body:has(#horoscope.page.active) #horoscope .horoscope-oracle-scene>img{
+ display:block!important;width:100%!important;height:112%!important;max-height:none!important;
+ object-fit:contain!important;object-position:center bottom!important;opacity:1!important;visibility:visible!important;
+ filter:drop-shadow(0 18px 34px rgba(0,0,0,.7)) drop-shadow(0 0 28px rgba(104,206,255,.36))!important;
+ mask-image:radial-gradient(ellipse at 53% 48%,#000 55%,rgba(0,0,0,.88) 73%,transparent 94%)!important;
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-hero>.eyebrow,
+body:has(#horoscope.page.active) #horoscope .kosmos-hero h2,
+body:has(#horoscope.page.active) #horoscope .kosmos-hero>p{position:relative!important;z-index:3!important;max-width:57%!important}
+body:has(#horoscope.page.active) #horoscope .kosmos-hero h2{
+ color:#f5fbff!important;text-shadow:0 0 8px rgba(100,220,255,.72),0 0 24px rgba(73,178,255,.36),0 3px 14px #000!important;
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-hero>.eyebrow{
+ display:inline-flex!important;padding:8px 13px!important;border-radius:999px!important;
+ color:#a9f2ff!important;background:rgba(95,197,225,.12)!important;border:1px solid rgba(153,231,255,.35)!important;
+ -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;text-shadow:0 0 12px rgba(92,220,255,.7)!important;
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-hero>p{
+ color:#f0f7ff!important;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 12px rgba(92,190,255,.28)!important;
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-panel,
+body:has(#horoscope.page.active) #horoscope .kosmos-reading,
+body:has(#horoscope.page.active) #horoscope .kosmos-footer{
+ background:linear-gradient(135deg,rgba(206,232,248,.15),rgba(106,151,190,.10) 52%,rgba(161,129,197,.12))!important;
+ border:1px solid rgba(222,241,255,.30)!important;border-radius:22px!important;
+ -webkit-backdrop-filter:blur(24px) saturate(150%)!important;backdrop-filter:blur(24px) saturate(150%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 42px rgba(0,0,0,.22)!important;
+}
+body:has(#horoscope.page.active) #horoscope label,
+body:has(#horoscope.page.active) #horoscope .kosmos-panel h3,
+body:has(#horoscope.page.active) #horoscope .kosmos-panel .eyebrow,
+body:has(#horoscope.page.active) #horoscope .kosmos-disclaimer{
+ color:#f2f8ff!important;text-shadow:0 1px 9px rgba(0,0,0,.85),0 0 12px rgba(100,205,255,.28)!important;
+}
+body:has(#horoscope.page.active) #horoscope select{
+ color:#f8fcff!important;background:rgba(12,24,41,.48)!important;border:1px solid rgba(186,231,250,.48)!important;
+ border-radius:14px!important;-webkit-backdrop-filter:blur(22px)!important;backdrop-filter:blur(22px)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 20px rgba(93,201,232,.10)!important;
+}
+body:has(#horoscope.page.active) #horoscope select option{color:#f8fcff!important;background:#17263a!important}
+body:has(#horoscope.page.active) #horoscope .kosmos-reading{
+ color:#f7fbff!important;text-shadow:0 1px 8px rgba(0,0,0,.8)!important;line-height:1.8!important;
+}
+@media(max-width:600px){
+ body:has(#horoscope.page.active) #horoscope .kosmos-hero{min-height:290px!important;padding:17px 14px!important}
+ body:has(#horoscope.page.active) #horoscope .horoscope-oracle-scene{right:-5%!important;width:57%!important;opacity:1!important}
+ body:has(#horoscope.page.active) #horoscope .horoscope-oracle-scene>img{height:104%!important}
+ body:has(#horoscope.page.active) #horoscope .kosmos-hero>.eyebrow,
+ body:has(#horoscope.page.active) #horoscope .kosmos-hero h2,
+ body:has(#horoscope.page.active) #horoscope .kosmos-hero>p{max-width:66%!important}
+ body:has(#horoscope.page.active) #horoscope .kosmos-hero h2{font-size:clamp(21px,6.1vw,28px)!important}
+}
+/* Tarot: every surface is translucent glass; readable luminous type. */
+#tarot .kosmos-hero,#tarot .tarot-panel,#tarot .tarot-result-glass,#tarot .tarot-email-offer,
+#tarot .tarot-ritual-status,#tarot .kosmos-footer,#tarot select,#tarot input,#tarot textarea{
+ background:linear-gradient(135deg,rgba(210,233,248,.15),rgba(107,157,191,.10) 52%,rgba(162,128,196,.12))!important;
+ border:1px solid rgba(224,241,255,.32)!important;border-radius:20px!important;
+ -webkit-backdrop-filter:blur(24px) saturate(150%)!important;backdrop-filter:blur(24px) saturate(150%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 42px rgba(0,0,0,.22)!important;
+}
+#tarot .kosmos-hero h2,#tarot .kosmos-hero p,#tarot .kosmos-hero .eyebrow,
+#tarot .tarot-panel h3,#tarot .tarot-panel label,#tarot .tarot-result-glass h4,
+#tarot .tarot-result-glass p,#tarot .tarot-email-offer strong,#tarot .tarot-email-offer small{
+ color:#f5fbff!important;text-shadow:0 1px 10px rgba(0,0,0,.9),0 0 13px rgba(103,210,255,.3)!important;
+}
+#tarot .tarot-panel select{color:#f8fcff!important;background:rgba(9,20,36,.48)!important;border-color:rgba(186,231,250,.48)!important}
+#tarot .tarot-panel select option{color:#f8fcff!important;background:#17263a!important}
+#tarot .tarot-result-glass,#tarot .tarot-email-offer,#tarot .tarot-ritual-status{border-color:rgba(224,241,255,.30)!important}
+#tarot-cinema .tc-stage{padding:0!important}
+#tarot-cinema .tc-card{
+ width:min(84vw,900px)!important;height:min(88vh,1200px)!important;min-height:0!important;max-height:88vh!important;
+ filter:drop-shadow(0 30px 70px rgba(0,0,0,.72))!important;
+}
+#tarot-cinema .tc-card-frame{padding:clamp(6px,1vw,13px)!important;border-radius:clamp(12px,2vw,24px)!important}
+#tarot-cinema .tc-card-image{object-fit:contain!important;background:rgba(8,13,24,.82)!important}
+#tarot-cinema .tc-kicker,#tarot-cinema .tc-title,#tarot-cinema .tc-status{
+ background:linear-gradient(135deg,rgba(205,231,247,.16),rgba(107,151,188,.12))!important;
+ border:1px solid rgba(226,242,255,.30)!important;border-radius:18px!important;
+ -webkit-backdrop-filter:blur(22px) saturate(150%)!important;backdrop-filter:blur(22px) saturate(150%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 30px rgba(0,0,0,.28)!important;
+ color:#f6fbff!important;text-shadow:0 0 12px rgba(108,215,255,.55),0 2px 10px #000!important;
+}
+#tarot-cinema .tc-oracle-message{background:rgba(10,20,36,.34)!important;border:1px solid rgba(226,242,255,.35)!important;-webkit-backdrop-filter:blur(26px)!important;backdrop-filter:blur(26px)!important}
+</style>
+
 </head>
 
 <body>
@@ -7847,7 +7949,7 @@ loadFeedPosts();
 /* CONNECT TAROT CINEMA controller — replaces the small inline reveal with a full-screen story */
 (function(){
  let cinemaRun=0;
- let cinemaDrawCount=0;
+ let cinemaDrawCount=1;
  let cinemaTimers=[];
  const oracleImage="https://www.soulsticetarot.com/calliope-moon.png";
  function clearCinemaTimers(){cinemaTimers.forEach(clearTimeout);cinemaTimers=[];}
@@ -7885,7 +7987,7 @@ loadFeedPosts();
   const theme=document.getElementById("kosmosTarotTheme")?.value||"day";
   const today=new Date();
   const dayKey=Number(today.getFullYear()+String(today.getMonth()+1).padStart(2,"0")+String(today.getDate()).padStart(2,"0"));
-  const index=theme==="day"?(dayKey*7)%kosmosTarotCards.length:theme==="partnership"||theme==="love"?2:Math.floor(Math.random()*kosmosTarotCards.length);
+  const index=(dayKey+cinemaDrawCount++)%kosmosTarotCards.length; // fortlaufend: jeder Zug zeigt die nächste Karte statt immer wieder die Sonne
   const chosen=kosmosTarotCards[index];
   const themed=kosmosTarotThemes[theme];
   const baseMeaning=theme==="day"?chosen.meaning:themed.messages[index];
