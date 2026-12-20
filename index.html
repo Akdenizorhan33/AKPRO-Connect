@@ -4860,6 +4860,116 @@ body:not(:has(#feed.page.active)) main>#connectAdRail{display:flex!important;pos
 @media(max-width:760px){body:not(:has(#feed.page.active)) main{display:block!important;width:calc(100% - 20px)!important;gap:0!important}body:not(:has(#feed.page.active)) main>#connectAdRail{right:5px!important;top:42%!important;width:40px!important;padding:5px!important;max-height:65vh!important}#connectAdRail .connect-ad-heading{min-height:100px!important}#connectAdRail.is-open{width:min(270px,calc(100vw - 54px))!important;right:5px!important;top:50%!important}#connectAdRail.is-open .connect-ad-art{height:78px!important}#connectAdRail.is-open .connect-ad-secondary{display:flex!important}}
 @media(prefers-reduced-motion:reduce){#connectAdRail{transition:none!important}}
 </style>
+
+<style id="connect-unified-premium-pages-2026">
+/* Unified Connect visual system for every non-feed page; application logic stays untouched. */
+:root{--connect-glass:rgba(193,219,235,.075);--connect-glass-strong:rgba(193,219,235,.115);--connect-edge:rgba(204,229,241,.19);--connect-ink:#edf5f8;--connect-soft:#a9bdca}
+body:not(:has(#feed.page.active)) main>.page.active{min-width:0;color:var(--connect-ink)}
+body:not(:has(#feed.page.active)) main>.page.active .panel,
+body:not(:has(#feed.page.active)) main>.page.active .tile,
+body:not(:has(#feed.page.active)) main>.page.active .member,
+body:not(:has(#feed.page.active)) main>.page.active .balance-card,
+body:not(:has(#feed.page.active)) main>.page.active .profile-summary-card,
+body:not(:has(#feed.page.active)) main>.page.active .settings-option,
+body:not(:has(#feed.page.active)) main>.page.active .ai-character,
+body:not(:has(#feed.page.active)) main>.page.active .member-search-panel,
+body:not(:has(#feed.page.active)) main>.page.active .chat-box{
+  background:linear-gradient(145deg,rgba(190,216,231,.105),rgba(83,111,135,.055) 58%,rgba(9,18,31,.38))!important;
+  border:1px solid var(--connect-edge)!important;
+  border-radius:18px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 12px 30px rgba(0,0,0,.16)!important;
+  -webkit-backdrop-filter:blur(19px) saturate(125%)!important;
+  backdrop-filter:blur(19px) saturate(125%)!important;
+}
+body:not(:has(#feed.page.active)) main>.page.active h1,
+body:not(:has(#feed.page.active)) main>.page.active h2,
+body:not(:has(#feed.page.active)) main>.page.active h3{color:#edf6fa;letter-spacing:-.25px}
+body:not(:has(#feed.page.active)) main>.page.active p{color:#aebfcb}
+body:not(:has(#feed.page.active)) main>.page.active .eyebrow{color:#a8dbe6;letter-spacing:1.65px}
+body:not(:has(#feed.page.active)) main>.page.active button{
+  border-radius:11px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+}
+body:not(:has(#feed.page.active)) main>.page.active button.secondary{
+  color:#e4edf2;background:rgba(188,214,230,.09);border:1px solid rgba(205,228,240,.17)
+}
+body:not(:has(#feed.page.active)) main>.page.active button.outline{
+  color:#b9e8f0;background:rgba(157,211,228,.045);border-color:rgba(173,220,235,.35)
+}
+body:not(:has(#feed.page.active)) main>.page.active input,
+body:not(:has(#feed.page.active)) main>.page.active textarea,
+body:not(:has(#feed.page.active)) main>.page.active select{
+  color:#eff6f8;background:rgba(5,15,27,.56);border:1px solid rgba(195,222,236,.2);border-radius:11px
+}
+body:not(:has(#feed.page.active)) main>.page.active .grid{gap:13px}
+body:not(:has(#feed.page.active)) main>.page.active .tile{min-height:154px}
+body:not(:has(#feed.page.active)) main>.page.active .tile:hover{transform:translateY(-1px);border-color:rgba(159,222,236,.36)!important}
+body:not(:has(#feed.page.active)) main>.page.active .avatar,
+body:not(:has(#feed.page.active)) main>.page.active .profile-square-avatar{border:1px solid rgba(213,235,244,.28)}
+body:not(:has(#feed.page.active)) main>.page.active .chat-box{background:rgba(5,14,26,.42)!important}
+body:not(:has(#feed.page.active)) main>.page.active .chat-compose textarea{background:rgba(5,14,26,.65)}
+body:not(:has(#feed.page.active)) main>.page.active .notice{background:rgba(188,218,232,.075);border-left-color:#a6dce8;color:#dceaf0}
+body:not(:has(#feed.page.active)) footer{color:#8da4b2}
+body:not(:has(#feed.page.active)) footer a{color:#b5dce7}
+@media(max-width:650px){
+ body:not(:has(#feed.page.active)) main>.page.active .panel{padding:16px!important}
+ body:not(:has(#feed.page.active)) main>.page.active .grid{gap:9px}
+ body:not(:has(#feed.page.active)) main>.page.active .tile{min-height:132px;padding:13px 9px}
+}
+/* BRANDS is a discreet edge tab. Its drawer overlays the page instead of resizing it. */
+#connectAdRail.connect-ad-rail{
+ display:flex!important;position:fixed!important;z-index:85!important;
+ top:42%!important;right:0!important;left:auto!important;
+ width:48px!important;max-width:min(330px,calc(100vw - 52px))!important;
+ max-height:72vh!important;overflow:hidden!important;
+ padding:7px!important;gap:10px!important;
+ border:1px solid rgba(204,229,241,.22)!important;border-right:0!important;
+ border-radius:17px 0 0 17px!important;
+ background:linear-gradient(155deg,rgba(188,218,234,.17),rgba(24,43,61,.88) 52%,rgba(8,18,31,.94))!important;
+ box-shadow:0 12px 38px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.15)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(135%)!important;backdrop-filter:blur(24px) saturate(135%)!important;
+ transition:width .24s ease,transform .24s ease!important;
+}
+#connectAdRail .connect-ad-heading{
+ flex:0 0 auto!important;width:32px!important;min-height:124px!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;gap:10px!important;
+ padding:9px 5px!important;margin:0!important;border:0!important;border-radius:10px!important;
+ background:rgba(205,231,241,.09)!important;color:#d5edf3!important;
+ writing-mode:vertical-rl!important;text-orientation:mixed!important;
+ letter-spacing:2px!important;font-size:10px!important;
+}
+#connectAdRail .connect-ad-live{flex:0 0 7px!important}
+#connectAdRail .connect-ad-heading-label{display:inline!important}
+#connectAdRail .connect-ad-toggle-mark{font-size:14px!important}
+#connectAdRail .connect-ad-card,#connectAdRail .connect-ad-foot{display:none!important}
+#connectAdRail.is-open{
+ width:min(318px,calc(100vw - 52px))!important;right:0!important;
+ padding:10px!important;overflow-y:auto!important;
+}
+#connectAdRail.is-open .connect-ad-heading{
+ width:100%!important;min-height:39px!important;flex-direction:row!important;
+ writing-mode:horizontal-tb!important;text-orientation:initial!important;
+ justify-content:flex-start!important;padding:9px 11px!important;
+}
+#connectAdRail.is-open .connect-ad-toggle-mark{margin-left:auto!important}
+#connectAdRail.is-open .connect-ad-card{display:block!important}
+#connectAdRail.is-open .connect-ad-foot{display:block!important}
+#connectAdRail .connect-ad-art{height:105px!important}
+#connectAdRail .connect-ad-secondary{display:flex!important}
+@media(max-width:650px){
+ #connectAdRail.connect-ad-rail{
+  top:39%!important;left:0!important;right:auto!important;
+  border-left:0!important;border-right:1px solid rgba(204,229,241,.22)!important;
+  border-radius:0 17px 17px 0!important;
+ }
+ #connectAdRail.is-open{left:0!important;right:auto!important}
+ #connectAdRail .connect-ad-heading{border-radius:0 10px 10px 0!important}
+ #connectAdRail .connect-ad-copy{padding:11px!important}
+ #connectAdRail .connect-ad-copy h3{font-size:14px!important}
+ #connectAdRail .connect-ad-copy p{font-size:10px!important}
+ #connectAdRail .connect-ad-secondary{display:flex!important}
+}
+@media(prefers-reduced-motion:reduce){#connectAdRail.connect-ad-rail{transition:none!important}}
+</style>
 </head>
 
 <body>
@@ -5401,7 +5511,7 @@ body:not(:has(#feed.page.active)) main>#connectAdRail{display:flex!important;pos
     <div class="connect-ad-mini-icon">◇</div>
     <div class="connect-ad-copy"><span class="connect-ad-kicker">CREATOR & BRANDS</span><h3>Werde sichtbar.</h3><p>Entdecke künftig bezahlte Präsentationsflächen auf Connect.</p></div>
   </article>
-  <div class="connect-ad-foot">Werbeflächen werden klar gekennzeichnet. Keine Vollbild-Unterbrechungen.</div>
+  <div class="connect-ad-foot">Gesponserte Inhalte werden klar gekennzeichnet. Die Seiten bleiben frei bedienbar.</div>
 </aside>
 </main>
 
