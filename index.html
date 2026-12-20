@@ -4554,6 +4554,49 @@ body:has(#horoscope.page.active) #horoscope .kosmos-reading{
 }
 </style>
 
+
+<style id="connect-horoscope-constellation-cinema">
+/* CONNECT HOROSCOPE — cinematic zodiac reveal */
+#horoscope .horoscope-oracle-scene{isolation:isolate}
+#horoscope .horoscope-constellation-stage{
+ position:absolute;z-index:5;inset:5% -5% 3% -8%;display:grid;place-items:center;
+ opacity:0;visibility:hidden;pointer-events:none;transform:scale(.94);
+ filter:drop-shadow(0 0 14px rgba(104,218,255,.55));
+}
+#horoscope .horoscope-constellation-stage.is-revealing{
+ visibility:visible;animation:horoscopeConstellationReveal 1.45s ease-out both;
+}
+#horoscope .horoscope-constellation-stage svg{width:100%;height:100%;overflow:visible}
+#horoscope .constellation-lines line{
+ stroke:url(#none);stroke:rgba(123,224,255,.92);stroke-width:.72;stroke-linecap:round;
+ stroke-dasharray:100;stroke-dashoffset:100;animation:horoscopeLinesDraw 1.05s .12s ease-out forwards;
+ filter:drop-shadow(0 0 2px #76dcff);
+}
+#horoscope .constellation-stars circle{
+ fill:#fff8d7;stroke:#9feaff;stroke-width:.55;opacity:0;
+ filter:drop-shadow(0 0 3px #8ce7ff) drop-shadow(0 0 7px #c9aaff);
+ animation:horoscopeStarIgnite .48s ease-out forwards;
+}
+#horoscope .constellation-stars circle:nth-child(2n){animation-delay:.16s}
+#horoscope .constellation-stars circle:nth-child(3n){animation-delay:.3s}
+@keyframes horoscopeConstellationReveal{
+ 0%{opacity:0;transform:scale(.88);filter:drop-shadow(0 0 0 rgba(104,218,255,0))}
+ 22%{opacity:1}
+ 72%{opacity:1;transform:scale(1.02)}
+ 100%{opacity:0;transform:scale(1.08);filter:drop-shadow(0 0 20px rgba(224,190,255,.8))}
+}
+@keyframes horoscopeLinesDraw{to{stroke-dashoffset:0}}
+@keyframes horoscopeStarIgnite{0%{opacity:0;transform:scale(.2)}65%{opacity:1;transform:scale(1.8)}100%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ #horoscope .horoscope-constellation-stage.is-revealing{animation:none;opacity:1}
+ #horoscope .constellation-lines line{animation:none;stroke-dashoffset:0}
+ #horoscope .constellation-stars circle{animation:none;opacity:1}
+}
+@media(max-width:600px){
+ #horoscope .horoscope-constellation-stage{inset:8% -9% 1% -12%}
+}
+</style>
+
 </head>
 
 <body>
@@ -4932,8 +4975,8 @@ body:has(#horoscope.page.active) #horoscope .kosmos-reading{
 
 
 <section id="horoscope" class="page">
- <div class="kosmos-hero"><div class="eyebrow">CONNECT · HOROSKOP</div><h2>Dein Sternenhimmel. Dein Tagesimpuls. <span class="cyan">✨</span></h2><p>Wähle dein Sternzeichen und entdecke einen kleinen Impuls für deinen Tag.</p><div class="horoscope-oracle-scene" aria-hidden="true"><img src="https://mysticchart.com/web/image/1291-cbbcfb75/avatar%201.jpg" alt=""><span class="horoscope-glass-orbit">✧</span><span class="horoscope-glass-star">✦</span></div></div>
- <div class="kosmos-grid"><article class="panel kosmos-panel"><div class="eyebrow">✦ DEIN TAGESHOROSKOP</div><h3>Was hält der Tag bereit?</h3><label for="kosmosZodiac">Wähle dein Sternzeichen</label><select id="kosmosZodiac" onchange="updateKosmosHoroscope()"><option value="widder">♈ Widder</option><option value="stier">♉ Stier</option><option value="zwillinge">♊ Zwillinge</option><option value="krebs">♋ Krebs</option><option value="loewe">♌ Löwe</option><option value="jungfrau">♍ Jungfrau</option><option value="waage">♎ Waage</option><option value="skorpion">♏ Skorpion</option><option value="schuetze">♐ Schütze</option><option value="steinbock">♑ Steinbock</option><option value="wassermann">♒ Wassermann</option><option value="fische">♓ Fische</option></select><div class="kosmos-reading" id="kosmosHoroscope" aria-live="polite">Wähle dein Sternzeichen für deinen Tagesimpuls.</div><p class="kosmos-disclaimer">Ein spielerischer Impuls zur Unterhaltung und Selbstreflexion.</p></article></div>
+ <div class="kosmos-hero"><div class="eyebrow">CONNECT · HOROSKOP</div><h2>Dein Sternenhimmel. Dein Tagesimpuls. <span class="cyan">✨</span></h2><p>Wähle dein Sternzeichen und entdecke einen kleinen Impuls für deinen Tag.</p><div class="horoscope-oracle-scene" aria-hidden="true"><img src="https://mysticchart.com/web/image/1291-cbbcfb75/avatar%201.jpg" alt=""><span class="horoscope-glass-orbit">✧</span><span class="horoscope-glass-star">✦</span><div class="horoscope-constellation-stage" id="horoscopeConstellationStage"><svg id="horoscopeConstellationSvg" viewBox="0 0 100 100" role="presentation"></svg></div></div></div>
+ <div class="kosmos-grid"><article class="panel kosmos-panel"><div class="eyebrow">✦ DEIN TAGESHOROSKOP</div><h3>Was hält der Tag bereit?</h3><label for="kosmosZodiac">Wähle dein Sternzeichen</label><select id="kosmosZodiac" onchange="updateKosmosHoroscope(true)"><option value="widder">♈ Widder</option><option value="stier">♉ Stier</option><option value="zwillinge">♊ Zwillinge</option><option value="krebs">♋ Krebs</option><option value="loewe">♌ Löwe</option><option value="jungfrau">♍ Jungfrau</option><option value="waage">♎ Waage</option><option value="skorpion">♏ Skorpion</option><option value="schuetze">♐ Schütze</option><option value="steinbock">♑ Steinbock</option><option value="wassermann">♒ Wassermann</option><option value="fische">♓ Fische</option></select><div class="kosmos-reading" id="kosmosHoroscope" aria-live="polite">Wähle dein Sternzeichen für deinen Tagesimpuls.</div><p class="kosmos-disclaimer">Ein spielerischer Impuls zur Unterhaltung und Selbstreflexion.</p></article></div>
  <div class="kosmos-footer panel"><strong>Dein Connect Horoskop begleitet dich durch den Tag.</strong><p>Das Horoskop ist ein spielerischer Impuls zur Unterhaltung und Selbstreflexion.</p><button type="button" class="cosmic-portal-button cosmic-tarot-link" onclick="showPage('tarot')">Das Tarot-Orakel öffnen</button></div>
 </section>
 
@@ -5417,7 +5460,52 @@ const kosmosTarotCards=[
 {name:"Der Eremit",art:"moon",image:"https://commons.wikimedia.org/wiki/Special:FilePath/The_Hermit_%28Rider-Waite_Smith_tarot_deck%29.png?width=520",meaning:"Ein Moment Ruhe kann dir helfen, deine eigenen Wünsche besser zu verstehen. Nimm dir heute bewusst Zeit für dich."},
 {name:"Das Rad des Schicksals",art:"wheel",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Wheel_of_Fortune_%28Rider-Waite_Smith_tarot_deck%29.png?width=520",meaning:"Das Rad symbolisiert Wandel und neue Möglichkeiten. Bleib beweglich und begegne Veränderungen mit Neugier."}
 ]
-function updateKosmosHoroscope(){const select=document.getElementById("kosmosZodiac");const output=document.getElementById("kosmosHoroscope");if(!select||!output)return;output.textContent=kosmosHoroscopes[select.value]||"Wähle dein Sternzeichen für deinen Tagesimpuls.";}
+const kosmosConstellationMap={
+widder:{points:[[18,25],[34,39],[50,29],[66,46],[82,61],[60,72]],edges:[[0,1],[1,2],[2,3],[3,4],[3,5]]},
+stier:{points:[[17,25],[35,34],[51,22],[68,35],[83,23],[62,52],[46,68],[28,59]],edges:[[0,1],[1,2],[2,3],[3,4],[1,5],[5,6],[6,7]]},
+zwillinge:{points:[[25,17],[34,34],[29,54],[41,76],[67,17],[60,36],[69,55],[59,77]],edges:[[0,1],[1,2],[2,3],[4,5],[5,6],[6,7],[1,5],[2,6]]},
+krebs:{points:[[22,24],[44,37],[63,24],[79,45],[57,66],[34,60]],edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,1]]},
+loewe:{points:[[18,38],[35,23],[51,35],[65,18],[78,40],[63,57],[43,61],[28,76]],edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]]},
+jungfrau:{points:[[18,20],[34,35],[48,18],[61,37],[78,26],[69,55],[51,69],[34,58],[22,78]],edges:[[0,1],[1,2],[2,3],[3,4],[3,5],[5,6],[6,7],[7,8]]},
+waage:{points:[[20,28],[39,19],[59,27],[79,18],[30,64],[50,72],[71,62]],edges:[[0,1],[1,2],[2,3],[0,4],[4,5],[5,6],[6,3]]},
+skorpion:{points:[[15,27],[32,39],[47,28],[61,43],[76,31],[83,56],[68,72],[49,63],[33,78]],edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8]]},
+schuetze:{points:[[18,70],[36,54],[54,37],[72,20],[49,19],[69,48],[84,64],[44,76]],edges:[[0,1],[1,2],[2,3],[2,4],[2,5],[5,6],[1,7]]},
+steinbock:{points:[[18,24],[36,40],[54,29],[71,47],[82,68],[60,77],[42,62],[25,76]],edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]]},
+wassermann:{points:[[17,32],[34,20],[48,39],[64,23],[81,40],[67,61],[48,74],[29,59]],edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]]},
+fische:{points:[[22,22],[39,37],[58,26],[76,43],[65,65],[46,76],[27,61],[39,37],[58,26]],edges:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,1],[2,7],[7,8]]}
+};
+let kosmosHoroscopeAnimationTimer=null;
+let kosmosHoroscopeAnimationRun=0;
+function updateKosmosHoroscope(animate=false){
+ const select=document.getElementById("kosmosZodiac");
+ const output=document.getElementById("kosmosHoroscope");
+ if(!select||!output)return;
+ const message=kosmosHoroscopes[select.value]||"Wähle dein Sternzeichen für deinen Tagesimpuls.";
+ const stage=document.getElementById("horoscopeConstellationStage");
+ const svg=document.getElementById("horoscopeConstellationSvg");
+ const pattern=kosmosConstellationMap[select.value]||kosmosConstellationMap.widder;
+ if(svg){
+  const lines=pattern.edges.map(edge=>'<line x1="'+pattern.points[edge[0]][0]+'" y1="'+pattern.points[edge[0]][1]+'" x2="'+pattern.points[edge[1]][0]+'" y2="'+pattern.points[edge[1]][1]+'"/>').join("");
+  const stars=pattern.points.map((point,index)=>'<circle class="constellation-star constellation-star-'+index+'" cx="'+point[0]+'" cy="'+point[1]+'" r="'+(index%3===0?1.8:1.25)+'"/>').join("");
+  svg.innerHTML='<g class="constellation-lines">'+lines+'</g><g class="constellation-stars">'+stars+'</g>';
+ }
+ if(kosmosHoroscopeAnimationTimer)clearTimeout(kosmosHoroscopeAnimationTimer);
+ const run=++kosmosHoroscopeAnimationRun;
+ if(!animate||!stage){
+  if(stage)stage.classList.remove("is-revealing");
+  output.textContent=message;
+  return;
+ }
+ output.textContent="Dein Sternbild verbindet sich am Nachthimmel …";
+ stage.classList.remove("is-revealing");
+ void stage.offsetWidth;
+ stage.classList.add("is-revealing");
+ kosmosHoroscopeAnimationTimer=setTimeout(()=>{
+  if(run!==kosmosHoroscopeAnimationRun)return;
+  output.textContent=message;
+  stage.classList.remove("is-revealing");
+ },1450);
+}
 const kosmosTarotThemes={love:{label:"LIEBE",button:"♡ Liebeskarte ziehen",messages:["Die Karte lädt dich ein, offen für Zuneigung zu sein und zugleich auf deine eigenen Bedürfnisse zu achten.","Ein ehrliches Wort kann Nähe schaffen. Zeige Interesse, ohne dich zu verstellen.","Liebe beginnt auch mit Selbstachtung. Nimm deine Gefühle ernst und gib ihnen Zeit.","Achte auf kleine Zeichen von Wärme und Respekt. Gegenseitigkeit ist wichtiger als große Versprechen.","Ein neuer Blick auf eine Begegnung kann dir helfen, Herz und Verstand in Einklang zu bringen.","Du musst nichts erzwingen. Was wachsen soll, braucht Offenheit, Vertrauen und seinen eigenen Rhythmus."]},partnership:{label:"PARTNERSCHAFT",button:"♧ Partnerschaftskarte ziehen",messages:["Gute Verbindung entsteht, wenn beide zuhören. Ein ruhiges Gespräch kann heute mehr bewirken als eine schnelle Antwort.","Die Karte erinnert an Vertrauen und gegenseitigen Respekt. Grenzen dürfen liebevoll und klar sein.","Gemeinsame Zeit muss nicht spektakulär sein. Kleine Gesten können Verbundenheit stärken.","Unterschiede müssen keine Gegensätze sein. Neugier auf die Sicht des anderen öffnet neue Wege.","Achte darauf, ob Geben und Nehmen im Gleichgewicht bleiben. Eine gute Partnerschaft trägt beide Seiten.","Geduld kann helfen, Missverständnisse zu lösen. Sprich aus, was dir wichtig ist, ohne Vorwürfe."]},decision:{label:"DEINE ENTSCHEIDUNG",button:"✧ Entscheidungskarte ziehen",messages:["Nimm dir einen Moment und trenne das, was du wirklich möchtest, von dem, was andere erwarten.","Du musst nicht alles heute entscheiden. Ein kleiner, klarer nächster Schritt kann genügen.","Betrachte deine Möglichkeiten in Ruhe. Welche Entscheidung passt am besten zu deinen Werten?","Die Karte lädt dich ein, Chancen und Grenzen ehrlich abzuwägen, statt aus Druck zu handeln.","Manchmal wird Klarheit leichter, wenn du eine vertraute Person um eine zweite Perspektive bittest.","Vertraue deinem Urteilsvermögen und bleib offen für neue Informationen. Du darfst deinen Weg anpassen."]}};
 let connectTarotCurrentReading=null;
 function resetTarotEmailState(){
