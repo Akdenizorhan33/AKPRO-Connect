@@ -4160,6 +4160,53 @@ body:has(#tarot.page.active):not(:has(#feed.page.active)) #tarot .tarot-email-no
   body:has(#tarot.page.active):not(:has(#feed.page.active)) #tarot .tarot-oracle-scene{transform:scale(.68)!important;transform-origin:center right!important;right:0!important}
 }
 </style>
+
+<style id="connect-horoscope-polish-and-tarot-ritual">
+/* HOROSCOPE: scroll naturally, readable glass panels, aligned icon-free controls. */
+body:has(#horoscope.page.active):not(:has(#feed.page.active)){
+ position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:100dvh!important;max-height:none!important;
+ overflow-x:hidden!important;overflow-y:auto!important;padding:62px 0 34px!important;
+}
+body:has(#horoscope.page.active):not(:has(#feed.page.active))>main{
+ position:relative!important;inset:auto!important;width:min(100% - 28px,900px)!important;height:auto!important;min-height:0!important;max-height:none!important;
+ margin:0 auto!important;padding:14px 0 38px!important;overflow:visible!important;
+}
+body:has(#horoscope.page.active):not(:has(#feed.page.active)) #horoscope.page.active{display:block!important;position:relative!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding-bottom:24px!important}
+body:has(#horoscope.page.active) #horoscope .kosmos-hero{padding:20px 18px!important;margin:0 0 14px!important;border-radius:22px!important;background:linear-gradient(115deg,rgba(17,29,48,.52),rgba(44,55,78,.28))!important;border:1px solid rgba(208,226,245,.16)!important;backdrop-filter:blur(8px)}
+body:has(#horoscope.page.active) #horoscope .kosmos-hero p{max-width:680px!important;color:#f0f3fa!important;line-height:1.6!important}
+body:has(#horoscope.page.active) #horoscope .horoscope-oracle-scene{opacity:.42!important;filter:saturate(.75)!important;pointer-events:none!important}
+body:has(#horoscope.page.active) #horoscope .kosmos-panel{padding:clamp(18px,3vw,30px)!important;border:1px solid rgba(207,226,244,.2)!important;background:linear-gradient(120deg,rgba(28,43,62,.58),rgba(42,49,72,.46))!important;backdrop-filter:blur(12px)!important;box-shadow:0 16px 38px rgba(0,0,0,.2)!important}
+body:has(#horoscope.page.active) #horoscope .kosmos-panel h3{margin:5px 0 16px!important}
+body:has(#horoscope.page.active) #horoscope .kosmos-panel label{display:block!important;margin:0 0 8px!important;color:#e8eef8!important}
+body:has(#horoscope.page.active) #horoscope .kosmos-panel select{display:block!important;width:100%!important;max-width:100%!important;min-height:48px!important;margin:0 0 14px!important}
+body:has(#horoscope.page.active) #horoscope .kosmos-reading{min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:18px!important;margin:12px 0!important;line-height:1.75!important;color:#f5f7fc!important;background:linear-gradient(115deg,rgba(98,173,196,.13),rgba(177,145,204,.12))!important;border:1px solid rgba(205,226,244,.17)!important}
+body:has(#horoscope.page.active) #horoscope .kosmos-disclaimer{line-height:1.55!important;color:#d6deea!important;margin:10px 0 0!important}
+body:has(#horoscope.page.active) #horoscope .kosmos-footer{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;padding:18px 4px 8px!important;margin:18px 0 0!important}
+body:has(#horoscope.page.active) #horoscope .cosmic-portal-button{align-self:flex-start!important;min-height:48px!important;padding:12px 22px!important;border-radius:14px!important;justify-content:center!important}
+body:has(#horoscope.page.active) #horoscope .cosmic-portal-button::before{display:none!important}
+body:has(#horoscope.page.active) #horoscope .kosmos-footer p{margin:0!important;line-height:1.55!important;color:#d6deea!important}
+@media(max-width:700px){
+ body:has(#horoscope.page.active):not(:has(#feed.page.active)){padding-top:56px!important;padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+ body:has(#horoscope.page.active):not(:has(#feed.page.active))>main{width:100%!important;padding:10px 12px 28px!important}
+ body:has(#horoscope.page.active) #horoscope .kosmos-hero{padding:15px!important}
+ body:has(#horoscope.page.active) #horoscope .kosmos-hero h2{max-width:76%!important;font-size:clamp(21px,6vw,29px)!important}
+ body:has(#horoscope.page.active) #horoscope .horoscope-oracle-scene{opacity:.26!important;transform:scale(.72)!important;transform-origin:top right}
+ body:has(#horoscope.page.active) #horoscope .kosmos-footer{padding:16px 2px 8px!important}
+ body:has(#horoscope.page.active) #horoscope .cosmic-portal-button{width:100%!important;align-self:stretch!important}
+}
+/* TAROT: a five-second anticipation ritual before the reveal. */
+#tarot .tarot-ritual-status{width:100%;min-height:44px;display:grid;place-items:center;text-align:center;padding:10px 13px;margin:2px 0 5px;border:1px solid rgba(223,204,255,.2);border-radius:14px;background:linear-gradient(110deg,rgba(117,83,158,.18),rgba(76,155,177,.13));color:#f2e9ff;font-size:13px;line-height:1.5;letter-spacing:.15px}
+#tarot .tarot-card.tarot-ritual-active{animation:connectTarotAnticipation 5s ease-in-out both!important;filter:drop-shadow(0 0 14px rgba(191,147,255,.3))}
+#tarot .tarot-card.tarot-ritual-active:before,#tarot .tarot-card.tarot-ritual-active:after{content:"✧　✦　✧";position:absolute;z-index:5;left:-30%;right:-30%;top:45%;text-align:center;color:#f7dca8;font-size:24px;letter-spacing:16px;text-shadow:0 0 18px #dca9ff;pointer-events:none;animation:connectTarotOrbit 1.15s ease-in-out infinite}
+#tarot .tarot-card.tarot-ritual-active:after{content:"✦　·　☾　·　✦";font-size:15px;animation-duration:1.7s;animation-direction:reverse}
+#tarot .tarot-card.tarot-ritual-active .tarot-card-inner{animation:connectTarotBackGlow 1.25s ease-in-out infinite alternate}
+#tarot .tarot-draw-button:disabled{opacity:.68!important;filter:saturate(.8)!important;cursor:wait!important}
+@keyframes connectTarotAnticipation{0%{transform:translateY(0) rotate(0) scale(.96);filter:brightness(.7)}18%{transform:translate(-9px,-7px) rotate(-8deg) scale(1.02)}38%{transform:translate(10px,-12px) rotate(8deg) scale(1.04)}58%{transform:translate(-7px,-5px) rotate(-5deg) scale(1.02)}78%{transform:translate(5px,-9px) rotate(4deg) scale(1.05)}100%{transform:translateY(0) rotateY(0) scale(1)}}
+@keyframes connectTarotOrbit{0%{transform:rotate(0deg) scale(.72);opacity:.2}50%{transform:rotate(180deg) scale(1.25);opacity:1}100%{transform:rotate(360deg) scale(.72);opacity:.2}}
+@keyframes connectTarotBackGlow{from{box-shadow:inset 0 0 10px rgba(213,172,255,.12)}to{box-shadow:inset 0 0 34px rgba(213,172,255,.42),0 0 20px rgba(112,199,230,.2)}}
+@media(prefers-reduced-motion:reduce){#tarot .tarot-card.tarot-ritual-active,#tarot .tarot-card.tarot-ritual-active:before,#tarot .tarot-card.tarot-ritual-active:after,#tarot .tarot-card.tarot-ritual-active .tarot-card-inner{animation:none!important}}
+</style>
+
 </head>
 
 <body>
@@ -4545,7 +4592,7 @@ body:has(#tarot.page.active):not(:has(#feed.page.active)) #tarot .tarot-email-no
 
 <section id="tarot" class="page">
  <div class="kosmos-hero tarot-immersive-hero"><div class="eyebrow">CONNECT · TAROT-MAGIE</div><h2>Öffne das Tor zu deiner Intuition <span class="pink">✦</span></h2><p>Eine Karte, ein Symbol, ein neuer Blick auf deinen Weg.</p><div class="tarot-oracle-scene" aria-hidden="true"><img src="https://www.soulsticetarot.com/calliope-moon.png" alt=""><span class="magic-orbit orbit-one">✧</span><span class="magic-orbit orbit-two">✦</span><span class="magic-orbit orbit-three">☾</span><span class="floating-card card-one">✶</span><span class="floating-card card-two">☼</span><span class="floating-card card-three">☽</span></div></div>
- <div class="kosmos-grid"><article class="panel kosmos-panel tarot-panel"><div class="eyebrow">☾ DEINE TAROT-LEGUNG</div><h3>Eine Karte für deinen Moment</h3><label for="kosmosTarotTheme">Thema deiner Legung</label><select id="kosmosTarotTheme" onchange="updateKosmosTarotTheme()"><option value="day">✦ Tageskarte</option><option value="love">♡ Liebe</option><option value="partnership">♧ Partnerschaft</option><option value="decision">✧ Persönliche Entscheidung</option></select><div class="tarot-card" id="kosmosTarotCard"><div class="tarot-card-inner"><span class="tarot-stars" aria-hidden="true"></span><strong>CONNECT</strong><span class="tarot-card-mark"></span><small>DEIN TAGESIMPULS</small></div></div><button type="button" id="kosmosTarotButton" class="cosmic-action-button tarot-draw-button" data-symbol="✦" onclick="drawKosmosCard()">✦ Tageskarte ziehen</button><section class="tarot-result-glass" id="kosmosTarotResult" aria-live="polite"><div class="eyebrow">✧ DEINE PERSÖNLICHE BOTSCHAFT</div><h4 id="kosmosTarotResultTitle">Dein Ergebnis erscheint hier</h4><p id="kosmosTarotText" class="kosmos-reading tarot-reading">Wähle ein Thema und ziehe deine Karte. Nach dem Aufdecken erscheint hier die ausführliche Deutung.</p><p id="kosmosTarotAdvice" class="tarot-advice">Dein persönlicher Impuls folgt nach dem Aufdecken.</p><div class="tarot-email-offer"><div><strong>Dein Ergebnis per E-Mail</strong><small>An deine registrierte Connect-Adresse · 30 Coins</small></div><button type="button" id="tarotEmailButton" class="cosmic-action-button tarot-email-button" data-symbol="✉" disabled onclick="sendKosmosTarotEmail()">E-Mail vorbereiten · 30 Coins</button></div><small class="tarot-email-note" id="tarotEmailNote">Ziehe zuerst deine Karte. Danach kannst du dein Ergebnis sicher an deine registrierte Connect-Adresse senden.</small></section><p class="kosmos-disclaimer">Tarot ist Inspiration und Unterhaltung – keine sichere Vorhersage.</p></article></div>
+ <div class="kosmos-grid"><article class="panel kosmos-panel tarot-panel"><div class="eyebrow">☾ DEINE TAROT-LEGUNG</div><h3>Eine Karte für deinen Moment</h3><label for="kosmosTarotTheme">Thema deiner Legung</label><select id="kosmosTarotTheme" onchange="updateKosmosTarotTheme()"><option value="day">Tageskarte</option><option value="love">Liebe</option><option value="partnership">Partnerschaft</option><option value="decision">Persönliche Entscheidung</option></select><div class="tarot-ritual-status" id="tarotRitualStatus" aria-live="polite">Wenn du bereit bist, öffne das Tor zu deiner Karte.</div><div class="tarot-card" id="kosmosTarotCard"><div class="tarot-card-inner"><span class="tarot-stars" aria-hidden="true"></span><strong>CONNECT</strong><span class="tarot-card-mark"></span><small>DEIN TAGESIMPULS</small></div></div><button type="button" id="kosmosTarotButton" class="cosmic-action-button tarot-draw-button" data-symbol="✦" onclick="drawKosmosCard()">✦ Tageskarte ziehen</button><section class="tarot-result-glass" id="kosmosTarotResult" aria-live="polite"><div class="eyebrow">✧ DEINE PERSÖNLICHE BOTSCHAFT</div><h4 id="kosmosTarotResultTitle">Dein Ergebnis erscheint hier</h4><p id="kosmosTarotText" class="kosmos-reading tarot-reading">Wähle ein Thema und ziehe deine Karte. Nach dem Aufdecken erscheint hier die ausführliche Deutung.</p><p id="kosmosTarotAdvice" class="tarot-advice">Dein persönlicher Impuls folgt nach dem Aufdecken.</p><div class="tarot-email-offer"><div><strong>Dein Ergebnis per E-Mail</strong><small>An deine registrierte Connect-Adresse · 30 Coins</small></div><button type="button" id="tarotEmailButton" class="cosmic-action-button tarot-email-button" data-symbol="✉" disabled onclick="sendKosmosTarotEmail()">E-Mail vorbereiten · 30 Coins</button></div><small class="tarot-email-note" id="tarotEmailNote">Ziehe zuerst deine Karte. Danach kannst du dein Ergebnis sicher an deine registrierte Connect-Adresse senden.</small></section><p class="kosmos-disclaimer">Tarot ist Inspiration und Unterhaltung – keine sichere Vorhersage.</p></article></div>
  <div class="kosmos-footer panel"><strong>Dein Moment mit Connect Tarot.</strong><p>Die Karten sind Inspiration und Unterhaltung – keine sichere Vorhersage.</p><button type="button" class="cosmic-portal-button cosmic-horoscope-link" data-symbol="☾" onclick="showPage('horoscope')">Zurück zum Horoskop</button></div>
 </section>
 
@@ -5032,7 +5079,15 @@ function resetTarotEmailState(){
  if(emailButton){emailButton.disabled=true;emailButton.textContent="Ergebnis per E-Mail · 30 Coins";}
  if(emailNote)emailNote.textContent="Ziehe zuerst deine Karte. Danach kannst du dein Ergebnis sicher an deine registrierte Connect-Adresse senden.";
 }
+let connectTarotRitualTimer=null;
+let connectTarotRitualRun=0;
 function updateKosmosTarotTheme(){
+ connectTarotRitualRun++;
+ if(connectTarotRitualTimer)clearTimeout(connectTarotRitualTimer);
+ const ritual=document.getElementById("tarotRitualStatus");
+ if(ritual)ritual.textContent="Wenn du bereit bist, öffne das Tor zu deiner Karte.";
+ const drawButton=document.getElementById("kosmosTarotButton");
+ if(drawButton)drawButton.disabled=false;
  const theme=document.getElementById("kosmosTarotTheme")?.value||"day";
  const button=document.getElementById("kosmosTarotButton");
  const card=document.getElementById("kosmosTarotCard");
@@ -5051,7 +5106,10 @@ function updateKosmosTarotTheme(){
 function drawKosmosCard(){
  const card=document.getElementById("kosmosTarotCard");
  const output=document.getElementById("kosmosTarotText");
+ const ritual=document.getElementById("tarotRitualStatus");
+ const button=document.getElementById("kosmosTarotButton");
  if(!card||!output)return;
+ const run=++connectTarotRitualRun;
  const theme=document.getElementById("kosmosTarotTheme")?.value||"day";
  const today=new Date();
  const dayKey=Number(today.getFullYear()+String(today.getMonth()+1).padStart(2,"0")+String(today.getDate()).padStart(2,"0"));
@@ -5061,22 +5119,50 @@ function drawKosmosCard(){
  const baseMeaning=theme==="day"?chosen.meaning:themed.messages[index];
  const meaning=baseMeaning+" Nimm diese Botschaft als Einladung, deine Situation aus einem neuen Blickwinkel zu betrachten. Du entscheidest selbst, was davon zu deinem Leben passt.";
  const adviceText=theme==="love"?"Dein Impuls: Achte auf Ehrlichkeit, gegenseitigen Respekt und darauf, was sich für dich stimmig anfühlt.":theme==="partnership"?"Dein Impuls: Suche das offene Gespräch und achte darauf, dass Geben und Nehmen im Gleichgewicht bleiben.":theme==="decision"?"Dein Impuls: Wäge deine Möglichkeiten in Ruhe ab und wähle einen nächsten Schritt, der zu deinen Werten passt.":"Dein Impuls: Nimm dir heute einen bewussten Moment für das, was dir Kraft, Klarheit und Freude gibt.";
- card.classList.remove("revealed");
- card.innerHTML="<div class=\"tarot-card-inner tarot-card-front\"><div class=\"tarot-card-art\" aria-hidden=\"true\">"+kosmosTarotArt(chosen.art)+"</div><div class=\"tarot-card-caption\"><span>"+chosen.name+"</span><small>CONNECT · TAROT</small></div></div>";
+ connectTarotCurrentReading=null;
+ resetTarotEmailState();
+ if(button){button.disabled=true;button.textContent="Deine Karte wird enthüllt …";}
+ card.classList.remove("revealed","tarot-ritual-active");
+ card.innerHTML="<div class=\"tarot-card-inner tarot-card-back\"><span class=\"tarot-back-moon\">☾</span><strong>CONNECT</strong><span class=\"tarot-back-sigil\">✦</span><small>DEIN TAROT-DECK</small></div>";
  void card.offsetWidth;
- card.classList.add("revealed");
- connectTarotCurrentReading={card_name:chosen.name,theme:themed?.label||"TAGESIMPULS",meaning:meaning,advice:adviceText};
+ card.classList.add("tarot-ritual-active");
+ if(ritual)ritual.textContent="Atme einmal tief durch. Die Karten beginnen sich zu bewegen …";
+ output.textContent="Ein Augenblick der Stille. Deine Karte wird gemischt und gleich enthüllt.";
  const title=document.getElementById("kosmosTarotResultTitle");
  const advice=document.getElementById("kosmosTarotAdvice");
- if(title)title.textContent=chosen.name+" · "+(themed?.label||"TAGESIMPULS");
- output.textContent=meaning;
- if(advice)advice.textContent=adviceText;
- const emailButton=document.getElementById("tarotEmailButton");
- const emailNote=document.getElementById("tarotEmailNote");
- if(emailButton){emailButton.disabled=false;emailButton.textContent="Ergebnis per E-Mail · 30 Coins";}
- if(emailNote)emailNote.textContent="An deine bestätigte Connect-Adresse · 30 Coins. Der Versand wird aktiv, sobald die Mail-Zugangsdaten hinterlegt sind; ohne erfolgreichen Versand keine Abbuchung." ;
- const result=document.getElementById("kosmosTarotResult");
- if(result){result.classList.remove("tarot-result-arrive");void result.offsetWidth;result.classList.add("tarot-result-arrive");setTimeout(()=>result.scrollIntoView({behavior:"smooth",block:"start"}),420);}
+ if(title)title.textContent="Ein Moment voller Möglichkeiten";
+ if(advice)advice.textContent="Bleib neugierig – gleich zeigt sich dein Symbol.";
+ const steps=[
+  [1550,"Die Karten kreisen … Welche Botschaft wartet auf dich?"],
+  [3300,"Ein Zeichen löst sich aus dem Wirbel. Gleich wird es sichtbar …"]
+ ];
+ let elapsed=0;
+ const advance=(n)=>{
+  if(run!==connectTarotRitualRun)return;
+  if(n<steps.length){
+   const [at,message]=steps[n];connectTarotRitualTimer=setTimeout(()=>{if(ritual)ritual.textContent=message;advance(n+1);},at-elapsed);elapsed=at;
+   return;
+  }
+  connectTarotRitualTimer=setTimeout(()=>{
+   if(run!==connectTarotRitualRun)return;
+   card.classList.remove("tarot-ritual-active");
+   card.innerHTML="<div class=\"tarot-card-inner tarot-card-front\"><div class=\"tarot-card-art\" aria-hidden=\"true\">"+kosmosTarotArt(chosen.art)+"</div><div class=\"tarot-card-caption\"><span>"+chosen.name+"</span><small>CONNECT · TAROT</small></div></div>";
+   void card.offsetWidth;card.classList.add("revealed");
+   if(ritual)ritual.textContent="Deine Karte ist angekommen. Nimm dir einen Moment für ihre Botschaft.";
+   connectTarotCurrentReading={card_name:chosen.name,theme:themed?.label||"TAGESIMPULS",meaning:meaning,advice:adviceText};
+   if(title)title.textContent=chosen.name+" · "+(themed?.label||"TAGESIMPULS");
+   output.textContent=meaning;
+   if(advice)advice.textContent=adviceText;
+   const emailButton=document.getElementById("tarotEmailButton");
+   const emailNote=document.getElementById("tarotEmailNote");
+   if(emailButton){emailButton.disabled=false;emailButton.textContent="Ergebnis per E-Mail · 30 Coins";}
+   if(emailNote)emailNote.textContent="An deine bestätigte Connect-Adresse · 30 Coins. Der Versand wird aktiv, sobald die Mail-Zugangsdaten hinterlegt sind; ohne erfolgreichen Versand keine Abbuchung.";
+   if(button){button.disabled=false;button.textContent=(themed?.button||"✦ Tageskarte ziehen").replace(/^[^ ]+ /,"Noch eine Karte ziehen");}
+   const result=document.getElementById("kosmosTarotResult");
+   if(result){result.classList.remove("tarot-result-arrive");void result.offsetWidth;result.classList.add("tarot-result-arrive");setTimeout(()=>result.scrollIntoView({behavior:"smooth",block:"start"}),420);}
+  },1700);
+ };
+ advance(0);
 }
 async function sendKosmosTarotEmail(){
  const reading=connectTarotCurrentReading;
