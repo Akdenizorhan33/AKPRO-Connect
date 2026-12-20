@@ -5047,6 +5047,15 @@ body:not(:has(#feed.page.active)) main>#connectAdRail.connect-ad-rail.is-open .c
 }
 </style>
 
+
+<style id="connect-language-foundation-2026">
+.connect-language-wrap{display:flex;align-items:center;gap:4px;padding:0 7px;height:36px;border:1px solid rgba(101,223,242,.24);border-radius:11px;background:rgba(20,37,59,.86);color:#9feaf5}
+.connect-language-wrap span{font-size:13px}
+.connect-language-wrap select{width:37px;padding:0;border:0;outline:0;background:transparent;color:#eaf7ff;font-size:11px;font-weight:800;appearance:none}
+.connect-language-wrap select option{background:#101d31;color:#fff}
+@media(max-width:600px){.connect-language-wrap{height:34px;padding:0 5px;gap:2px}.connect-language-wrap select{width:34px;font-size:10px}}
+</style>
+
 </head>
 
 <body>
@@ -5056,6 +5065,7 @@ body:not(:has(#feed.page.active)) main>#connectAdRail.connect-ad-rail.is-open .c
     <div><span>CONNECT</span></div>
   </div>
   <div class="header-actions">
+    <label class="connect-language-wrap" aria-label="Sprache wählen"><span>文</span><select id="connectLanguageSelect" onchange="setConnectLanguage(this.value)" aria-label="Sprache wählen"><option value="de">DE</option><option value="tr">TR</option><option value="en">EN</option><option value="fr">FR</option></select></label>
     <button class="secondary" id="accountButton" onclick="accountAction()">Anmelden</button>
     <div class="menu-wrap">
       <button class="menu-toggle" id="menuToggle" type="button"
@@ -9121,5 +9131,39 @@ document.addEventListener('click',event=>{if(rail.classList.contains('is-open')&
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&rail.classList.contains('is-open'))setOpen(false);});
 })();
 </script>
+
+<script id="connect-language-foundation-script-2026">
+(function(){
+ const dict={
+  de:{login:"Anmelden",account:"Mein Bereich",social:"Social Feed",welcome:"Willkommen bei Connect",register:"Kostenlos registrieren",publish:"Video veröffentlichen",discover:"Entdecken",horoscope:"Connect Horoskop",tarot:"Connect Tarot",communication:"Kommunikation",ai:"KI-Chat",real:"Real Chat",messages:"Nachrichten",myarea:"Mein Bereich",wallet:"Wallet Connect Coins",profile:"Mein Profil",settings:"Einstellungen",home:"Startseite",match:"Match",create:"Erstellen",post:"Post",language:"Sprache"},
+  tr:{login:"Giriş yap",account:"Hesabım",social:"Sosyal Akış",welcome:"Connect'e hoş geldin",register:"Ücretsiz kayıt ol",publish:"Video yayınla",discover:"Keşfet",horoscope:"Connect Burçlar",tarot:"Connect Tarot",communication:"İletişim",ai:"Yapay Zekâ Sohbeti",real:"Gerçek Sohbet",messages:"Mesajlar",myarea:"Hesabım",wallet:"Connect Coin Cüzdanı",profile:"Profilim",settings:"Ayarlar",home:"Ana sayfa",match:"Eşleşme",create:"Oluştur",post:"Gönderi",language:"Dil"},
+  en:{login:"Log in",account:"My area",social:"Social feed",welcome:"Welcome to Connect",register:"Sign up for free",publish:"Publish video",discover:"Discover",horoscope:"Connect Horoscope",tarot:"Connect Tarot",communication:"Communication",ai:"AI chat",real:"Member chat",messages:"Messages",myarea:"My area",wallet:"Connect Coins Wallet",profile:"My profile",settings:"Settings",home:"Home",match:"Match",create:"Create",post:"Post",language:"Language"},
+  fr:{login:"Connexion",account:"Mon espace",social:"Fil social",welcome:"Bienvenue sur Connect",register:"Inscription gratuite",publish:"Publier une vidéo",discover:"Découvrir",horoscope:"Horoscope Connect",tarot:"Tarot Connect",communication:"Communication",ai:"Chat IA",real:"Chat membres",messages:"Messages",myarea:"Mon espace",wallet:"Portefeuille Connect Coins",profile:"Mon profil",settings:"Paramètres",home:"Accueil",match:"Rencontres",create:"Créer",post:"Publier",language:"Langue"}
+ };
+ const detected=()=>{const l=(navigator.language||"de").slice(0,2).toLowerCase();return dict[l]?l:"en";};
+ window.setConnectLanguage=function(lang){
+  if(!dict[lang])lang="en";
+  try{localStorage.setItem("connect_language_v1",lang)}catch(e){}
+  document.documentElement.lang=lang;
+  const sel=document.getElementById("connectLanguageSelect");if(sel)sel.value=lang;
+  const t=dict[lang];
+  const account=document.getElementById("accountButton");if(account)account.textContent=window.currentUser?t.account:t.login;
+  const menu=document.getElementById("quickMenu");
+  if(menu){
+   const buttons=[...menu.querySelectorAll("button")];
+   const replacements=[t.social,t.login,t.register,t.publish,t.horoscope,t.tarot,t.ai,t.real,t.messages,t.myarea,t.wallet,t.profile,t.settings];
+   buttons.forEach((b,i)=>{if(replacements[i]&&b.id!=="memberLogoutButton"){const icon=(b.textContent.match(/^[^A-Za-zÄÖÜäöüÇĞİÖŞÜçğıöşü]+/)||[""])[0];b.textContent=icon+" "+replacements[i];}});
+   const captions=[...menu.querySelectorAll(".menu-caption")];
+   [t.welcome,t.discover,t.communication,t.myarea].forEach((v,i)=>{if(captions[i])captions[i].textContent=v;});
+  }
+  document.querySelectorAll("[data-connect-i18n]").forEach(el=>{const key=el.getAttribute("data-connect-i18n");if(t[key])el.textContent=t[key];});
+  document.dispatchEvent(new CustomEvent("connect:languagechange",{detail:{language:lang}}));
+ };
+ let initial="de";try{initial=localStorage.getItem("connect_language_v1")||detected()}catch(e){initial=detected()}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>window.setConnectLanguage(initial),{once:true});
+ else window.setConnectLanguage(initial);
+})();
+</script>
+
 </body>
 </html>
