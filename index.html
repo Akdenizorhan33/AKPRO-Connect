@@ -4888,57 +4888,56 @@ body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) main>.pag
 
 <main>
 
-<section id="home" class="page">
-  <div class="hero">
-    <div class="hero-visual" aria-hidden="true">
-      <span class="hero-heart">♡</span>
-      <span class="hero-person">♙</span>
+<section id="home" class="page active connect-discover-home">
+  <div class="discover-hero">
+    <div class="discover-hero-copy">
+      <div class="discover-eyebrow"><span class="discover-pulse"></span> CONNECT · ECHTE BEGEGNUNGEN</div>
+      <h1>Discover Your<br><span>Connection.</span></h1>
+      <p>Entdecke Menschen, die zu deinem Leben passen. Echte Profile, persönliche Videos und Begegnungen auf Augenhöhe.</p>
+      <div class="discover-hero-actions">
+        <button type="button" onclick="showPage(currentUser?'members':'register')">Menschen entdecken <span>↗</span></button>
+        <button type="button" class="discover-ghost-button" onclick="showPage('feed')">Social Feed ansehen</button>
+      </div>
+      <div class="discover-proof"><span>✦</span> Kennenlernen steht im Mittelpunkt <i></i> Connect by AKPROMEDIA</div>
     </div>
-    <img class="logo hero-logo" src="./masterlogo.jpg" alt="AKPROMEDIA Masterlogo" onerror="this.style.display='none'">
-    <div class="eyebrow">CONNECT · ECHTES KENNENLERNEN BEGINNT HIER</div>
-    <h1>AKPRO <span class="cyan">CONNECT</span></h1>
-    <p class="hero-subtitle">Entdecke Menschen mit Herz, Humor und Interessen, die zu deinen passen. Vielleicht beginnt hier eure Geschichte.</p>
-    <button onclick="showPage('register')">Account erstellen</button>
-    <button class="outline" onclick="showPage('login')">Login</button>
+    <div class="discover-hero-art" aria-label="Connect Match-Karussell Vorschau">
+      <div class="discover-orbit orbit-a"></div><div class="discover-orbit orbit-b"></div>
+      <div class="discover-wheel">
+        <div class="discover-wheel-track"></div>
+        <div class="discover-profile-card discover-card-back"><span class="discover-card-label">CONNECT PROFILE</span><div class="discover-silhouette">◇</div><small>Interessen · Persönlichkeit</small></div>
+        <div class="discover-profile-card discover-card-front"><span class="discover-card-label">VIDEO INTRO</span><div class="discover-play">▶</div><strong>Dein nächstes Match?</strong><small>Stimme · Video · Interessen</small></div>
+        <div class="discover-wheel-core">C<span>✦</span></div>
+      </div>
+      <div class="discover-art-caption"><span class="discover-pulse"></span> MATCH DISCOVERY <small>DEIN NÄCHSTER MOMENT BEGINNT HIER</small></div>
+    </div>
   </div>
 
-  <div class="panel" style="margin-top:16px;background:linear-gradient(110deg,rgba(16,49,72,.94),rgba(34,22,55,.94));border-color:rgba(105,237,255,.28)">
-    <div class="eyebrow">AKPRO SOCIAL</div>
-    <h2 style="margin:7px 0">Dein Feed. Deine Welt.</h2>
-    <p style="margin:0 0 12px">Entdecke Beiträge, teile Momente und komm mit Menschen ins Gespräch.</p>
-    <button onclick="showPage('feed')">Social Feed öffnen&nbsp; →</button>
+  <div class="discover-section-head"><div><div class="discover-eyebrow">DEIN CONNECT</div><h2>Finde deinen Weg zur Begegnung</h2></div><span class="discover-head-note">Eine Plattform. Viele Möglichkeiten.</span></div>
+  <div class="discover-feature-grid">
+    <button type="button" class="discover-feature discover-feature-match" onclick="showPage(currentUser?'members':'login')">
+      <span class="discover-feature-icon">♡</span><span class="discover-feature-tag">IM MITTELPUNKT</span><strong>Match & Kennenlernen</strong><small>Entdecke Mitglieder und finde gemeinsame Interessen.</small><span class="discover-feature-link">Profile entdecken ↗</span>
+    </button>
+    <button type="button" class="discover-feature" onclick="showPage('ai')">
+      <span class="discover-feature-icon">✧</span><span class="discover-feature-tag">VIRTUELLE BEGEGNUNGEN</span><strong>KI-Chat</strong><small>Unterhalte dich mit virtuellen Charakteren.</small><span class="discover-feature-link">KI-Welt öffnen ↗</span>
+    </button>
+    <button type="button" class="discover-feature" onclick="showPage('horoscope')">
+      <span class="discover-feature-icon">☾</span><span class="discover-feature-tag">DEIN TAGESIMPULS</span><strong>Horoskop</strong><small>Entdecke deinen persönlichen Sternenmoment.</small><span class="discover-feature-link">Sternenhimmel öffnen ↗</span>
+    </button>
+    <button type="button" class="discover-feature" onclick="showPage('tarot')">
+      <span class="discover-feature-icon">✦</span><span class="discover-feature-tag">INTUITION & INSPIRATION</span><strong>Tarot</strong><small>Ein symbolischer Blick auf neue Perspektiven.</small><span class="discover-feature-link">Karten entdecken ↗</span>
+    </button>
   </div>
 
-  <div class="section-heading">
-    <div class="eyebrow">Entdecken</div>
-    <h2>Was möchtest du erleben?</h2>
+  <div class="discover-lower-grid">
+    <article class="discover-feed-panel">
+      <div class="discover-feed-art"><span>CONNECT SOCIAL</span><b>Momente teilen.<br>Menschen entdecken.</b><i>▶</i></div>
+      <div class="discover-feed-copy"><div class="discover-eyebrow">DEINE COMMUNITY</div><h3>Der Connect Feed</h3><p>Videos und Einblicke aus dem Alltag der Community – als eigener Bereich neben dem Kennenlernen.</p><button type="button" class="discover-small-button" onclick="showPage('feed')">Zum Social Feed ↗</button></div>
+    </article>
+    <article class="discover-creator-panel">
+      <div class="discover-eyebrow">CREATOR & PARTNER</div><div class="discover-creator-symbol">✧</div><h3>Raum für neue Stimmen.</h3><p>Ein eigener Platz für Creator, ausgewählte Inhalte und klar gekennzeichnete Partnerangebote.</p><button type="button" class="discover-small-button" onclick="showPage('members')">Connect entdecken ↗</button>
+    </article>
   </div>
-  <div class="grid">
-    <div class="tile">
-      <div class="symbol">🤖</div>
-      <h3 class="cyan">KI-BEREICH</h3>
-      <p>Virtuelle Charaktere entdecken.</p>
-      <button onclick="showPage('ai')">Bereich öffnen</button>
-    </div>
-    <div class="tile">
-      <div class="symbol">💬</div>
-      <h3 class="pink">MITGLIEDER</h3>
-      <p>Echte Menschen kennenlernen.</p>
-      <button onclick="showPage('login')">Entdecken</button>
-    </div>
-    <div class="tile">
-      <div class="symbol">🌍</div>
-      <h3 class="cyan">COMMUNITY</h3>
-      <p>Interessen und Ideen teilen.</p>
-      <button onclick="showPage('community')">Bereich öffnen</button>
-    </div>
-    <div class="tile">
-      <div class="symbol">🚴</div>
-      <h3 class="pink">AKTIVITÄTEN</h3>
-      <p>Gemeinsam aktiv werden.</p>
-      <button onclick="showPage('activities')">Entdecken</button>
-    </div>
-  </div>
+  <div class="discover-footer-line"><span>CONNECT</span><i></i> Meet. Connect. Discover. <i></i> by AKPROMEDIA</div>
 </section>
 
 <section id="register" class="page">
@@ -5926,7 +5925,7 @@ function showPage(id) {
   if (id === "horoscope") updateKosmosHoroscope();
   if (id === "tarot") updateKosmosTarotTheme();
 
-  const dockKey = id==="feed"?"globalDockFeed":id==="members"?"globalDockDiscover":id==="inbox"?"globalDockChat":id==="profile"?"globalDockProfile":"";
+  const dockKey = id==="home"?"globalDockFeed":id==="members"?"globalDockDiscover":id==="inbox"?"globalDockChat":id==="profile"?"globalDockProfile":"";
   document.querySelectorAll("#connectGlobalDock button").forEach(button=>button.classList.remove("active"));
   const dockButton=document.getElementById(dockKey);
   if(dockButton)dockButton.classList.add("active");
@@ -5935,11 +5934,11 @@ function showPage(id) {
 }
 
 function goHome() {
-  showPage("feed");
+  showPage("home");
 }
 
 function goBack() {
-  showPage("feed");
+  showPage("home");
 }
 
 function accountAction() {
@@ -5953,7 +5952,7 @@ function accountAction() {
   try{history.pushState({connectStay:true},"",location.href);}catch(error){}
   window.addEventListener("popstate",()=>{
     const active=document.querySelector(".page.active");
-    if(active&&active.id!=="feed")showPage("feed");
+    if(active&&active.id!=="home")showPage("home");
     try{history.pushState({connectStay:true},"",location.href);}catch(error){}
   });
 })();
@@ -6052,7 +6051,7 @@ async function registerUser() {
     if (data.session) {
       currentUser = data.user;
       await ensureProfile(name);
-      showPage("feed");
+      showPage("home");
     } else {
       message.textContent =
         "Registrierung erfolgreich. Bitte bestätige deine E-Mail-Adresse. Danach kannst du dich anmelden.";
@@ -6104,7 +6103,7 @@ async function loginUser() {
       currentUser.user_metadata?.username || "Mitglied"
     );
 
-    showPage("feed");
+    showPage("home");
 
   } catch (error) {
     message.textContent =
@@ -7327,7 +7326,7 @@ async function logoutUser() {
     window.akproOnlineMemberIds = new Set();
 
     updateHeader();
-    showPage("feed");
+    showPage("home");
 
   } catch (error) {
     alert("Abmeldung fehlgeschlagen: " + error.message);
@@ -7350,7 +7349,7 @@ async function restoreSession() {
 
     if (currentUser) {
       await startPresence();
-      showPage("feed");
+      showPage("home");
     }
 
   } catch (error) {
@@ -8452,8 +8451,8 @@ loadFeedPosts();
 
 
 <nav class="app-dock connect-global-dock" id="connectGlobalDock" aria-label="Connect Hauptnavigation">
-  <button type="button" onclick="dockGo('feed')" id="globalDockFeed" aria-label="Social Feed"><span>⌂</span><small>FEED</small></button>
-  <button type="button" onclick="dockGo('members')" id="globalDockDiscover" aria-label="Mitglieder entdecken"><span>⌕</span><small>ENTDECKEN</small></button>
+  <button type="button" onclick="dockGo('home')" id="globalDockFeed" aria-label="Connect Discover"><span>⌂</span><small>HOME</small></button>
+  <button type="button" onclick="dockGo('members')" id="globalDockDiscover" aria-label="Match und Mitglieder"><span>♡</span><small>MATCH</small></button>
   <button type="button" onclick="dockCreate()" id="globalDockCreate" aria-label="Video veröffentlichen"><span class="dock-create-icon">＋</span><small>ERSTELLEN</small></button>
   <button type="button" onclick="dockGo('inbox')" id="globalDockChat" aria-label="Nachrichten"><span>▣</span><small>POST</small></button>
   <button type="button" onclick="dockGo('profile')" id="globalDockProfile" aria-label="Mein Profil"><span>◉</span><small>PROFIL</small></button>
@@ -8841,5 +8840,72 @@ body:has(#tarot.page.active) #tarot .tarot-ritual-status{
 }
 </style>
 
+<style id="connect-discover-premium-home">
+/* Static premium Discover identity. No feed/player/upload selectors are modified here. */
+.connect-discover-home{color:#f3f7fb}
+.discover-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(320px,.96fr);gap:22px;align-items:center;min-height:410px;overflow:hidden;padding:clamp(24px,4vw,48px);border:1px solid rgba(188,220,239,.17);border-radius:28px;background:radial-gradient(ellipse at 76% 48%,rgba(101,223,242,.12),transparent 35%),radial-gradient(ellipse at 18% 0%,rgba(233,154,203,.10),transparent 40%),linear-gradient(135deg,#18283c 0%,#101b2c 53%,#17182d 100%);box-shadow:0 24px 60px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09)}
+.discover-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.025) 50%,transparent 66%)}
+.discover-hero-copy{position:relative;z-index:2;max-width:560px}
+.discover-eyebrow{display:flex;align-items:center;gap:9px;color:#9edce9;font-size:9px;font-weight:850;letter-spacing:2px}
+.discover-pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:#65dff2;box-shadow:0 0 13px rgba(101,223,242,.75)}
+.discover-hero h1{margin:18px 0 13px;font-size:clamp(38px,5.6vw,67px);line-height:.99;letter-spacing:-2.5px;font-weight:780}
+.discover-hero h1 span{color:#8fe3ef}
+.discover-hero-copy>p{max-width:480px;margin:0;color:#b8c6d6;font-size:14px;line-height:1.75}
+.discover-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.discover-hero-actions button{min-height:46px;padding:0 18px;border-radius:12px}
+.discover-hero-actions button span{margin-left:12px}
+.discover-ghost-button{color:#d9e8f2!important;background:rgba(222,239,249,.055)!important;border:1px solid rgba(210,232,245,.19)!important}
+.discover-proof{display:flex;align-items:center;gap:9px;margin-top:25px;color:#90a6b8;font-size:9px;letter-spacing:.5px}
+.discover-proof>span{color:#e8c98c}.discover-proof i,.discover-footer-line i{width:3px;height:3px;border-radius:50%;background:#65dff2}
+.discover-hero-art{position:relative;min-height:315px;display:grid;place-items:center;isolation:isolate}
+.discover-orbit{position:absolute;width:82%;height:62%;border:1px solid rgba(132,208,225,.19);border-radius:50%;transform:rotate(-17deg)}
+.discover-orbit.orbit-b{width:70%;height:82%;transform:rotate(28deg);border-color:rgba(233,154,203,.15)}
+.discover-wheel{position:relative;width:min(100%,410px);height:270px;transform:perspective(850px) rotateX(56deg) rotateZ(-13deg);transform-style:preserve-3d}
+.discover-wheel-track{position:absolute;inset:18px 12px;border:2px solid rgba(101,223,242,.35);border-radius:50%;box-shadow:0 0 30px rgba(101,223,242,.12),inset 0 0 26px rgba(101,223,242,.07)}
+.discover-profile-card{position:absolute;width:144px;height:190px;padding:12px;border:1px solid rgba(215,237,247,.25);border-radius:16px;background:linear-gradient(155deg,rgba(49,75,97,.96),rgba(14,26,43,.98));box-shadow:0 18px 36px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:space-between;color:#edf8fb}
+.discover-card-back{left:16px;top:24px;transform:translateZ(-12px) rotate(-8deg);opacity:.76}
+.discover-card-front{right:25px;top:42px;transform:translateZ(28px) rotate(7deg);border-color:rgba(101,223,242,.48);background:linear-gradient(155deg,rgba(40,84,105,.98),rgba(14,27,46,.99))}
+.discover-card-label{font-size:8px;letter-spacing:1.5px;color:#9ddce8;font-weight:850}
+.discover-silhouette{align-self:center;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;border:1px solid rgba(233,154,203,.28);background:radial-gradient(circle,rgba(233,154,203,.17),rgba(101,223,242,.04) 67%);font-size:48px;color:#e8b8d5}
+.discover-profile-card small{font-size:9px;color:#a9bdcb}
+.discover-play{align-self:center;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;border:1px solid rgba(101,223,242,.48);background:rgba(101,223,242,.13);color:#c6f7ff;box-shadow:0 0 25px rgba(101,223,242,.18);font-size:20px;padding-left:3px}
+.discover-profile-card strong{font-size:13px}
+.discover-wheel-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) translateZ(45px);width:66px;height:66px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(101,223,242,.55);background:linear-gradient(145deg,#253f55,#111e31);box-shadow:0 0 32px rgba(101,223,242,.19);font-size:27px;font-weight:900;color:#b8f3fa}
+.discover-wheel-core span{position:absolute;right:9px;top:5px;color:#e99acb;font-size:13px}
+.discover-art-caption{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:8px;color:#b7dce5;font-size:8px;font-weight:850;letter-spacing:1.7px}
+.discover-art-caption small{color:#71889b;font-size:7px;font-weight:600;letter-spacing:1px}
+.discover-section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:30px 3px 14px}
+.discover-section-head h2{margin:5px 0 0;font-size:clamp(19px,3vw,25px);letter-spacing:-.3px}
+.discover-head-note{font-size:10px;color:#8095a8}
+.discover-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.discover-feature{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:194px;padding:17px;border-radius:18px;border:1px solid rgba(191,219,235,.14);background:linear-gradient(150deg,rgba(35,53,75,.9),rgba(15,26,43,.97));color:#eff6fa;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);transition:border-color .2s,transform .2s}
+.discover-feature:hover{transform:translateY(-2px);border-color:rgba(101,223,242,.38)}
+.discover-feature-match{background:linear-gradient(150deg,rgba(43,69,87,.96),rgba(18,30,47,.98));border-color:rgba(101,223,242,.26)}
+.discover-feature-icon{display:grid;place-items:center;width:40px;height:40px;margin-bottom:15px;border-radius:13px;background:rgba(101,223,242,.10);border:1px solid rgba(101,223,242,.18);color:#a6edf5;font-size:23px}
+.discover-feature-tag{font-size:7px;letter-spacing:1.4px;color:#8fb4c5;font-weight:850}
+.discover-feature strong{margin-top:5px;font-size:14px}
+.discover-feature small{margin-top:6px;color:#98aabd;font-size:10px;line-height:1.55;font-weight:450}
+.discover-feature-link{margin-top:auto;padding-top:13px;color:#a7e8f1;font-size:9px;font-weight:800}
+.discover-lower-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:13px;margin-top:14px}
+.discover-feed-panel{display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden;border:1px solid rgba(191,219,235,.14);border-radius:19px;background:linear-gradient(145deg,rgba(31,47,68,.93),rgba(14,24,41,.98))}
+.discover-feed-art{position:relative;min-height:190px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 50% 40%,rgba(101,223,242,.19),transparent 35%),linear-gradient(140deg,#1d3b4e,#151d32 65%,#282039);color:#a9eaf2}
+.discover-feed-art span{font-size:8px;letter-spacing:1.8px;font-weight:850}
+.discover-feed-art b{font-size:19px;line-height:1.2;color:#f2f7fa}
+.discover-feed-art i{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(101,223,242,.4);border-radius:50%;background:rgba(8,20,34,.45);font-style:normal;font-size:12px}
+.discover-feed-copy{padding:21px;align-self:center}
+.discover-feed-copy h3,.discover-creator-panel h3{margin:6px 0;font-size:19px}
+.discover-feed-copy p,.discover-creator-panel p{margin:0 0 13px;font-size:11px;line-height:1.6;color:#9eafc0}
+.discover-small-button{padding:9px 12px;font-size:10px;border-radius:9px}
+.discover-creator-panel{position:relative;overflow:hidden;padding:20px;border:1px solid rgba(233,154,203,.17);border-radius:19px;background:radial-gradient(circle at 90% 15%,rgba(233,154,203,.14),transparent 42%),linear-gradient(145deg,rgba(43,36,60,.93),rgba(17,24,41,.98))}
+.discover-creator-symbol{position:absolute;right:18px;top:24px;font-size:39px;color:rgba(233,154,203,.55)}
+.discover-creator-panel h3{max-width:190px;margin-top:19px}
+.discover-creator-panel p{max-width:270px}
+.discover-footer-line{display:flex;justify-content:center;align-items:center;gap:10px;margin:24px 0 4px;color:#687f94;font-size:8px;letter-spacing:1.2px}
+.discover-footer-line span{color:#a5dbe6;font-weight:900}
+@media(max-width:900px){.discover-hero{grid-template-columns:1fr 1fr;gap:8px;padding:25px}.discover-hero h1{font-size:clamp(35px,6vw,54px)}.discover-profile-card{width:126px;height:170px}.discover-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.discover-hero{grid-template-columns:1fr;padding:24px 18px 20px;gap:0;min-height:0}.discover-hero h1{font-size:clamp(42px,12vw,57px)}.discover-hero-copy>p{font-size:12px}.discover-hero-art{min-height:245px;margin-top:6px}.discover-wheel{height:215px;width:95%;transform:perspective(760px) rotateX(57deg) rotateZ(-13deg) scale(.92)}.discover-profile-card{width:119px;height:158px}.discover-card-front{right:16px;top:35px}.discover-card-back{left:10px;top:20px}.discover-art-caption{font-size:7px}.discover-art-caption small{display:none}.discover-section-head{align-items:flex-start;flex-direction:column;gap:5px;margin-top:24px}.discover-head-note{font-size:9px}.discover-feature-grid{gap:9px}.discover-feature{min-height:176px;padding:13px}.discover-feature strong{font-size:12px}.discover-feature small{font-size:9px}.discover-lower-grid{grid-template-columns:1fr}.discover-feed-panel{grid-template-columns:.82fr 1.18fr}.discover-feed-art{min-height:170px;padding:13px}.discover-feed-art b{font-size:16px}.discover-feed-copy{padding:15px}.discover-feed-copy h3,.discover-creator-panel h3{font-size:16px}.discover-proof{flex-wrap:wrap;line-height:1.5}}
+@media(max-width:370px){.discover-feature-grid{grid-template-columns:1fr}.discover-feature{min-height:145px}.discover-feed-panel{grid-template-columns:1fr}.discover-feed-art{min-height:130px}}
+@media(prefers-reduced-motion:reduce){.discover-feature{transition:none}}
+</style>
 </body>
 </html>
