@@ -5557,9 +5557,9 @@ body:not(:has(#feed.page.active)) main>#connectAdRail.connect-ad-rail.is-open .c
         <p>Die ersten <b>10 Nachrichten pro Konto sind kostenlos.</b> Danach kostet jede KI-Antwort <b>5 Coins (0,05 €)</b>.</p>
         <label class="ai-paid-consent"><input type="checkbox" id="aiPaidConsent" onchange="updateAIConsent()"> Ich stimme der kostenpflichtigen Fortsetzung zu. Jede weitere KI-Antwort kostet 5 Coins (0,05 €).</label>
       </div>
-      <div class="ai-live-messages" id="aiLiveMessages" aria-live="polite"><div class="ai-live-message assistant">Wähle eine virtuelle Persönlichkeit und beginne mit 10 kostenlosen Nachrichten.</div></div>
+      <div class="ai-live-messages" id="aiLiveMessages" aria-live="polite"><div class="ai-live-message assistant">Wähle eine virtuelle Persönlichkeit und beginne mit 3 kostenlosen Nachrichten.</div></div>
       <div class="ai-live-compose"><textarea id="aiLiveInput" maxlength="2000" placeholder="Deine Nachricht …" aria-label="Nachricht an die KI"></textarea><button type="button" id="aiLiveSend" onclick="sendAIMessage()" disabled>Senden</button></div>
-      <div class="ai-live-status" id="aiLiveStatus">10 kostenlose Nachrichten · danach 5 Coins je KI-Antwort</div>
+      <div class="ai-live-status" id="aiLiveStatus">3 kostenlose Nachrichten · danach 5 Coins je KI-Antwort</div>
     </div>
   </div>
 </section>
@@ -5819,7 +5819,7 @@ function selectAICharacter(name) {
   const sendButton = document.getElementById("aiLiveSend");
   if (sendButton) sendButton.disabled = false;
   const status = document.getElementById("aiLiveStatus");
-  if (status) status.textContent = "Ausgewählt: " + name + " · 10 kostenlose Nachrichten pro Konto, danach 5 Coins je Antwort.";
+  if (status) status.textContent = "Ausgewählt: " + name + " · 3 kostenlose Nachrichten pro Konto, danach 5 Coins je Antwort.";
   renderAIConversation();
   const profiles = {
     Mia:{age:"22",tagline:"Blonde Beauty",icon:"M"},
@@ -5838,7 +5838,7 @@ function selectAICharacter(name) {
   const copy = document.getElementById("aiPreviewText");
   const avatar = document.getElementById("aiProfileAvatar");
   if (title) title.textContent = name + (profile.age ? " · " + profile.age : "");
-  if (copy) copy.textContent = profile.tagline + ". Dieses Profil gehört zu einer virtuellen KI-Persönlichkeit von Connect. Starte mit 10 kostenlosen Nachrichten pro Konto; danach kostet jede KI-Antwort 5 Coins (0,05 €).";
+  if (copy) copy.textContent = profile.tagline + ". Dieses Profil gehört zu einer virtuellen KI-Persönlichkeit von Connect. Starte mit 3 kostenlosen Nachrichten pro Konto; danach kostet jede KI-Antwort 5 Coins (0,05 €).";
   if (avatar) avatar.textContent = profile.icon;
   document.getElementById("aiCharacterPreview")?.classList.add("is-visible");
   document.getElementById("aiCharacterPreview")?.scrollIntoView({behavior:"smooth",block:"nearest"});
