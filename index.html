@@ -5056,6 +5056,108 @@ body:not(:has(#feed.page.active)) main>#connectAdRail.connect-ad-rail.is-open .c
 @media(max-width:600px){.connect-language-wrap{height:34px;padding:0 5px;gap:2px}.connect-language-wrap select{width:34px;font-size:10px}}
 </style>
 
+
+<style id="connect-cinematic-home-compact-profile-20261221">
+/* Profile: compact square counters stacked on the right */
+#profile .profile-summary-row{
+  display:grid!important;
+  grid-template-columns:clamp(68px,18vw,88px) minmax(0,1fr) 48px!important;
+  align-items:center!important;
+  column-gap:10px!important;
+}
+#profile .profile-summary-row > div:nth-child(2){display:contents!important}
+#profile .profile-summary-row > div:nth-child(2) > .eyebrow{grid-column:2;grid-row:1;align-self:end}
+#profile .profile-summary-row > div:nth-child(2) > h3{grid-column:2;grid-row:2;align-self:start;margin:3px 0!important;font-size:clamp(14px,3.8vw,18px)!important}
+#profile .profile-stats{
+  grid-column:3!important;grid-row:1 / span 2!important;
+  display:flex!important;flex-direction:column!important;gap:4px!important;
+  width:48px!important;flex:none!important;
+}
+#profile .profile-stat{
+  width:48px!important;height:44px!important;min-width:0!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  padding:3px 2px!important;border-radius:10px!important;
+  background:rgba(7,19,32,.68)!important;border:1px solid rgba(85,242,255,.18)!important;
+}
+#profile .profile-stat strong{font-size:13px!important;line-height:1!important}
+#profile .profile-stat span{font-size:7px!important;line-height:1.05!important;margin-top:3px!important;white-space:nowrap}
+@media(max-width:380px){
+ #profile .profile-summary-row{grid-template-columns:64px minmax(0,1fr) 43px!important;column-gap:7px!important}
+ #profile .profile-square-avatar{width:64px!important;height:64px!important;flex-basis:64px!important}
+ #profile .profile-stats{width:43px!important}
+ #profile .profile-stat{width:43px!important;height:41px!important}
+ #profile .profile-stat strong{font-size:12px!important}
+ #profile .profile-stat span{font-size:6.5px!important}
+}
+
+/* Homepage: replace decorative pink graphics with cinematic photography and readable copy */
+#home .discover-hero{
+  grid-template-columns:minmax(0,1fr)!important;
+  min-height:clamp(430px,54vw,570px)!important;
+  padding:clamp(28px,5vw,58px)!important;
+  background:
+    linear-gradient(90deg,rgba(5,11,23,.94) 0%,rgba(5,11,23,.76) 43%,rgba(5,11,23,.20) 100%),
+    linear-gradient(0deg,rgba(5,11,23,.55),transparent 58%),
+    url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=2200&q=88') center 43%/cover no-repeat!important;
+  border-color:rgba(195,222,239,.22)!important;
+}
+#home .discover-hero:after{background:linear-gradient(115deg,rgba(255,255,255,.035),transparent 38%,rgba(255,255,255,.02))!important}
+#home .discover-hero-copy{max-width:620px!important}
+#home .discover-hero h1{font-size:clamp(42px,7vw,78px)!important;text-shadow:0 5px 30px rgba(0,0,0,.62)!important}
+#home .discover-hero-copy>p{color:#f0f5f8!important;font-size:clamp(13px,1.5vw,17px)!important;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+#home .discover-hero-art{display:none!important}
+#home .discover-hero-actions button{box-shadow:0 8px 26px rgba(0,0,0,.24)!important}
+#home .discover-hero-actions button:first-child{background:linear-gradient(110deg,#5ad9e9,#9be9ef)!important;color:#071521!important}
+#home .discover-proof{color:#e0eaf0!important;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+
+/* Four feature tiles: cinematic image panels with dark text-safe overlays */
+#home .discover-feature{
+  overflow:hidden!important;isolation:isolate!important;
+  background:#101a29!important;border-color:rgba(210,230,242,.2)!important;
+  min-height:205px!important;
+}
+#home .discover-feature:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background-size:cover;background-position:center;
+  filter:saturate(.82);
+  transition:transform .45s ease;
+}
+#home .discover-feature:after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(0deg,rgba(4,10,20,.96) 0%,rgba(4,10,20,.72) 48%,rgba(4,10,20,.18) 100%);
+}
+#home .discover-feature:nth-child(1):before{background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=82')}
+#home .discover-feature:nth-child(2):before{background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=82')}
+#home .discover-feature:nth-child(3):before{background-image:url('https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?auto=format&fit=crop&w=900&q=82')}
+#home .discover-feature:nth-child(4):before{background-image:url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=900&q=82')}
+#home .discover-feature>*{position:relative;z-index:1}
+#home .discover-feature-icon{width:32px!important;height:32px!important;margin-bottom:10px!important;border-radius:9px!important;background:rgba(5,18,30,.55)!important;border-color:rgba(220,242,250,.28)!important;color:#d9f8ff!important;font-size:18px!important}
+#home .discover-feature-tag{color:#b9e8ef!important}
+#home .discover-feature strong{color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+#home .discover-feature small{color:#e1e9ee!important;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+#home .discover-feature-link{color:#a8f0f7!important}
+#home .discover-feature:hover:before{transform:scale(1.045)}
+#home .discover-feature-match{border-color:rgba(101,223,242,.4)!important}
+#home .discover-feed-art{
+  background:
+    linear-gradient(0deg,rgba(4,10,20,.82),rgba(4,10,20,.15)),
+    url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=84') center/cover no-repeat!important;
+}
+#home .discover-creator-panel{
+  border-color:rgba(195,222,239,.2)!important;
+  background:
+    linear-gradient(0deg,rgba(4,10,20,.92),rgba(4,10,20,.48)),
+    url('https://images.unsplash.com/photo-1517457373958-b7 just?auto=format&fit=crop&w=1000&q=82') center/cover no-repeat!important;
+}
+#home .discover-creator-symbol{color:rgba(190,235,244,.72)!important}
+@media(max-width:650px){
+ #home .discover-hero{min-height:440px!important;padding:25px 19px!important;background-position:58% center!important}
+ #home .discover-hero h1{font-size:clamp(40px,11vw,56px)!important}
+ #home .discover-feature{min-height:180px!important}
+}
+@media(prefers-reduced-motion:reduce){#home .discover-feature:before{transition:none!important}}
+</style>
+
 </head>
 
 <body>
