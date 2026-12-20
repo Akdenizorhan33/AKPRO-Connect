@@ -8524,5 +8524,175 @@ body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .q
 }
 </style>
 
+
+<style id="connect-glass-refinement-2026">
+/* CONNECT GLASS REFINEMENT — visual only; preserves layout, behavior and video player. */
+:root{
+  --glass-edge:rgba(222,237,247,.19);
+  --glass-fill:rgba(178,205,222,.075);
+  --glass-highlight:rgba(255,255,255,.13);
+  --glass-glow:rgba(133,218,237,.12);
+}
+body{
+  background-color:#0a111d!important;
+  color:#edf3f8!important;
+}
+body:not(:has(#feed.page.active)){
+  background-image:
+    radial-gradient(ellipse at 18% 8%,rgba(127,174,197,.10),transparent 38%),
+    radial-gradient(ellipse at 84% 28%,rgba(126,149,174,.08),transparent 40%),
+    radial-gradient(ellipse at 50% 100%,rgba(93,143,169,.07),transparent 46%),
+    linear-gradient(160deg,#0b1420,#101b28 55%,#0a111c)!important;
+}
+body:not(:has(#feed.page.active)) main>.page.active .hero,
+body:not(:has(#feed.page.active)) main>.page.active .panel,
+body:not(:has(#feed.page.active)) main>.page.active .tile,
+body:not(:has(#feed.page.active)) main>.page.active .member,
+body:not(:has(#feed.page.active)) main>.page.active .member-search-panel,
+body:not(:has(#feed.page.active)) main>.page.active .personal-hero,
+body:not(:has(#feed.page.active)) main>.page.active .balance-card,
+body:not(:has(#feed.page.active)) main>.page.active .balance-card-compact,
+body:not(:has(#feed.page.active)) main>.page.active .chat-box,
+body:not(:has(#feed.page.active)) main>.page.active .gift-shop,
+body:not(:has(#feed.page.active)) main>.page.active .ai-intro,
+body:not(:has(#feed.page.active)) main>.page.active .ai-character{
+  background:linear-gradient(145deg,rgba(222,237,247,.105),rgba(137,170,193,.045) 58%,rgba(255,255,255,.025))!important;
+  border:1px solid var(--glass-edge)!important;
+  border-radius:18px!important;
+  box-shadow:inset 0 1px 0 var(--glass-highlight),0 12px 30px rgba(0,0,0,.17)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(125%)!important;
+  backdrop-filter:blur(22px) saturate(125%)!important;
+}
+body:not(:has(#feed.page.active)) main>.page.active .tile{
+  border-color:rgba(220,237,247,.14)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 8px 22px rgba(0,0,0,.13)!important;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease!important;
+}
+body:not(:has(#feed.page.active)) main>.page.active .tile:hover{
+  background:linear-gradient(145deg,rgba(222,237,247,.14),rgba(137,170,193,.065))!important;
+  border-color:rgba(173,220,236,.27)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 13px 28px rgba(0,0,0,.18),0 0 16px var(--glass-glow)!important;
+  transform:translateY(-2px)!important;
+}
+body:not(:has(#feed.page.active)) main>.page.active .symbol,
+body:not(:has(#feed.page.active)) main>.page.active .avatar{
+  background:rgba(190,218,233,.10)!important;
+  border:1px solid rgba(220,237,247,.18)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13)!important;
+  color:#dcebf2!important;
+}
+body:not(:has(#feed.page.active)) main button,
+body:not(:has(#feed.page.active)) header .header-actions button,
+body:not(:has(#feed.page.active)) header .menu-toggle,
+body:not(:has(#feed.page.active)) .connect-global-dock button{
+  color:#edf5f8!important;
+  background:linear-gradient(145deg,rgba(206,226,238,.14),rgba(124,157,179,.07))!important;
+  border:1px solid rgba(216,235,245,.22)!important;
+  border-radius:12px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 5px 16px rgba(0,0,0,.14)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(130%)!important;
+  backdrop-filter:blur(18px) saturate(130%)!important;
+  text-shadow:none!important;
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+body:not(:has(#feed.page.active)) main button:hover,
+body:not(:has(#feed.page.active)) header .header-actions button:hover,
+body:not(:has(#feed.page.active)) header .menu-toggle:hover,
+body:not(:has(#feed.page.active)) .connect-global-dock button:hover{
+  background:linear-gradient(145deg,rgba(213,234,244,.19),rgba(132,171,192,.10))!important;
+  border-color:rgba(177,224,239,.36)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 7px 20px rgba(0,0,0,.18),0 0 12px rgba(133,218,237,.09)!important;
+  transform:translateY(-1px)!important;
+}
+body:not(:has(#feed.page.active)) main button.secondary,
+body:not(:has(#feed.page.active)) main button.outline,
+body:not(:has(#feed.page.active)) main button.pink-button{
+  color:#edf5f8!important;
+  background:rgba(190,215,230,.075)!important;
+  border-color:rgba(216,235,245,.19)!important;
+}
+body:not(:has(#feed.page.active)) main>.page.active input:not([type="checkbox"]):not([type="radio"]),
+body:not(:has(#feed.page.active)) main>.page.active select,
+body:not(:has(#feed.page.active)) main>.page.active textarea{
+  color:#f1f6f9!important;
+  background:rgba(7,17,29,.34)!important;
+  border:1px solid rgba(204,227,239,.20)!important;
+  border-radius:12px!important;
+  box-shadow:inset 0 1px 5px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.055)!important;
+  -webkit-backdrop-filter:blur(18px)!important;
+  backdrop-filter:blur(18px)!important;
+}
+body:not(:has(#feed.page.active)) main>.page.active input:focus,
+body:not(:has(#feed.page.active)) main>.page.active select:focus,
+body:not(:has(#feed.page.active)) main>.page.active textarea:focus{
+  border-color:rgba(147,216,235,.52)!important;
+  box-shadow:inset 0 1px 5px rgba(0,0,0,.13),0 0 0 2px rgba(133,218,237,.075),0 0 13px rgba(133,218,237,.08)!important;
+}
+body:not(:has(#feed.page.active)) main>.page.active label,
+body:not(:has(#feed.page.active)) main>.page.active .member-info p,
+body:not(:has(#feed.page.active)) main>.page.active p{
+  color:rgba(226,236,243,.76)!important;
+}
+body:not(:has(#feed.page.active)) main>.page.active h1,
+body:not(:has(#feed.page.active)) main>.page.active h2,
+body:not(:has(#feed.page.active)) main>.page.active h3,
+body:not(:has(#feed.page.active)) main>.page.active h4{
+  color:#f1f5f8!important;
+  letter-spacing:-.018em!important;
+  text-shadow:none!important;
+}
+body:not(:has(#feed.page.active)) main>.page.active .eyebrow{
+  color:rgba(164,211,226,.88)!important;
+  letter-spacing:1.35px!important;
+  text-shadow:none!important;
+}
+body:not(:has(#feed.page.active)) header{
+  background:rgba(9,17,28,.62)!important;
+  border-bottom:1px solid rgba(213,233,243,.12)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(130%)!important;
+  backdrop-filter:blur(24px) saturate(130%)!important;
+}
+body:not(:has(#feed.page.active)) header::after,
+body:not(:has(#feed.page.active)) footer::before{
+  opacity:.35!important;
+}
+body:not(:has(#feed.page.active)) header .quick-menu{
+  background:rgba(15,27,40,.78)!important;
+  border:1px solid rgba(216,235,245,.19)!important;
+  border-radius:15px!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.34)!important;
+  -webkit-backdrop-filter:blur(25px) saturate(135%)!important;
+  backdrop-filter:blur(25px) saturate(135%)!important;
+}
+body:not(:has(#feed.page.active)) header .quick-menu button{
+  background:rgba(196,220,233,.055)!important;
+  border:1px solid rgba(216,235,245,.09)!important;
+  box-shadow:none!important;
+}
+body:not(:has(#feed.page.active)) .brand-mark,
+body:not(:has(#feed.page.active)) .personal-mark,
+body:not(:has(#feed.page.active)) .coin-orb{
+  background:rgba(184,216,232,.10)!important;
+  border:1px solid rgba(215,235,245,.20)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 12px rgba(133,218,237,.06)!important;
+  color:#e7f2f7!important;
+}
+body:not(:has(#feed.page.active)) .cyan,
+body:not(:has(#feed.page.active)) .pink,
+body:not(:has(#feed.page.active)) .gold,
+body:not(:has(#feed.page.active)) .brand span{
+  color:#b9dce8!important;
+}
+@media(max-width:600px){
+  body:not(:has(#feed.page.active)) main>.page.active .panel,
+  body:not(:has(#feed.page.active)) main>.page.active .tile,
+  body:not(:has(#feed.page.active)) main>.page.active .member{border-radius:15px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(:has(#feed.page.active)) main button,
+  body:not(:has(#feed.page.active)) .connect-global-dock button{transition:none!important}
+}
+</style>
+
 </body>
 </html>
