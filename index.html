@@ -4599,15 +4599,40 @@ body:has(#horoscope.page.active) #horoscope .kosmos-reading{
 
 
 <style id="connect-horoscope-glass-correction">
-/* CONNECT HOROSCOPE — eine ruhige Glasscheibe, keine Karten oder Kästen.
-   Ausschließlich Horoskop. Der Sternenhimmel bleibt fest im Seitenhintergrund. */
+/* CONNECT HOROSKOP — feste Sternenkulisse und eine zusammenhängende Glasscheibe.
+   Nur #horoscope: Tarot, Feed, Wallet und Kennenlernen bleiben unberührt. */
+
+/* Der Sternenhimmel liegt als eigenes, viewport-festes Bild hinter dem Inhalt.
+   Er hängt NICHT an der scrollenden Horoskop-Sektion. */
 body:has(#horoscope.page.active) #horoscope.page.active{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+  background:transparent!important;
+  padding:clamp(14px,2.4vw,28px)!important;
+  border:1px solid rgba(226,242,255,.24)!important;
+  border-radius:28px!important;
+  background-image:none!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.30),
+    inset 0 0 55px rgba(170,220,255,.055),
+    0 24px 70px rgba(0,0,0,.24)!important;
+}
+body:has(#horoscope.page.active) #horoscope.page.active::before{
+  content:""!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:-1!important;
+  pointer-events:none!important;
   background-image:url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2200&q=88')!important;
   background-position:center center!important;
   background-size:cover!important;
   background-repeat:no-repeat!important;
-  background-attachment:scroll!important;
+  transform:none!important;
+  animation:none!important;
 }
+
+/* Eine durchgehende Glasscheibe statt vieler einzelner Karten. */
 body:has(#horoscope.page.active) #horoscope .kosmos-hero,
 body:has(#horoscope.page.active) #horoscope .kosmos-grid,
 body:has(#horoscope.page.active) #horoscope .kosmos-panel,
@@ -4622,16 +4647,40 @@ body:has(#horoscope.page.active) #horoscope .kosmos-footer{
   backdrop-filter:none!important;
 }
 body:has(#horoscope.page.active) #horoscope .kosmos-hero{
-  padding-left:0!important;padding-right:0!important;
+  padding:clamp(18px,3vw,34px)!important;
+  margin:0!important;
+  overflow:hidden!important;
+}
+body:has(#horoscope.page.active) #horoscope .kosmos-grid{
+  display:block!important;
+  width:100%!important;
+  max-width:900px!important;
+  margin:0 auto!important;
 }
 body:has(#horoscope.page.active) #horoscope .kosmos-panel{
-  padding-left:0!important;padding-right:0!important;
+  width:100%!important;
+  max-width:900px!important;
+  margin:0 auto!important;
+  padding:clamp(18px,3vw,32px)!important;
 }
 body:has(#horoscope.page.active) #horoscope .kosmos-reading{
-  padding:12px 0!important;margin:12px 0!important;
+  min-height:86px!important;
+  margin:16px 0!important;
+  padding:clamp(14px,2.4vw,22px)!important;
+  background:linear-gradient(115deg,rgba(226,243,255,.105),rgba(145,194,225,.055),rgba(205,174,225,.07))!important;
+  border-top:1px solid rgba(235,247,255,.22)!important;
+  border-bottom:1px solid rgba(235,247,255,.16)!important;
+  -webkit-backdrop-filter:blur(13px) saturate(145%)!important;
+  backdrop-filter:blur(13px) saturate(145%)!important;
+  color:#f7fbff!important;
+  line-height:1.8!important;
+  text-shadow:0 1px 9px rgba(0,0,0,.72),0 0 12px rgba(160,220,255,.22)!important;
 }
 body:has(#horoscope.page.active) #horoscope .kosmos-footer{
-  padding:12px 0!important;
+  max-width:900px!important;
+  margin:8px auto 0!important;
+  padding:18px clamp(18px,3vw,32px)!important;
+  border-top:1px solid rgba(230,244,255,.18)!important;
 }
 body:has(#horoscope.page.active) #horoscope .kosmos-hero h2,
 body:has(#horoscope.page.active) #horoscope .kosmos-hero p,
@@ -4640,38 +4689,51 @@ body:has(#horoscope.page.active) #horoscope .kosmos-panel label,
 body:has(#horoscope.page.active) #horoscope .kosmos-reading,
 body:has(#horoscope.page.active) #horoscope .kosmos-footer,
 body:has(#horoscope.page.active) #horoscope .kosmos-disclaimer{
-  text-shadow:0 0 8px rgba(180,225,255,.28),0 2px 7px rgba(0,0,0,.68)!important;
+  color:#f5faff!important;
+  text-shadow:0 1px 9px rgba(0,0,0,.78),0 0 13px rgba(165,220,255,.26)!important;
 }
 body:has(#horoscope.page.active) #horoscope .kosmos-panel select{
   color:#f7fbff!important;
-  background:rgba(210,232,248,.045)!important;
-  border:0!important;
-  border-bottom:1px solid rgba(226,241,255,.28)!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-  text-shadow:0 0 7px rgba(190,230,255,.35)!important;
+  background:linear-gradient(135deg,rgba(226,243,255,.17),rgba(130,174,210,.10))!important;
+  border:1px solid rgba(235,247,255,.34)!important;
+  border-radius:13px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 22px rgba(0,0,0,.12)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(150%)!important;
+  backdrop-filter:blur(18px) saturate(150%)!important;
 }
 body:has(#horoscope.page.active) #horoscope .kosmos-panel select option{
-  color:#f8fcff!important;background:#17263a!important;
+  color:#f8fcff!important;
+  background:#17263a!important;
 }
 body:has(#horoscope.page.active) #horoscope .cosmic-portal-button{
   color:#f7fbff!important;
-  background:linear-gradient(180deg,rgba(218,240,255,.075),rgba(218,240,255,.018))!important;
-  border:0!important;
-  border-bottom:1px solid rgba(226,243,255,.32)!important;
-  border-radius:3px!important;
-  box-shadow:0 0 18px rgba(133,207,255,.08)!important;
-  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-  text-shadow:0 0 9px rgba(190,230,255,.48),0 2px 6px rgba(0,0,0,.7)!important;
+  background:linear-gradient(135deg,rgba(226,243,255,.19),rgba(130,174,210,.09))!important;
+  border:1px solid rgba(235,247,255,.38)!important;
+  border-radius:13px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 24px rgba(0,0,0,.16)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(150%)!important;
+  backdrop-filter:blur(18px) saturate(150%)!important;
+  text-shadow:0 1px 8px rgba(0,0,0,.72)!important;
 }
 body:has(#horoscope.page.active) #horoscope .cosmic-portal-button::before{
   display:none!important;
 }
 @media(max-width:600px){
-  body:has(#horoscope.page.active) #horoscope .kosmos-panel,
+  body:has(#horoscope.page.active) #horoscope.page.active{
+    padding:10px!important;
+    border-radius:21px!important;
+  }
+  body:has(#horoscope.page.active) #horoscope .kosmos-hero{
+    padding:16px 10px!important;
+  }
+  body:has(#horoscope.page.active) #horoscope .kosmos-panel{
+    padding:15px 10px!important;
+  }
   body:has(#horoscope.page.active) #horoscope .kosmos-footer{
-    padding-left:0!important;padding-right:0!important;
+    padding:15px 10px!important;
+  }
+  body:has(#horoscope.page.active) #horoscope .cosmic-portal-button{
+    width:100%!important;
   }
 }
 </style>
