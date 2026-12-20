@@ -4838,6 +4838,28 @@ body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) main>.pag
 }
 </style>
 
+
+<style id="connect-compact-brand-drawer">
+/* Compact brand tab: ads never reserve page width or push content down. */
+@media (min-width:761px){body:not(:has(#feed.page.active)) main{display:block!important;width:min(calc(100% - 36px),1120px)!important;padding-top:24px!important}body:not(:has(#feed.page.active)) main>.page.active{width:100%!important}}
+body:not(:has(#feed.page.active)) main>#connectAdRail{display:flex!important;position:fixed!important;z-index:45!important;right:8px!important;top:42%!important;transform:translateY(-50%)!important;width:48px!important;max-width:calc(100vw - 16px)!important;max-height:72vh!important;overflow:hidden!important;padding:7px!important;gap:10px!important;border-radius:16px!important;background:rgba(13,25,40,.78)!important;border:1px solid rgba(190,222,238,.22)!important;box-shadow:0 10px 28px rgba(0,0,0,.24)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;transition:width .22s ease,padding .22s ease!important}
+#connectAdRail .connect-ad-heading{width:100%!important;min-height:112px!important;flex:0 0 auto!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:9px!important;padding:8px 2px!important;margin:0!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#c5e8f0!important;font-size:8px!important;letter-spacing:1px!important}
+#connectAdRail .connect-ad-heading-label{writing-mode:vertical-rl!important;transform:rotate(180deg)!important;font-size:9px!important;letter-spacing:2px!important}
+#connectAdRail .connect-ad-toggle-mark{font-size:17px!important;line-height:1!important;color:#b9eaf2!important}
+#connectAdRail .connect-ad-card,#connectAdRail .connect-ad-foot{display:none!important}
+#connectAdRail.is-open{width:286px!important;padding:12px!important;overflow-y:auto!important;top:50%!important;max-height:78vh!important}
+#connectAdRail.is-open .connect-ad-heading{min-height:34px!important;flex-direction:row!important;justify-content:flex-start!important;padding:4px 5px 8px!important;font-size:9px!important}
+#connectAdRail.is-open .connect-ad-heading-label{writing-mode:initial!important;transform:none!important}
+#connectAdRail.is-open .connect-ad-toggle-mark{margin-left:auto!important}
+#connectAdRail.is-open .connect-ad-card{display:block!important}
+#connectAdRail.is-open .connect-ad-foot{display:block!important}
+#connectAdRail.is-open .connect-ad-art{height:92px!important}
+#connectAdRail.is-open .connect-ad-copy{padding:11px!important}
+#connectAdRail.is-open .connect-ad-copy h3{font-size:14px!important}
+#connectAdRail.is-open .connect-ad-secondary{display:flex!important}
+@media(max-width:760px){body:not(:has(#feed.page.active)) main{display:block!important;width:calc(100% - 20px)!important;gap:0!important}body:not(:has(#feed.page.active)) main>#connectAdRail{right:5px!important;top:42%!important;width:40px!important;padding:5px!important;max-height:65vh!important}#connectAdRail .connect-ad-heading{min-height:100px!important}#connectAdRail.is-open{width:min(270px,calc(100vw - 54px))!important;right:5px!important;top:50%!important}#connectAdRail.is-open .connect-ad-art{height:78px!important}#connectAdRail.is-open .connect-ad-secondary{display:flex!important}}
+@media(prefers-reduced-motion:reduce){#connectAdRail{transition:none!important}}
+</style>
 </head>
 
 <body>
@@ -5370,7 +5392,7 @@ body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) main>.pag
 
 
 <aside id="connectAdRail" class="connect-ad-rail" aria-label="Connect Partnerbereich">
-  <div class="connect-ad-heading"><span class="connect-ad-live"></span> CONNECT PARTNER</div>
+  <button type="button" class="connect-ad-heading" id="connectAdToggle" aria-expanded="false"><span class="connect-ad-live"></span><span class="connect-ad-heading-label">BRANDS</span><span class="connect-ad-toggle-mark">＋</span></button>
   <article class="connect-ad-card connect-ad-feature">
     <div class="connect-ad-art"><span>✦</span><small>SPONSORED</small></div>
     <div class="connect-ad-copy"><span class="connect-ad-kicker">PARTNERPLATZ</span><h3>Deine Marke. Im richtigen Moment.</h3><p>Ein hochwertiger Platz für ausgewählte Angebote und Partner von Connect.</p></div>
@@ -8907,5 +8929,9 @@ body:has(#tarot.page.active) #tarot .tarot-ritual-status{
 @media(max-width:370px){.discover-feature-grid{grid-template-columns:1fr}.discover-feature{min-height:145px}.discover-feed-panel{grid-template-columns:1fr}.discover-feed-art{min-height:130px}}
 @media(prefers-reduced-motion:reduce){.discover-feature{transition:none}}
 </style>
+
+<script id="connect-brand-drawer-toggle">
+(()=>{const rail=document.getElementById('connectAdRail');const toggle=document.getElementById('connectAdToggle');if(!rail||!toggle)return;toggle.addEventListener('click',()=>{const open=rail.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));const mark=toggle.querySelector('.connect-ad-toggle-mark');if(mark)mark.textContent=open?'−':'＋';});document.addEventListener('click',event=>{if(rail.classList.contains('is-open')&&!rail.contains(event.target)){rail.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');const mark=toggle.querySelector('.connect-ad-toggle-mark');if(mark)mark.textContent='＋';}});})();
+</script>
 </body>
 </html>
