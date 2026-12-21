@@ -5251,14 +5251,14 @@ header{
 #home .discover-feed-art{position:relative;isolation:isolate;overflow:hidden}
 #home .discover-feed-showcase-video{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:.88;z-index:-1;pointer-events:none;
+  opacity:.94;z-index:0;pointer-events:none;
   filter:saturate(.88) contrast(1.04);
 }
 #home .discover-feed-art:after{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(0deg,rgba(5,8,20,.78),rgba(8,10,25,.16) 72%);
 }
-#home .discover-feed-art span,#home .discover-feed-art b{position:relative;z-index:1}
+#home .discover-feed-art span,#home .discover-feed-art b,#home .discover-feed-art small{position:relative;z-index:2}
 #home .discover-hero-actions button:first-child{
   background:linear-gradient(110deg,#55F2FF,#D8E0EC)!important;color:#160D27!important;
 }
@@ -5977,6 +5977,7 @@ body:has(#horoscope.page.active) main>#horoscope.page.active{
 <div class="menu-caption">Entdecken</div>
 <button type="button" onclick="menuGo('horoscope')">☼ &nbsp;Connect Horoskop</button>
 <button type="button" onclick="menuGo('tarot')">✦ &nbsp;Connect Tarot</button>
+<button type="button" onclick="menuGo('connectBrain')">🧠 &nbsp;Connect Brain</button>
 <div class="menu-divider"></div>
 <div class="menu-caption">Für Unternehmen</div>
 <button type="button" onclick="openConnectSpotlight()">✧ &nbsp;Connect Spotlight</button>
@@ -8929,8 +8930,10 @@ function updateHomeShowcaseVideo(){
     video.removeAttribute("src");
     delete video.dataset.clipUrl;
     video.load();
+    const empty=document.querySelector('#home .home-feed-empty-note');if(empty)empty.hidden=false;
     return;
   }
+  const empty=document.querySelector('#home .home-feed-empty-note');if(empty)empty.hidden=true;
   const current=homeShowcaseClips.findIndex(clip=>clip.mediaUrl===video.dataset.clipUrl);
   if(current>=0)homeShowcaseIndex=current;
   else homeShowcaseIndex=0;
@@ -10484,10 +10487,10 @@ function submitConnectAdRequest(event){
   const root=document.querySelector('#home .discover-feature-grid');
   if(!root||root.dataset.playerReady==='1')return;
   const slides=[...root.querySelectorAll(':scope > .discover-feature')];
-  if(slides.length!==4)return;
+  if(!slides.length)return;
   const dots=document.createElement('div');
   dots.className='discover-feature-player-dots';
-  dots.innerHTML='<span></span><span></span><span></span><span></span>';
+  dots.innerHTML=slides.map(()=>'<span></span>').join('');
   root.appendChild(dots);
   const bars=[...dots.children];let active=0;
   function show(next){
@@ -11278,5 +11281,19 @@ body:has(#horoscope.page.active) #horoscope.page.active{
  document.addEventListener("DOMContentLoaded",refresh);if(document.readyState!=="loading")refresh();
 })();
 </script>
+
+<style id="connect-square-discover-fix-2026-12-21">
+#home .discover-hero-art{display:none!important}
+header .quick-menu button{border-radius:4px!important}
+header .quick-menu{border-radius:8px 0 0 8px!important}
+#home .discover-feature-grid{border-radius:6px!important}
+#home .discover-feature-grid>.discover-feature{border-radius:0!important}
+#home .discover-feed-panel{border-radius:6px!important}
+#home .discover-feed-art{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+#home .discover-feed-showcase-video{z-index:0!important;opacity:.94!important;object-fit:cover!important}
+#home .discover-feed-art:after{z-index:1!important}
+#home .discover-feed-art>*{position:relative;z-index:2}
+#home .home-feed-empty-note[hidden]{display:none!important}
+</style>
 </body>
 </html>
