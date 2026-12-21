@@ -5353,7 +5353,7 @@ header{
 
   <div class="discover-lower-grid">
     <article class="discover-feed-panel">
-      <div class="discover-feed-art"><video id="homeShowcaseVideo" class="discover-feed-showcase-video" muted autoplay loop playsinline webkit-playsinline preload="metadata" aria-label="Connect Social Vorschau"></video><span>CONNECT SOCIAL</span><b>Momente teilen.<br>Menschen entdecken.</b></div>
+      <div class="discover-feed-art"><video id="homeShowcaseVideo" class="discover-feed-showcase-video" muted autoplay playsinline webkit-playsinline preload="metadata" aria-label="Connect Social Vorschau"></video><span>CONNECT SOCIAL</span><b>Momente teilen.<br>Menschen entdecken.</b></div>
       <div class="discover-feed-copy"><div class="discover-eyebrow">DEINE COMMUNITY</div><h3>Der Connect Feed</h3><p>Videos und Einblicke aus dem Alltag der Community – als eigener Bereich neben dem Kennenlernen.</p><button type="button" class="discover-small-button" onclick="showPage('feed')">Zum Social Feed ↗</button></div>
     </article>
     <article class="discover-creator-panel">
@@ -5644,7 +5644,7 @@ header{
 </section>
 
 <section id="tarot" class="page">
- <div class="kosmos-hero tarot-immersive-hero"><div class="eyebrow">CONNECT · TAROT-MAGIE</div><h2>Öffne das Tor zu deiner Intuition <span class="pink">✦</span></h2><p>Eine Karte, ein Symbol, ein neuer Blick auf deinen Weg.</p><div class="tarot-oracle-scene" aria-hidden="true"><img src="https://www.soulsticetarot.com/calliope-moon.png" alt="Tarot-Zauberin im geheimnisvollen Licht"><span class="magic-orbit orbit-one">✧</span><span class="magic-orbit orbit-two">✦</span><span class="magic-orbit orbit-three">☾</span><span class="floating-card card-one">✶</span><span class="floating-card card-two">☼</span><span class="floating-card card-three">☽</span></div></div>
+ <div class="kosmos-hero tarot-immersive-hero"><div class="eyebrow">CONNECT · TAROT-MAGIE</div><h2>Öffne das Tor zu deiner Intuition <span class="pink">✦</span></h2><p>Eine Karte, ein Symbol, ein neuer Blick auf deinen Weg.</p><div class="tarot-oracle-scene tarot-bloom-scene" aria-hidden="true"><div class="tarot-bloom"><i class="petal petal-one"></i><i class="petal petal-two"></i><i class="petal petal-three"></i><i class="petal petal-four"></i><span class="bloom-core"></span><span class="bloom-ring"></span></div><span class="bloom-spark bloom-spark-one">✧</span><span class="bloom-spark bloom-spark-two">✦</span><span class="bloom-spark bloom-spark-three">✧</span></div></div>
  <div class="kosmos-grid"><article class="panel kosmos-panel tarot-panel"><div class="eyebrow">☾ DEINE TAROT-LEGUNG</div><h3>Eine Karte für deinen Moment</h3><label for="kosmosTarotTheme">Thema deiner Legung</label><select id="kosmosTarotTheme" onchange="updateKosmosTarotTheme()"><option value="day">Tageskarte</option><option value="love">Liebe</option><option value="partnership">Partnerschaft</option><option value="decision">Persönliche Entscheidung</option></select><div class="tarot-ritual-status" id="tarotRitualStatus" aria-live="polite">Wenn du bereit bist, öffne das Tor zu deiner Karte.</div><div class="tarot-card" id="kosmosTarotCard"><div class="tarot-card-inner"><span class="tarot-stars" aria-hidden="true"></span><strong>CONNECT</strong><span class="tarot-card-mark"></span><small>DEIN TAGESIMPULS</small></div></div><button type="button" id="kosmosTarotButton" class="cosmic-action-button tarot-draw-button" onclick="drawKosmosCard()">Tageskarte ziehen</button><section class="tarot-result-glass" id="kosmosTarotResult" aria-live="polite"><div class="eyebrow">✧ DEINE PERSÖNLICHE BOTSCHAFT</div><h4 id="kosmosTarotResultTitle">Dein Ergebnis erscheint hier</h4><p id="kosmosTarotText" class="kosmos-reading tarot-reading">Wähle ein Thema und ziehe deine Karte. Nach dem Aufdecken erscheint hier die ausführliche Deutung.</p><p id="kosmosTarotAdvice" class="tarot-advice">Dein persönlicher Impuls folgt nach dem Aufdecken.</p><div class="tarot-email-offer"><div><strong>Dein Ergebnis per E-Mail</strong><small>An deine registrierte Connect-Adresse · 30 Coins</small></div><button type="button" id="tarotEmailButton" class="cosmic-action-button tarot-email-button" data-symbol="✉" disabled onclick="sendKosmosTarotEmail()">E-Mail vorbereiten · 30 Coins</button></div><small class="tarot-email-note" id="tarotEmailNote">Ziehe zuerst deine Karte. Danach kannst du dein Ergebnis sicher an deine registrierte Connect-Adresse senden.</small></section><p class="kosmos-disclaimer">Tarot ist Inspiration und Unterhaltung – keine sichere Vorhersage.</p></article></div>
  <div class="kosmos-footer panel"><strong>Dein Moment mit Connect Tarot.</strong><p>Die Karten sind Inspiration und Unterhaltung – keine sichere Vorhersage.</p><button type="button" class="cosmic-portal-button cosmic-horoscope-link" onclick="showPage('horoscope')">Zurück zum Horoskop</button></div>
 </section>
@@ -6202,7 +6202,7 @@ function updateKosmosTarotTheme(){
  const selected=kosmosTarotThemes[theme];
  connectTarotCurrentReading=null;
  if(button)button.textContent=(selected?.button||"✦ Tageskarte ziehen").replace(/^[^ ]+ /,"");
- if(card){card.classList.remove("revealed");card.innerHTML="<div class=\"tarot-card-inner tarot-card-back\"><span class=\"tarot-back-frame\"></span><span class=\"tarot-back-top\">✧</span><strong>CONNECT</strong><span class=\"tarot-back-rosette\">✥</span><span class=\"tarot-back-bottom\">✧</span><small>DEIN TAROT-DECK</small></div>";}
+ if(card){card.classList.remove("revealed");card.innerHTML="<div class=\"tarot-card-inner tarot-card-back\"><span class=\"tarot-back-frame\"></span><span class=\"tarot-back-top\">✧</span><strong>CONNECT</strong><span class=\"tarot-back-rosette tarot-flower-mark\" aria-hidden=\"true\"><i></i><b></b><em></em><strong></strong></span><span class=\"tarot-back-bottom\">✧</span><small>DEIN TAROT-DECK</small></div>";}
  if(output)output.textContent="Ziehe deine Karte für "+(theme==="day"?"den Tag":theme==="love"?"das Thema Liebe":theme==="partnership"?"deine Partnerschaft":"deine persönliche Entscheidung")+". Nach dem Aufdecken erscheint hier die ausführliche Deutung.";
  const title=document.getElementById("kosmosTarotResultTitle");
  const advice=document.getElementById("kosmosTarotAdvice");
@@ -6230,7 +6230,7 @@ function drawKosmosCard(){
  resetTarotEmailState();
  if(button){button.disabled=true;button.textContent="Deine Karte wird enthüllt …";}
  card.classList.remove("revealed","tarot-ritual-active");
- card.innerHTML="<div class=\"tarot-card-inner tarot-card-back\"><span class=\"tarot-back-frame\"></span><span class=\"tarot-back-top\">✧</span><strong>CONNECT</strong><span class=\"tarot-back-rosette\">✥</span><span class=\"tarot-back-bottom\">✧</span><small>DEIN TAROT-DECK</small></div>";
+ card.innerHTML="<div class=\"tarot-card-inner tarot-card-back\"><span class=\"tarot-back-frame\"></span><span class=\"tarot-back-top\">✧</span><strong>CONNECT</strong><span class=\"tarot-back-rosette tarot-flower-mark\" aria-hidden=\"true\"><i></i><b></b><em></em><strong></strong></span><span class=\"tarot-back-bottom\">✧</span><small>DEIN TAROT-DECK</small></div>";
  void card.offsetWidth;
  card.classList.add("tarot-ritual-active");
  if(ritual)ritual.textContent="Atme einmal tief durch. Die Karten beginnen sich zu bewegen …";
@@ -7971,25 +7971,48 @@ async function loadFeedPosts(){
   updateHomeShowcaseVideo();
 }
 
-function updateHomeShowcaseVideo(){
+let homeShowcaseClips=[];
+let homeShowcaseIndex=0;
+function playHomeShowcaseClip(index){
   const video=document.getElementById("homeShowcaseVideo");
-  if(!video)return;
-  const clip=(akproFeedPosts||[]).find(post=>post&&post.isPublic!==false&&post.mediaType==="video"&&post.mediaUrl);
-  if(!clip){
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
-    return;
-  }
+  if(!video||!homeShowcaseClips.length)return;
+  homeShowcaseIndex=((index%homeShowcaseClips.length)+homeShowcaseClips.length)%homeShowcaseClips.length;
+  const clip=homeShowcaseClips[homeShowcaseIndex];
+  video.loop=homeShowcaseClips.length===1;
   if(video.dataset.clipUrl!==clip.mediaUrl){
     video.dataset.clipUrl=clip.mediaUrl;
     video.src=clip.mediaUrl;
     video.load();
   }
+  video.dataset.clipIndex=String(homeShowcaseIndex);
   if(document.getElementById("home")?.classList.contains("active")){
     const playPromise=video.play();
     if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(()=>{});
   }
+}
+function updateHomeShowcaseVideo(){
+  const video=document.getElementById("homeShowcaseVideo");
+  if(!video)return;
+  homeShowcaseClips=(akproFeedPosts||[]).filter(post=>post&&post.isPublic!==false&&post.mediaType==="video"&&post.mediaUrl);
+  if(!video.dataset.rotationReady){
+    video.dataset.rotationReady="1";
+    video.addEventListener("ended",()=>{
+      if(homeShowcaseClips.length>1&&document.getElementById("home")?.classList.contains("active")){
+        playHomeShowcaseClip(homeShowcaseIndex+1);
+      }
+    });
+  }
+  if(!homeShowcaseClips.length){
+    video.pause();
+    video.removeAttribute("src");
+    delete video.dataset.clipUrl;
+    video.load();
+    return;
+  }
+  const current=homeShowcaseClips.findIndex(clip=>clip.mediaUrl===video.dataset.clipUrl);
+  if(current>=0)homeShowcaseIndex=current;
+  else homeShowcaseIndex=0;
+  playHomeShowcaseClip(homeShowcaseIndex);
 }
 
 async function openFeedPostSettings(postId){
@@ -8789,7 +8812,7 @@ loadFeedPosts();
  let cinemaRun=0;
  let cinemaDrawCount=1;
  let cinemaTimers=[];
- const oracleImage="https://www.soulsticetarot.com/calliope-moon.png";
+ const oracleImage="";
  function clearCinemaTimers(){cinemaTimers.forEach(clearTimeout);cinemaTimers=[];}
  function ensureCinema(){
   let el=document.getElementById("tarot-cinema");
@@ -9353,6 +9376,110 @@ body:has(#tarot.page.active) #tarot .tarot-ritual-status{
 @media(max-width:650px){.discover-hero{grid-template-columns:1fr;padding:24px 18px 20px;gap:0;min-height:0}.discover-hero h1{font-size:clamp(42px,12vw,57px)}.discover-hero-copy>p{font-size:12px}.discover-hero-art{min-height:245px;margin-top:6px}.discover-wheel{height:215px;width:95%;transform:perspective(760px) rotateX(57deg) rotateZ(-13deg) scale(.92)}.discover-profile-card{width:119px;height:158px}.discover-card-front{right:16px;top:35px}.discover-card-back{left:10px;top:20px}.discover-art-caption{font-size:7px}.discover-art-caption small{display:none}.discover-section-head{align-items:flex-start;flex-direction:column;gap:5px;margin-top:24px}.discover-head-note{font-size:9px}.discover-feature-grid{gap:9px}.discover-feature{min-height:176px;padding:13px}.discover-feature strong{font-size:12px}.discover-feature small{font-size:9px}.discover-lower-grid{grid-template-columns:1fr}.discover-feed-panel{grid-template-columns:.82fr 1.18fr}.discover-feed-art{min-height:170px;padding:13px}.discover-feed-art b{font-size:16px}.discover-feed-copy{padding:15px}.discover-feed-copy h3,.discover-creator-panel h3{font-size:16px}.discover-proof{flex-wrap:wrap;line-height:1.5}}
 @media(max-width:370px){.discover-feature-grid{grid-template-columns:1fr}.discover-feature{min-height:145px}.discover-feed-panel{grid-template-columns:1fr}.discover-feed-art{min-height:130px}}
 @media(prefers-reduced-motion:reduce){.discover-feature{transition:none}}
+
+/* CONNECT DISCOVER + TAROT BLOOM FINISH */
+#home .discover-small-button,#home .discover-hero-actions button,
+#home .discover-feature,#home .discover-creator-panel button{
+  transition:transform .24s ease,filter .24s ease,box-shadow .24s ease,border-color .24s ease!important;
+}
+#home .discover-small-button:hover,#home .discover-hero-actions button:hover{
+  transform:translateY(-2px)!important;filter:brightness(1.09)!important;
+  box-shadow:0 0 22px rgba(166,107,255,.2),0 9px 24px rgba(0,0,0,.22)!important;
+}
+#home .discover-small-button:active,#home .discover-hero-actions button:active{
+  transform:scale(.975)!important;
+}
+.page button:not(:disabled){transition:transform .2s ease,filter .2s ease,box-shadow .2s ease!important}
+.page button:not(:disabled):active{transform:scale(.975)!important}
+.page button:focus-visible{outline:2px solid #D5B6FF!important;outline-offset:3px!important}
+@media(hover:hover){
+  .page button:not(:disabled):hover{filter:brightness(1.07);box-shadow:0 0 18px rgba(166,107,255,.15)}
+}
+#tarot .tarot-immersive-hero{
+  background:
+    radial-gradient(ellipse at 78% 48%,rgba(255,204,112,.24),transparent 25%),
+    radial-gradient(ellipse at 82% 55%,rgba(224,128,196,.24),transparent 42%),
+    radial-gradient(ellipse at 65% 12%,rgba(139,105,255,.22),transparent 44%),
+    linear-gradient(118deg,rgba(18,12,39,.28),rgba(40,18,57,.16),rgba(12,31,54,.22))!important;
+  border:1px solid rgba(255,220,155,.25)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 48px rgba(0,0,0,.2),0 0 34px rgba(232,190,110,.08)!important;
+}
+#tarot .tarot-oracle-scene.tarot-bloom-scene{
+  right:2%!important;width:clamp(210px,36vw,430px)!important;
+  display:grid!important;place-items:center!important;overflow:visible!important;
+  opacity:1!important;pointer-events:none!important;
+}
+#tarot .tarot-bloom{
+  position:relative;width:clamp(150px,23vw,270px);aspect-ratio:1;
+  display:grid;place-items:center;filter:drop-shadow(0 0 24px rgba(255,206,119,.32));
+  animation:connectBloomFloat 7s ease-in-out infinite;
+}
+#tarot .tarot-bloom .petal{
+  position:absolute;left:50%;top:50%;width:35%;height:48%;
+  transform-origin:50% 94%;border-radius:72% 72% 42% 42%;
+  border:1px solid rgba(255,239,190,.9);
+  background:linear-gradient(155deg,rgba(255,248,213,.96),rgba(255,207,112,.88) 32%,rgba(193,117,185,.72) 70%,rgba(103,85,160,.55));
+  box-shadow:inset 0 2px 12px rgba(255,255,255,.5),0 0 22px rgba(255,202,105,.24);
+  opacity:.92;animation:connectPetalOpen 5.5s cubic-bezier(.2,.7,.2,1) infinite alternate;
+}
+#tarot .tarot-bloom .petal-one{transform:translate(-50%,-94%) rotate(0deg)}
+#tarot .tarot-bloom .petal-two{transform:translate(-50%,-94%) rotate(90deg);animation-delay:.12s}
+#tarot .tarot-bloom .petal-three{transform:translate(-50%,-94%) rotate(180deg);animation-delay:.24s}
+#tarot .tarot-bloom .petal-four{transform:translate(-50%,-94%) rotate(270deg);animation-delay:.36s}
+#tarot .tarot-bloom .bloom-core{
+  position:absolute;width:25%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fffde8 0 8%,#ffe39b 22%,#d99b55 56%,#9c5e8e 100%);
+  border:1px solid rgba(255,247,210,.95);
+  box-shadow:0 0 18px #ffdc91,0 0 44px rgba(255,193,94,.55),inset 0 0 12px rgba(255,255,255,.5);
+  z-index:2;
+}
+#tarot .tarot-bloom .bloom-ring{
+  position:absolute;inset:5%;border:1px solid rgba(255,224,153,.55);border-radius:50%;
+  box-shadow:0 0 26px rgba(255,211,124,.2),inset 0 0 24px rgba(220,162,100,.08);
+  animation:connectBloomRing 16s linear infinite;
+}
+#tarot .bloom-spark{position:absolute;color:#ffe7a4;font-size:clamp(17px,2.4vw,27px);text-shadow:0 0 15px #ffd36f,0 0 28px #d78bcB;animation:connectSparkFloat 4s ease-in-out infinite}
+#tarot .bloom-spark-one{left:15%;top:20%}
+#tarot .bloom-spark-two{right:7%;top:47%;animation-delay:-1.3s}
+#tarot .bloom-spark-three{left:25%;bottom:10%;animation-delay:-2.2s}
+#tarot .tarot-back-rosette.tarot-flower-mark{
+  position:relative!important;display:block!important;width:112px!important;height:112px!important;
+  border:0!important;border-radius:50%!important;background:radial-gradient(circle,rgba(255,220,144,.12),transparent 68%)!important;
+  box-shadow:0 0 24px rgba(255,207,117,.2)!important;font-size:0!important;
+}
+#tarot .tarot-flower-mark i,#tarot .tarot-flower-mark b,
+#tarot .tarot-flower-mark em,#tarot .tarot-flower-mark strong{
+  position:absolute;left:50%;top:50%;width:31px;height:48px;
+  margin:-45px 0 0 -15px;border-radius:70% 70% 45% 45%;
+  border:1px solid rgba(255,239,190,.92);
+  background:linear-gradient(160deg,#fff1bf,#e7b45f 52%,#b77aa8);
+  box-shadow:0 0 14px rgba(255,210,126,.3);
+}
+#tarot .tarot-flower-mark b{transform:rotate(90deg);transform-origin:50% 45px}
+#tarot .tarot-flower-mark em{transform:rotate(180deg);transform-origin:50% 45px}
+#tarot .tarot-flower-mark strong{transform:rotate(270deg);transform-origin:50% 45px}
+#tarot .tarot-draw-button{background:linear-gradient(110deg,#8a5c2f,#c18b43 48%,#e0bd72)!important;color:#fff8e8!important;border-color:rgba(255,231,173,.62)!important;box-shadow:0 0 22px rgba(232,190,110,.22)!important}
+#tarot .tarot-draw-button:hover{box-shadow:0 0 30px rgba(255,206,112,.38)!important}
+#tarot-cinema .tc-oracle{display:none!important}
+#tarot-cinema .tc-world{
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(255,208,117,.18),transparent 30%),
+    radial-gradient(ellipse at 28% 22%,rgba(215,139,203,.20),transparent 42%),
+    radial-gradient(ellipse at 78% 76%,rgba(132,104,235,.20),transparent 45%)!important;
+}
+@keyframes connectBloomFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+@keyframes connectPetalOpen{0%{filter:brightness(.9);scale:.88}100%{filter:brightness(1.18);scale:1.04}}
+@keyframes connectBloomRing{to{transform:rotate(360deg)}}
+@keyframes connectSparkFloat{0%,100%{transform:translateY(0) scale(.9);opacity:.68}50%{transform:translateY(-10px) scale(1.15);opacity:1}}
+@media(max-width:700px){
+ #tarot .tarot-oracle-scene.tarot-bloom-scene{right:-5%!important;width:52vw!important;opacity:.92!important}
+ #tarot .tarot-bloom{width:clamp(145px,42vw,220px)}
+ #tarot .tarot-immersive-hero h2,#tarot .tarot-immersive-hero p,#tarot .tarot-immersive-hero>.eyebrow{max-width:62%!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #tarot .tarot-bloom,#tarot .tarot-bloom .petal,#tarot .tarot-bloom .bloom-ring,#tarot .bloom-spark{animation:none!important}
+}
+
 </style>
 
 <script id="connect-brand-drawer-toggle">
