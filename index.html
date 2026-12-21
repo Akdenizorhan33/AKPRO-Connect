@@ -6572,6 +6572,7 @@ function toggleMenu() {
   const toggle = document.getElementById("menuToggle");
   if (!menu || !toggle) return;
   const isOpen = menu.classList.toggle("open");
+  document.body.classList.toggle("connect-menu-open", isOpen);
   toggle.setAttribute("aria-expanded", String(isOpen));
   toggle.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
 }
@@ -6580,6 +6581,7 @@ function closeMenu() {
   const menu = document.getElementById("quickMenu");
   const toggle = document.getElementById("menuToggle");
   if (menu) menu.classList.remove("open");
+  document.body.classList.remove("connect-menu-open");
   if (toggle) {
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Menü öffnen");
@@ -8598,6 +8600,7 @@ function renderFeed(){
   const followsCreator=akproFollowedUserIds.has(creatorId);
   const creatorFollowerCount=akproFollowRows.filter(row=>String(row.following_id)===creatorId).length;
   const followMarkup=(!isOwnPost&&creatorId) ? "<div class=\"feed-follow-line\"><button class=\"feed-follow-button "+(followsCreator?"is-following":"")+"\" type=\"button\" onclick=\"toggleFollowCreator('" + akproEscape(creatorId) + "',this)\">" + (followsCreator?"Gefolgt":"Folgen") + "</button><small>"+creatorFollowerCount.toLocaleString("de-DE")+" Follower"+(isConnectFriend(creatorId)?" · Freund":"")+"</small></div>" : "";
+  const contactMarkup=(!isOwnPost&&creatorId) ? '<button class="feed-action feed-contact-action" type="button" data-user-id="'+akproEscape(creatorId)+'" onclick="openMemberProfile(this.dataset.userId)" aria-label="Kennenlernen"><span class="short-action-icon">♡</span><span>Kennenlernen</span></button><button class="feed-action feed-contact-action" type="button" data-user-id="'+akproEscape(creatorId)+'" data-user-name="'+user+'" onclick="openChat(this.dataset.userId,this.dataset.userName)" aria-label="Kontaktieren"><span class="short-action-icon">✉</span><span>Kontaktieren</span></button><button class="feed-action feed-contact-action contact-add '+(followsCreator?'is-following':'')+'" type="button" data-user-id="'+akproEscape(creatorId)+'" onclick="toggleFollowCreator(this.dataset.userId,this)" aria-label="Kontakt hinzufügen"><span class="short-action-icon">'+(followsCreator?'✓':'+')+'</span><span>'+(followsCreator?'Kontakt':'Kontakt hinzufügen')+'</span></button>' : '';
   const caption=post.text?'<p>'+akproEscape(String(post.text).slice(0,100))+'</p>':"";
   const isVideo=post.mediaType==="video";
   const autoplayAttr=connectSetting("autoplay",true)?" autoplay":"";
@@ -8622,6 +8625,7 @@ function renderFeed(){
           '<button class="feed-action" type="button" onclick="toggleFeedComments()" aria-label="Kommentare"><span class="short-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span><span>'+(post.comments||[]).length+'</span></button>'+
           '<button class="feed-action" type="button" onclick="shareFeedPost(\''+postId+'\')" aria-label="Video teilen"><span class="short-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg></span><span>Teilen</span></button>'+
           '<button class="feed-action" type="button" onclick="openFeedGiftShop(\''+userId+'\',\''+user+'\')" aria-label="Geschenk senden"><span class="short-action-icon">🎁</span><span>Geschenk</span></button>'+
+          contactMarkup+
           (akproFeedSource==="profile" ? '<button class="feed-action" type="button" onclick="closeProfileVideoPlayer()" aria-label="Zurück zum Profil"><span class="short-action-icon">←</span><span>Profil</span></button>' : '')+
         '</div>'+
         '<div class="feed-short-caption"><strong>'+user+'</strong>'+caption+'<small>'+akproEscape(post.time||"Gerade eben")+'</small></div>'+followMarkup+
@@ -10268,6 +10272,59 @@ function submitConnectAdRequest(event){
  #chat .chat-compose button[aria-label="Geschenke öffnen"]{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;font-size:18px!important}
  #chat .chat-compose button:not([aria-label="Geschenke öffnen"]){min-width:58px!important;height:38px!important;min-height:38px!important;padding:0 8px!important;font-size:10px!important}
 }
+</style>
+
+
+<style id="connect-side-menu-and-video-contacts">
+/* Connect: schmales Seitenmenü mit eigenem Scrollbereich; Hintergrund bleibt stehen. */
+body.connect-menu-open{overflow:hidden!important;overscroll-behavior:none!important}
+header .quick-menu{
+  position:fixed!important;
+  top:calc(48px + env(safe-area-inset-top) + 8px)!important;
+  right:10px!important;
+  left:auto!important;
+  width:min(218px,72vw)!important;
+  max-width:218px!important;
+  max-height:calc(100dvh - 70px - env(safe-area-inset-bottom))!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  scrollbar-width:thin;
+  padding:9px!important;
+  border-radius:15px!important;
+  transform:translateX(calc(100% + 18px));
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:transform .22s ease,opacity .22s ease,visibility .22s ease!important;
+  z-index:1400!important;
+}
+header .quick-menu.open{
+  display:flex!important;
+  transform:translateX(0);
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+header .quick-menu button{
+  min-height:38px!important;
+  padding:9px 10px!important;
+  white-space:normal!important;
+  line-height:1.3!important;
+  font-size:12px!important;
+}
+header .quick-menu .menu-caption{padding:9px 9px 4px!important}
+#feed .feed-short-actions .feed-contact-action{min-width:64px;max-width:86px;white-space:normal}
+#feed .feed-short-actions .feed-contact-action span:last-child{font-size:9px;line-height:1.15;text-align:center}
+#feed .feed-short-actions .feed-contact-action.is-following{color:#75efff;border-color:rgba(105,237,255,.42);background:rgba(105,237,255,.1)}
+@media(max-width:600px){
+  header .quick-menu{
+    top:calc(48px + env(safe-area-inset-top) + 6px)!important;
+    right:7px!important;
+    width:min(205px,70vw)!important;
+    max-height:calc(100dvh - 64px - env(safe-area-inset-bottom))!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){header .quick-menu{transition:none!important}}
 </style>
 
 </body>
