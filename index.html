@@ -7098,6 +7098,10 @@ function toggleMenu() {
   const toggle = document.getElementById("menuToggle");
   if (!menu || !toggle) return;
   const isOpen = menu.classList.toggle("open");
+  if (isOpen) {
+    window.__connectMenuBackEntry = true;
+    try { history.pushState({connectMenu: true}, "", location.href); } catch (error) {}
+  }
   document.body.classList.toggle("connect-menu-open", isOpen);
   toggle.setAttribute("aria-expanded", String(isOpen));
   toggle.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
@@ -7106,6 +7110,10 @@ function toggleMenu() {
 function closeMenu() {
   const menu = document.getElementById("quickMenu");
   const toggle = document.getElementById("menuToggle");
+  if (window.__connectMenuBackEntry) {
+    window.__connectMenuBackEntry = false;
+    try { history.back(); } catch (error) {}
+  }
   if (menu) menu.classList.remove("open");
   document.body.classList.remove("connect-menu-open");
   if (toggle) {
@@ -7439,6 +7447,8 @@ function accountAction() {
   window.addEventListener("popstate",()=>{
     const menu=document.getElementById("quickMenu");
     if(menu&&menu.classList.contains("open")){
+      // Die Zurück-Geste schließt zuerst nur das Menü. Connect bleibt auf der Seite.
+      window.__connectMenuBackEntry = false;
       closeMenu();
     }else{
       const active=document.querySelector(".page.active");
