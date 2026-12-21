@@ -10552,6 +10552,21 @@ body:has(#quickMenu.open) header #quickMenu .menu-divider{
 @media(prefers-reduced-motion:reduce){header #quickMenu{transition:none!important}}
 </style>
 
+<style id="connect-brand-tab-label-fix-2026">
+/* BRANDS-Beschriftung der schmalen Partnerleiste sauber ausrichten. */
+#connectAdRail .connect-ad-heading{align-items:center!important;justify-content:center!important;overflow:visible!important}
+#connectAdRail .connect-ad-heading-label{
+ display:block!important;position:static!important;flex:0 0 auto!important;
+ width:auto!important;height:auto!important;max-width:none!important;
+ margin:0!important;padding:0!important;writing-mode:vertical-rl!important;
+ text-orientation:mixed!important;transform:none!important;white-space:nowrap!important;
+ line-height:1!important;letter-spacing:1.5px!important;overflow:visible!important;text-indent:0!important
+}
+#connectAdRail.is-open .connect-ad-heading-label{
+ writing-mode:horizontal-tb!important;text-orientation:mixed!important;transform:none!important;line-height:1.2!important
+}
+</style>
+
 </body>
 </html>
 
