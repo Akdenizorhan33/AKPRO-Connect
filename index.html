@@ -11312,5 +11312,54 @@ header .quick-menu,header .quick-menu button{border-radius:0!important}
 }
 #home .discover-hero-art{display:none!important}
 </style>
+
+<style id="connect-brain-circle-remove-feed-compact-2026-12-21">
+/* Nur die beiden gewünschten Startseitenbereiche: Brain ohne Kugel, Feed wieder kompakt. */
+#home .connect-brain-home-preview{margin:8px 0 18px!important}
+#home .connect-brain-home-image{
+  display:block!important;width:100%!important;height:220px!important;min-height:220px!important;
+  border-radius:0!important;overflow:hidden!important;
+  background:
+    linear-gradient(90deg,rgba(5,14,28,.91),rgba(5,14,28,.66) 48%,rgba(5,14,28,.12)),
+    url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=88') center 43%/cover no-repeat!important;
+}
+#home .connect-brain-home-image img,
+#home .connect-brain-home-image:before,
+#home .connect-brain-home-image:after{display:none!important;content:none!important}
+#home .connect-brain-home-image .cb-home-image-shade{background:linear-gradient(90deg,rgba(5,14,28,.18),rgba(5,14,28,.04))!important}
+#home .cb-home-image-copy{left:clamp(18px,4vw,42px)!important;right:16px!important;max-width:560px!important}
+#home .cb-home-image-copy strong{font-size:clamp(24px,4vw,38px)!important}
+#home .cb-home-image-caption{margin-top:5px!important}
+#home .discover-lower-grid{margin-top:12px!important}
+#home .discover-feed-panel{
+  display:grid!important;grid-template-columns:.82fr 1.18fr!important;
+  height:220px!important;min-height:220px!important;max-height:220px!important;
+  border-radius:0!important;overflow:hidden!important;align-items:stretch!important;
+}
+#home .discover-feed-art{
+  min-height:0!important;height:220px!important;max-height:220px!important;
+  padding:13px!important;justify-content:space-between!important;
+  background:
+    linear-gradient(0deg,rgba(4,10,20,.60),rgba(4,10,20,.08)),
+    url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=84') center/cover no-repeat!important;
+}
+#home .discover-feed-art span{font-size:8px!important}
+#home .discover-feed-art b{font-size:clamp(14px,2.2vw,18px)!important;line-height:1.16!important}
+#home .discover-feed-art .home-feed-empty-note{display:none!important}
+#home .discover-feed-copy{padding:13px!important;min-width:0!important;align-self:center!important}
+#home .discover-feed-copy h3{font-size:clamp(14px,2.3vw,18px)!important;line-height:1.2!important}
+#home .discover-feed-copy p{font-size:10px!important;line-height:1.45!important;margin-bottom:9px!important}
+#home .discover-feed-copy .discover-small-button{padding:8px 10px!important;font-size:9px!important}
+@media(max-width:760px){
+  #home .connect-brain-home-image{height:220px!important;min-height:220px!important}
+  #home .cb-home-image-copy{left:17px!important;right:12px!important}
+  #home .cb-home-image-copy strong{font-size:clamp(23px,6.5vw,30px)!important}
+  #home .cb-home-image-copy>span{font-size:10px!important}
+  #home .discover-feed-panel{grid-template-columns:.82fr 1.18fr!important;height:220px!important;min-height:220px!important;max-height:220px!important}
+  #home .discover-feed-art{height:220px!important;min-height:220px!important;padding:12px!important}
+  #home .discover-feed-copy{padding:11px!important}
+}
+</style>
+
 </body>
 </html>
