@@ -5260,6 +5260,69 @@ header{
 
 </style>
 
+
+<style id="connect-editorial-profile-tarot-refinement">
+/* Editorial magazine treatment: real member photos stay central, social actions stay compact. */
+body:has(#members.page.active){background:
+ linear-gradient(115deg,rgba(8,13,29,.90),rgba(17,17,39,.72) 54%,rgba(13,25,43,.88)),
+ url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2000&q=88') center 35%/cover fixed!important;}
+#members.page.active{position:relative;isolation:isolate}
+#members.page.active:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 8%,rgba(166,107,255,.18),transparent 40%),radial-gradient(ellipse at 90% 70%,rgba(215,139,203,.13),transparent 42%)}
+#members>h2{font-size:clamp(25px,4vw,36px);letter-spacing:-.035em;text-shadow:0 3px 22px rgba(0,0,0,.5)}
+#members>p{max-width:760px;color:#d0d9e8;font-size:13px}
+#members .member-search-panel{padding:16px 18px;margin:18px 0 20px;border:1px solid rgba(213,182,255,.2);border-radius:16px;background:rgba(9,17,34,.48);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#members #memberList{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#members .member{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:190px auto!important;gap:0!important;min-height:0!important;padding:0!important;overflow:hidden!important;position:relative!important;border-radius:20px!important;border:1px solid rgba(218,205,255,.28)!important;background:linear-gradient(145deg,rgba(19,28,48,.94),rgba(13,19,37,.96))!important;box-shadow:0 16px 38px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12)!important}
+#members .member:hover{transform:translateY(-3px)!important;border-color:rgba(213,182,255,.65)!important;box-shadow:0 22px 48px rgba(0,0,0,.34),0 0 26px rgba(166,107,255,.12)!important}
+#members .member>.avatar{width:100%!important;height:190px!important;min-height:190px!important;flex:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(135deg,#493e68,#243c55)!important;font-size:54px!important;color:#f6eaff!important}
+#members .member>.avatar img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important;display:block!important}
+#members .member-info{position:relative!important;z-index:2!important;width:100%!important;min-width:0!important;margin-top:-72px!important;padding:48px 16px 16px!important;background:linear-gradient(0deg,rgba(8,13,27,.99),rgba(8,13,27,.88) 65%,transparent)!important}
+#members .member-info strong{font-size:17px!important;letter-spacing:-.02em!important;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+#members .member-status{font-size:10px!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+#members .member-interests{font-size:11px!important;line-height:1.45!important;color:#c4cfe0!important;margin:7px 0!important}
+#members .member-info button,#members .member>button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:31px!important;padding:7px 10px!important;margin:6px 5px 0 0!important;border-radius:9px!important;font-size:10px!important;line-height:1.1!important;letter-spacing:.01em!important;box-shadow:none!important}
+#members .member-info button.outline{border-color:rgba(213,182,255,.4)!important;background:rgba(166,107,255,.12)!important;color:#e8dcff!important}
+#members .member-info button.secondary{border-color:rgba(213,182,255,.3)!important;background:linear-gradient(110deg,rgba(166,107,255,.88),rgba(215,139,203,.82))!important;color:#fff!important}
+#members .member-self{display:inline-flex!important;width:max-content!important;max-width:100%!important;padding:4px 8px!important;margin:5px 5px 0 0!important;border:1px solid rgba(85,217,154,.25)!important;border-radius:7px!important;background:rgba(85,217,154,.09)!important;color:#a8f0cc!important;font-size:9px!important}
+@media(max-width:620px){
+ #members #memberList{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #members .member{grid-template-rows:150px auto!important;border-radius:15px!important}
+ #members .member>.avatar{height:150px!important;min-height:150px!important}
+ #members .member-info{margin-top:-61px!important;padding:40px 10px 12px!important}
+ #members .member-info strong{font-size:14px!important}
+ #members .member-interests{font-size:10px!important}
+ #members .member-info button{min-height:29px!important;padding:6px 8px!important;font-size:9px!important}
+}
+@media(max-width:360px){#members #memberList{grid-template-columns:1fr!important}#members .member{grid-template-rows:185px auto!important}#members .member>.avatar{height:185px!important;min-height:185px!important}}
+/* Home: reduce the oversized hero and keep the editorial photography as the focus. */
+#home .discover-hero{min-height:clamp(330px,39vw,410px)!important;padding:clamp(22px,3.4vw,38px)!important}
+#home .discover-hero h1{font-size:clamp(36px,5.4vw,60px)!important;line-height:1.02!important}
+#home .discover-hero-copy>p{max-width:490px!important;font-size:clamp(12px,1.25vw,15px)!important}
+#home .discover-feature{min-height:176px!important;border-radius:17px!important}
+#home .discover-feature-icon{width:29px!important;height:29px!important;margin-bottom:7px!important}
+@media(max-width:650px){#home .discover-hero{min-height:340px!important;padding:22px 17px!important}#home .discover-hero h1{font-size:clamp(35px,10vw,49px)!important}#home .discover-feature{min-height:160px!important}}
+/* Tarot portal: compact glass index cards, not oversized bubble buttons. */
+#tarot .tarot-unfold-stage{width:min(43%,455px)!important;height:clamp(245px,30vh,310px)!important}
+#tarot .tarot-unfold-core{width:54px!important;height:54px!important;box-shadow:0 0 20px rgba(255,208,112,.48),0 0 48px rgba(183,125,255,.2)!important}
+#tarot .tarot-unfold-core span{font-size:22px!important}
+#tarot .tarot-unfold-panel{width:42%!important;height:31%!important;padding:10px 12px!important;border-radius:11px 19px 11px 19px!important;background:linear-gradient(125deg,rgba(255,231,183,.15),rgba(150,105,202,.22) 48%,rgba(22,34,65,.82))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 22px rgba(0,0,0,.2),0 0 16px rgba(255,204,120,.08)!important}
+#tarot .tarot-unfold-panel b{font-size:8px!important}
+#tarot .tarot-unfold-panel strong{font-size:clamp(11px,1.1vw,15px)!important}
+#tarot .tarot-unfold-panel small{font-size:9px!important}
+#tarot .tarot-unfold-panel i{right:9px!important;top:8px!important;font-size:17px!important}
+#tarot .tarot-immersive-hero{min-height:clamp(300px,36vh,380px)!important}
+body:has(#tarot.page.active) #tarot.page.active{background:
+ linear-gradient(105deg,rgba(13,10,31,.82),rgba(20,15,43,.55) 54%,rgba(12,24,43,.72)),
+ url('https://mysticpull.com/images/cards/tarot-spreads-guide.webp') center/cover fixed!important}
+@media(max-width:700px){
+ #tarot .tarot-immersive-hero{min-height:555px!important}
+ #tarot .tarot-unfold-stage{height:270px!important;width:96%!important;bottom:10px!important}
+ #tarot .tarot-unfold-panel{width:44%!important;height:34%!important;padding:9px!important}
+ #tarot .tarot-unfold-panel strong{font-size:12px!important}
+ #tarot .tarot-unfold-panel small{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){#members .member:hover{transform:none!important}}
+</style>
 </head>
 
 <body>
