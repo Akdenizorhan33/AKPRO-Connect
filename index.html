@@ -6032,19 +6032,20 @@ body:has(#horoscope.page.active) main>#horoscope.page.active{
     <button type="button" class="discover-feature" onclick="showPage('tarot')">
       <span class="discover-feature-icon">✦</span><span class="discover-feature-tag">INTUITION & INSPIRATION</span><strong>Tarot</strong><small>Ein symbolischer Blick auf neue Perspektiven.</small><span class="discover-feature-link">Karten entdecken ↗</span>
     </button>
+    <button type="button" class="discover-feature" onclick="showPage('connectBrain')"><span class="discover-feature-icon">🧠</span><span class="discover-feature-tag">GEISTIGE FITNESS</span><strong>Connect Brain</strong><small>Gedächtnis, Logik und Konzentration trainieren.</small><span class="discover-feature-link">Brain öffnen ↗</span></button>
   </div>
 
   <div class="connect-brain-home-preview">
     <button type="button" class="connect-brain-home-image" onclick="showPage('connectBrain')" aria-label="Connect Brain öffnen">
-      <img src="https://images.stockcake.com/public/8/c/8/8c8c0577-b687-47d9-afbe-cfd009d5072b_medium/glowing-brain-visualization-stockcake.jpg" alt="Leuchtendes Gehirn in einer futuristischen Lichtinszenierung" loading="lazy">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%233bdfff'/%3E%3Cstop offset='1' stop-color='%230b1735'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ctext x='300' y='260' text-anchor='middle' font-size='190'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E" alt="Leuchtendes Gehirn in einer futuristischen Lichtinszenierung" loading="lazy">
       <span class="cb-home-image-shade"></span>
       <span class="cb-home-image-copy"><small>CONNECT · GEISTIGE FITNESS</small><strong>Teste deine Intelligenz.<br>Halte dein Gehirn fit.</strong><span>Gedächtnis · Logik · Konzentration · Zahlen</span><b>Connect Brain entdecken <i>↗</i></b></span>
     </button>
-    <div class="cb-home-image-caption">Ein neues Training für deinen Kopf. <a href="https://stockcake.com/i/glowing-brain-visualization_4570013_1975767" target="_blank" rel="noopener noreferrer">Bildquelle: StockCake</a></div>
+    <div class="cb-home-image-caption">Ein neues Training für deinen Kopf. Connect Originalmotiv</div>
   </div>
   <div class="discover-lower-grid">
     <article class="discover-feed-panel">
-      <div class="discover-feed-art"><video id="homeShowcaseVideo" class="discover-feed-showcase-video" muted autoplay playsinline webkit-playsinline preload="metadata" aria-label="Connect Social Vorschau"></video><span>CONNECT SOCIAL</span><b>Momente teilen.<br>Menschen entdecken.</b></div>
+      <div class="discover-feed-art" role="button" tabindex="0" onclick="showPage('feed')" onkeydown="if(event.key==='Enter'){showPage('feed')}"><video id="homeShowcaseVideo" class="discover-feed-showcase-video" muted autoplay playsinline webkit-playsinline preload="metadata" aria-label="Connect Social Vorschau"></video><span>CONNECT SOCIAL</span><b>Momente teilen.<br>Menschen entdecken.</b></div>
       <div class="discover-feed-copy"><div class="discover-eyebrow">DEINE COMMUNITY</div><h3>Der Connect Feed</h3><p>Videos und Einblicke aus dem Alltag der Community – als eigener Bereich neben dem Kennenlernen.</p><button type="button" class="discover-small-button" onclick="showPage('feed')">Zum Social Feed ↗</button></div>
     </article>
     <article class="discover-creator-panel">
@@ -6064,7 +6065,7 @@ body:has(#horoscope.page.active) main>#horoscope.page.active{
         <p>Entdecke abwechslungsreiche Denkaufgaben für Gedächtnis, Logik, Zahlenverständnis und Konzentration. Trainiere regelmäßig und beobachte deine Entwicklung.</p>
         <div class="cb-pills"><span>🧠 Gedächtnis</span><span>◇ Logik</span><span>∑ Zahlen</span><span>◎ Konzentration</span></div>
       </div>
-      <div class="cb-brain-art"><img src="https://images.stockcake.com/public/8/c/8/8c8c0577-b687-47d9-afbe-cfd009d5072b_medium/glowing-brain-visualization-stockcake.jpg" alt="Leuchtendes Gehirn als Symbol für Connect Brain" loading="lazy"><div class="cb-orbit-label">THINK · TRAIN · GROW</div></div>
+      <div class="cb-brain-art"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%233bdfff'/%3E%3Cstop offset='1' stop-color='%230b1735'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ctext x='300' y='260' text-anchor='middle' font-size='190'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E" alt="Leuchtendes Gehirn als Symbol für Connect Brain" loading="lazy"><div class="cb-orbit-label">THINK · TRAIN · GROW</div></div>
     </div>
     <div class="cb-dashboard">
       <div class="cb-stat"><small>DEINE TRAININGS</small><strong id="cbTotalSessions">0</strong><span>abgeschlossen</span></div>
@@ -8901,7 +8902,7 @@ function playHomeShowcaseClip(index){
 function updateHomeShowcaseVideo(){
   const video=document.getElementById("homeShowcaseVideo");
   if(!video)return;
-  homeShowcaseClips=(akproFeedPosts||[]).filter(post=>post&&post.isPublic!==false&&post.mediaType==="video"&&post.mediaUrl);
+  homeShowcaseClips=(akproFeedPosts||[]).filter(post=>post&&post.isPublic!==false&&String(post.mediaType||"").toLowerCase().includes("video")&&post.mediaUrl);
   if(!video.dataset.rotationReady){
     video.dataset.rotationReady="1";
     video.addEventListener("ended",()=>{
