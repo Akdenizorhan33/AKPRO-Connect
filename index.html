@@ -10510,64 +10510,66 @@ header .quick-menu button:hover{
 
 
 <style id="connect-menu-one-column-scroll-fix-2026">
-/* Drei-Punkte-Menü: alte Zwei-Spalten-Regeln sicher überschreiben und Touch-Scroll ermöglichen. */
-body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .quick-menu{
-  position:fixed!important;inset:0 0 0 auto!important;
+/* Universeller Drei-Punkte-Drawer: gilt auf Startseite, Feed und allen Unterseiten. */
+body.connect-menu-open{overflow:hidden!important;overscroll-behavior:none!important}
+body.connect-menu-open::before{
+  content:"";position:fixed;inset:0;z-index:99998;
+  background:rgba(2,8,18,.62);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+header .quick-menu{
+  box-sizing:border-box!important;
+  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
   width:min(340px,88vw)!important;max-width:340px!important;
   height:100vh!important;height:100dvh!important;
   max-height:100vh!important;max-height:100dvh!important;
-  min-height:0!important;
-  display:none!important;
-  flex-direction:column!important;flex-wrap:nowrap!important;
-  align-items:stretch!important;justify-content:flex-start!important;
-  grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;
-  gap:7px!important;
-  overflow-x:hidden!important;overflow-y:auto!important;overflow-y:scroll!important;
-  overscroll-behavior-y:contain!important;
-  -webkit-overflow-scrolling:touch!important;
-  touch-action:pan-y!important;
-  padding:calc(18px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom))!important;
-  border:1px solid rgba(190,207,218,.26)!important;border-right:0!important;
-  border-radius:20px 0 0 20px!important;
-  background:linear-gradient(155deg,rgba(43,54,65,.99),rgba(15,24,34,.995))!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),-18px 0 48px rgba(0,0,0,.48)!important;
-  transform:translateX(105%)!important;
-  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
-  z-index:1400!important;
+  margin:0!important;padding:calc(16px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))!important;
+  display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
+  align-content:flex-start!important;align-items:stretch!important;justify-content:flex-start!important;
+  gap:7px!important;overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;scrollbar-width:thin;
+  border:1px solid rgba(155,226,245,.48)!important;border-right:0!important;border-radius:20px 0 0 20px!important;
+  background:linear-gradient(155deg,rgba(25,43,69,.98),rgba(7,17,34,.99))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.19),-18px 0 54px rgba(0,0,0,.48)!important;
+  -webkit-backdrop-filter:blur(26px) saturate(160%)!important;backdrop-filter:blur(26px) saturate(160%)!important;
+  transform:translateX(105%)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+  z-index:99999!important;transition:transform .22s ease,opacity .22s ease,visibility .22s ease!important;
 }
-body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .quick-menu.open{
-  display:flex!important;transform:translateX(0)!important;
+header .quick-menu.open{
+  display:flex!important;flex-direction:column!important;transform:translateX(0)!important;
   opacity:1!important;visibility:visible!important;pointer-events:auto!important;
 }
-body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .quick-menu #guestMenuActions{
-  display:contents!important;flex:0 0 auto!important;
+header .quick-menu #guestMenuActions{display:contents!important;flex:0 0 auto!important}
+header .quick-menu button{
+  box-sizing:border-box!important;display:flex!important;flex:0 0 auto!important;
+  width:100%!important;min-width:0!important;min-height:46px!important;height:auto!important;
+  padding:12px 13px!important;margin:0!important;
+  border:1px solid rgba(174,209,225,.2)!important;border-radius:12px!important;
+  background:rgba(255,255,255,.045)!important;color:#f1f8ff!important;
+  font-size:12px!important;font-weight:700!important;line-height:1.35!important;
+  white-space:normal!important;text-align:left!important;justify-content:flex-start!important;
+  touch-action:pan-y!important;
 }
-body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .quick-menu button{
-  display:flex!important;flex:0 0 auto!important;
-  width:100%!important;min-width:0!important;
-  min-height:45px!important;height:auto!important;
-  padding:11px 13px!important;margin:0!important;
-  white-space:normal!important;overflow-wrap:anywhere!important;
-  font-size:12px!important;line-height:1.35!important;text-align:left!important;
-  border-radius:11px!important;
+header .quick-menu .menu-caption{
+  flex:0 0 auto!important;padding:10px 9px 3px!important;margin:2px 0 0!important;
+  color:#9bddec!important;font-size:9px!important;letter-spacing:1.35px!important;
 }
-body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .quick-menu .menu-caption{
-  flex:0 0 auto!important;grid-column:auto!important;
-  padding:12px 10px 4px!important;margin:2px 0 0!important;
-  font-size:9px!important;line-height:1.3!important;
-}
-body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .quick-menu .menu-divider{
-  display:block!important;flex:0 0 1px!important;
-  width:auto!important;height:1px!important;grid-column:auto!important;
+header .quick-menu .menu-divider{
+  display:block!important;flex:0 0 1px!important;height:1px!important;width:auto!important;
   margin:5px 5px!important;
+  background:linear-gradient(90deg,transparent,rgba(130,222,239,.4),transparent)!important;
 }
-body.connect-menu-open header .quick-menu{pointer-events:auto!important;touch-action:pan-y!important}
-body.connect-menu-open header .quick-menu *{touch-action:pan-y!important}
+header .quick-menu button:hover{
+  border-color:rgba(85,225,245,.5)!important;
+  background:linear-gradient(100deg,rgba(48,154,255,.2),rgba(245,184,72,.09))!important;
+  transform:none!important;
+}
 @media(max-height:700px){
-  body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .quick-menu button{
-    min-height:42px!important;height:auto!important;padding:9px 12px!important;font-size:11.5px!important;
-  }
+  header .quick-menu{gap:5px!important;padding-top:calc(9px + env(safe-area-inset-top))!important}
+  header .quick-menu button{min-height:42px!important;padding:9px 11px!important}
 }
+@media(prefers-reduced-motion:reduce){header .quick-menu{transition:none!important}}
 </style>
 
 </body>
