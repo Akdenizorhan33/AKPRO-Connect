@@ -10821,6 +10821,31 @@ body:has(#quickMenu.open) header #quickMenu #memberLogoutButton:not([hidden]){
 }
 </style>
 
+
+<style id="connect-quick-menu-narrow-width-2026">
+/* Drei-Punkte-Menü: deutlich schmaler, ohne Beschriftungen abzuschneiden. */
+body:has(#quickMenu.open) header #quickMenu{
+  width:min(232px,68vw)!important;
+  max-width:232px!important;
+  padding-left:8px!important;
+  padding-right:8px!important;
+}
+body:has(#quickMenu.open) header #quickMenu button{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  padding-left:8px!important;
+  padding-right:8px!important;
+  white-space:normal!important;
+}
+@media(max-width:360px){
+  body:has(#quickMenu.open) header #quickMenu{
+    width:min(218px,72vw)!important;
+    max-width:218px!important;
+  }
+}
+</style>
+
 </body>
 </html>
 
