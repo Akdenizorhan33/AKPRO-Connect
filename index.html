@@ -10508,6 +10508,68 @@ header .quick-menu button:hover{
 @media(prefers-reduced-motion:reduce){#advertise .connect-ad-package{transition:none!important}}
 </style>
 
+
+<style id="connect-menu-one-column-scroll-fix-2026">
+/* Drei-Punkte-Menü: alte Zwei-Spalten-Regeln sicher überschreiben und Touch-Scroll ermöglichen. */
+body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .quick-menu{
+  position:fixed!important;inset:0 0 0 auto!important;
+  width:min(340px,88vw)!important;max-width:340px!important;
+  height:100vh!important;height:100dvh!important;
+  max-height:100vh!important;max-height:100dvh!important;
+  min-height:0!important;
+  display:none!important;
+  flex-direction:column!important;flex-wrap:nowrap!important;
+  align-items:stretch!important;justify-content:flex-start!important;
+  grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;
+  gap:7px!important;
+  overflow-x:hidden!important;overflow-y:auto!important;overflow-y:scroll!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  padding:calc(18px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom))!important;
+  border:1px solid rgba(190,207,218,.26)!important;border-right:0!important;
+  border-radius:20px 0 0 20px!important;
+  background:linear-gradient(155deg,rgba(43,54,65,.99),rgba(15,24,34,.995))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),-18px 0 48px rgba(0,0,0,.48)!important;
+  transform:translateX(105%)!important;
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+  z-index:1400!important;
+}
+body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .quick-menu.open{
+  display:flex!important;transform:translateX(0)!important;
+  opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+}
+body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .quick-menu #guestMenuActions{
+  display:contents!important;flex:0 0 auto!important;
+}
+body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .quick-menu button{
+  display:flex!important;flex:0 0 auto!important;
+  width:100%!important;min-width:0!important;
+  min-height:45px!important;height:auto!important;
+  padding:11px 13px!important;margin:0!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+  font-size:12px!important;line-height:1.35!important;text-align:left!important;
+  border-radius:11px!important;
+}
+body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .quick-menu .menu-caption{
+  flex:0 0 auto!important;grid-column:auto!important;
+  padding:12px 10px 4px!important;margin:2px 0 0!important;
+  font-size:9px!important;line-height:1.3!important;
+}
+body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .quick-menu .menu-divider{
+  display:block!important;flex:0 0 1px!important;
+  width:auto!important;height:1px!important;grid-column:auto!important;
+  margin:5px 5px!important;
+}
+body.connect-menu-open header .quick-menu{pointer-events:auto!important;touch-action:pan-y!important}
+body.connect-menu-open header .quick-menu *{touch-action:pan-y!important}
+@media(max-height:700px){
+  body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .quick-menu button{
+    min-height:42px!important;height:auto!important;padding:9px 12px!important;font-size:11.5px!important;
+  }
+}
+</style>
+
 </body>
 </html>
 
