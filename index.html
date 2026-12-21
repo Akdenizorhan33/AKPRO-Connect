@@ -5882,6 +5882,92 @@ body:has(#horoscope.page.active) main>#horoscope.page.active{
 .cb-brain-art,#home .connect-brain-home-image{border:1px solid rgba(133,231,255,.7)!important;box-shadow:0 18px 48px rgba(0,0,0,.42),0 0 32px rgba(50,203,255,.3),inset 0 1px 0 rgba(255,255,255,.55)!important}
 .cb-brain-art img,#home .connect-brain-home-image img{filter:saturate(1.45) brightness(1.18) contrast(1.1)!important}
 
+
+
+/* CONNECT HOMEPAGE REWORK — weniger Kacheln, leuchtendes Brain-Motiv, klare Werbefläche. */
+#home .discover-feature-grid{display:none!important}
+#home .discover-section-head{margin:28px 2px 13px!important}
+#home .discover-section-head h2{font-size:clamp(19px,3vw,26px)!important;letter-spacing:-.02em!important}
+#home .home-entry-links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin:0 0 22px!important}
+#home .home-entry-links button{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+  gap:7px!important;min-height:94px!important;padding:17px 19px!important;text-align:left!important;
+  border:1px solid rgba(103,173,255,.62)!important;border-radius:3px!important;
+  color:#f4f8ff!important;background:linear-gradient(125deg,#174a83 0%,#102d50 52%,#101b2c 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 28px rgba(0,0,0,.32),0 0 20px rgba(35,119,220,.12)!important;
+}
+#home .home-entry-links button:nth-child(2){
+  border-color:rgba(72,174,157,.65)!important;
+  background:linear-gradient(125deg,#17675e 0%,#123b3b 52%,#101d27 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 28px rgba(0,0,0,.32),0 0 20px rgba(31,157,138,.12)!important;
+}
+#home .home-entry-links strong{font-size:14px!important;font-weight:850!important;color:#fff!important}
+#home .home-entry-links span{font-size:11px!important;line-height:1.45!important;color:#dce9f5!important}
+#home .discover-hero-actions button{
+  border:1px solid rgba(117,177,255,.78)!important;border-radius:3px!important;
+  color:#fff!important;background:linear-gradient(180deg,#2877c9,#174579 58%,#102a49)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 9px 22px rgba(0,0,0,.34),0 0 18px rgba(37,126,222,.18)!important;
+}
+#home .discover-hero-actions button.discover-ghost-button{
+  border-color:rgba(80,190,169,.7)!important;
+  background:linear-gradient(180deg,#218b79,#155b53 58%,#10352f)!important;
+}
+#home .connect-brain-home-preview{margin:18px 0 22px!important}
+#home .connect-brain-home-image{
+  height:clamp(235px,30vw,300px)!important;min-height:235px!important;max-height:300px!important;
+  border:1px solid rgba(91,177,255,.7)!important;border-radius:3px!important;
+  background:#071426!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 18px 42px rgba(0,0,0,.42),0 0 26px rgba(30,112,220,.18)!important;
+}
+#home .connect-brain-home-image::before{
+  background:
+    linear-gradient(90deg,rgba(3,10,23,.94) 0%,rgba(4,16,34,.78) 42%,rgba(4,16,34,.08) 100%),
+    radial-gradient(ellipse at 76% 50%,rgba(24,117,231,.24),transparent 48%),
+    url('https://images.stockcake.com/public/8/c/8/8c8c0577-b687-47d9-afbe-cfd009d5072b_medium/glowing-brain-visualization-stockcake.jpg') 72% center/cover no-repeat!important;
+  filter:saturate(1.65) contrast(1.12) brightness(1.12)!important;
+}
+#home .cb-home-image-copy{
+  left:clamp(18px,4vw,46px)!important;right:18px!important;max-width:min(82%,720px)!important;gap:10px!important;
+}
+#home .cb-home-image-copy small{color:#8fc7ff!important;font-size:10px!important;letter-spacing:2px!important}
+#home .cb-home-image-copy strong{
+  max-width:100%!important;font-size:clamp(23px,4vw,42px)!important;line-height:1.12!important;
+  overflow-wrap:anywhere!important;color:#fff!important;
+}
+#home .cb-home-image-copy>span{font-size:clamp(10px,1.3vw,13px)!important;color:#e0eaf7!important}
+#home .cb-home-image-copy b{
+  margin-top:5px!important;padding:11px 16px!important;border-radius:3px!important;
+  border:1px solid rgba(114,190,255,.78)!important;color:#fff!important;
+  background:linear-gradient(180deg,#2877c9,#174579 58%,#102a49)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 8px 22px rgba(0,0,0,.35)!important;
+}
+#home .discover-lower-grid{display:grid!important;grid-template-columns:1fr!important;gap:14px!important;margin-top:18px!important}
+#home .discover-feed-panel{min-height:190px!important}
+#home .discover-creator-panel{
+  min-height:150px!important;padding:22px!important;border:1px solid rgba(199,157,92,.64)!important;
+  border-radius:3px!important;background:linear-gradient(120deg,rgba(83,57,25,.94),rgba(31,29,26,.98) 62%,rgba(15,20,25,.98))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 15px 32px rgba(0,0,0,.34),0 0 22px rgba(188,135,55,.1)!important;
+}
+#home .discover-creator-panel:before{display:none!important}
+#home .discover-creator-panel .discover-eyebrow{color:#e8c58a!important}
+#home .discover-creator-panel h3{margin:7px 0!important;font-size:clamp(20px,3vw,27px)!important;color:#fff!important}
+#home .discover-creator-panel p{max-width:680px!important;color:#e7dfd2!important;font-size:13px!important}
+#home .discover-creator-panel .discover-small-button{
+  border:1px solid rgba(230,190,121,.8)!important;border-radius:3px!important;
+  color:#fff!important;background:linear-gradient(180deg,#9a6b2c,#68451f 60%,#38291b)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 20px rgba(0,0,0,.32)!important;
+}
+@media(max-width:600px){
+  #home .home-entry-links{grid-template-columns:1fr!important;gap:9px!important}
+  #home .home-entry-links button{min-height:78px!important;padding:14px 15px!important}
+  #home .connect-brain-home-image{height:225px!important;min-height:225px!important;max-height:225px!important}
+  #home .cb-home-image-copy{left:15px!important;right:12px!important;max-width:88%!important;gap:8px!important}
+  #home .cb-home-image-copy strong{font-size:clamp(21px,6.2vw,29px)!important;line-height:1.13!important}
+  #home .cb-home-image-copy>span{font-size:10px!important;line-height:1.4!important}
+  #home .discover-feed-panel{height:auto!important;min-height:0!important;max-height:none!important;grid-template-columns:.8fr 1.2fr!important}
+  #home .discover-feed-art{height:170px!important;min-height:170px!important;max-height:170px!important}
+}
+
 </style>
 </head>
 
@@ -5967,27 +6053,18 @@ body:has(#horoscope.page.active) main>#horoscope.page.active{
     </div>
   </div>
 
-  <div class="discover-section-head"><div><div class="discover-eyebrow">DEIN CONNECT</div><h2>Finde deinen Weg zur Begegnung</h2></div><span class="discover-head-note">Eine Plattform. Viele Möglichkeiten.</span></div>
-  <div class="discover-feature-grid">
-    <button type="button" class="discover-feature discover-feature-match" onclick="showPage(currentUser?'members':'login')">
-      <span class="discover-feature-icon">♡</span><span class="discover-feature-tag">IM MITTELPUNKT</span><strong>Match & Kennenlernen</strong><small>Entdecke Mitglieder und finde gemeinsame Interessen.</small><span class="discover-feature-link">Profile entdecken ↗</span>
-    </button>
-    <button type="button" class="discover-feature" onclick="showPage('ai')">
-      <span class="discover-feature-icon">✧</span><span class="discover-feature-tag">VIRTUELLE BEGEGNUNGEN</span><strong>KI-Chat</strong><small>Virtuelle Gespräche mit unseren KI-Persönlichkeiten.</small><span class="discover-feature-link">KI-Welt öffnen ↗</span>
-    </button>
-    <button type="button" class="discover-feature" onclick="showPage('horoscope')">
-      <span class="discover-feature-icon">☾</span><span class="discover-feature-tag">DEIN TAGESIMPULS</span><strong>Horoskop</strong><small>Entdecke deinen persönlichen Sternenmoment.</small><span class="discover-feature-link">Sternenhimmel öffnen ↗</span>
-    </button>
-    <button type="button" class="discover-feature" onclick="showPage('tarot')">
-      <span class="discover-feature-icon">✦</span><span class="discover-feature-tag">INTUITION & INSPIRATION</span><strong>Tarot</strong><small>Ein symbolischer Blick auf neue Perspektiven.</small><span class="discover-feature-link">Karten entdecken ↗</span>
-    </button>
-    <button type="button" class="discover-feature" onclick="showPage('connectBrain')"><span class="discover-feature-icon">🧠</span><span class="discover-feature-tag">GEISTIGE FITNESS</span><strong>Connect Brain · IQ-Training</strong><small>Gedächtnis, Logik und Konzentration trainieren.</small><span class="discover-feature-link">Brain öffnen ↗</span></button>
+  <div class="discover-section-head">
+    <div><div class="discover-eyebrow">DEIN CONNECT</div><h2>Begegnungen statt Kartenstapel.</h2></div>
+    <span class="discover-head-note">Menschen kennenlernen. Ganz einfach.</span>
+  </div>
+  <div class="home-entry-links">
+    <button type="button" onclick="showPage(currentUser?'members':'login')"><strong>Menschen kennenlernen</strong><span>Profile und gemeinsame Interessen entdecken ↗</span></button>
+    <button type="button" onclick="showPage('ai')"><strong>KI-Chat</strong><span>Virtuelle Gespräche entdecken ↗</span></button>
   </div>
 
   <div class="connect-brain-home-preview">
     <button type="button" class="connect-brain-home-image" onclick="showPage('connectBrain')" aria-label="Connect Brain öffnen">
-      <span class="cb-home-brain-visual" aria-hidden="true">🧠</span>
-      <span class="cb-home-image-copy"><small>CONNECT · IQ-TRAINING</small><strong>Teste deine Intelligenz.<br>Trainiere deinen Kopf.</strong><span>Gedächtnis · Logik · Konzentration · Zahlen</span><b>Zur IQ-Seite <i>↗</i></b></span>
+      <span class="cb-home-image-copy"><small>CONNECT BRAIN · IQ-TRAINING</small><strong>Ein digitaler Raum für<br>deine geistige Stärke.</strong><span>Gedächtnis · Logik · Konzentration · Zahlen</span><b>Connect Brain öffnen <i>↗</i></b></span>
     </button>
   </div>
   <div class="discover-lower-grid">
@@ -5996,7 +6073,7 @@ body:has(#horoscope.page.active) main>#horoscope.page.active{
       <div class="discover-feed-copy"><div class="discover-eyebrow">DEINE COMMUNITY</div><h3>Der Connect Feed</h3><p>Videos und Einblicke aus dem Alltag der Community – als eigener Bereich neben dem Kennenlernen.</p><button type="button" class="discover-small-button" onclick="showPage('feed')">Zum Social Feed ↗</button></div>
     </article>
     <article class="discover-creator-panel">
-      <div class="discover-eyebrow">CREATOR & PARTNER</div><div class="discover-creator-symbol">✧</div><h3>Raum für neue Stimmen.</h3><p>Ein eigener Platz für Creator, ausgewählte Inhalte und klar gekennzeichnete Partnerangebote.</p><button type="button" class="discover-small-button" onclick="showPage('members')">Connect entdecken ↗</button>
+      <div class="discover-eyebrow">FÜR UNTERNEHMEN</div><h3>Werbung auf Connect.</h3><p>Präsentiere dein Unternehmen und erreiche Menschen in der Connect-Community – mit Connect Spotlight.</p><button type="button" class="discover-small-button" onclick="openConnectSpotlight()">Connect Spotlight entdecken ↗</button>
     </article>
   </div>
   <div class="discover-footer-line"><span>CONNECT</span><i></i> Meet. Connect. Discover. <i></i> by AKPROMEDIA</div>
