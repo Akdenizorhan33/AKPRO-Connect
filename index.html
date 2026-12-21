@@ -5750,6 +5750,80 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
 
 
 
+<style id="connect-horoscope-love-showcase-2026">
+/* Horoskop kompakt, darunter ein großer wechselnder Connect-Momente-Player. */
+body:has(#horoscope.page.active) main{
+  height:auto!important;max-height:none!important;min-height:0!important;
+  overflow:visible!important;position:relative!important;bottom:auto!important;
+}
+body:has(#horoscope.page.active) main>#horoscope.page.active{
+  display:block!important;flex:0 0 auto!important;
+  height:auto!important;max-height:none!important;min-height:0!important;
+  overflow:visible!important;padding:0 0 24px!important;
+}
+#horoscope .kosmos-hero{
+  min-height:0!important;height:auto!important;padding:17px 22px!important;
+  border-radius:17px!important;
+}
+#horoscope .kosmos-hero h2{font-size:clamp(20px,3vw,29px)!important;margin:5px 0!important;max-width:76%!important}
+#horoscope .kosmos-hero p{font-size:12px!important;line-height:1.45!important;margin:4px 0 0!important;max-width:76%!important}
+#horoscope .horoscope-oracle-scene{opacity:.55!important;transform:scale(.72)!important;transform-origin:right center!important;right:0!important}
+#horoscope .connect-love-showcase{width:100%;margin:14px auto 16px}
+#horoscope .connect-love-screen{
+  position:relative;isolation:isolate;overflow:hidden;min-height:clamp(300px,54vw,470px);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(17px,3vw,28px);border-radius:18px;
+  border:1px solid rgba(226,239,250,.48);
+  background-color:#152234;background-size:cover;background-position:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 42px rgba(0,0,0,.32);
+  transition:background-image .45s ease;
+}
+#horoscope .connect-love-screen:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(5,12,22,.86),rgba(5,12,22,.43) 58%,rgba(5,12,22,.08)),
+             linear-gradient(0deg,rgba(4,10,19,.62),transparent 35%,rgba(4,10,19,.22));
+}
+#horoscope .connect-love-screen-shade{position:absolute;inset:7px;border:1px solid rgba(255,255,255,.19);border-radius:12px;pointer-events:none}
+#horoscope .connect-love-player-top,#horoscope .connect-love-player-bottom{
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  color:#f5fbff;font-size:10px;font-weight:750;letter-spacing:1.2px;text-shadow:0 2px 8px #000;
+}
+#horoscope .connect-love-player-top span:first-child{display:flex;align-items:center;gap:8px}
+#horoscope .connect-love-player-top i{width:8px;height:8px;border-radius:50%;background:#ff657d;box-shadow:0 0 12px #ff657d}
+#horoscope .connect-love-copy{position:relative;z-index:1;max-width:610px;margin:35px 0 25px}
+#horoscope .connect-love-kicker{color:#a8f0f7;font-size:10px;font-weight:800;letter-spacing:1.8px;margin-bottom:10px}
+#horoscope .connect-love-copy h3{margin:0 0 10px;color:#fff;font-size:clamp(25px,5vw,43px);line-height:1.08;letter-spacing:-.7px;text-shadow:0 3px 16px rgba(0,0,0,.5)}
+#horoscope .connect-love-copy p{margin:0;color:#f0f5fa;font-size:clamp(13px,1.8vw,16px);line-height:1.55;text-shadow:0 2px 9px #000}
+#horoscope .connect-love-player-bottom{color:#f3f7fb;font-size:9px;letter-spacing:1.4px}
+#horoscope .connect-love-equalizer{height:20px;display:flex;align-items:center;gap:3px}
+#horoscope .connect-love-equalizer i{display:block;width:3px;height:8px;border-radius:4px;background:#a6f2f7;animation:connectLovePulse .8s ease-in-out infinite alternate}
+#horoscope .connect-love-equalizer i:nth-child(2){height:15px;animation-delay:.15s}
+#horoscope .connect-love-equalizer i:nth-child(3){height:11px;animation-delay:.3s}
+#horoscope .connect-love-equalizer i:nth-child(4){height:18px;animation-delay:.45s}
+#horoscope .connect-love-equalizer i:nth-child(5){height:7px;animation-delay:.6s}
+@keyframes connectLovePulse{to{transform:scaleY(.38);opacity:.65}}
+#horoscope .connect-love-progress{height:3px;margin:7px 4px 0;background:rgba(255,255,255,.13);overflow:hidden;border-radius:8px}
+#horoscope .connect-love-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#65dff2,#f4c77d,#f39cb8);box-shadow:0 0 10px rgba(101,223,242,.6)}
+#horoscope .connect-love-caption{margin:6px 4px 0;color:#b8c5d2;font-size:11px;line-height:1.45}
+#horoscope .kosmos-grid{display:block!important;max-width:850px!important;margin:14px auto!important}
+#horoscope .kosmos-panel{height:auto!important;min-height:0!important;overflow:visible!important;padding:17px 19px!important}
+#horoscope .kosmos-footer{margin:12px auto!important}
+@media(max-width:600px){
+ #horoscope .kosmos-hero{padding:13px 14px!important}
+ #horoscope .kosmos-hero h2{font-size:20px!important;max-width:79%!important}
+ #horoscope .kosmos-hero p{font-size:11px!important;max-width:79%!important}
+ #horoscope .horoscope-oracle-scene{transform:scale(.56)!important;right:-7px!important}
+ #horoscope .connect-love-screen{min-height:330px;padding:15px;border-radius:14px;background-position:58% center}
+ #horoscope .connect-love-copy{max-width:88%;margin:28px 0}
+ #horoscope .connect-love-copy h3{font-size:29px}
+ #horoscope .connect-love-player-top,#horoscope .connect-love-player-bottom{font-size:8px;letter-spacing:.8px}
+ #horoscope .connect-love-caption{font-size:10px}
+ #horoscope .kosmos-panel{padding:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #horoscope .connect-love-equalizer i{animation:none!important}
+}
+</style>
 </head>
 
 <body>
@@ -6165,7 +6239,21 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
 
 <section id="horoscope" class="page">
  <div class="kosmos-hero"><div class="eyebrow">CONNECT · HOROSKOP</div><h2>Dein Sternenhimmel. Dein Tagesimpuls. <span class="cyan">✨</span></h2><p>Wähle dein Sternzeichen und entdecke einen kleinen Impuls für deinen Tag.</p><div class="horoscope-oracle-scene" aria-hidden="true"><img src="https://mysticchart.com/web/image/1291-cbbcfb75/avatar%201.jpg" alt=""><span class="horoscope-glass-orbit">✧</span><span class="horoscope-glass-star">✦</span><div class="horoscope-constellation-stage" id="horoscopeConstellationStage"><svg id="horoscopeConstellationSvg" viewBox="0 0 100 100" role="presentation"></svg></div></div></div>
- <div class="kosmos-grid"><article class="panel kosmos-panel"><div class="eyebrow">✦ DEIN TAGESHOROSKOP</div><h3>Was hält der Tag bereit?</h3><label for="kosmosZodiac">Wähle dein Sternzeichen</label><select id="kosmosZodiac" onchange="updateKosmosHoroscope(true)"><option value="widder">♈ Widder</option><option value="stier">♉ Stier</option><option value="zwillinge">♊ Zwillinge</option><option value="krebs">♋ Krebs</option><option value="loewe">♌ Löwe</option><option value="jungfrau">♍ Jungfrau</option><option value="waage">♎ Waage</option><option value="skorpion">♏ Skorpion</option><option value="schuetze">♐ Schütze</option><option value="steinbock">♑ Steinbock</option><option value="wassermann">♒ Wassermann</option><option value="fische">♓ Fische</option></select><div class="kosmos-reading" id="kosmosHoroscope" aria-live="polite">Wähle dein Sternzeichen für deinen Tagesimpuls.</div><p class="kosmos-disclaimer">Ein spielerischer Impuls zur Unterhaltung und Selbstreflexion.</p></article></div>
+ <section class="connect-love-showcase" aria-label="Connect gemeinsame Momente">
+  <div class="connect-love-screen" id="connectLoveScreen">
+    <div class="connect-love-screen-shade"></div>
+    <div class="connect-love-player-top"><span><i></i> CONNECT MOMENTE</span><span id="connectLoveSceneCount">01 / 05</span></div>
+    <div class="connect-love-copy" aria-live="polite">
+      <div class="connect-love-kicker" id="connectLoveKicker">ZWEI MENSCHEN · EIN BESONDERER MOMENT</div>
+      <h3 id="connectLoveHeadline">Manchmal beginnt alles mit einem Lächeln.</h3>
+      <p id="connectLoveSubline">Ein Gespräch, das neugierig macht. Ein Moment, der in Erinnerung bleibt.</p>
+    </div>
+    <div class="connect-love-player-bottom"><span>✦ INSPIRATION FÜR DEIN KENNENLERNEN</span><span class="connect-love-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+  </div>
+  <div class="connect-love-progress" aria-hidden="true"><span id="connectLoveProgress"></span></div>
+  <p class="connect-love-caption">Schöne Momente, wie sie entstehen können – vielleicht beginnt eure gemeinsame Geschichte hier.</p>
+</section>
+<div class="kosmos-grid"><article class="panel kosmos-panel"><div class="eyebrow">✦ DEIN TAGESHOROSKOP</div><h3>Was hält der Tag bereit?</h3><label for="kosmosZodiac">Wähle dein Sternzeichen</label><select id="kosmosZodiac" onchange="updateKosmosHoroscope(true)"><option value="widder">♈ Widder</option><option value="stier">♉ Stier</option><option value="zwillinge">♊ Zwillinge</option><option value="krebs">♋ Krebs</option><option value="loewe">♌ Löwe</option><option value="jungfrau">♍ Jungfrau</option><option value="waage">♎ Waage</option><option value="skorpion">♏ Skorpion</option><option value="schuetze">♐ Schütze</option><option value="steinbock">♑ Steinbock</option><option value="wassermann">♒ Wassermann</option><option value="fische">♓ Fische</option></select><div class="kosmos-reading" id="kosmosHoroscope" aria-live="polite">Wähle dein Sternzeichen für deinen Tagesimpuls.</div><p class="kosmos-disclaimer">Ein spielerischer Impuls zur Unterhaltung und Selbstreflexion.</p></article></div>
  <div class="kosmos-footer panel"><strong>Dein Connect Horoskop begleitet dich durch den Tag.</strong><p>Das Horoskop ist ein spielerischer Impuls zur Unterhaltung und Selbstreflexion.</p><button type="button" class="cosmic-portal-button cosmic-tarot-link" onclick="showPage('tarot')">Das Tarot-Orakel öffnen</button></div>
 </section>
 
@@ -10930,5 +11018,36 @@ body:has(#horoscope.page.active) #horoscope.page.active{
 }
 </style>
 
+<script id="connect-love-showcase-rotation-2026">
+(function(){
+ const slides=[
+  {image:"https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1800&q=88",kicker:"ZWEI MENSCHEN · EIN BESONDERER MOMENT",title:"Manchmal beginnt alles mit einem Lächeln.",copy:"Ein Gespräch, das neugierig macht. Ein Moment, der in Erinnerung bleibt."},
+  {image:"https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1800&q=88",kicker:"ZEIT ZU ZWEIT",title:"Aus einem ersten Treffen wird ein gemeinsames Erlebnis.",copy:"Zusammen Neues entdecken, lachen und Erinnerungen sammeln."},
+  {image:"https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1800&q=88",kicker:"GEMEINSAME INTERESSEN",title:"Wenn zwei Wege ein Stück gemeinsam gehen.",copy:"Ob Natur, Musik, Reisen oder einfach gute Gespräche – Verbindung wächst aus gemeinsamen Momenten."},
+  {image:"https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1800&q=88",kicker:"KLEINE MOMENTE · GROSSE GEFÜHLE",title:"Das Leben ist schöner, wenn man es teilt.",copy:"Ein Ausflug, ein Lieblingsort und jemand, mit dem man all das teilen möchte."},
+  {image:"https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1800&q=88",kicker:"DEIN NÄCHSTES KAPITEL",title:"Vielleicht wartet hier eine neue Geschichte.",copy:"Lerne Menschen kennen, die deine Interessen teilen. Der erste Schritt kann ganz einfach sein."}
+ ];
+ let index=0,timer=null,progressTimer=null,started=false;
+ const $=id=>document.getElementById(id);
+ function show(n){
+  const slide=slides[n],screen=$("connectLoveScreen");if(!screen)return;
+  index=n;screen.style.backgroundImage='url("'+slide.image+'")';
+  $("connectLoveKicker").textContent=slide.kicker;
+  $("connectLoveHeadline").textContent=slide.title;
+  $("connectLoveSubline").textContent=slide.copy;
+  $("connectLoveSceneCount").textContent=String(n+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");
+  const bar=$("connectLoveProgress");if(bar){bar.style.transition="none";bar.style.width="0%";requestAnimationFrame(()=>{bar.style.transition="width 7s linear";bar.style.width="100%";});}
+ }
+ function start(){
+  if(started||!$("connectLoveScreen"))return;started=true;show(0);
+  timer=setInterval(()=>show((index+1)%slides.length),7000);
+ }
+ function stop(){if(timer)clearInterval(timer);timer=null;started=false;}
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(document.getElementById("horoscope")?.classList.contains("active"))start();});
+ const observer=new MutationObserver(()=>{if($("horoscope")?.classList.contains("active"))start();else stop();});
+ function init(){if($("horoscope")){observer.observe($("horoscope"),{attributes:true,attributeFilter:["class"]});if($("horoscope").classList.contains("active"))start();}}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
 </body>
 </html>
