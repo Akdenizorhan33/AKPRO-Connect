@@ -5511,6 +5511,23 @@ body:has(#tarot.page.active) #tarot .tarot-unfold-core{animation:connectTarotCub
 @media(prefers-reduced-motion:reduce){body:has(#tarot.page.active) #tarot .tarot-unfold-core{animation:none!important}}
 </style>
 
+
+<style id="connect-remove-discover-egg-only">
+/* Nur das große dekorative Ei/Emblem aus dem Discover-Hero entfernen. */
+#home .connect-showcase-cube,
+#home .connect-showcase-cube::before,
+#home .connect-showcase-cube::after,
+#home .discover-wheel,
+#home .discover-orbit,
+#home .discover-profile-card,
+#home .discover-art-caption{
+ display:none!important;
+ visibility:hidden!important;
+ opacity:0!important;
+ width:0!important;
+ height:0!important;
+}
+</style>
 </head>
 
 <body>
