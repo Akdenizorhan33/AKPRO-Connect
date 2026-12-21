@@ -8915,9 +8915,20 @@ function updateHomeShowcaseVideo(){
   const video=document.getElementById("homeShowcaseVideo");
   if(!video)return;
   homeShowcaseClips=(akproFeedPosts||[]).filter(post=>post&&post.isPublic!==false&&String(post.mediaType||"").toLowerCase().includes("video")&&post.mediaUrl);
+  video.muted=true;
+  video.autoplay=true;
+  video.playsInline=true;
+  video.setAttribute("playsinline","");
+  video.setAttribute("webkit-playsinline","");
+  video.preload="auto";
   if(!video.dataset.rotationReady){
     video.dataset.rotationReady="1";
     video.addEventListener("ended",()=>{
+      if(homeShowcaseClips.length>1&&document.getElementById("home")?.classList.contains("active")){
+        playHomeShowcaseClip(homeShowcaseIndex+1);
+      }
+    });
+    video.addEventListener("error",()=>{
       if(homeShowcaseClips.length>1&&document.getElementById("home")?.classList.contains("active")){
         playHomeShowcaseClip(homeShowcaseIndex+1);
       }
@@ -11613,6 +11624,58 @@ header .quick-menu a,
 .bottom-nav button,
 .bottom-nav a {
   border-radius:0!important;
+}
+</style>
+
+
+<style id="connect-brain-square-hero-and-public-video-preview-2026-12-21">
+/* Connect Brain: rectangular full-bleed high-tech brain artwork; the complete banner stays clickable. */
+#home .connect-brain-home-preview{width:100%!important;margin:8px 0 18px!important}
+#home .connect-brain-home-image{
+  display:block!important;position:relative!important;isolation:isolate!important;
+  width:100%!important;height:clamp(220px,32vw,290px)!important;
+  min-height:220px!important;max-height:290px!important;
+  padding:0!important;overflow:hidden!important;
+  border:1px solid rgba(210,222,230,.58)!important;border-radius:0!important;
+  clip-path:none!important;mask:none!important;
+  text-align:left!important;cursor:pointer!important;
+  background:
+    linear-gradient(90deg,rgba(5,12,22,.94) 0%,rgba(5,12,22,.80) 42%,rgba(5,12,22,.16) 100%),
+    url('https://images.stockcake.com/public/8/c/8/8c8c0577-b687-47d9-afbe-cfd009d5072b_medium/glowing-brain-visualization-stockcake.jpg') 68% center/cover no-repeat!important;
+  box-shadow:0 20px 46px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.30),inset 0 -1px 0 rgba(255,255,255,.12)!important;
+}
+#home .connect-brain-home-image:before,
+#home .connect-brain-home-image:after{display:none!important;content:none!important}
+#home .cb-home-brain-visual{display:none!important}
+#home .cb-home-image-copy{
+  position:absolute!important;left:clamp(18px,4vw,46px)!important;right:18px!important;
+  top:50%!important;transform:translateY(-50%)!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  gap:10px!important;max-width:min(66%,650px)!important;z-index:2!important;
+  pointer-events:none!important;
+}
+#home .cb-home-image-copy small{color:#e8d7a9!important;letter-spacing:2px!important}
+#home .cb-home-image-copy strong{font-size:clamp(23px,3.8vw,40px)!important;line-height:1.08!important;color:#fff!important;text-shadow:0 3px 18px rgba(0,0,0,.95)!important}
+#home .cb-home-image-copy>span{font-size:clamp(10px,1.2vw,13px)!important;color:#e5edf2!important;text-shadow:0 2px 9px #000!important}
+#home .cb-home-image-copy b{margin-top:5px!important;border-radius:0!important;pointer-events:none!important}
+#home .cb-home-image-caption{display:none!important}
+
+/* The left Feed preview is a real muted autoplay video carousel when public clips exist. */
+#home .discover-feed-art{position:relative!important;overflow:hidden!important;isolation:isolate!important}
+#home .discover-feed-showcase-video{
+  position:absolute!important;inset:0!important;display:block;
+  width:100%!important;height:100%!important;object-fit:cover!important;
+  z-index:1!important;opacity:1!important;pointer-events:none!important;
+}
+#home .discover-feed-art:after{z-index:2!important;pointer-events:none!important}
+#home .discover-feed-art>span,
+#home .discover-feed-art>b,
+#home .discover-feed-art .home-feed-empty-note{position:relative!important;z-index:3!important}
+@media(max-width:600px){
+  #home .connect-brain-home-image{height:230px!important;min-height:230px!important;max-height:230px!important}
+  #home .cb-home-image-copy{left:16px!important;right:12px!important;max-width:76%!important;gap:8px!important}
+  #home .cb-home-image-copy strong{font-size:clamp(21px,6vw,27px)!important}
+  #home .cb-home-image-copy>span{font-size:10px!important}
 }
 </style>
 
