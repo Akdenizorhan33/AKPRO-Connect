@@ -10849,13 +10849,15 @@ body:has(#quickMenu.open) header #quickMenu button{
 <style id="connect-system-notifications-2026">
 #connectNoticeLayer{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(3,9,19,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 #connectNoticeLayer.is-open{display:flex}
-#connectNoticeCard{box-sizing:border-box;width:min(390px,100%);padding:22px 20px 18px;border:1px solid rgba(101,223,242,.38);border-radius:18px;background:linear-gradient(145deg,#1b2b40,#0b1424 72%);box-shadow:0 24px 70px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.12);color:#f3f7fb;text-align:left}
-#connectNoticeEyebrow{display:flex;align-items:center;gap:9px;margin:0 0 14px;color:#8ceafa;font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
-#connectNoticeEyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#65dff2;box-shadow:0 0 12px rgba(101,223,242,.8)}
-#connectNoticeTitle{margin:0 0 8px;color:#f5f8fc;font-size:19px;font-weight:750;letter-spacing:.1px}
-#connectNoticeText{margin:0;color:#c4d1df;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
-#connectNoticeActions{display:flex;justify-content:flex-end;margin-top:20px}
+#connectNoticeCard{box-sizing:border-box;width:min(430px,100%);padding:18px;border:1px solid rgba(101,223,242,.38);border-radius:18px;background:linear-gradient(145deg,#1b2b40,#0b1424 72%);box-shadow:0 24px 70px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.12);color:#f3f7fb;text-align:left}
+#connectNoticeBrand{display:flex;align-items:center;gap:15px;min-width:0}
+#connectNoticeLogo{display:block;flex:0 0 58px;width:58px;height:58px;object-fit:contain;object-position:center;border-radius:10px}
+#connectNoticeCopy{flex:1;min-width:0}
+#connectNoticeEyebrow{margin:0 0 7px;color:#8ceafa;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+#connectNoticeText{margin:0;color:#e0e9f2;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#connectNoticeActions{display:flex;justify-content:flex-end;margin-top:18px}
 #connectNoticeOk{min-width:94px;padding:10px 18px;border:1px solid rgba(101,223,242,.48);border-radius:9px;background:linear-gradient(110deg,#83e4f0,#b5dce9);color:#071522;font-size:12px;font-weight:800}
+@media(max-width:380px){#connectNoticeCard{padding:15px}#connectNoticeLogo{flex-basis:50px;width:50px;height:50px}#connectNoticeBrand{gap:12px}}
 @media(prefers-reduced-motion:no-preference){#connectNoticeCard{animation:connectNoticeIn .18s ease-out}@keyframes connectNoticeIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}}
 </style>
 <script id="connect-system-notifications-2026">
@@ -10871,8 +10873,8 @@ body:has(#quickMenu.open) header #quickMenu button{
   return /^connect\b/i.test(m)?m:"Connect: "+m;
  }
  function close(){var n=document.getElementById("connectNoticeLayer");if(n)n.classList.remove("is-open");}
- function show(v){var n=document.getElementById("connectNoticeLayer");if(!n){n=document.createElement("div");n.id="connectNoticeLayer";n.innerHTML='<section id="connectNoticeCard" role="alertdialog" aria-modal="true" aria-labelledby="connectNoticeTitle" aria-describedby="connectNoticeText"><div id="connectNoticeEyebrow">Connect meldet</div><h2 id="connectNoticeTitle">Hinweis</h2><p id="connectNoticeText"></p><div id="connectNoticeActions"><button id="connectNoticeOk" type="button">Verstanden</button></div></section>';document.body.appendChild(n);n.addEventListener("click",function(e){if(e.target===n)close();});n.querySelector("#connectNoticeOk").addEventListener("click",close);document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
-  var msg=clean(v);n.querySelector("#connectNoticeTitle").textContent=/nicht|gerade|bitte versuche/i.test(msg)?"Bitte beachten":"Alles klar";n.querySelector("#connectNoticeText").textContent=msg;n.classList.add("is-open");n.querySelector("#connectNoticeOk").focus();
+ function show(v){var n=document.getElementById("connectNoticeLayer");if(!n){n=document.createElement("div");n.id="connectNoticeLayer";n.innerHTML='<section id="connectNoticeCard" role="alertdialog" aria-modal="true" aria-label="Connect Meldung" aria-describedby="connectNoticeText"><div id="connectNoticeBrand"><img id="connectNoticeLogo" src="./masterlogo.jpg" alt="Connect Logo"><div id="connectNoticeCopy"><div id="connectNoticeEyebrow">Connect meldet</div><p id="connectNoticeText"></p></div></div><div id="connectNoticeActions"><button id="connectNoticeOk" type="button">Verstanden</button></div></section>';document.body.appendChild(n);n.addEventListener("click",function(e){if(e.target===n)close();});n.querySelector("#connectNoticeOk").addEventListener("click",close);document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
+  var msg=clean(v);n.querySelector("#connectNoticeText").textContent=msg;n.classList.add("is-open");n.querySelector("#connectNoticeOk").focus();
  }
  window.alert=function(message){show(message);};
 })();
