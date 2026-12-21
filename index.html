@@ -5974,6 +5974,90 @@ header #quickMenu .menu-divider{flex:0 0 1px!important}
   #home .cb-home-image-copy strong{font-size:clamp(20px,5.7vw,28px)!important}
 }
 
+
+
+/* CONNECT UI KONSISTENZ — gewünschte Cyan/Pink/Champagne-Palette.
+   Einheitliche Menüpunkte; rechteckige Formen bleiben erhalten. */
+:root{
+  --bg:#090f20!important;
+  --surface:#111b30!important;
+  --surface2:#16233c!important;
+  --surface3:#1b2b47!important;
+  --line:rgba(160,190,225,.18)!important;
+  --cyan:#65dff2!important;
+  --pink:#e99acb!important;
+  --white:#f4f7fc!important;
+  --muted:#aebbd0!important;
+  --gold:#e8c98c!important;
+}
+body{
+  color:#f4f7fc!important;
+  background:radial-gradient(ellipse at 50% -15%,rgba(101,223,242,.12),transparent 48%),#090f20!important;
+}
+header{background:rgba(9,15,32,.96)!important}
+header::after,footer::before{
+  background:linear-gradient(90deg,transparent,rgba(101,223,242,.55),rgba(233,154,203,.48),transparent)!important;
+}
+#home .discover-hero,
+#home .discover-feature-grid>.discover-feature,
+#home .discover-feed-panel,
+#home .discover-creator-panel{
+  border:1px solid rgba(101,223,242,.28)!important;
+  background:linear-gradient(145deg,rgba(25,43,69,.97),rgba(13,23,42,.98))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 32px rgba(0,0,0,.28)!important;
+}
+#home .discover-hero h1,
+#home .discover-feature strong,
+#home .discover-feed-copy h3,
+#home .discover-creator-panel h3{color:#f4f7fc!important}
+#home .discover-eyebrow,
+#home .discover-feature-tag,
+#home .discover-creator-panel .discover-eyebrow{color:#65dff2!important}
+#home .discover-feature-icon{
+  color:#f7d8ed!important;
+  background:linear-gradient(135deg,rgba(101,223,242,.2),rgba(233,154,203,.2))!important;
+  border:1px solid rgba(233,154,203,.32)!important;
+}
+#home .discover-hero-actions button,
+#home .discover-feature-grid .discover-feature-link,
+#home .discover-small-button,
+#home .grid .tile button{
+  border:1px solid rgba(233,154,203,.68)!important;
+  color:#10172a!important;
+  background:linear-gradient(110deg,#65dff2 0%,#e99acb 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 7px 18px rgba(0,0,0,.28)!important;
+  text-shadow:none!important;
+}
+header .menu-toggle{
+  color:#10172a!important;
+  border:1px solid rgba(233,154,203,.7)!important;
+  background:linear-gradient(110deg,#65dff2,#e99acb)!important;
+}
+header .quick-menu{
+  border:1px solid rgba(101,223,242,.45)!important;
+  background:rgba(9,15,32,.985)!important;
+}
+header .quick-menu button,
+body:has(#quickMenu.open) header #quickMenu button{
+  min-height:39px!important;
+  border:1px solid rgba(101,223,242,.2)!important;
+  border-radius:0!important;
+  color:#f4f7fc!important;
+  background:linear-gradient(110deg,rgba(22,39,62,.98),rgba(24,28,49,.98))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+header .quick-menu button:hover,
+body:has(#quickMenu.open) header #quickMenu button:hover{
+  border-color:rgba(233,154,203,.65)!important;
+  background:linear-gradient(110deg,rgba(35,65,84,.98),rgba(63,39,70,.98))!important;
+}
+header .quick-menu .menu-caption{
+  color:#65dff2!important;
+}
+header .quick-menu .menu-divider{
+  background:linear-gradient(90deg,transparent,rgba(101,223,242,.35),rgba(233,154,203,.3),transparent)!important;
+}
+
 </style>
 </head>
 
@@ -6076,12 +6160,6 @@ header #quickMenu .menu-divider{flex:0 0 1px!important}
     <button type="button" class="discover-feature" onclick="showPage('connectBrain')"><span class="discover-feature-icon">🧠</span><span class="discover-feature-tag">GEISTIGE FITNESS</span><strong>Connect Brain · IQ-Training</strong><small>Gedächtnis, Logik und Konzentration trainieren.</small><span class="discover-feature-link">Brain öffnen ↗</span></button>
   </div>
 
-  <div class="connect-brain-home-preview">
-    <button type="button" class="connect-brain-home-image" onclick="showPage('connectBrain')" aria-label="Connect Brain öffnen">
-      <span class="cb-home-brain-visual" aria-hidden="true">🧠</span>
-      <span class="cb-home-image-copy"><small>CONNECT · IQ-TRAINING</small><strong>Teste deine Intelligenz.<br>Trainiere deinen Kopf.</strong><span>Gedächtnis · Logik · Konzentration · Zahlen</span><b>Zur IQ-Seite <i>↗</i></b></span>
-    </button>
-  </div>
   <div class="discover-lower-grid">
     <article class="discover-feed-panel">
       <div class="discover-feed-art" role="button" tabindex="0" onclick="showPage('feed')" onkeydown="if(event.key==='Enter'){showPage('feed')}"><video id="homeShowcaseVideo" class="discover-feed-showcase-video" muted autoplay playsinline webkit-playsinline preload="metadata" aria-label="Connect Social Vorschau"></video><span>CONNECT SOCIAL</span><b>Momente teilen.<br>Menschen entdecken.</b><small class="home-feed-empty-note">Öffne den Feed und entdecke die Community.</small></div>
