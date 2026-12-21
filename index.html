@@ -6507,8 +6507,7 @@ async function sendAIMessage() {
     const failedUserIndex = aiConversation.map(entry => entry.role).lastIndexOf("user");
     if (failedUserIndex >= 0) aiConversation.splice(failedUserIndex, 1);
     if (input && !input.value.trim()) input.value = message;
-    const detail = error?.message || "Die KI ist gerade nicht erreichbar. Es wurden keine Connect Coins berechnet. Bitte später erneut versuchen.";
-    if (status) status.textContent = detail;
+    console.error("Connect KI-Anfrage:", error); const detail = "Connect: Unser KI-Dienst antwortet gerade nicht. Es wurden keine Connect Coins berechnet. Bitte versuche es später erneut."; if (status) status.textContent = detail;
   } finally {
     aiRequestPending = false;
     button.disabled = !selectedAICharacter;
@@ -7064,8 +7063,7 @@ async function registerUser() {
     }
 
   } catch (error) {
-    message.textContent =
-      "Registrierungsfehler: " + error.message;
+    console.error("Connect Registrierung:", error); message.textContent = "Connect: Die Registrierung konnte gerade nicht abgeschlossen werden. Bitte prüfe deine Angaben und versuche es erneut.";
   }
 }
 
@@ -7112,8 +7110,7 @@ async function loginUser() {
     showPage("home");
 
   } catch (error) {
-    message.textContent =
-      "Login fehlgeschlagen: " + error.message;
+    console.error("Connect Anmeldung:", error); message.textContent = "Connect: Die Anmeldung war nicht möglich. Bitte prüfe deine Zugangsdaten und versuche es erneut.";
   }
 }
 
@@ -7564,8 +7561,7 @@ async function saveProfile() {
     updateHeader();
 
   } catch (error) {
-    message.textContent =
-      "Fehler beim Speichern: " + error.message;
+    console.error("Connect Profil speichern:", error); message.textContent = "Connect: Deine Profiländerung konnte gerade nicht gespeichert werden. Bitte versuche es erneut.";
   }
 }
 
@@ -7642,8 +7638,7 @@ async function uploadProfileImage() {
       "Dein Profilbild wurde hochgeladen!";
 
   } catch (error) {
-    message.textContent =
-      "Upload-Fehler: " + error.message;
+    console.error("Connect Profilbild-Upload:", error); message.textContent = "Connect: Dein Profilbild konnte gerade nicht hochgeladen werden. Bitte versuche es erneut.";
   }
 }
 
@@ -7861,9 +7856,7 @@ async function loadMembers() {
     });
 
   } catch (error) {
-    list.innerHTML =
-      "<p>Mitglieder konnten nicht geladen werden: " +
-      error.message + "</p>";
+    console.error("Connect Mitglieder laden:", error); list.textContent = "Connect: Die Mitgliederliste ist gerade nicht verfügbar. Bitte versuche es später erneut.";
   }
 }
 
@@ -7934,7 +7927,7 @@ async function loadInbox() {
       list.appendChild(button);
     });
   } catch (error) {
-    list.innerHTML = "<p>Posteingang konnte nicht geladen werden: " + error.message + "</p>";
+    console.error("Connect Posteingang laden:", error); list.textContent = "Connect: Dein Posteingang konnte gerade nicht geladen werden. Bitte versuche es später erneut.";
   }
 }
 
@@ -8087,8 +8080,7 @@ async function loadMessages() {
     box.scrollTop = box.scrollHeight;
 
   } catch (error) {
-    box.textContent =
-      "Fehler beim Laden: " + error.message;
+    console.error("Connect Nachrichten laden:", error); box.textContent = "Connect: Die Unterhaltung konnte gerade nicht geladen werden. Bitte versuche es erneut.";
   }
 }
 
@@ -8129,8 +8121,7 @@ async function sendMessage() {
     await loadMessages();
 
   } catch (error) {
-    message.textContent =
-      "Fehler: " + error.message;
+    console.error("Connect Nachricht senden:", error); message.textContent = "Connect: Deine Nachricht konnte gerade nicht gesendet werden. Bitte versuche es erneut.";
   }
 }
 
@@ -8151,7 +8142,7 @@ async function loadCoinBalance() {
 
   if (error) {
     console.error("Coin-Guthaben:", error.message);
-    balanceField.textContent = "Fehler";
+    balanceField.textContent = "Der Kontostand ist gerade nicht verfügbar.";
     return;
   }
 
@@ -8381,7 +8372,7 @@ async function logoutUser() {
     showPage("home");
 
   } catch (error) {
-    alert("Abmeldung fehlgeschlagen: " + error.message);
+    console.error("Connect Abmeldung:", error); alert("Connect: Die Abmeldung konnte gerade nicht abgeschlossen werden. Bitte versuche es erneut.");
   }
 }
 
@@ -8499,7 +8490,7 @@ async function toggleFollowCreator(userId,button){
     if(document.getElementById("members")?.classList.contains("active"))await loadMembers();
   }catch(error){
     console.error("Connect Folgen:",error);
-    alert("Folgen konnte nicht gespeichert werden: "+error.message);
+    console.error("Connect Folgen:", error); alert("Connect: Deine Auswahl konnte gerade nicht gespeichert werden. Bitte versuche es erneut.");
   }finally{
     akproFollowPendingIds.delete(creatorId);
     if(button)button.disabled=false;
@@ -8944,7 +8935,7 @@ async function deleteProfileVideo(id){
     await loadFeedPosts();
   }catch(error){
     console.error("Video löschen:",error);
-    alert("Video konnte nicht gelöscht werden: "+(error.message||"Unbekannter Fehler"));
+    console.error("Connect Video löschen:", error); alert("Connect: Das Video konnte gerade nicht gelöscht werden. Bitte versuche es erneut.");
   }
 }
 
@@ -9185,11 +9176,11 @@ async function publishFeedPost(){
   }catch(error){
     console.error("Connect Video-Upload:",error);
     const detail=error?.message||String(error)||"Unbekannter Netzwerkfehler";
-    setFeedUploadProgress(0,publishStage+" fehlgeschlagen: "+detail,false);
+    console.error("Connect Medien-Upload:", error); setFeedUploadProgress(0,"Connect: Der Upload konnte gerade nicht abgeschlossen werden. Bitte versuche es erneut.",false);
     // Fehler bleibt sichtbar im Feed; der Creator-Editor wird nicht ungefragt wieder geöffnet.
     const preview=document.getElementById("feedMediaPreview");
     if(preview){
-      preview.textContent=publishStage+" fehlgeschlagen: "+detail+" · Du kannst den Upload später erneut versuchen.";
+      preview.textContent="Connect: Der Upload konnte gerade nicht abgeschlossen werden. Bitte versuche es erneut. · Du kannst den Upload später erneut versuchen.";
       preview.style.display="block";
     }
   }finally{
@@ -10855,6 +10846,39 @@ body:has(#quickMenu.open) header #quickMenu button{
 
 
 
+
+
+<style id="connect-system-notifications-2026">
+#connectNoticeLayer{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(3,9,19,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#connectNoticeLayer.is-open{display:flex}
+#connectNoticeCard{box-sizing:border-box;width:min(390px,100%);padding:22px 20px 18px;border:1px solid rgba(101,223,242,.38);border-radius:18px;background:linear-gradient(145deg,#1b2b40,#0b1424 72%);box-shadow:0 24px 70px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.12);color:#f3f7fb;text-align:left}
+#connectNoticeEyebrow{display:flex;align-items:center;gap:9px;margin:0 0 14px;color:#8ceafa;font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+#connectNoticeEyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#65dff2;box-shadow:0 0 12px rgba(101,223,242,.8)}
+#connectNoticeTitle{margin:0 0 8px;color:#f5f8fc;font-size:19px;font-weight:750;letter-spacing:.1px}
+#connectNoticeText{margin:0;color:#c4d1df;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#connectNoticeActions{display:flex;justify-content:flex-end;margin-top:20px}
+#connectNoticeOk{min-width:94px;padding:10px 18px;border:1px solid rgba(101,223,242,.48);border-radius:9px;background:linear-gradient(110deg,#83e4f0,#b5dce9);color:#071522;font-size:12px;font-weight:800}
+@media(prefers-reduced-motion:no-preference){#connectNoticeCard{animation:connectNoticeIn .18s ease-out}@keyframes connectNoticeIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}}
+</style>
+<script id="connect-system-notifications-2026">
+(function(){
+ function clean(v){var m=String(v==null?"":v).trim(),l=m.toLowerCase();
+  if(/failed to fetch|network request failed|fetch error|gateway timeout|\b5\d\d\b|jwt|row.level security|permission denied|does not exist|duplicate key|invalid input syntax|postgrest|supabase|edge function|function not found|internal server error|stack trace|\bapi\b|\bhttp\b/.test(l)){
+   if(/login|anmeld|credential|password|passwort|email|e-mail/.test(l))return "Connect: Die Anmeldung war nicht möglich. Bitte prüfe deine Zugangsdaten und versuche es erneut.";
+   if(/upload|storage|bucket|media|video|image|bild|datei/.test(l))return "Connect: Die Datei konnte gerade nicht verarbeitet werden. Bitte versuche es erneut.";
+   if(/coin|wallet|gift|geschenk|payment|zahlung/.test(l))return "Connect: Der Vorgang konnte gerade nicht abgeschlossen werden. Es wurde keine erfolgreiche Buchung bestätigt.";
+   return "Connect: Unser Dienst ist gerade nicht erreichbar. Bitte versuche es später erneut.";
+  }
+  m=m.replace(/^(Registrierungsfehler|Login fehlgeschlagen|Upload-Fehler|Fehler beim Laden|Fehler beim Speichern|Serverfehler)\s*:\s*/i,"Connect: ");
+  return /^connect\b/i.test(m)?m:"Connect: "+m;
+ }
+ function close(){var n=document.getElementById("connectNoticeLayer");if(n)n.classList.remove("is-open");}
+ function show(v){var n=document.getElementById("connectNoticeLayer");if(!n){n=document.createElement("div");n.id="connectNoticeLayer";n.innerHTML='<section id="connectNoticeCard" role="alertdialog" aria-modal="true" aria-labelledby="connectNoticeTitle" aria-describedby="connectNoticeText"><div id="connectNoticeEyebrow">Connect meldet</div><h2 id="connectNoticeTitle">Hinweis</h2><p id="connectNoticeText"></p><div id="connectNoticeActions"><button id="connectNoticeOk" type="button">Verstanden</button></div></section>';document.body.appendChild(n);n.addEventListener("click",function(e){if(e.target===n)close();});n.querySelector("#connectNoticeOk").addEventListener("click",close);document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});}
+  var msg=clean(v);n.querySelector("#connectNoticeTitle").textContent=/nicht|gerade|bitte versuche/i.test(msg)?"Bitte beachten":"Alles klar";n.querySelector("#connectNoticeText").textContent=msg;n.classList.add("is-open");n.querySelector("#connectNoticeOk").focus();
+ }
+ window.alert=function(message){show(message);};
+})();
+</script>
 
 </body>
 </html>
