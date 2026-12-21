@@ -6051,11 +6051,9 @@ body:has(#horoscope.page.active) main>#horoscope.page.active{
 
   <div class="connect-brain-home-preview">
     <button type="button" class="connect-brain-home-image" onclick="showPage('connectBrain')" aria-label="Connect Brain öffnen">
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%233bdfff'/%3E%3Cstop offset='1' stop-color='%230b1735'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ctext x='300' y='260' text-anchor='middle' font-size='190'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E" alt="Leuchtendes Gehirn in einer futuristischen Lichtinszenierung" loading="lazy">
-      <span class="cb-home-image-shade"></span>
-      <span class="cb-home-image-copy"><small>CONNECT · GEISTIGE FITNESS</small><strong>Teste deine Intelligenz.<br>Halte dein Gehirn fit.</strong><span>Gedächtnis · Logik · Konzentration · Zahlen</span><b>Connect Brain entdecken <i>↗</i></b></span>
+      <span class="cb-home-brain-visual" aria-hidden="true">🧠</span>
+      <span class="cb-home-image-copy"><small>CONNECT · IQ-TRAINING</small><strong>Teste deine Intelligenz.<br>Trainiere deinen Kopf.</strong><span>Gedächtnis · Logik · Konzentration · Zahlen</span><b>Zur IQ-Seite <i>↗</i></b></span>
     </button>
-    <div class="cb-home-image-caption">Ein neues Training für deinen Kopf. Connect Originalmotiv</div>
   </div>
   <div class="discover-lower-grid">
     <article class="discover-feed-panel">
@@ -11586,5 +11584,14 @@ nav button,.bottom-nav button,.bottom-nav a{border-radius:0!important}
 }
 </style>
 
+<style id="connect-iq-rectangular-brain-entry-2026-12-21">
+#home .connect-brain-home-preview{margin:8px 0 18px!important}
+#home .connect-brain-home-image{display:flex!important;align-items:center!important;position:relative!important;width:100%!important;height:210px!important;min-height:210px!important;max-height:210px!important;overflow:hidden!important;border:1px solid rgba(126,224,237,.62)!important;border-radius:0!important;background:linear-gradient(112deg,#071827 0%,#102d43 56%,#17384c 100%)!important;box-shadow:0 16px 38px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.25)!important}
+#home .cb-home-brain-visual{position:absolute!important;right:clamp(20px,7vw,100px)!important;top:50%!important;transform:translateY(-50%)!important;display:grid!important;place-items:center!important;width:clamp(112px,17vw,174px)!important;height:clamp(112px,17vw,174px)!important;border:1px solid rgba(123,228,237,.58)!important;border-radius:0!important;background:linear-gradient(145deg,rgba(101,223,242,.2),rgba(7,18,36,.78))!important;box-shadow:0 0 34px rgba(101,223,242,.18),inset 0 1px 0 rgba(255,255,255,.22)!important;font-size:clamp(62px,9vw,100px)!important;line-height:1!important}
+#home .cb-home-image-copy{z-index:2!important;max-width:62%!important}
+#home .cb-home-image-copy b{border-radius:0!important}
+#home .cb-home-image-caption{display:none!important}
+@media(max-width:600px){#home .connect-brain-home-image{height:190px!important;min-height:190px!important;max-height:190px!important}#home .cb-home-brain-visual{right:12px!important;width:86px!important;height:86px!important;font-size:52px!important;opacity:.9}#home .cb-home-image-copy{left:16px!important;max-width:72%!important;gap:8px!important}#home .cb-home-image-copy strong{font-size:22px!important}#home .cb-home-image-copy>span{font-size:10px!important}#home .cb-home-image-copy b{font-size:11px!important;padding:8px 10px!important}}
+</style>
 </body>
 </html>
