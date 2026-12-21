@@ -5405,8 +5405,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 /* Tarot: no drifting page background; a single fixed backdrop layer stays still while content scrolls. */
 body:has(#tarot.page.active){background:#07090d!important}
-body:has(#tarot.page.active):before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(4,6,10,.94),rgba(7,9,14,.82) 58%,rgba(5,7,11,.88)),url('https://images.unsplash.com/photo-151968只1393784-d120267933ba?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat}
-#tarot.page.active{position:relative;isolation:isolate;background:transparent!important;min-height:100vh}
+body:has(#tarot.page.active):before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,6,10,.94),rgba(7,9,14,.82) 58%,rgba(5,7,11,.88)),url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat}
+#tarot.page.active{position:relative;z-index:1;isolation:isolate;background:transparent!important;min-height:100vh}
 #tarot .kosmos-hero,#tarot .tarot-immersive-hero{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
 #tarot .tarot-immersive-hero{min-height:clamp(280px,36vh,370px)!important;overflow:hidden!important}
 #tarot .kosmos-grid{margin:12px auto!important}
