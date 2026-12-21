@@ -11967,14 +11967,16 @@ header .quick-menu button{
   border-radius:0!important;
 }
 
-</style>
-</body>
-</html>
 
 
-/* CONNECT: BRANDS-Werbefläche bleibt außerhalb des Video-Feeds. */
+/* CONNECT: BRANDS-Werbefläche im Feed vollständig ausblenden. */
+body:has(#feed.active) #connectAdRail,
 body:has(#feed.page.active) #connectAdRail{
   display:none!important;
   visibility:hidden!important;
   pointer-events:none!important;
 }
+</style>
+</body>
+</html>
+
