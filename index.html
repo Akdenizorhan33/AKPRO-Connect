@@ -5791,7 +5791,7 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
 <div class="menu-divider"></div>
 <div class="menu-caption">Mein Bereich</div>
 <button type="button" onclick="menuGo('dashboard')">✦ &nbsp;Übersicht</button>
-<button type="button" onclick="menuGo('wallet')">🪙 &nbsp;Wallet Connect Coins</button>
+<button type="button" onclick="menuGo('wallet')">🪙 &nbsp;Connect CC (CC) – Wallet</button>
 <button type="button" onclick="menuGo('profile')">👤 &nbsp;Mein Profil</button>
 <button type="button" onclick="menuGo('settings')">⚙ &nbsp;Einstellungen</button>
 <button type="button" id="memberLogoutButton" style="display:none" onclick="logoutUser()">↪ &nbsp;Abmelden</button>
@@ -5894,7 +5894,7 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
     <h3>1. Geltungsbereich</h3><p>Hier werden Betreiber, Geltungsbereich und Vertragspartner eindeutig benannt.</p>
     <h3>2. Connect-Konto</h3><p>Hier werden Registrierung, Mindestalter, Kontosicherheit, Sperrung und Kontolöschung geregelt.</p>
     <h3>3. Inhalte und Verhalten</h3><p>Hier werden Nutzerinhalte, Rechte an hochgeladenen Medien, verbotene Inhalte, Meldungen und Moderation geregelt.</p>
-    <h3>4. Coins, Geschenke und Zahlungen</h3><p>Vor Aktivierung sind Preisangaben, Kaufablauf, Widerruf, Erstattungen, Auszahlungen und die genaue Funktion virtueller Güter verbindlich festzulegen.</p>
+    <h3>4. CC, Geschenke und Zahlungen</h3><p>Vor Aktivierung sind Preisangaben, Kaufablauf, Widerruf, Erstattungen, Auszahlungen und die genaue Funktion virtueller Güter verbindlich festzulegen.</p>
     <h3>5. Verfügbarkeit und Haftung</h3><p>Die Regeln zu Verfügbarkeit, Haftung und Beendigung des Nutzungsverhältnisses müssen rechtlich geprüft ergänzt werden.</p>
     <button class="secondary" onclick="showPage('register')">Zur Registrierung</button>
   </div>
@@ -5907,7 +5907,7 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
     <p><strong>Arbeitsentwurf – vor Veröffentlichung vervollständigen.</strong></p>
     <p>Connect verarbeitet im aktuellen technischen Aufbau unter anderem Kontodaten, Profilangaben, Nachrichten sowie von Mitgliedern veröffentlichte Feed-Inhalte. Für eine rechtsgültige Datenschutzerklärung müssen sämtliche Datenflüsse und Dienstleister abschließend geprüft werden.</p>
     <h3>1. Verantwortlicher</h3><p>Betreibername und vollständige ladungsfähige Anschrift müssen hier ergänzt werden.</p>
-    <h3>2. Verarbeitete Daten und Zwecke</h3><p>Zu dokumentieren sind insbesondere Registrierung und Anmeldung, Profile, Nachrichten, Feed-Beiträge, Medien-Uploads, Coins und Geschenke sowie technische Protokolldaten.</p>
+    <h3>2. Verarbeitete Daten und Zwecke</h3><p>Zu dokumentieren sind insbesondere Registrierung und Anmeldung, Profile, Nachrichten, Feed-Beiträge, Medien-Uploads, CC und Geschenke sowie technische Protokolldaten.</p>
     <h3>3. Empfänger und Dienstleister</h3><p>Die eingesetzten Anbieter, insbesondere Hosting, Authentifizierung, Datenbank, Speicher und gegebenenfalls Zahlungsdienste, müssen mit ihren Rollen und aktuellen Vertragsgrundlagen aufgeführt werden.</p>
     <h3>4. Speicherdauer und Betroffenenrechte</h3><p>Konkrete Löschfristen, Auskunfts-, Berichtigungs-, Lösch- und weitere Datenschutzrechte sowie die zuständige Aufsichtsbehörde sind zu ergänzen.</p>
     <h3>5. Kontakt</h3><p>Datenschutzkontakt und gegebenenfalls Datenschutzbeauftragter müssen ergänzt werden.</p>
@@ -6054,11 +6054,11 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
 
   <div class="section-heading coins-heading">
     <div class="eyebrow">Dein virtuelles Guthaben</div>
-    <h2>AKPRO <span class="gold">COINS</span></h2>
+    <h2>Connect <span class="gold">COINS (CC)</span></h2>
   </div>
   <div class="balance-card balance-card-compact">
     <div class="balance-copy">
-      <p>Deine Coins für virtuelle Geschenke.</p>
+      <p>Deine Connect CC (CC) für virtuelle Geschenke.</p>
     </div>
     <div class="coin-orb" aria-hidden="true">🪙</div>
     <button onclick="showPage('wallet')">Wallet öffnen</button>
@@ -6067,11 +6067,11 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
 
 <section id="wallet" class="page">
   <div class="eyebrow">Dein virtuelles Guthaben</div>
-  <h2 class="gold">🪙 Wallet Connect Coins</h2>
+  <h2 class="gold">🪙 Connect CC (CC) – Wallet</h2>
   <div class="balance-card">
-    <h3>Verfügbare Coins</h3>
+    <h3>Verfügbare CC</h3>
     <div class="balance-number"><span id="coinBalance">0</span></div>
-    <p>Dein aktueller AKPRO-Coin-Stand</p>
+    <p>Dein aktueller Connect CC (CC)-Stand</p>
   </div>
   <div class="panel">
     <h3>Virtuelle Geschenke</h3>
@@ -6079,8 +6079,8 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
     <button onclick="showPage('members')">Mitglieder entdecken</button>
   </div>
   <div class="panel">
-    <h3>Coin-Aktivitäten</h3>
-    <div id="coinTransactions" aria-live="polite">Coin-Bewegungen werden geladen …</div>
+    <h3>CC-Aktivitäten</h3>
+    <div id="coinTransactions" aria-live="polite">CC-Bewegungen werden geladen …</div>
   </div>
 </section>
 
@@ -6147,7 +6147,7 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
   <div class="panel settings-panel">
     <h3>Mein Konto</h3>
     <button type="button" class="outline" onclick="showPage('profile')">Profil bearbeiten</button>
-    <button type="button" class="secondary" onclick="showPage('wallet')">Connect Coins & Wallet</button>
+    <button type="button" class="secondary" onclick="showPage('wallet')">Connect CC & Wallet</button>
     <button type="button" class="secondary" onclick="logoutUser()">Abmelden</button>
   </div>
   <p class="settings-note">Datenschutz-, Sichtbarkeits- und Benachrichtigungseinstellungen werden später mit deinem Konto verbunden. Diese Geräteoptionen ändern noch keine Kontodaten auf dem Server.</p>
@@ -6172,7 +6172,7 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
 <section id="tarot" class="page">
  <div class="kosmos-hero tarot-immersive-hero"><div class="eyebrow">CONNECT · TAROT-MAGIE</div><h2>Öffne das Tor zu deiner Intuition <span class="pink">✦</span></h2><p>Eine Karte, ein Symbol, ein neuer Blick auf deinen Weg.</p>
  <div class="tarot-oracle-scene tarot-unfold-stage" aria-label="Vier Tarot-Themen öffnen sich"><div class="tarot-unfold-core" aria-hidden="true"><span>✦</span></div><button type="button" class="tarot-unfold-panel panel-day" onclick="selectTarotThemeFromPortal('day')" aria-label="Tageskarte wählen"><b>01</b><strong>Tageskarte</strong><small>Dein Impuls für heute</small><i>✧</i></button><button type="button" class="tarot-unfold-panel panel-love" onclick="selectTarotThemeFromPortal('love')" aria-label="Liebe wählen"><b>02</b><strong>Liebe</strong><small>Herz und Gefühl</small><i>♡</i></button><button type="button" class="tarot-unfold-panel panel-partnership" onclick="selectTarotThemeFromPortal('partnership')" aria-label="Partnerschaft wählen"><b>03</b><strong>Partnerschaft</strong><small>Nähe und Verbindung</small><i>∞</i></button><button type="button" class="tarot-unfold-panel panel-decision" onclick="selectTarotThemeFromPortal('decision')" aria-label="Entscheidung wählen"><b>04</b><strong>Entscheidung</strong><small>Dein nächster Schritt</small><i>⌁</i></button></div>
- <div class="kosmos-grid"><article class="panel kosmos-panel tarot-panel"><div class="eyebrow">☾ DEINE TAROT-LEGUNG</div><h3>Eine Karte für deinen Moment</h3><label for="kosmosTarotTheme">Thema deiner Legung</label><select id="kosmosTarotTheme" onchange="updateKosmosTarotTheme()"><option value="day">Tageskarte</option><option value="love">Liebe</option><option value="partnership">Partnerschaft</option><option value="decision">Persönliche Entscheidung</option></select><div class="tarot-ritual-status" id="tarotRitualStatus" aria-live="polite">Wenn du bereit bist, öffne das Tor zu deiner Karte.</div><div class="tarot-card" id="kosmosTarotCard"><div class="tarot-card-inner"><span class="tarot-stars" aria-hidden="true"></span><strong>CONNECT</strong><span class="tarot-card-mark"></span><small>DEIN TAGESIMPULS</small></div></div><button type="button" id="kosmosTarotButton" class="cosmic-action-button tarot-draw-button" onclick="drawKosmosCard()">Tageskarte ziehen</button><section class="tarot-result-glass" id="kosmosTarotResult" aria-live="polite"><div class="eyebrow">✧ DEINE PERSÖNLICHE BOTSCHAFT</div><h4 id="kosmosTarotResultTitle">Dein Ergebnis erscheint hier</h4><p id="kosmosTarotText" class="kosmos-reading tarot-reading">Wähle ein Thema und ziehe deine Karte. Nach dem Aufdecken erscheint hier die ausführliche Deutung.</p><p id="kosmosTarotAdvice" class="tarot-advice">Dein persönlicher Impuls folgt nach dem Aufdecken.</p><div class="tarot-email-offer"><div><strong>Dein Ergebnis per E-Mail</strong><small>An deine registrierte Connect-Adresse · 30 Coins</small></div><button type="button" id="tarotEmailButton" class="cosmic-action-button tarot-email-button" data-symbol="✉" disabled onclick="sendKosmosTarotEmail()">E-Mail vorbereiten · 30 Coins</button></div><small class="tarot-email-note" id="tarotEmailNote">Ziehe zuerst deine Karte. Danach kannst du dein Ergebnis sicher an deine registrierte Connect-Adresse senden.</small></section><p class="kosmos-disclaimer">Tarot ist Inspiration und Unterhaltung – keine sichere Vorhersage.</p></article></div>
+ <div class="kosmos-grid"><article class="panel kosmos-panel tarot-panel"><div class="eyebrow">☾ DEINE TAROT-LEGUNG</div><h3>Eine Karte für deinen Moment</h3><label for="kosmosTarotTheme">Thema deiner Legung</label><select id="kosmosTarotTheme" onchange="updateKosmosTarotTheme()"><option value="day">Tageskarte</option><option value="love">Liebe</option><option value="partnership">Partnerschaft</option><option value="decision">Persönliche Entscheidung</option></select><div class="tarot-ritual-status" id="tarotRitualStatus" aria-live="polite">Wenn du bereit bist, öffne das Tor zu deiner Karte.</div><div class="tarot-card" id="kosmosTarotCard"><div class="tarot-card-inner"><span class="tarot-stars" aria-hidden="true"></span><strong>CONNECT</strong><span class="tarot-card-mark"></span><small>DEIN TAGESIMPULS</small></div></div><button type="button" id="kosmosTarotButton" class="cosmic-action-button tarot-draw-button" onclick="drawKosmosCard()">Tageskarte ziehen</button><section class="tarot-result-glass" id="kosmosTarotResult" aria-live="polite"><div class="eyebrow">✧ DEINE PERSÖNLICHE BOTSCHAFT</div><h4 id="kosmosTarotResultTitle">Dein Ergebnis erscheint hier</h4><p id="kosmosTarotText" class="kosmos-reading tarot-reading">Wähle ein Thema und ziehe deine Karte. Nach dem Aufdecken erscheint hier die ausführliche Deutung.</p><p id="kosmosTarotAdvice" class="tarot-advice">Dein persönlicher Impuls folgt nach dem Aufdecken.</p><div class="tarot-email-offer"><div><strong>Dein Ergebnis per E-Mail</strong><small>An deine registrierte Connect-Adresse · 30 CC</small></div><button type="button" id="tarotEmailButton" class="cosmic-action-button tarot-email-button" data-symbol="✉" disabled onclick="sendKosmosTarotEmail()">E-Mail vorbereiten · 30 CC</button></div><small class="tarot-email-note" id="tarotEmailNote">Ziehe zuerst deine Karte. Danach kannst du dein Ergebnis sicher an deine registrierte Connect-Adresse senden.</small></section><p class="kosmos-disclaimer">Tarot ist Inspiration und Unterhaltung – keine sichere Vorhersage.</p></article></div>
  </div>
  <div class="kosmos-footer panel"><strong>Dein Moment mit Connect Tarot.</strong><p>Die Karten sind Inspiration und Unterhaltung – keine sichere Vorhersage.</p><button type="button" class="cosmic-portal-button cosmic-horoscope-link" onclick="showPage('horoscope')">Zurück zum Horoskop</button></div>
 </section>
@@ -6261,16 +6261,16 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
         <button class="secondary" onclick="closeGiftShop()" aria-label="Geschenke schließen">✕</button>
       </div>
       <div class="gift-grid">
-        <div class="gift-card"><span class="gift-icon">❤️</span><h4>Herz</h4><p>10 Coins · 0,10 €</p><button onclick="selectGift('Herz',10)">Wählen</button></div>
-        <div class="gift-card"><span class="gift-icon">🌹</span><h4>Rose</h4><p>50 Coins · 0,50 €</p><button onclick="selectGift('Rose',50)">Wählen</button></div>
-        <div class="gift-card"><span class="gift-icon">⭐</span><h4>Stern</h4><p>100 Coins · 1 €</p><button onclick="selectGift('Stern',100)">Wählen</button></div>
-        <div class="gift-card"><span class="gift-icon">💐</span><h4>Blumenstrauß</h4><p>500 Coins · 5 €</p><button onclick="selectGift('Blumenstrauß',500)">Wählen</button></div>
-        <div class="gift-card"><span class="gift-icon">🧸</span><h4>Teddybär</h4><p>1.000 Coins · 10 €</p><button onclick="selectGift('Teddybär',1000)">Wählen</button></div>
-        <div class="gift-card"><span class="gift-icon">💎</span><h4>Diamant</h4><p>2.000 Coins · 20 €</p><button onclick="selectGift('Diamant',2000)">Wählen</button></div>
-        <div class="gift-card"><span class="gift-icon">👑</span><h4>Krone</h4><p>5.000 Coins · 50 €</p><button onclick="selectGift('Krone',5000)">Wählen</button></div>
-        <div class="gift-card"><span class="gift-icon">🏎️</span><h4>Supersportwagen</h4><p>10.000 Coins · 100 €</p><button onclick="selectGift('Supersportwagen',10000)">Wählen</button></div>
-        <div class="gift-card"><span class="gift-icon">🛥️</span><h4>Luxusyacht</h4><p>20.000 Coins · 200 €</p><button onclick="selectGift('Luxusyacht',20000)">Wählen</button></div>
-        <div class="gift-card gift-card-premium"><span class="gift-icon">🚀</span><h4>AKPRO Hypertech</h4><p>50.000 Coins · 500 €</p><button onclick="selectGift('AKPRO Hypertech',50000)">Wählen</button></div>
+        <div class="gift-card"><span class="gift-icon">❤️</span><h4>Herz</h4><p>10 CC · 0,10 €</p><button onclick="selectGift('Herz',10)">Wählen</button></div>
+        <div class="gift-card"><span class="gift-icon">🌹</span><h4>Rose</h4><p>50 CC · 0,50 €</p><button onclick="selectGift('Rose',50)">Wählen</button></div>
+        <div class="gift-card"><span class="gift-icon">⭐</span><h4>Stern</h4><p>100 CC · 1 €</p><button onclick="selectGift('Stern',100)">Wählen</button></div>
+        <div class="gift-card"><span class="gift-icon">💐</span><h4>Blumenstrauß</h4><p>500 CC · 5 €</p><button onclick="selectGift('Blumenstrauß',500)">Wählen</button></div>
+        <div class="gift-card"><span class="gift-icon">🧸</span><h4>Teddybär</h4><p>1.000 CC · 10 €</p><button onclick="selectGift('Teddybär',1000)">Wählen</button></div>
+        <div class="gift-card"><span class="gift-icon">💎</span><h4>Diamant</h4><p>2.000 CC · 20 €</p><button onclick="selectGift('Diamant',2000)">Wählen</button></div>
+        <div class="gift-card"><span class="gift-icon">👑</span><h4>Krone</h4><p>5.000 CC · 50 €</p><button onclick="selectGift('Krone',5000)">Wählen</button></div>
+        <div class="gift-card"><span class="gift-icon">🏎️</span><h4>Supersportwagen</h4><p>10.000 CC · 100 €</p><button onclick="selectGift('Supersportwagen',10000)">Wählen</button></div>
+        <div class="gift-card"><span class="gift-icon">🛥️</span><h4>Luxusyacht</h4><p>20.000 CC · 200 €</p><button onclick="selectGift('Luxusyacht',20000)">Wählen</button></div>
+        <div class="gift-card gift-card-premium"><span class="gift-icon">🚀</span><h4>AKPRO Hypertech</h4><p>50.000 CC · 500 €</p><button onclick="selectGift('AKPRO Hypertech',50000)">Wählen</button></div>
       </div>
     </div>
   </div>
@@ -6323,12 +6323,12 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
     <div class="ai-live-chat" id="aiLiveChat" aria-label="Connect KI-Unterhaltung">
       <div class="ai-pricing-notice">
         <strong>CONNECT KI-CHAT · FAIR & TRANSPARENT</strong>
-        <p>Die ersten <b>10 Nachrichten pro Konto sind kostenlos.</b> Danach kostet jede KI-Antwort <b>5 Coins (0,05 €)</b>.</p>
-        <label class="ai-paid-consent"><input type="checkbox" id="aiPaidConsent" onchange="updateAIConsent()"> Ich stimme der kostenpflichtigen Fortsetzung zu. Jede weitere KI-Antwort kostet 5 Coins (0,05 €).</label>
+        <p>Die ersten <b>10 Nachrichten pro Konto sind kostenlos.</b> Danach kostet jede KI-Antwort <b>5 CC (0,05 €)</b>.</p>
+        <label class="ai-paid-consent"><input type="checkbox" id="aiPaidConsent" onchange="updateAIConsent()"> Ich stimme der kostenpflichtigen Fortsetzung zu. Jede weitere KI-Antwort kostet 5 CC (0,05 €).</label>
       </div>
       <div class="ai-live-messages" id="aiLiveMessages" aria-live="polite"><div class="ai-live-message assistant">Wähle eine virtuelle Persönlichkeit und beginne mit 3 kostenlosen Nachrichten.</div></div>
       <div class="ai-live-compose"><textarea id="aiLiveInput" maxlength="2000" placeholder="Deine Nachricht …" aria-label="Nachricht an die KI"></textarea><button type="button" id="aiLiveSend" onclick="sendAIMessage()" disabled>Senden</button></div>
-      <div class="ai-live-status" id="aiLiveStatus">3 kostenlose Nachrichten · danach 5 Coins je KI-Antwort</div>
+      <div class="ai-live-status" id="aiLiveStatus">3 kostenlose Nachrichten · danach 5 CC je KI-Antwort</div>
     </div>
   </div>
 </section>
@@ -6499,15 +6499,15 @@ async function sendAIMessage() {
     if (!data?.reply) throw new Error(data?.error || "Keine Antwort erhalten.");
     aiConversation.push({role:"assistant",content:data.reply});
     if (status) status.textContent = data.charge_kind === "free"
-      ? "Kostenlos · noch " + data.free_remaining + " freie Nachrichten · Guthaben " + data.balance + " Coins"
-      : "5 Coins berechnet · verbleibendes Guthaben " + data.balance + " Coins";
+      ? "Kostenlos · noch " + data.free_remaining + " freie Nachrichten · Guthaben " + data.balance + " CC"
+      : "5 CC berechnet · verbleibendes Guthaben " + data.balance + " CC";
   } catch (error) {
     // Bei einem Server-/Abrechnungsfehler bleibt der Text im Eingabefeld,
     // damit das Mitglied ihn nach Behebung erneut senden kann.
     const failedUserIndex = aiConversation.map(entry => entry.role).lastIndexOf("user");
     if (failedUserIndex >= 0) aiConversation.splice(failedUserIndex, 1);
     if (input && !input.value.trim()) input.value = message;
-    console.error("Connect KI-Anfrage:", error); const detail = "Connect: Unser KI-Dienst antwortet gerade nicht. Es wurden keine Connect Coins berechnet. Bitte versuche es später erneut."; if (status) status.textContent = detail;
+    console.error("Connect KI-Anfrage:", error); const detail = "Connect: Unser KI-Dienst antwortet gerade nicht. Es wurden keine Connect CC berechnet. Bitte versuche es später erneut."; if (status) status.textContent = detail;
   } finally {
     aiRequestPending = false;
     button.disabled = !selectedAICharacter;
@@ -6518,7 +6518,7 @@ async function sendAIMessage() {
 function updateAIConsent() {
   const consent = document.getElementById("aiPaidConsent");
   const status = document.getElementById("aiLiveStatus");
-  if (consent?.checked && status) status.textContent = "Kostenpflichtige Fortsetzung bestätigt · 5 Coins (0,05 €) je KI-Antwort. Die Abbuchung erfolgt erst bei erfolgreicher Antwort.";
+  if (consent?.checked && status) status.textContent = "Kostenpflichtige Fortsetzung bestätigt · 5 CC (0,05 €) je KI-Antwort. Die Abbuchung erfolgt erst bei erfolgreicher Antwort.";
 }
 
 let activeAIProfileName="";
@@ -6587,7 +6587,7 @@ function selectAICharacter(name) {
   const sendButton = document.getElementById("aiLiveSend");
   if (sendButton) sendButton.disabled = false;
   const status = document.getElementById("aiLiveStatus");
-  if (status) status.textContent = "Ausgewählt: " + name + " · 3 kostenlose Nachrichten pro Konto, danach 5 Coins je Antwort.";
+  if (status) status.textContent = "Ausgewählt: " + name + " · 3 kostenlose Nachrichten pro Konto, danach 5 CC je Antwort.";
   renderAIConversation();
   const profiles = {
     Mia:{age:"22",tagline:"Blonde Beauty",icon:"M"},
@@ -6606,7 +6606,7 @@ function selectAICharacter(name) {
   const copy = document.getElementById("aiPreviewText");
   const avatar = document.getElementById("aiProfileAvatar");
   if (title) title.textContent = name + (profile.age ? " · " + profile.age : "");
-  if (copy) copy.textContent = profile.tagline + ". Dieses Profil gehört zu einer virtuellen KI-Persönlichkeit von Connect. Starte mit 3 kostenlosen Nachrichten pro Konto; danach kostet jede KI-Antwort 5 Coins (0,05 €).";
+  if (copy) copy.textContent = profile.tagline + ". Dieses Profil gehört zu einer virtuellen KI-Persönlichkeit von Connect. Starte mit 3 kostenlosen Nachrichten pro Konto; danach kostet jede KI-Antwort 5 CC (0,05 €).";
   if (avatar) avatar.textContent = profile.icon;
   document.getElementById("aiCharacterPreview")?.classList.add("is-visible");
   document.getElementById("aiCharacterPreview")?.scrollIntoView({behavior:"smooth",block:"nearest"});
@@ -6754,7 +6754,7 @@ let connectTarotCurrentReading=null;
 function resetTarotEmailState(){
  const emailButton=document.getElementById("tarotEmailButton");
  const emailNote=document.getElementById("tarotEmailNote");
- if(emailButton){emailButton.disabled=true;emailButton.textContent="Ergebnis per E-Mail · 30 Coins";}
+ if(emailButton){emailButton.disabled=true;emailButton.textContent="Ergebnis per E-Mail · 30 CC";}
  if(emailNote)emailNote.textContent="Ziehe zuerst deine Karte. Danach kannst du dein Ergebnis sicher an deine registrierte Connect-Adresse senden.";
 }
 let connectTarotRitualTimer=null;
@@ -6843,8 +6843,8 @@ function drawKosmosCard(){
    if(advice)advice.textContent=adviceText;
    const emailButton=document.getElementById("tarotEmailButton");
    const emailNote=document.getElementById("tarotEmailNote");
-   if(emailButton){emailButton.disabled=false;emailButton.textContent="Ergebnis per E-Mail · 30 Coins";}
-   if(emailNote)emailNote.textContent="An deine bestätigte Connect-Adresse · 30 Coins. Der Versand wird aktiv, sobald die Mail-Zugangsdaten hinterlegt sind; ohne erfolgreichen Versand keine Abbuchung.";
+   if(emailButton){emailButton.disabled=false;emailButton.textContent="Ergebnis per E-Mail · 30 CC";}
+   if(emailNote)emailNote.textContent="An deine bestätigte Connect-Adresse · 30 CC. Der Versand wird aktiv, sobald die Mail-Zugangsdaten hinterlegt sind; ohne erfolgreichen Versand keine Abbuchung.";
    if(button){button.disabled=false;button.textContent=(themed?.button||"✦ Tageskarte ziehen").replace(/^[^ ]+ /,"Noch eine Karte ziehen");}
    const result=document.getElementById("kosmosTarotResult");
    if(result){result.classList.remove("tarot-result-arrive");void result.offsetWidth;result.classList.add("tarot-result-arrive");setTimeout(()=>result.scrollIntoView({behavior:"smooth",block:"start"}),420);}
@@ -6867,16 +6867,16 @@ async function sendKosmosTarotEmail(){
   if(error)throw error;
   if(!data?.success)throw new Error(data?.error||"Der E-Mail-Versand konnte nicht bestätigt werden.");
   button.textContent="Ergebnis gesendet ✓";
-  if(note)note.textContent="Dein Tarot-Ergebnis wurde an deine registrierte Connect-Adresse gesendet. 30 Coins wurden abgebucht.";
+  if(note)note.textContent="Dein Tarot-Ergebnis wurde an deine registrierte Connect-Adresse gesendet. 30 CC wurden abgebucht.";
  }catch(error){
   console.error("Connect Tarot E-Mail:",error);
-  button.disabled=false;button.textContent="Erneut versuchen · 30 Coins";
+  button.disabled=false;button.textContent="Erneut versuchen · 30 CC";
   let payload=null;
   try{if(error?.context?.json)payload=await error.context.json();}catch(e){}
   const message=payload?.error||error?.message||"Der Versanddienst ist noch nicht eingerichtet.";
   if(note){
-   if(payload?.code==="EMAIL_PROVIDER_NOT_CONFIGURED")note.textContent="Der sichere E-Mail-Dienst benötigt noch einen Resend-Versandschlüssel und eine bestätigte Absenderadresse. Es wurden keine Coins abgebucht.";
-   else if(payload?.refunded===true)note.textContent=message+" Die 30 Coins wurden zurückerstattet.";
+   if(payload?.code==="EMAIL_PROVIDER_NOT_CONFIGURED")note.textContent="Der sichere E-Mail-Dienst benötigt noch einen Resend-Versandschlüssel und eine bestätigte Absenderadresse. Es wurden keine CC abgebucht.";
+   else if(payload?.refunded===true)note.textContent=message+" Die 30 CC wurden zurückerstattet.";
    else if(payload?.refunded===false)note.textContent=message+" Bitte prüfe die Wallet-Aktivität; die Rückerstattung konnte nicht automatisch bestätigt werden.";
    else note.textContent=message;
   }
@@ -8060,7 +8060,7 @@ async function loadMessages() {
 
           const amount = document.createElement("div");
           amount.style.cssText = "font-size:12px;color:#d5e8f2;margin-top:5px";
-          amount.textContent = Number(gift.amount || 0).toLocaleString("de-DE") + " Coins";
+          amount.textContent = Number(gift.amount || 0).toLocaleString("de-DE") + " CC";
 
           item.append(sender, giftTitle, amount);
           box.appendChild(item);
@@ -8152,10 +8152,10 @@ async function loadCoinTransactions() {
   const list = document.getElementById("coinTransactions");
   if (!list) return;
   if (!currentUser || !db) {
-    list.textContent = "Bitte melde dich an, um deine Coin-Aktivitäten zu sehen.";
+    list.textContent = "Bitte melde dich an, um deine CC-Aktivitäten zu sehen.";
     return;
   }
-  list.textContent = "Coin-Bewegungen werden geladen …";
+  list.textContent = "CC-Bewegungen werden geladen …";
   const { data, error } = await db
     .from("coin_transactions")
     .select("id, created_at, amount, type, description")
@@ -8163,12 +8163,12 @@ async function loadCoinTransactions() {
     .order("created_at", { ascending: false })
     .limit(30);
   if (error) {
-    console.error("Coin-Aktivitäten:", error.message);
-    list.textContent = "Coin-Aktivitäten konnten gerade nicht geladen werden.";
+    console.error("CC-Aktivitäten:", error.message);
+    list.textContent = "CC-Aktivitäten konnten gerade nicht geladen werden.";
     return;
   }
   if (!data || data.length === 0) {
-    list.textContent = "Noch keine Coin-Bewegungen vorhanden.";
+    list.textContent = "Noch keine CC-Bewegungen vorhanden.";
     return;
   }
   const rows = data.map((item) => {
@@ -8180,7 +8180,7 @@ async function loadCoinTransactions() {
     title.textContent = item.description || (
       item.type === "test_gift_sent" ? "Testgeschenk versendet" :
       item.type === "test_gift_received" ? "Testgeschenk erhalten" :
-      item.type === "test_credit" ? "Testgutschrift" : "Coin-Bewegung"
+      item.type === "test_credit" ? "Testgutschrift" : "CC-Bewegung"
     );
     const date = document.createElement("small");
     date.textContent = new Date(item.created_at).toLocaleString("de-DE", {
@@ -8190,7 +8190,7 @@ async function loadCoinTransactions() {
     const amount = document.createElement("b");
     const value = Number(item.amount) || 0;
     amount.className = "coin-transaction-amount " + (value >= 0 ? "is-credit" : "is-debit");
-    amount.textContent = (value > 0 ? "+" : "") + value.toLocaleString("de-DE") + " Coins";
+    amount.textContent = (value > 0 ? "+" : "") + value.toLocaleString("de-DE") + " CC";
     row.append(copy, amount);
     return row;
   });
@@ -8230,7 +8230,7 @@ async function selectGift(name, price) {
   });
 
   const confirmed = confirm(
-    name + " für " + price.toLocaleString("de-DE") + " Coins (" + euroPrice + " €) an " +
+    name + " für " + price.toLocaleString("de-DE") + " CC (" + euroPrice + " €) an " +
     (activeChatUser.username || "Mitglied") + " senden?"
   );
 
@@ -8296,16 +8296,16 @@ modal.addEventListener("touchend", (event) => {
       <h3 style="margin:0 0 5px;color:#65efff;text-shadow:0 0 10px #55f2ff66">🎁 Geschenk senden</h3>
       <p style="margin:0 0 12px;color:#55F2FF;font-size:12px">An: ${akproEscape(feedGiftRecipientName)}</p>
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px">
-        <button type="button" onclick="sendFeedGift('Herz',10)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">❤️</span><br>Herz<br><small>10 Coins · 0,10 €</small></button>
-        <button type="button" onclick="sendFeedGift('Rose',50)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">🌹</span><br>Rose<br><small>50 Coins · 0,50 €</small></button>
-        <button type="button" onclick="sendFeedGift('Stern',100)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">⭐</span><br>Stern<br><small>100 Coins · 1 €</small></button>
-        <button type="button" onclick="sendFeedGift('Blumenstrauß',500)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">💐</span><br>Blumenstrauß<br><small>500 Coins · 5 €</small></button>
-        <button type="button" onclick="sendFeedGift('Teddybär',1000)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">🧸</span><br>Teddybär<br><small>1.000 Coins · 10 €</small></button>
-        <button type="button" onclick="sendFeedGift('Diamant',2000)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">💎</span><br>Diamant<br><small>2.000 Coins · 20 €</small></button>
-        <button type="button" onclick="sendFeedGift('Krone',5000)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">👑</span><br>Krone<br><small>5.000 Coins · 50 €</small></button>
-        <button type="button" onclick="sendFeedGift('Supersportwagen',10000)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">🏎️</span><br>Supersportwagen<br><small>10.000 Coins · 100 €</small></button>
-        <button type="button" onclick="sendFeedGift('Luxusyacht',20000)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">🛥️</span><br>Luxusyacht<br><small>20.000 Coins · 200 €</small></button>
-        <button type="button" class="gift-premium" onclick="sendFeedGift('AKPRO Hypertech',50000)" style="background:linear-gradient(145deg,#49351d,#101b2c);color:white;border:1px solid #ffd36e;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">🚀</span><br>AKPRO Hypertech<br><small>50.000 Coins · 500 €</small></button>
+        <button type="button" onclick="sendFeedGift('Herz',10)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">❤️</span><br>Herz<br><small>10 CC · 0,10 €</small></button>
+        <button type="button" onclick="sendFeedGift('Rose',50)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">🌹</span><br>Rose<br><small>50 CC · 0,50 €</small></button>
+        <button type="button" onclick="sendFeedGift('Stern',100)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">⭐</span><br>Stern<br><small>100 CC · 1 €</small></button>
+        <button type="button" onclick="sendFeedGift('Blumenstrauß',500)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">💐</span><br>Blumenstrauß<br><small>500 CC · 5 €</small></button>
+        <button type="button" onclick="sendFeedGift('Teddybär',1000)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">🧸</span><br>Teddybär<br><small>1.000 CC · 10 €</small></button>
+        <button type="button" onclick="sendFeedGift('Diamant',2000)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">💎</span><br>Diamant<br><small>2.000 CC · 20 €</small></button>
+        <button type="button" onclick="sendFeedGift('Krone',5000)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">👑</span><br>Krone<br><small>5.000 CC · 50 €</small></button>
+        <button type="button" onclick="sendFeedGift('Supersportwagen',10000)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">🏎️</span><br>Supersportwagen<br><small>10.000 CC · 100 €</small></button>
+        <button type="button" onclick="sendFeedGift('Luxusyacht',20000)" style="background:linear-gradient(145deg,#173b59,#0b1c31);color:white;border:1px solid #55f2ff55;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">🛥️</span><br>Luxusyacht<br><small>20.000 CC · 200 €</small></button>
+        <button type="button" class="gift-premium" onclick="sendFeedGift('AKPRO Hypertech',50000)" style="background:linear-gradient(145deg,#49351d,#101b2c);color:white;border:1px solid #ffd36e;border-radius:11px;padding:8px 3px;min-height:72px;font-size:11px"><span style="font-size:21px">🚀</span><br>AKPRO Hypertech<br><small>50.000 CC · 500 €</small></button>
       </div>
       <button type="button" onclick="document.getElementById('feedGiftModal').remove()"
         style="margin-top:10px;width:100%;min-height:32px;font-size:11px">Schließen</button>
@@ -8327,7 +8327,7 @@ async function sendFeedGift(name, price) {
   });
 
   if (!confirm(name + " für " + price.toLocaleString("de-DE") +
-      " Coins (" + euroPrice + " €) an " + feedGiftRecipientName + " senden?")) return;
+      " CC (" + euroPrice + " €) an " + feedGiftRecipientName + " senden?")) return;
 
   const { error } = await db.rpc("send_test_coin_gift", {
     p_recipient_id: feedGiftRecipientId,
@@ -9520,8 +9520,8 @@ loadFeedPosts();
    if(ritual)ritual.textContent="Deine Karte ist angekommen. Nimm dir Zeit für ihre Botschaft.";
    const emailButton=document.getElementById("tarotEmailButton");
    const emailNote=document.getElementById("tarotEmailNote");
-   if(emailButton){emailButton.disabled=false;emailButton.textContent="Ergebnis per E-Mail · 30 Coins";}
-   if(emailNote)emailNote.textContent="An deine bestätigte Connect-Adresse · 30 Coins. Ohne erfolgreichen Versand keine Abbuchung.";
+   if(emailButton){emailButton.disabled=false;emailButton.textContent="Ergebnis per E-Mail · 30 CC";}
+   if(emailNote)emailNote.textContent="An deine bestätigte Connect-Adresse · 30 CC. Ohne erfolgreichen Versand keine Abbuchung.";
    if(button){button.disabled=false;button.textContent=(themed?.button||"Tageskarte ziehen").replace(/^[^ ]+ /,"Noch eine Karte ziehen");}
    const result=document.getElementById("kosmosTarotResult");
    if(result){result.classList.remove("tarot-result-arrive");void result.offsetWidth;result.classList.add("tarot-result-arrive");}
@@ -10075,10 +10075,10 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&rail.classL
 <script id="connect-language-foundation-script-2026">
 (function(){
  const dict={
-  de:{login:"Anmelden",account:"Mein Bereich",social:"Social Feed",welcome:"Willkommen bei Connect",register:"Kostenlos registrieren",publish:"Video veröffentlichen",discover:"Entdecken",business:"Für Unternehmen",advertise:"Connect Spotlight",horoscope:"Connect Horoskop",tarot:"Connect Tarot",communication:"Kommunikation",ai:"KI-Chat",real:"Real Chat",messages:"Nachrichten",myarea:"Mein Bereich",wallet:"Wallet Connect Coins",profile:"Mein Profil",settings:"Einstellungen",home:"Startseite",match:"Match",create:"Erstellen",post:"Post",language:"Sprache"},
-  tr:{login:"Giriş yap",account:"Hesabım",social:"Sosyal Akış",welcome:"Connect'e hoş geldin",register:"Ücretsiz kayıt ol",publish:"Video yayınla",discover:"Keşfet",business:"Şirketler için",advertise:"Connect Spotlight",horoscope:"Connect Burçlar",tarot:"Connect Tarot",communication:"İletişim",ai:"Yapay Zekâ Sohbeti",real:"Gerçek Sohbet",messages:"Mesajlar",myarea:"Hesabım",wallet:"Connect Coin Cüzdanı",profile:"Profilim",settings:"Ayarlar",home:"Ana sayfa",match:"Eşleşme",create:"Oluştur",post:"Gönderi",language:"Dil"},
-  en:{login:"Log in",account:"My area",social:"Social feed",welcome:"Welcome to Connect",register:"Sign up for free",publish:"Publish video",discover:"Discover",business:"For businesses",advertise:"Connect Spotlight",horoscope:"Connect Horoscope",tarot:"Connect Tarot",communication:"Communication",ai:"AI chat",real:"Member chat",messages:"Messages",myarea:"My area",wallet:"Connect Coins Wallet",profile:"My profile",settings:"Settings",home:"Home",match:"Match",create:"Create",post:"Post",language:"Language"},
-  fr:{login:"Connexion",account:"Mon espace",social:"Fil social",welcome:"Bienvenue sur Connect",register:"Inscription gratuite",publish:"Publier une vidéo",discover:"Découvrir",business:"Pour les entreprises",advertise:"Connect Spotlight",horoscope:"Horoscope Connect",tarot:"Tarot Connect",communication:"Communication",ai:"Chat IA",real:"Chat membres",messages:"Messages",myarea:"Mon espace",wallet:"Portefeuille Connect Coins",profile:"Mon profil",settings:"Paramètres",home:"Accueil",match:"Rencontres",create:"Créer",post:"Publier",language:"Langue"}
+  de:{login:"Anmelden",account:"Mein Bereich",social:"Social Feed",welcome:"Willkommen bei Connect",register:"Kostenlos registrieren",publish:"Video veröffentlichen",discover:"Entdecken",business:"Für Unternehmen",advertise:"Connect Spotlight",horoscope:"Connect Horoskop",tarot:"Connect Tarot",communication:"Kommunikation",ai:"KI-Chat",real:"Real Chat",messages:"Nachrichten",myarea:"Mein Bereich",wallet:"Connect CC (CC) – Wallet",profile:"Mein Profil",settings:"Einstellungen",home:"Startseite",match:"Match",create:"Erstellen",post:"Post",language:"Sprache"},
+  tr:{login:"Giriş yap",account:"Hesabım",social:"Sosyal Akış",welcome:"Connect'e hoş geldin",register:"Ücretsiz kayıt ol",publish:"Video yayınla",discover:"Keşfet",business:"Şirketler için",advertise:"Connect Spotlight",horoscope:"Connect Burçlar",tarot:"Connect Tarot",communication:"İletişim",ai:"Yapay Zekâ Sohbeti",real:"Gerçek Sohbet",messages:"Mesajlar",myarea:"Hesabım",wallet:"Connect CC (CC) Cüzdanı",profile:"Profilim",settings:"Ayarlar",home:"Ana sayfa",match:"Eşleşme",create:"Oluştur",post:"Gönderi",language:"Dil"},
+  en:{login:"Log in",account:"My area",social:"Social feed",welcome:"Welcome to Connect",register:"Sign up for free",publish:"Publish video",discover:"Discover",business:"For businesses",advertise:"Connect Spotlight",horoscope:"Connect Horoscope",tarot:"Connect Tarot",communication:"Communication",ai:"AI chat",real:"Member chat",messages:"Messages",myarea:"My area",wallet:"Connect CC (CC) Wallet",profile:"My profile",settings:"Settings",home:"Home",match:"Match",create:"Create",post:"Post",language:"Language"},
+  fr:{login:"Connexion",account:"Mon espace",social:"Fil social",welcome:"Bienvenue sur Connect",register:"Inscription gratuite",publish:"Publier une vidéo",discover:"Découvrir",business:"Pour les entreprises",advertise:"Connect Spotlight",horoscope:"Horoscope Connect",tarot:"Tarot Connect",communication:"Communication",ai:"Chat IA",real:"Chat membres",messages:"Messages",myarea:"Mon espace",wallet:"Portefeuille Connect CC (CC)",profile:"Mon profil",settings:"Paramètres",home:"Accueil",match:"Rencontres",create:"Créer",post:"Publier",language:"Langue"}
  };
  const detected=()=>{const l=(navigator.language||"de").slice(0,2).toLowerCase();return dict[l]?l:"en";};
  window.setConnectLanguage=function(lang){
