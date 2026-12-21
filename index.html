@@ -11970,3 +11970,11 @@ header .quick-menu button{
 </style>
 </body>
 </html>
+
+
+/* CONNECT: BRANDS-Werbefläche bleibt außerhalb des Video-Feeds. */
+body:has(#feed.page.active) #connectAdRail{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
