@@ -5644,7 +5644,7 @@ header{
 </section>
 
 <section id="tarot" class="page">
- <div class="kosmos-hero tarot-immersive-hero"><div class="eyebrow">CONNECT · TAROT-MAGIE</div><h2>Öffne das Tor zu deiner Intuition <span class="pink">✦</span></h2><p>Eine Karte, ein Symbol, ein neuer Blick auf deinen Weg.</p><div class="tarot-oracle-scene tarot-bloom-scene" aria-hidden="true"><div class="tarot-bloom"><i class="petal petal-one"></i><i class="petal petal-two"></i><i class="petal petal-three"></i><i class="petal petal-four"></i><span class="bloom-core"></span><span class="bloom-ring"></span></div><span class="bloom-spark bloom-spark-one">✧</span><span class="bloom-spark bloom-spark-two">✦</span><span class="bloom-spark bloom-spark-three">✧</span></div></div>
+ <div class="kosmos-hero tarot-immersive-hero"><div class="eyebrow">CONNECT · TAROT-MAGIE</div><h2>Öffne das Tor zu deiner Intuition <span class="pink">✦</span></h2><p>Eine Karte, ein Symbol, ein neuer Blick auf deinen Weg.</p><div class="tarot-oracle-scene tarot-unfold-stage" aria-label="Vier Tarot-Themen öffnen sich"><div class="tarot-unfold-core" aria-hidden="true"><span>✦</span></div><button type="button" class="tarot-unfold-panel panel-day" onclick="selectTarotThemeFromPortal('day')" aria-label="Tageskarte wählen"><b>01</b><strong>Tageskarte</strong><small>Dein Impuls für heute</small><i>✧</i></button><button type="button" class="tarot-unfold-panel panel-love" onclick="selectTarotThemeFromPortal('love')" aria-label="Liebe wählen"><b>02</b><strong>Liebe</strong><small>Herz und Gefühl</small><i>♡</i></button><button type="button" class="tarot-unfold-panel panel-partnership" onclick="selectTarotThemeFromPortal('partnership')" aria-label="Partnerschaft wählen"><b>03</b><strong>Partnerschaft</strong><small>Nähe und Verbindung</small><i>∞</i></button><button type="button" class="tarot-unfold-panel panel-decision" onclick="selectTarotThemeFromPortal('decision')" aria-label="Entscheidung wählen"><b>04</b><strong>Entscheidung</strong><small>Dein nächster Schritt</small><i>⌁</i></button></div></div>
  <div class="kosmos-grid"><article class="panel kosmos-panel tarot-panel"><div class="eyebrow">☾ DEINE TAROT-LEGUNG</div><h3>Eine Karte für deinen Moment</h3><label for="kosmosTarotTheme">Thema deiner Legung</label><select id="kosmosTarotTheme" onchange="updateKosmosTarotTheme()"><option value="day">Tageskarte</option><option value="love">Liebe</option><option value="partnership">Partnerschaft</option><option value="decision">Persönliche Entscheidung</option></select><div class="tarot-ritual-status" id="tarotRitualStatus" aria-live="polite">Wenn du bereit bist, öffne das Tor zu deiner Karte.</div><div class="tarot-card" id="kosmosTarotCard"><div class="tarot-card-inner"><span class="tarot-stars" aria-hidden="true"></span><strong>CONNECT</strong><span class="tarot-card-mark"></span><small>DEIN TAGESIMPULS</small></div></div><button type="button" id="kosmosTarotButton" class="cosmic-action-button tarot-draw-button" onclick="drawKosmosCard()">Tageskarte ziehen</button><section class="tarot-result-glass" id="kosmosTarotResult" aria-live="polite"><div class="eyebrow">✧ DEINE PERSÖNLICHE BOTSCHAFT</div><h4 id="kosmosTarotResultTitle">Dein Ergebnis erscheint hier</h4><p id="kosmosTarotText" class="kosmos-reading tarot-reading">Wähle ein Thema und ziehe deine Karte. Nach dem Aufdecken erscheint hier die ausführliche Deutung.</p><p id="kosmosTarotAdvice" class="tarot-advice">Dein persönlicher Impuls folgt nach dem Aufdecken.</p><div class="tarot-email-offer"><div><strong>Dein Ergebnis per E-Mail</strong><small>An deine registrierte Connect-Adresse · 30 Coins</small></div><button type="button" id="tarotEmailButton" class="cosmic-action-button tarot-email-button" data-symbol="✉" disabled onclick="sendKosmosTarotEmail()">E-Mail vorbereiten · 30 Coins</button></div><small class="tarot-email-note" id="tarotEmailNote">Ziehe zuerst deine Karte. Danach kannst du dein Ergebnis sicher an deine registrierte Connect-Adresse senden.</small></section><p class="kosmos-disclaimer">Tarot ist Inspiration und Unterhaltung – keine sichere Vorhersage.</p></article></div>
  <div class="kosmos-footer panel"><strong>Dein Moment mit Connect Tarot.</strong><p>Die Karten sind Inspiration und Unterhaltung – keine sichere Vorhersage.</p><button type="button" class="cosmic-portal-button cosmic-horoscope-link" onclick="showPage('horoscope')">Zurück zum Horoskop</button></div>
 </section>
@@ -6188,6 +6188,16 @@ function resetTarotEmailState(){
 }
 let connectTarotRitualTimer=null;
 let connectTarotRitualRun=0;
+function selectTarotThemeFromPortal(theme){
+ const picker=document.getElementById("kosmosTarotTheme");
+ if(!picker)return;
+ picker.value=theme;
+ if(typeof updateKosmosTarotTheme==="function")updateKosmosTarotTheme();
+ const status=document.getElementById("tarotRitualStatus");
+ if(status)status.textContent="Thema gewählt. Wenn du bereit bist, ziehe deine Karte.";
+ const target=document.getElementById("kosmosTarotTheme");
+ if(target)target.scrollIntoView({behavior:"smooth",block:"center"});
+}
 function updateKosmosTarotTheme(){
  connectTarotRitualRun++;
  if(connectTarotRitualTimer)clearTimeout(connectTarotRitualTimer);
@@ -9479,6 +9489,30 @@ body:has(#tarot.page.active) #tarot .tarot-ritual-status{
 @media(prefers-reduced-motion:reduce){
  #tarot .tarot-bloom,#tarot .tarot-bloom .petal,#tarot .tarot-bloom .bloom-ring,#tarot .bloom-spark{animation:none!important}
 }
+
+
+/* TAROT PORTAL — four unfolding glass panels */
+#tarot .tarot-unfold-stage{position:absolute!important;right:1%!important;top:50%!important;transform:translateY(-50%)!important;width:min(51%,590px)!important;height:clamp(290px,36vh,390px)!important;display:block!important;perspective:1100px;overflow:visible!important;z-index:4}
+#tarot .tarot-unfold-core{position:absolute;left:50%;top:50%;width:82px;height:82px;transform:translate(-50%,-50%) rotate(45deg);border:1px solid rgba(255,230,167,.9);background:linear-gradient(145deg,rgba(255,240,190,.96),rgba(189,128,63,.9) 42%,rgba(113,76,151,.9));box-shadow:0 0 25px rgba(255,208,112,.65),0 0 80px rgba(183,125,255,.25),inset 0 0 20px rgba(255,255,255,.45);z-index:2;animation:tarotPortalCore 12s linear infinite}
+#tarot .tarot-unfold-core span{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-45deg);font-size:30px;color:#fff9dc;text-shadow:0 0 16px #fff0ae}
+#tarot .tarot-unfold-panel{position:absolute;left:50%;top:50%;width:44%;height:34%;display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;padding:15px 18px!important;gap:4px!important;text-align:left!important;border:1px solid rgba(255,231,178,.66)!important;border-radius:17px 30px 17px 30px!important;color:#fff8e9!important;background:linear-gradient(125deg,rgba(255,231,183,.22),rgba(150,105,202,.31) 48%,rgba(36,48,90,.72))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 32px rgba(0,0,0,.24),0 0 24px rgba(255,204,120,.12)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transform-origin:50% 50%;opacity:0;overflow:hidden;animation:tarotPanelUnfold .85s cubic-bezier(.16,.78,.22,1) forwards;transition:filter .25s ease,box-shadow .25s ease,border-color .25s ease!important}
+#tarot .tarot-unfold-panel b{font-size:10px;letter-spacing:.18em;color:#ffe1a0}
+#tarot .tarot-unfold-panel strong{font-size:clamp(13px,1.35vw,19px);font-weight:800;letter-spacing:.015em}
+#tarot .tarot-unfold-panel small{font-size:11px;color:rgba(255,247,228,.78)}
+#tarot .tarot-unfold-panel i{position:absolute;right:14px;top:12px;font-style:normal;font-size:23px;color:#ffe6ae;text-shadow:0 0 16px #ffcf78}
+#tarot .tarot-unfold-panel:hover{filter:brightness(1.2)!important;border-color:#fff0bd!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 36px rgba(0,0,0,.3),0 0 34px rgba(255,208,112,.28)!important}
+#tarot .tarot-unfold-panel:active{transform:scale(.97)!important}
+#tarot .panel-day{--x:-52%;--y:-112%;--r:-5deg;animation-delay:.15s}
+#tarot .panel-love{--x:4%;--y:-112%;--r:5deg;animation-delay:.38s}
+#tarot .panel-partnership{--x:-52%;--y:12%;--r:5deg;animation-delay:.61s}
+#tarot .panel-decision{--x:4%;--y:12%;--r:-5deg;animation-delay:.84s}
+@keyframes tarotPanelUnfold{0%{opacity:0;transform:translate(-50%,-50%) rotateX(-82deg) rotateZ(var(--r)) scale(.38);filter:blur(7px)}65%{opacity:1;transform:translate(var(--x),var(--y)) rotateZ(var(--r)) scale(1.035);filter:blur(0)}100%{opacity:1;transform:translate(var(--x),var(--y)) rotateZ(0) scale(1)}}
+@keyframes tarotPortalCore{to{transform:translate(-50%,-50%) rotate(405deg)}}
+#tarot .tarot-immersive-hero{min-height:clamp(330px,42vh,455px)!important;background:radial-gradient(ellipse at 79% 45%,rgba(255,205,111,.24),transparent 30%),radial-gradient(ellipse at 88% 75%,rgba(231,126,185,.25),transparent 42%),radial-gradient(ellipse at 64% 12%,rgba(143,111,255,.26),transparent 43%),linear-gradient(120deg,rgba(15,10,37,.45),rgba(31,16,56,.18),rgba(13,32,58,.28))!important;border:1px solid rgba(255,220,154,.25)!important;border-radius:26px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 50px rgba(0,0,0,.24),0 0 45px rgba(255,198,105,.08)!important;padding:clamp(24px,4vw,48px)!important}
+#tarot .tarot-immersive-hero h2,#tarot .tarot-immersive-hero p,#tarot .tarot-immersive-hero>.eyebrow{max-width:44%!important;position:relative;z-index:5}
+#tarot .tarot-immersive-hero h2{font-size:clamp(2rem,4vw,3.8rem)!important}
+@media(max-width:700px){#tarot .tarot-immersive-hero{min-height:650px!important;display:flex!important;justify-content:flex-start!important;padding:24px 18px!important}#tarot .tarot-immersive-hero h2,#tarot .tarot-immersive-hero p,#tarot .tarot-immersive-hero>.eyebrow{max-width:100%!important}#tarot .tarot-unfold-stage{top:auto!important;bottom:18px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:94%!important;height:330px!important}#tarot .tarot-unfold-panel{width:46%;height:37%;padding:12px!important;border-radius:13px 22px 13px 22px!important}#tarot .tarot-unfold-panel small{font-size:10px}#tarot .panel-day{--x:-52%;--y:-108%}#tarot .panel-love{--x:6%;--y:-108%}#tarot .panel-partnership{--x:-52%;--y:8%}#tarot .panel-decision{--x:6%;--y:8%}}
+@media(prefers-reduced-motion:reduce){#tarot .tarot-unfold-panel{animation:none!important;opacity:1!important;transform:translate(var(--x),var(--y))!important}#tarot .tarot-unfold-core{animation:none!important}}
 
 </style>
 
