@@ -6472,7 +6472,7 @@ async function sendAIMessage() {
     return;
   }
   if (!db) {
-    if (status) status.textContent = "Verbindung zu Supabase fehlt noch.";
+    if (status) status.textContent = "Connect: Die Verbindung wird gerade vorbereitet. Bitte versuche es gleich erneut.";
     return;
   }
   aiConversation.push({role:"user",content:message});
@@ -7033,8 +7033,7 @@ async function registerUser() {
   }
 
   if (!db) {
-    message.textContent =
-      "Supabase ist nicht verfügbar.";
+    message.textContent = "Connect: Der Kontodienst ist gerade nicht erreichbar. Bitte versuche es später erneut.";
     return;
   }
 
@@ -7085,8 +7084,7 @@ async function loginUser() {
   }
 
   if (!db) {
-    message.textContent =
-      "Supabase ist nicht verfügbar.";
+    message.textContent = "Connect: Der Kontodienst ist gerade nicht erreichbar. Bitte versuche es später erneut.";
     return;
   }
 
@@ -8245,7 +8243,7 @@ async function selectGift(name, price) {
   });
 
   if (error) {
-    alert("Geschenk konnte nicht gesendet werden: " + error.message);
+    console.error("Connect Geschenk senden:", error); alert("Connect: Dein Geschenk konnte gerade nicht versendet werden. Bitte versuche es erneut.");
     return;
   }
 
@@ -8337,7 +8335,7 @@ async function sendFeedGift(name, price) {
   });
 
   if (error) {
-    alert("Geschenk konnte nicht gesendet werden: " + error.message);
+    console.error("Connect Geschenk senden:", error); alert("Connect: Dein Geschenk konnte gerade nicht versendet werden. Bitte versuche es erneut.");
     return;
   }
 
