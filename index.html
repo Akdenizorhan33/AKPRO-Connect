@@ -5402,6 +5402,7 @@ url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fi
 <div class="menu-caption">Entdecken</div>
 <button type="button" onclick="menuGo('horoscope')">☼ &nbsp;Connect Horoskop</button>
 <button type="button" onclick="menuGo('tarot')">✦ &nbsp;Connect Tarot</button>
+<button type="button" onclick="menuGo('advertise')">✧ &nbsp;Bei Connect werben</button>
 <div class="menu-divider"></div>
 <div class="menu-caption">Kommunikation</div>
 <button type="button" onclick="menuGo('ai')">🤖 &nbsp;KI-Chat</button>
@@ -5760,6 +5761,43 @@ url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fi
  <div class="kosmos-hero tarot-immersive-hero"><div class="eyebrow">CONNECT · TAROT-MAGIE</div><h2>Öffne das Tor zu deiner Intuition <span class="pink">✦</span></h2><p>Eine Karte, ein Symbol, ein neuer Blick auf deinen Weg.</p><div class="tarot-oracle-scene tarot-unfold-stage" aria-label="Vier Tarot-Themen öffnen sich"><div class="tarot-unfold-core" aria-hidden="true"><span>✦</span></div><button type="button" class="tarot-unfold-panel panel-day" onclick="selectTarotThemeFromPortal('day')" aria-label="Tageskarte wählen"><b>01</b><strong>Tageskarte</strong><small>Dein Impuls für heute</small><i>✧</i></button><button type="button" class="tarot-unfold-panel panel-love" onclick="selectTarotThemeFromPortal('love')" aria-label="Liebe wählen"><b>02</b><strong>Liebe</strong><small>Herz und Gefühl</small><i>♡</i></button><button type="button" class="tarot-unfold-panel panel-partnership" onclick="selectTarotThemeFromPortal('partnership')" aria-label="Partnerschaft wählen"><b>03</b><strong>Partnerschaft</strong><small>Nähe und Verbindung</small><i>∞</i></button><button type="button" class="tarot-unfold-panel panel-decision" onclick="selectTarotThemeFromPortal('decision')" aria-label="Entscheidung wählen"><b>04</b><strong>Entscheidung</strong><small>Dein nächster Schritt</small><i>⌁</i></button></div></div>
  <div class="kosmos-grid"><article class="panel kosmos-panel tarot-panel"><div class="eyebrow">☾ DEINE TAROT-LEGUNG</div><h3>Eine Karte für deinen Moment</h3><label for="kosmosTarotTheme">Thema deiner Legung</label><select id="kosmosTarotTheme" onchange="updateKosmosTarotTheme()"><option value="day">Tageskarte</option><option value="love">Liebe</option><option value="partnership">Partnerschaft</option><option value="decision">Persönliche Entscheidung</option></select><div class="tarot-ritual-status" id="tarotRitualStatus" aria-live="polite">Wenn du bereit bist, öffne das Tor zu deiner Karte.</div><div class="tarot-card" id="kosmosTarotCard"><div class="tarot-card-inner"><span class="tarot-stars" aria-hidden="true"></span><strong>CONNECT</strong><span class="tarot-card-mark"></span><small>DEIN TAGESIMPULS</small></div></div><button type="button" id="kosmosTarotButton" class="cosmic-action-button tarot-draw-button" onclick="drawKosmosCard()">Tageskarte ziehen</button><section class="tarot-result-glass" id="kosmosTarotResult" aria-live="polite"><div class="eyebrow">✧ DEINE PERSÖNLICHE BOTSCHAFT</div><h4 id="kosmosTarotResultTitle">Dein Ergebnis erscheint hier</h4><p id="kosmosTarotText" class="kosmos-reading tarot-reading">Wähle ein Thema und ziehe deine Karte. Nach dem Aufdecken erscheint hier die ausführliche Deutung.</p><p id="kosmosTarotAdvice" class="tarot-advice">Dein persönlicher Impuls folgt nach dem Aufdecken.</p><div class="tarot-email-offer"><div><strong>Dein Ergebnis per E-Mail</strong><small>An deine registrierte Connect-Adresse · 30 Coins</small></div><button type="button" id="tarotEmailButton" class="cosmic-action-button tarot-email-button" data-symbol="✉" disabled onclick="sendKosmosTarotEmail()">E-Mail vorbereiten · 30 Coins</button></div><small class="tarot-email-note" id="tarotEmailNote">Ziehe zuerst deine Karte. Danach kannst du dein Ergebnis sicher an deine registrierte Connect-Adresse senden.</small></section><p class="kosmos-disclaimer">Tarot ist Inspiration und Unterhaltung – keine sichere Vorhersage.</p></article></div>
  <div class="kosmos-footer panel"><strong>Dein Moment mit Connect Tarot.</strong><p>Die Karten sind Inspiration und Unterhaltung – keine sichere Vorhersage.</p><button type="button" class="cosmic-portal-button cosmic-horoscope-link" onclick="showPage('horoscope')">Zurück zum Horoskop</button></div>
+</section>
+
+<section id="advertise" class="page connect-spotlight-page">
+  <div class="connect-spotlight-hero">
+    <div class="connect-spotlight-kicker">CONNECT SPOTLIGHT · FÜR UNTERNEHMEN</div>
+    <h2>Deine Marke.<br><span>Deine Bühne.</span></h2>
+    <p>Präsentiere dein Unternehmen, deine Produkte oder dein lokales Angebot in der Connect-Community.</p>
+    <div class="connect-spotlight-trust">✦ Persönliche Prüfung · Klare Werbekennzeichnung · Transparente Laufzeiten</div>
+  </div>
+  <div class="connect-spotlight-section-head"><div><div class="eyebrow">WERBUNG, DIE ZU CONNECT PASST</div><h3>Wähle deinen Werbeplatz</h3></div><span class="connect-spotlight-note">Beispielpakete</span></div>
+  <div class="connect-spotlight-packages">
+    <button type="button" class="connect-ad-package" data-package="Starter" data-price="29" aria-pressed="false" onclick="selectConnectAdPackage(this)">
+      <span class="connect-ad-package-top"><b>STARTER</b><span>7 Tage</span></span><strong>29 €</strong><small>Für den ersten Auftritt und zeitlich begrenzte Angebote.</small><i>Starter wählen ↗</i>
+    </button>
+    <button type="button" class="connect-ad-package is-selected" data-package="Business" data-price="99" aria-pressed="true" onclick="selectConnectAdPackage(this)">
+      <span class="connect-ad-package-top"><b>BUSINESS</b><span>30 Tage</span></span><strong>99 €</strong><small>Mehr Zeit, um dein Unternehmen sichtbar zu machen.</small><i>Beliebte Wahl · Ausgewählt</i>
+    </button>
+    <button type="button" class="connect-ad-package" data-package="Premium" data-price="199" aria-pressed="false" onclick="selectConnectAdPackage(this)">
+      <span class="connect-ad-package-top"><b>PREMIUM</b><span>30 Tage</span></span><strong>199 €</strong><small>Hervorgehobene Platzierung im Spotlight-Bereich.</small><i>Premium wählen ↗</i>
+    </button>
+  </div>
+  <div class="connect-spotlight-booking">
+    <div class="connect-spotlight-form-intro"><div class="eyebrow">IN 2 MINUTEN ANGEFRAGT</div><h3>Erzähl uns von deiner Werbung</h3><p>Die Anfrage ist zunächst unverbindlich. Wir prüfen die Anzeige und bestätigen Preis, Zeitraum und Veröffentlichung persönlich.</p></div>
+    <form id="connectAdBookingForm" class="connect-ad-form" onsubmit="submitConnectAdRequest(event)">
+      <input type="hidden" id="connectAdPackage" name="package" value="Business">
+      <label>Unternehmen oder Marke<input name="company" required maxlength="100" placeholder="Name deines Unternehmens"></label>
+      <div class="connect-ad-form-row"><label>Dein Name<input name="contact" required maxlength="80" placeholder="Ansprechpartner"></label><label>E-Mail-Adresse<input name="email" type="email" required maxlength="160" placeholder="name@firma.de"></label></div>
+      <label>Was möchtest du bewerben?<textarea name="campaign" required maxlength="700" rows="3" placeholder="Beschreibe dein Angebot, Produkt oder deine Dienstleistung …"></textarea></label>
+      <label>Link zu deiner Website (optional)<input name="website" type="url" maxlength="300" placeholder="https://www.deine-firma.de"></label>
+      <label class="connect-ad-consent"><input type="checkbox" required> Ich bestätige, dass ich zur Übermittlung dieser Werbeanfrage berechtigt bin und die Angaben stimmen.</label>
+      <div class="connect-ad-selected-summary"><span>Ausgewähltes Paket</span><strong id="connectAdSelectedSummary">Business · 30 Tage · 99 €</strong></div>
+      <button class="connect-ad-submit" type="submit">Unverbindliche Werbeanfrage vorbereiten <span>↗</span></button>
+      <p class="connect-ad-legal">Noch keine Zahlung und keine automatische Veröffentlichung. Die Anfrage wird in dieser Vorschau nicht an Connect übermittelt. Ein verbindlicher Auftrag entsteht erst nach persönlicher Bestätigung.</p>
+      <div id="connectAdRequestStatus" class="connect-ad-request-status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+  <div class="connect-spotlight-owner"><span>✦</span><div><b>Du bist selbst Teil von Connect?</b><p>Eigene Projekte und Familienwerbung kannst du als Betreiber später separat und kostenlos in deinem internen Werbebereich verwalten.</p></div></div>
 </section>
 
 <section id="members" class="page">
@@ -9671,5 +9709,28 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&rail.classL
 })();
 </script>
 
-</body>
+<script id="connect-spotlight-booking">
+function selectConnectAdPackage(button){
+  if(!button)return;
+  document.querySelectorAll('.connect-ad-package').forEach(item=>{item.classList.remove('is-selected');item.setAttribute('aria-pressed','false');});
+  button.classList.add('is-selected');button.setAttribute('aria-pressed','true');
+  const name=button.dataset.package||'Business',price=button.dataset.price||'99';
+  const days=name==='Starter'?'7 Tage':'30 Tage';
+  const hidden=document.getElementById('connectAdPackage');if(hidden)hidden.value=name;
+  const summary=document.getElementById('connectAdSelectedSummary');if(summary)summary.textContent=name+' · '+days+' · '+price+' €';
+}
+function submitConnectAdRequest(event){
+  event.preventDefault();
+  const form=event.currentTarget;if(!form.reportValidity())return;
+  const data=new FormData(form),status=document.getElementById('connectAdRequestStatus');
+  const packageName=String(data.get('package')||'Business');
+  const price=({Starter:'29',Business:'99',Premium:'199'})[packageName]||'';
+  const company=String(data.get('company')||'').trim();
+  if(status){
+    status.textContent='Danke, '+company+'! Deine Anfrage für das Paket '+packageName+' ('+price+' €) ist in dieser Vorschau vollständig vorbereitet. Sie wurde noch nicht versendet, gespeichert oder kostenpflichtig gebucht. Für den echten Betrieb verbinden wir als nächsten Schritt ein sicheres Anfrage-Backend und die Zahlungsfreigabe.';
+    status.classList.add('is-visible');
+  }
+}
+</script>
+\n</body>
 </html>
