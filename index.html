@@ -21,7 +21,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
 
-<style>
+<style id="connect-main-stylesheet-2026">
+
 :root{
   --bg:#090f20;
   --surface:#111b30;
@@ -2740,10 +2741,8 @@ body:not(:has(#feed.page.active))>main>.page.active{
   scrollbar-width:thin;scrollbar-color:rgba(48,154,255,.35) transparent;
 }
 
-</style>
 
 
-<style>
 /* CONNECT FIXED SCREEN — no body scrolling; content stays inside app frame */
 html,body{height:100%;overscroll-behavior:none}
 body:not(:has(#feed.page.active)){
@@ -2895,10 +2894,8 @@ body:not(:has(#feed.page.active)) .brand span{
  #home .grid .tile:hover{transform:translateY(-5px);box-shadow:0 26px 56px rgba(0,0,0,.34)}
 }
 
-</style>
 
 
-<style>
 /* CONNECT HOROSCOPE & TAROT — one-screen glass layout */
 body:not(:has(#feed.page.active)) main>#horoscope.page.active,
 body:not(:has(#feed.page.active)) main>#tarot.page.active{
@@ -2999,10 +2996,8 @@ body:not(:has(#feed.page.active)) main>#tarot.page.active{
   #horoscope .kosmos-footer button,#tarot .kosmos-footer button,
   #horoscope .kosmos-panel button,#tarot .kosmos-panel button{min-height:34px!important;padding:7px 14px!important;font-size:12px!important}
 }
-</style>
 
 
-<style>
 /* CONNECT FINAL PAGE FIT + BOTTOM LEGAL BAR */
 /* Keep the two cosmic pages inside the available frame: hero + one compact glass panel. */
 body:not(:has(#feed.page.active)) main>#horoscope.page.active,
@@ -3085,10 +3080,8 @@ body:not(:has(#feed.page.active))>footer a{color:#d8eaff!important;text-decorati
  #tarot .tarot-card-mark,#tarot .tarot-card-mark svg{width:33px!important;height:33px!important}
  #tarot .tarot-reading{max-height:45px!important}
 }
-</style>
 
 
-<style>
 /* CONNECT FASCINATION CLEAN 3D — visual-only polish */
 body:not(:has(#feed.page.active)){
   background:
@@ -3160,11 +3153,8 @@ body:not(:has(#feed.page.active)) .eyebrow{ text-shadow:0 0 14px rgba(48,154,255
   body:not(:has(#feed.page.active)) .panel{backdrop-filter:blur(12px)}
   body:not(:has(#feed.page.active)) .tile{box-shadow:0 9px 22px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.08)}
 }
-</style>
 
 
-
-<style>
 /* CONNECT CLEAN HIGH-TECH — frameless surfaces; feed and emblems untouched */
 body:not(:has(#feed.page.active)) .hero,
 body:not(:has(#feed.page.active)) .panel,
@@ -3205,11 +3195,8 @@ body:not(:has(#feed.page.active)) main button:hover{
   box-shadow:0 12px 28px rgba(0,0,0,.20),0 0 22px rgba(48,154,255,.12)!important;
 }
 /* Brand marks and symbolic emblems are intentionally not restyled in this pass. */
-</style>
 
 
-
-<style>
 /* CONNECT HOME — let the photograph lead; feed and brand emblems stay untouched */
 body:not(:has(#feed.page.active)) #home .hero{
   position:relative!important;
@@ -3300,10 +3287,8 @@ body:not(:has(#feed.page.active)) #home .grid .tile{
     min-width:132px!important;font-size:12px!important;
   }
 }
-</style>
 
 
-<style>
 /* CONNECT TAROT + COMPACT AI PORTRAITS — 2026-12-19 */
 #tarot .tarot-panel{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important}
 #tarot .tarot-card{
@@ -3384,10 +3369,8 @@ body.ai-profile-open{overflow:hidden!important}
   #ai .ai-portrait{animation:none!important}
   #ai .ai-character,#tarot .tarot-card{transition:none!important}
 }
-</style>
 
 
-<style>
 /* CONNECT AI CLEAN LEFT ALIGN — 2026-12-19 */
 #ai.page.active{
   display:block!important;
@@ -3443,10 +3426,8 @@ body.ai-profile-open{overflow:hidden!important}
 @media(max-width:360px){
   #ai .ai-character-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
-</style>
 
 
-<style id="connect-experience-world-2026">
 /* CONNECT EXPERIENCE WORLD — visual pass 2026-12-19
    Feed deliberately excluded; this layer changes presentation only. */
 body:not(:has(#feed.page.active)){
@@ -3614,10 +3595,8 @@ body:has(#activities.page.active) #activities .grid{max-width:1000px}
  body:has(#tarot.page.active) #tarot .kosmos-orbit{animation:connectCosmicDrift 18s ease-in-out infinite alternate}
  @keyframes connectCosmicDrift{from{transform:translate3d(0,0,0) rotate(-5deg)}to{transform:translate3d(0,10px,0) rotate(5deg)}}
 }
-</style>
 
 
-<style id="connect-colorful-connections-tarot-magic">
 /* CONNECT COLORFUL CONNECTIONS + TAROT MAGIC — 2026-12-19
    Premium dating imagery + a distinct animated tarot world. Feed stays untouched. */
 body:not(:has(#feed.page.active)){
@@ -3913,9 +3892,8 @@ body:has(#horoscope.page.active) #horoscope .kosmos-reading{
 #horoscope .kosmos-footer .cosmic-portal-button{margin-top:5px!important}
 @media(max-width:700px){#tarot .tarot-immersive-hero{padding:15px 14px 10px!important;margin-top:-8px!important}#tarot .tarot-immersive-hero h2{font-size:clamp(21px,6vw,27px)!important;line-height:1.15!important}#tarot .tarot-immersive-hero p{margin:6px 0 0!important;font-size:12px!important}#tarot .tarot-oracle-scene{transform:scale(.88);transform-origin:center right}#tarot .tarot-card{width:min(190px,52vw)!important}#tarot .tarot-result-glass{padding:15px!important}#tarot .tarot-email-offer{align-items:stretch!important;flex-direction:column!important}#tarot .tarot-email-offer button{width:100%!important}.cosmic-portal-button,.cosmic-action-button{min-height:46px!important;padding:11px 17px 11px 50px!important;font-size:12px!important}}
 @media(prefers-reduced-motion:reduce){#tarot .tarot-card.revealed,#tarot .tarot-card.revealed .tarot-card-art,#tarot .tarot-back-moon,#tarot .tarot-result-arrive{animation:none!important}.cosmic-portal-button,.cosmic-action-button{transition:none!important}}
-</style>
 
-<style>
+
 /* CONNECT TAROT — stable illustrated deck, visible result and email */
 body:has(#tarot.page.active){overflow-y:auto!important}
 body:has(#tarot.page.active)>main{position:relative!important;height:auto!important;max-height:none!important;overflow:visible!important;padding-bottom:38px!important}
@@ -4082,10 +4060,8 @@ body:has(#tarot.page.active){overflow-y:auto!important}
   #tarot .tarot-card{width:148px!important}
 }
 
-</style>
 
 
-<style id="connect-tarot-root-layout-repair">
 /* CONNECT TAROT ROOT LAYOUT REPAIR 2026-12-20
    The previous fixed-app shell constrained the active page to one viewport.
    These selectors deliberately outrank that shell only while Tarot is open. */
@@ -4172,9 +4148,8 @@ body:has(#tarot.page.active):not(:has(#feed.page.active)) #tarot .tarot-email-no
   body:has(#tarot.page.active):not(:has(#feed.page.active)) #tarot .tarot-immersive-hero p{max-width:70%!important;font-size:11px!important;line-height:1.4!important}
   body:has(#tarot.page.active):not(:has(#feed.page.active)) #tarot .tarot-oracle-scene{transform:scale(.68)!important;transform-origin:center right!important;right:0!important}
 }
-</style>
 
-<style id="connect-horoscope-polish-and-tarot-ritual">
+
 /* HOROSCOPE: scroll naturally, readable glass panels, aligned icon-free controls. */
 body:has(#horoscope.page.active):not(:has(#feed.page.active)){
  position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:100dvh!important;max-height:none!important;
@@ -4260,10 +4235,8 @@ body:has(#horoscope.page.active) #horoscope .kosmos-footer p{margin:0!important;
 @keyframes connectTarotStageMobile{0%{transform:scale(1)}25%{transform:scale(1.22) translateY(-10px)}55%{transform:scale(1.28) translateY(-12px)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#tarot .tarot-card.tarot-ritual-active,#tarot .tarot-card.tarot-ritual-active:before,#tarot .tarot-card.tarot-ritual-active:after{animation:none!important}}
 
-</style>
 
 
-<style id="connect-tarot-cinema-v1">
 /* CONNECT TAROT CINEMA — immersive full-screen card story */
 #tarot-cinema{position:fixed;inset:0;z-index:100000;display:none;overflow:hidden;isolation:isolate;color:#fff8e9;background:#050914;font-family:Inter,Segoe UI,Arial,sans-serif}
 #tarot-cinema.is-open{display:grid;place-items:center;animation:tc-fade-in .65s ease both}
@@ -4347,9 +4320,8 @@ body.tarot-cinema-active{overflow:hidden!important}
 @media(prefers-reduced-motion:reduce){
  #tarot-cinema *,#tarot-cinema *:before,#tarot-cinema *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
 }
-</style>
 
-<style id="connect-tarot-glass-finish">
+
 /* TAROT CINEMA GLASS FINISH — transparent optical surfaces, no opaque form panels */
 #tarot-cinema .tc-kicker{
  display:inline-flex;align-items:center;justify-content:center;
@@ -4414,9 +4386,8 @@ body.tarot-cinema-active{overflow:hidden!important}
  #tarot-cinema .tc-title{padding:10px 15px;font-size:21px}
  #tarot-cinema .tc-status{padding:9px 13px;min-height:36px;font-size:11px}
 }
-</style>
 
-<style id="connect-horoscope-glass-oracle-fix">
+
 /* Horoskop: Zauberin sichtbar, Kontrast und echte Glasoberflächen */
 body:has(#horoscope.page.active) #horoscope .kosmos-hero{
  position:relative!important;isolation:isolate!important;overflow:hidden!important;
@@ -4515,10 +4486,8 @@ body:has(#horoscope.page.active) #horoscope .kosmos-reading{
  color:#f6fbff!important;text-shadow:0 0 12px rgba(108,215,255,.55),0 2px 10px #000!important;
 }
 #tarot-cinema .tc-oracle-message{background:rgba(10,20,36,.34)!important;border:1px solid rgba(226,242,255,.35)!important;-webkit-backdrop-filter:blur(26px)!important;backdrop-filter:blur(26px)!important}
-</style>
 
 
-<style id="connect-horoscope-glass-finish">
 /* CONNECT HOROSCOPE — TRANSPARENT GLASS FINISH
    Das vorhandene Sternenhimmel-Bild und die separate Horoskop-Figur bleiben unangetastet. */
 #horoscope .kosmos-grid{background:transparent!important}
@@ -4565,10 +4534,8 @@ body:has(#horoscope.page.active) #horoscope .kosmos-reading{
   #horoscope .kosmos-footer{padding:16px!important}
   #horoscope .kosmos-reading{padding:13px!important}
 }
-</style>
 
 
-<style id="connect-horoscope-constellation-cinema">
 /* CONNECT HOROSCOPE — cinematic zodiac reveal */
 #horoscope .horoscope-oracle-scene{isolation:isolate}
 #horoscope .horoscope-constellation-stage{
@@ -4608,10 +4575,8 @@ body:has(#horoscope.page.active) #horoscope .kosmos-reading{
 @media(max-width:600px){
  #horoscope .horoscope-constellation-stage{inset:8% -9% 1% -12%}
 }
-</style>
 
 
-<style id="connect-horoscope-glass-correction">
 /* CONNECT HOROSKOP — feste Sternenkulisse und eine zusammenhängende Glasscheibe.
    Nur #horoscope: Tarot, Feed, Wallet und Kennenlernen bleiben unberührt. */
 
@@ -4749,10 +4714,8 @@ body:has(#horoscope.page.active) #horoscope .cosmic-portal-button::before{
     width:100%!important;
   }
 }
-</style>
 
 
-<style id="connect-premium-glass-all-pages">
 /* CONNECT PREMIUM GLASS — final, high-specificity overrides. Feed and video archive excluded. */
 
 /* Premium three-dot control and its menu */
@@ -4849,10 +4812,8 @@ body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) main>.pag
  body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .menu-toggle,
  body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .quick-menu button{transition:none!important}
 }
-</style>
 
 
-<style id="connect-compact-brand-drawer">
 /* Compact brand tab: ads never reserve page width or push content down. */
 @media (min-width:761px){body:not(:has(#feed.page.active)) main{display:block!important;width:min(calc(100% - 36px),1120px)!important;padding-top:24px!important}body:not(:has(#feed.page.active)) main>.page.active{width:100%!important}}
 body:not(:has(#feed.page.active)) main>#connectAdRail{display:flex!important;position:fixed!important;z-index:45!important;right:8px!important;top:42%!important;transform:translateY(-50%)!important;width:48px!important;max-width:calc(100vw - 16px)!important;max-height:72vh!important;overflow:hidden!important;padding:7px!important;gap:10px!important;border-radius:16px!important;background:rgba(13,25,40,.78)!important;border:1px solid rgba(190,222,238,.22)!important;box-shadow:0 10px 28px rgba(0,0,0,.24)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;transition:width .22s ease,padding .22s ease!important}
@@ -4872,9 +4833,8 @@ body:not(:has(#feed.page.active)) main>#connectAdRail{display:flex!important;pos
 #connectAdRail.is-open .connect-ad-secondary{display:flex!important}
 @media(max-width:760px){body:not(:has(#feed.page.active)) main{display:block!important;width:calc(100% - 20px)!important;gap:0!important}body:not(:has(#feed.page.active)) main>#connectAdRail{right:5px!important;top:42%!important;width:40px!important;padding:5px!important;max-height:65vh!important}#connectAdRail .connect-ad-heading{min-height:100px!important}#connectAdRail.is-open{width:min(270px,calc(100vw - 54px))!important;right:5px!important;top:50%!important}#connectAdRail.is-open .connect-ad-art{height:78px!important}#connectAdRail.is-open .connect-ad-secondary{display:flex!important}}
 @media(prefers-reduced-motion:reduce){#connectAdRail{transition:none!important}}
-</style>
 
-<style id="connect-unified-premium-pages-2026">
+
 /* Unified Connect visual system for every non-feed page; application logic stays untouched. */
 :root{--connect-glass:rgba(193,219,235,.075);--connect-glass-strong:rgba(193,219,235,.115);--connect-edge:rgba(204,229,241,.19);--connect-ink:#edf5f8;--connect-soft:#a9bdca}
 body:not(:has(#feed.page.active)) main>.page.active{min-width:0;color:var(--connect-ink)}
@@ -4974,9 +4934,8 @@ body:not(:has(#feed.page.active)) footer a{color:#b5dce7}
  #connectAdRail .connect-ad-art{height:105px!important}
 }
 @media(prefers-reduced-motion:reduce){#connectAdRail.connect-ad-rail{transition:none!important}}
-</style>
 
-<style id="connect-brands-edge-fix-2026">
+
 /* Final BRANDS correction: the closed control is only a slim edge tab.
    It is fixed to the viewport and never participates in the page layout. */
 body:not(:has(#feed.page.active)) main>#connectAdRail.connect-ad-rail{
@@ -5058,19 +5017,15 @@ body:not(:has(#feed.page.active)) main>#connectAdRail.connect-ad-rail.is-open .c
    border-radius:18px 0 0 18px!important;
  }
 }
-</style>
 
 
-<style id="connect-language-foundation-2026">
 .connect-language-wrap{display:flex;align-items:center;gap:4px;padding:0 7px;height:36px;border:1px solid rgba(48,154,255,.24);border-radius:11px;background:rgba(20,37,59,.86);color:#9feaf5}
 .connect-language-wrap span{font-size:13px}
 .connect-language-wrap select{width:37px;padding:0;border:0;outline:0;background:transparent;color:#eaf7ff;font-size:11px;font-weight:800;appearance:none}
 .connect-language-wrap select option{background:#101d31;color:#fff}
 @media(max-width:600px){.connect-language-wrap{height:34px;padding:0 5px;gap:2px}.connect-language-wrap select{width:34px;font-size:10px}}
-</style>
 
 
-<style id="connect-cinematic-home-compact-profile-20261221">
 /* Profile: compact square counters stacked on the right */
 #profile .profile-summary-row{
   display:grid!important;
@@ -5271,10 +5226,8 @@ header{
 #home .discover-feed-art{animation:connectVioletGlow 5s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){#home .discover-feed-art{animation:none!important}}
 
-</style>
 
 
-<style id="connect-editorial-profile-tarot-refinement">
 /* Editorial magazine treatment: real member photos stay central, social actions stay compact. */
 body:has(#members.page.active){background:
  linear-gradient(115deg,rgba(8,13,29,.90),rgba(17,17,39,.72) 54%,rgba(13,25,43,.88)),
@@ -5335,9 +5288,8 @@ body:has(#tarot.page.active) #tarot.page.active{background:
  #tarot .tarot-unfold-panel small{font-size:9px!important}
 }
 @media(prefers-reduced-motion:reduce){#members .member:hover{transform:none!important}}
-</style>
 
-<style id="connect-cinematic-editorial-pass-2">
+
 /* Homepage: replace the oversized pseudo-profile wheel with a cinematic editorial image panel. */
 #home .discover-hero{grid-template-columns:minmax(0,1.02fr) minmax(270px,.82fr)!important;gap:clamp(16px,3vw,34px)!important;min-height:clamp(340px,38vw,420px)!important;padding:clamp(22px,3vw,36px)!important;align-items:stretch!important}
 #home .discover-hero-art{position:relative!important;min-height:300px!important;height:100%!important;overflow:hidden!important;border-radius:22px!important;border:1px solid rgba(220,205,255,.32)!important;background:
@@ -5385,9 +5337,8 @@ url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fi
 #tarot .tarot-unfold-panel:focus-visible{outline:2px solid #e8c98c!important;outline-offset:4px!important}
 #tarot .tarot-unfold-core{background:radial-gradient(circle,rgba(255,232,184,.9),rgba(185,133,255,.5) 52%,rgba(35,25,61,.9))!important;border:1px solid rgba(255,230,184,.58)!important}
 @media(max-width:700px){#tarot .tarot-immersive-hero{background-position:center!important}}
-</style>
 
-<style id="connect-black-square-design-correction">
+
 /* CONNECT VISUAL RESET: compact black metal controls, editorial member rows, stable Tarot backdrop. */
 :root{--connect-black:#080a0f;--connect-panel:#11151d;--connect-edge:rgba(210,220,235,.17);--connect-silver:#d8e0ec}
 button,.button,.primary,.secondary,.outline{border-radius:8px}
@@ -5445,10 +5396,8 @@ body:has(#tarot.page.active):before{content:"";position:fixed;inset:0;z-index:0;
 #home .discover-hero-art{border-radius:10px!important;filter:saturate(.78)!important}
 #home .discover-hero-art:after{border-radius:5px!important;border-color:rgba(213,183,123,.3)!important}
 @media(prefers-reduced-motion:reduce){#tarot .tarot-unfold-core{animation:none!important}}
-</style>
 
 
-<style id="connect-showcase-real-replacement">
 /* Replace the old photo/wheel/round motif with a genuinely rotating clickable editorial showcase. */
 #home .discover-hero-art.connect-home-showcase{
  position:relative!important;display:block!important;min-height:300px!important;height:100%!important;
@@ -5510,10 +5459,8 @@ body:has(#tarot.page.active):before{content:"";position:fixed;inset:0;z-index:0;
 #tarot .tarot-oracle-scene:not(.tarot-unfold-stage){display:none!important}
 #tarot button,#tarot select{border-radius:6px!important}
 @media(max-width:700px){#tarot .tarot-unfold-stage{height:250px!important;gap:8px!important}#tarot .tarot-unfold-panel{padding:9px!important}#tarot .tarot-unfold-panel strong{font-size:11px!important}#tarot .tarot-unfold-core{width:58px!important;height:58px!important}}
-</style>
 
 
-<style id="connect-final-tarot-specificity-fix">
 /* Outrank every older Tarot background rule so no legacy image can bleed through. */
 body:has(#tarot.page.active) #tarot.page.active{background:transparent!important;background-image:none!important;background-attachment:initial!important}
 body:has(#tarot.page.active) #tarot .tarot-immersive-hero,
@@ -5522,10 +5469,8 @@ body:has(#tarot.page.active) #tarot .tarot-unfold-stage{position:relative!import
 body:has(#tarot.page.active) #tarot .tarot-unfold-core{animation:connectTarotCubeFixed 9s linear infinite!important}
 @keyframes connectTarotCubeFixed{0%{transform:translate(-50%,-50%) rotateY(0) rotateX(0)}50%{transform:translate(-50%,-50%) rotateY(180deg) rotateX(18deg)}100%{transform:translate(-50%,-50%) rotateY(360deg) rotateX(0)}}
 @media(prefers-reduced-motion:reduce){body:has(#tarot.page.active) #tarot .tarot-unfold-core{animation:none!important}}
-</style>
 
 
-<style id="connect-remove-discover-egg-only">
 /* Nur das große dekorative Ei/Emblem aus dem Discover-Hero entfernen. */
 #home .connect-showcase-cube,
 #home .connect-showcase-cube::before,
@@ -5540,8 +5485,8 @@ body:has(#tarot.page.active) #tarot .tarot-unfold-core{animation:connectTarotCub
  width:0!important;
  height:0!important;
 }
-</style>
-<style id="connect-home-horizontal-photo-player">
+
+
 /* Connect: cinematic hero restored, without the oversized cube/egg. */
 :root{
  --cyan:#55f2ff!important;--ak-cyan:#55f2ff!important;
@@ -5550,15 +5495,15 @@ body:has(#tarot.page.active) #tarot .tarot-unfold-core{animation:connectTarotCub
 }
 body{
  background:radial-gradient(ellipse at 14% 12%,rgba(85,242,255,.10),transparent 36%),
- radial-gradient(ellipse at 86% 30%,rgba(255,82,82,.07),transparent 38%),#050814!important;
+ radial-gradient(ellipse at 86% 30%,rgba(126,153,170,.06),transparent 38%),#050814!important;
 }
 body:before{background:linear-gradient(125deg,transparent 0 42%,rgba(85,242,255,.045) 50%,transparent 58%)!important;opacity:.28!important}
 header{border-bottom-color:rgba(85,242,255,.24)!important}
 header:after{background:linear-gradient(90deg,transparent,#55f2ff 28%,#ff5252 72%,transparent)!important;opacity:.85!important}
 .brand>div span,.cyan,.eyebrow{color:#55f2ff!important}
-.brand-logo{border-color:rgba(85,242,255,.58)!important;box-shadow:0 0 18px rgba(85,242,255,.2),0 0 24px rgba(255,82,82,.12)!important}
+.brand-logo{border-color:rgba(85,242,255,.58)!important;box-shadow:0 0 18px rgba(85,242,255,.2),0 0 24px rgba(126,153,170,.07)!important}
 .menu-toggle,.quick-menu{border-color:rgba(85,242,255,.38)!important}
-.quick-menu button:hover{background:linear-gradient(100deg,rgba(85,242,255,.12),rgba(255,82,82,.10))!important}
+.quick-menu button:hover{background:linear-gradient(100deg,rgba(85,242,255,.12),rgba(126,153,170,.06))!important}
 button:focus-visible,.page button:focus-visible{outline-color:#55f2ff!important}
 
 /* Restore the complete Discover Connect hero and its photographic carousel. */
@@ -5669,7 +5614,8 @@ button:focus-visible,.page button:focus-visible{outline-color:#55f2ff!important}
 #home .discover-orbit,
 #home .discover-profile-card,
 #home .discover-art-caption{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
-</style>\n<style id="connect-remove-pink-egg-visual">
+
+
 /* Entfernt die komplette alte dekorative Hero-Grafik rechts auf der Connect-Startseite. */
 #home .discover-hero-art,
 #home .discover-hero-art.connect-home-showcase{
@@ -5687,15 +5633,8 @@ button:focus-visible,.page button:focus-visible{outline-color:#55f2ff!important}
 #home .discover-hero{
   grid-template-columns:minmax(0,1fr)!important;
 }
-</style>
 
 
-
-
-
-
-
-<style id="connect-visual-rebuild-2026-12-21">
 :root{--cyan:#55e8f2!important;--pink:#ff5252!important;--gold:#f2c46d!important;--line:rgba(112,204,230,.22)!important}
 body{background:radial-gradient(ellipse at 12% 8%,rgba(35,145,255,.13),transparent 36%),radial-gradient(ellipse at 88% 30%,rgba(35,201,211,.10),transparent 38%),#050b16!important}
 header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 28%,#f2c46d 72%,transparent)!important}
@@ -5745,12 +5684,8 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
  #tarot .tarot-immersive-hero .tarot-panel{padding:12px!important}
 }
 @media(max-width:370px){#home .discover-feature-grid{grid-template-columns:1fr 1fr!important}#home .discover-feature-grid>.discover-feature{min-height:155px!important}}
-</style>
 
 
-
-
-<style id="connect-horoscope-love-showcase-2026">
 /* Horoskop kompakt oben; Erlebnisvorschau und Lesebereiche darunter mit normalem Seiten-Scroll. */
 body:has(#horoscope.page.active) main{
   height:auto!important;max-height:none!important;min-height:0!important;
@@ -5837,8 +5772,8 @@ body:has(#horoscope.page.active) main>#horoscope.page.active{
 #horoscope .connect-experience-card button{min-height:37px;padding:8px 12px;border-radius:11px;border:1px solid rgba(143,226,240,.42);background:rgba(70,174,197,.14);color:#eafaff;font-size:11px;font-weight:700}
 #horoscope .connect-experience-note{margin:13px 2px 0;color:#91a5b8;font-size:10px;line-height:1.45}
 @media(max-width:700px){#horoscope .connect-experience-grid{grid-template-columns:1fr}#horoscope .connect-experience-library{padding:15px;margin:16px auto 20px}#horoscope .connect-experience-card{padding:15px}}
-</style>
-<style id="connect-brain-styles">
+
+
 .connect-brain-page{min-height:100vh;padding:clamp(16px,3vw,34px);background:radial-gradient(ellipse at 82% 10%,rgba(27,113,143,.24),transparent 38%),linear-gradient(145deg,#091321,#101b2c 58%,#171329);color:#eef8ff}
 .cb-shell{max-width:1080px;margin:0 auto}.cb-topline{display:flex;align-items:center;gap:9px;color:#8daabc;font-size:10px;letter-spacing:.18em;font-weight:800}.cb-live-dot{width:7px;height:7px;border-radius:50%;background:#67e5ee;box-shadow:0 0 12px #67e5ee}
 .cb-hero{display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:20px;padding:clamp(25px,5vw,55px) 0 28px}.cb-kicker{color:#69dce9;font-size:10px;letter-spacing:.17em;font-weight:850}.cb-hero h1{font-size:clamp(32px,5.5vw,58px);line-height:1.05;letter-spacing:-.045em;margin:13px 0}.cb-hero h1 em{font-style:normal;color:#7ce6ec}.cb-hero p{max-width:620px;color:#b5c8d8;line-height:1.7;font-size:15px}.cb-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.cb-pills span{padding:8px 11px;border:1px solid #35516a;border-radius:99px;background:#14283b;color:#d8eaf3;font-size:12px}
@@ -5848,12 +5783,12 @@ body:has(#horoscope.page.active) main>#horoscope.page.active{
 .cb-quiz{max-width:720px;margin:28px auto 5px}.cb-quiz-meta{display:flex;justify-content:space-between;color:#91b6c8;font-size:10px;letter-spacing:.13em;font-weight:800}.cb-progress{height:5px;border-radius:9px;background:#22394b;margin:12px 0 25px;overflow:hidden}.cb-progress span{display:block;height:100%;width:20%;background:#6be0e9;transition:width .25s}.cb-quiz h3{font-size:clamp(20px,3vw,27px);line-height:1.35}.cb-hint{color:#8faabd;font-size:13px}.cb-answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.cb-answer{padding:14px;border:1px solid #34516a;border-radius:12px;background:#14263a;color:#e8f4fa;text-align:left;cursor:pointer;font-size:15px}.cb-answer:hover{border-color:#76dfe8}.cb-answer.selected{border-color:#79e3e9;background:#16414d}.cb-answer.correct{border-color:#63d8a2;background:#123d35}.cb-answer.wrong{border-color:#e98c9d;background:#472735}.cb-feedback{min-height:28px;color:#b8d2df;font-size:13px;margin:8px 0}.cb-quiz .cb-primary{display:block;margin-left:auto}
 .cb-result{text-align:center;max-width:760px;margin:28px auto 8px}.cb-result-score{display:inline-flex;flex-direction:column;align-items:center;padding:20px 35px;border-radius:18px;background:linear-gradient(145deg,#153c4c,#1b2944);border:1px solid #4d9eae}.cb-result-score small,.cb-result-score span{color:#a7c3d1;font-size:11px}.cb-result-score strong{font-size:54px;color:#7de8eb;line-height:1.2}.cb-result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:22px 0}.cb-result-item{padding:12px 8px;border-radius:12px;background:#14283a;border:1px solid #2c4a60}.cb-result-item small,.cb-result-item strong{display:block}.cb-result-item small{font-size:10px;color:#9bb4c5}.cb-result-item strong{font-size:21px;color:#75e2e8;margin-top:5px}.cb-tip{padding:13px;border-left:3px solid #70dce5;background:#142b3a;text-align:left;color:#c5dbe5;line-height:1.55;margin:15px 0 20px;border-radius:5px}.cb-premium{display:grid;grid-template-columns:1fr auto;gap:12px 25px;align-items:center;margin:24px 0;padding:23px;border:1px solid rgba(222,144,201,.32);border-radius:19px;background:linear-gradient(120deg,rgba(62,37,70,.55),rgba(20,39,61,.88))}.cb-premium h2{font-size:22px;margin:7px 0}.cb-premium p{color:#b7c8d7;line-height:1.6;margin:0}.cb-premium button{border:1px solid rgba(230,160,210,.6);border-radius:12px;background:linear-gradient(110deg,#744b78,#315a7b);color:white;padding:13px 16px;font-weight:800;cursor:pointer}.cb-premium small{grid-column:1/-1;color:#9aabba;font-size:10px}.cb-disclaimer{font-size:11px;line-height:1.6;color:#849caf;margin:20px 0}.cb-back{border:0;background:transparent;color:#9edce4;padding:12px 0;cursor:pointer}
 @media(max-width:680px){.cb-hero{grid-template-columns:1fr;padding-top:30px}.cb-brain-art{height:155px}.cb-brain-symbol{font-size:65px}.cb-orbit{width:130px;height:130px}.cb-orbit-two{width:165px;height:165px}.cb-dashboard{gap:7px}.cb-stat{padding:12px 9px}.cb-stat strong{font-size:23px}.cb-stat small{font-size:8px}.cb-stat span{font-size:9px}.cb-answers{grid-template-columns:1fr}.cb-result-grid{grid-template-columns:1fr 1fr}.cb-premium{grid-template-columns:1fr}.cb-premium button{width:100%}.cb-section-heading{align-items:start;flex-direction:column}}
-</style>
-<style id="connect-brain-home-image-style">
+
+
 .connect-brain-home-preview{margin:8px 0 30px}.connect-brain-home-image{position:relative;display:block;width:100%;min-height:290px;height:clamp(290px,36vw,410px);overflow:hidden;border:1px solid rgba(111,224,237,.45);border-radius:24px;padding:0;text-align:left;background:#081525;cursor:pointer;box-shadow:0 20px 55px rgba(0,0,0,.24)}.connect-brain-home-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;transition:transform .7s ease}.connect-brain-home-image:hover img{transform:scale(1.035)}.cb-home-image-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,14,28,.94),rgba(5,14,28,.68) 48%,rgba(5,14,28,.08)),linear-gradient(0deg,rgba(4,12,24,.35),transparent 55%)}.cb-home-image-copy{position:absolute;left:clamp(20px,5vw,55px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:560px;color:#f4fbff}.cb-home-image-copy small{color:#7be4ed;font-weight:850;font-size:10px;letter-spacing:.2em}.cb-home-image-copy strong{font-size:clamp(27px,4.4vw,47px);line-height:1.08;letter-spacing:-.04em}.cb-home-image-copy>span{font-size:13px;color:#c0d3df}.cb-home-image-copy b{margin-top:8px;padding:12px 17px;border-radius:11px;background:linear-gradient(110deg,#126d7c,#174c70);border:1px solid rgba(135,235,240,.65);font-size:13px}.cb-home-image-copy b i{font-style:normal;margin-left:12px}.cb-home-image-caption{display:flex;justify-content:space-between;gap:10px;color:#8da5b6;font-size:10px;margin:8px 5px 0}.cb-home-image-caption a{color:#8edce6;text-decoration:underline}.cb-brain-art{height:250px;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:20px}.cb-brain-art img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:20px;box-shadow:0 12px 35px rgba(0,0,0,.35)}.cb-brain-art .cb-orbit-label{position:absolute;bottom:10px;padding:7px 10px;border-radius:99px;background:rgba(5,15,28,.72);backdrop-filter:blur(8px);color:#c6edf1}
 @media(max-width:680px){.connect-brain-home-image{height:310px;min-height:310px}.cb-home-image-shade{background:linear-gradient(90deg,rgba(5,14,28,.88),rgba(5,14,28,.35)),linear-gradient(0deg,rgba(4,12,24,.5),transparent)}.cb-home-image-copy{left:18px;right:14px}.cb-home-image-copy strong{font-size:30px}.cb-home-image-copy>span{font-size:11px}.cb-home-image-caption{font-size:9px}.cb-brain-art{height:180px}}
-</style>
-<style id="connect-glossy-magazine-surfaces-2026-12-21">
+
+
 /* Connect: Hochglanz-Magazinlook – klare Bildflächen, lesbare Typografie, kein Kartenstapeln. */
 #home .discover-feature-grid{
   border:1px solid rgba(177,231,245,.62)!important;
@@ -5934,9 +5869,8 @@ body:has(#horoscope.page.active) main>#horoscope.page.active{
   #home .discover-feature-grid{border-radius:16px!important}
   #home .discover-feature-grid>.discover-feature{border-radius:15px!important}
 }
-</style>
 
-<style id="connect-glossy-surfaces-final-2026-12-21">
+
 #home .discover-feature-grid>.discover-feature{filter:saturate(1.38) brightness(1.12)!important;box-shadow:0 18px 42px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.48),0 0 22px rgba(65,205,255,.18)!important}
 #home .discover-feature-grid>.discover-feature:after{background:linear-gradient(145deg,rgba(255,255,255,.22),transparent 25%,rgba(5,14,30,.12) 48%,rgba(4,12,25,.86))!important}
 #home .discover-feature-grid>.discover-feature:nth-child(5):before{background:radial-gradient(ellipse at 50% 30%,rgba(63,226,255,.8),transparent 28%),radial-gradient(ellipse at 62% 48%,rgba(255,190,90,.5),transparent 44%),linear-gradient(135deg,#10264a,#125277 52%,#321d52)!important}
@@ -5947,6 +5881,7 @@ body:has(#horoscope.page.active) main>#horoscope.page.active{
 #home .discover-feature-grid>.discover-feature:hover{filter:saturate(1.45) brightness(1.17)!important}
 .cb-brain-art,#home .connect-brain-home-image{border:1px solid rgba(133,231,255,.7)!important;box-shadow:0 18px 48px rgba(0,0,0,.42),0 0 32px rgba(50,203,255,.3),inset 0 1px 0 rgba(255,255,255,.55)!important}
 .cb-brain-art img,#home .connect-brain-home-image img{filter:saturate(1.45) brightness(1.18) contrast(1.1)!important}
+
 </style>
 </head>
 
