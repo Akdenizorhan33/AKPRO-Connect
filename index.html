@@ -3711,7 +3711,7 @@ body:has(#tarot.page.active) #tarot.page.active{
  background:
   linear-gradient(90deg,rgba(20,10,42,.90),rgba(35,15,62,.63) 52%,rgba(25,13,48,.20)),
   linear-gradient(0deg,rgba(17,12,38,.98),transparent 78%),
-  url('https://mysticpull.com/images/cards/tarot-spreads-guide.webp') center/cover fixed!important;
+  linear-gradient(145deg,#080a0e,#17130d) center/cover fixed!important;
 }
 body:has(#tarot.page.active) #tarot .tarot-immersive-hero{
  position:relative;min-height:clamp(240px,36vh,390px);max-width:1100px;
@@ -4774,7 +4774,7 @@ body:not(:has(#feed.page.active)):not(:has(#videoArchive.page.active)) header .q
 
 /* Tarot: the existing cinematic background remains visible through one continuous glass surface. */
 body:has(#tarot.page.active) #tarot.page.active{
-  background-image:linear-gradient(90deg,rgba(20,10,42,.48),rgba(35,15,62,.22) 52%,rgba(25,13,48,.08)),linear-gradient(0deg,rgba(17,12,38,.36),transparent 78%),url('https://mysticpull.com/images/cards/tarot-spreads-guide.webp')!important;
+  background-image:linear-gradient(90deg,rgba(20,10,42,.48),rgba(35,15,62,.22) 52%,rgba(25,13,48,.08)),linear-gradient(0deg,rgba(17,12,38,.36),transparent 78%),linear-gradient(145deg,#080a0e,#17130d)!important;
   background-position:center!important;background-size:cover!important;background-attachment:fixed!important;background-repeat:no-repeat!important;
 }
 body:has(#tarot.page.active) #tarot .tarot-immersive-hero{
@@ -5313,7 +5313,7 @@ body:has(#members.page.active){background:
 #tarot .tarot-immersive-hero{min-height:clamp(300px,36vh,380px)!important}
 body:has(#tarot.page.active) #tarot.page.active{background:
  linear-gradient(105deg,rgba(13,10,31,.82),rgba(20,15,43,.55) 54%,rgba(12,24,43,.72)),
- url('https://mysticpull.com/images/cards/tarot-spreads-guide.webp') center/cover fixed!important}
+ linear-gradient(145deg,#080a0e,#17130d) center/cover fixed!important}
 @media(max-width:700px){
  #tarot .tarot-immersive-hero{min-height:555px!important}
  #tarot .tarot-unfold-stage{height:270px!important;width:96%!important;bottom:10px!important}
@@ -5497,6 +5497,18 @@ body:has(#tarot.page.active):before{content:"";position:fixed;inset:0;z-index:0;
 #tarot .tarot-oracle-scene:not(.tarot-unfold-stage){display:none!important}
 #tarot button,#tarot select{border-radius:6px!important}
 @media(max-width:700px){#tarot .tarot-unfold-stage{height:250px!important;gap:8px!important}#tarot .tarot-unfold-panel{padding:9px!important}#tarot .tarot-unfold-panel strong{font-size:11px!important}#tarot .tarot-unfold-core{width:58px!important;height:58px!important}}
+</style>
+
+
+<style id="connect-final-tarot-specificity-fix">
+/* Outrank every older Tarot background rule so no legacy image can bleed through. */
+body:has(#tarot.page.active) #tarot.page.active{background:transparent!important;background-image:none!important;background-attachment:initial!important}
+body:has(#tarot.page.active) #tarot .tarot-immersive-hero,
+body:has(#tarot.page.active) #tarot .kosmos-hero{background:transparent!important;background-image:none!important;background-attachment:initial!important;border:0!important;box-shadow:none!important}
+body:has(#tarot.page.active) #tarot .tarot-unfold-stage{position:relative!important;display:grid!important;grid-template-columns:1fr 1fr!important}
+body:has(#tarot.page.active) #tarot .tarot-unfold-core{animation:connectTarotCubeFixed 9s linear infinite!important}
+@keyframes connectTarotCubeFixed{0%{transform:translate(-50%,-50%) rotateY(0) rotateX(0)}50%{transform:translate(-50%,-50%) rotateY(180deg) rotateX(18deg)}100%{transform:translate(-50%,-50%) rotateY(360deg) rotateX(0)}}
+@media(prefers-reduced-motion:reduce){body:has(#tarot.page.active) #tarot .tarot-unfold-core{animation:none!important}}
 </style>
 
 </head>
