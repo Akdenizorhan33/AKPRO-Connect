@@ -5676,6 +5676,88 @@ button:focus-visible,.page button:focus-visible{outline-color:#55f2ff!important}
 }
 </style>
 
+
+<style id="connect-four-slider-rectangular-glass-fix">
+/* Nur die vier rotierenden Connect-Themenkarten: rechteckiger Player, klare Textabstände. */
+#home .discover-feature-grid{
+  height:246px!important;
+  min-height:246px!important;
+  border-radius:14px!important;
+  overflow:hidden!important;
+  border:1px solid rgba(85,242,255,.34)!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+#home .discover-feature-grid>.discover-feature{
+  box-sizing:border-box!important;
+  border-radius:14px!important;
+  padding:28px 34px 40px!important;
+  justify-content:center!important;
+  align-items:flex-start!important;
+  gap:9px!important;
+  text-align:left!important;
+}
+#home .discover-feature-grid .discover-feature-tag,
+#home .discover-feature-grid .discover-feature strong,
+#home .discover-feature-grid .discover-feature small,
+#home .discover-feature-grid .discover-feature-link{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+#home .discover-feature-grid .discover-feature-tag{
+  font-size:clamp(9px,1.1vw,11px)!important;
+  line-height:1.4!important;
+  letter-spacing:1.25px!important;
+}
+#home .discover-feature-grid .discover-feature strong{
+  font-size:clamp(21px,3vw,30px)!important;
+  line-height:1.18!important;
+}
+#home .discover-feature-grid .discover-feature small{
+  font-size:clamp(11px,1.25vw,13px)!important;
+  line-height:1.5!important;
+}
+#home .discover-feature-grid .discover-feature-link{
+  font-size:11px!important;
+  line-height:1.4!important;
+}
+@media(max-width:700px){
+  #home .discover-feature-grid{
+    height:226px!important;
+    min-height:226px!important;
+    border-radius:12px!important;
+  }
+  #home .discover-feature-grid>.discover-feature{
+    padding:23px 24px 38px!important;
+    border-radius:12px!important;
+    gap:8px!important;
+  }
+  #home .discover-feature-grid .discover-feature-tag{
+    font-size:9px!important;
+    letter-spacing:1px!important;
+  }
+  #home .discover-feature-grid .discover-feature strong{
+    font-size:clamp(19px,5.4vw,24px)!important;
+    line-height:1.2!important;
+  }
+  #home .discover-feature-grid .discover-feature small{
+    font-size:11px!important;
+    line-height:1.45!important;
+  }
+  #home .discover-feature-player-dots{
+    left:24px!important;
+    right:24px!important;
+    bottom:13px!important;
+  }
+}
+</style>
+
 </head>
 
 <body>
