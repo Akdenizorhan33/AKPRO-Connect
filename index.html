@@ -9282,10 +9282,12 @@ function renderFeed(){
     video.addEventListener("pause",()=>updateFeedPlaybackButton(video));
     const playPromise=video.play();
     if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(()=>{
-      // Browser blockiert Autoplay mit Ton: Ton bleibt gewünscht und wird bei erster Player-Berührung aktiviert.
+      // Wenn der Browser Autoplay mit Ton blockiert, sofort stumm erneut starten.
       video.muted=true;
       const b=document.getElementById("feedAudioToggle");
       if(b){b.textContent="🔇";b.setAttribute("aria-label","Ton einschalten");}
+      const mutedRetry=video.play();
+      if(mutedRetry&&typeof mutedRetry.catch==="function")mutedRetry.catch(error=>console.warn("Connect-Video konnte nicht automatisch starten:",error));
     });
     const audioButton=document.getElementById("feedAudioToggle");
     if(audioButton){audioButton.textContent=video.muted?"🔇":"🔊";audioButton.setAttribute("aria-label",video.muted?"Ton einschalten":"Ton ausschalten");}
