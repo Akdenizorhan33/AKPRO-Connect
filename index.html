@@ -6760,6 +6760,19 @@ header .quick-menu button:hover{
     <p>Lerne deine virtuelle KI-Persönlichkeit zunächst kostenlos kennen. Eine kostenpflichtige Fortsetzung wird klar angekündigt und erst nach deiner Zustimmung freigeschaltet.</p>
   </div>
   <div class="section-heading"><div class="eyebrow">CONNECT VIRTUAL COMPANIONS</div><h2>Finde deine Gesprächspartner</h2></div>
+  <div class="connect-match-lounge connect-ai-lounge" id="connectAiLounge">
+    <div class="connect-match-visual">
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="" loading="lazy">
+      <div class="connect-match-visual-shade"></div>
+      <div class="connect-match-visual-copy"><span>CONNECT VIRTUAL COMPANIONS</span><strong>Dein Gespräch. Deine virtuelle Persönlichkeit.</strong><small>Entdecke KI-Begleiterinnen und KI-Begleiter – immer klar als KI gekennzeichnet.</small></div>
+    </div>
+    <div class="connect-match-intro"><div><b>Finde deinen KI-Gesprächspartner</b><p>Starte das Rad und entdecke eine virtuelle Persönlichkeit. Du entscheidest, wen du kennenlernen möchtest.</p></div><button type="button" class="connect-match-start" id="connectAiMatchStart">✦ KI-Match starten</button></div>
+    <div class="connect-match-wheel-wrap" id="connectAiWheelWrap" hidden><div class="connect-match-wheel" id="connectAiWheel"><span>CONNECT AI</span></div><p id="connectAiWheelText" aria-live="polite">Wir entdecken deine KI-Persönlichkeit …</p></div>
+    <div class="connect-match-result" id="connectAiMatchResult" hidden></div>
+    <button type="button" class="connect-ai-discover-all" id="connectAiDiscoverAll">Alle KI-Persönlichkeiten entdecken</button>
+  </div>
   <div class="ai-character-grid">
     <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" role="button" tabindex="0" aria-label="Profil Mia vergrößern" onclick="openAIProfile('Mia')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIProfile('Mia')} " style="--portrait-a:#a56c91;--portrait-b:#273b65"><span>M</span></div><h3>Mia</h3><small>22 · Blonde Beauty</small><button type="button" onclick="openAIProfile('Mia')">Profil ansehen</button></article>
     <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" role="button" tabindex="0" aria-label="Profil Sevda vergrößern" onclick="openAIProfile('Sevda')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIProfile('Sevda')} " style="--portrait-a:#c07d71;--portrait-b:#51375c"><span>S</span></div><h3>Sevda</h3><small>20 · Warmherzig</small><button type="button" onclick="openAIProfile('Sevda')">Profil ansehen</button></article>
@@ -6808,10 +6821,22 @@ header .quick-menu button:hover{
         <p>Die ersten <b>10 Nachrichten pro Konto sind kostenlos.</b> Danach kostet jede KI-Antwort <b>5 CC (0,05 €)</b>.</p>
         <label class="ai-paid-consent"><input type="checkbox" id="aiPaidConsent" onchange="updateAIConsent()"> Ich stimme der kostenpflichtigen Fortsetzung zu. Jede weitere KI-Antwort kostet 5 CC (0,05 €).</label>
       </div>
-      <div class="ai-live-messages" id="aiLiveMessages" aria-live="polite"><div class="ai-live-message assistant">Wähle eine virtuelle Persönlichkeit und beginne mit 3 kostenlosen Nachrichten.</div></div>
+      <div class="ai-live-messages" id="aiLiveMessages" aria-live="polite"><div class="ai-live-message assistant">Wähle eine virtuelle Persönlichkeit und beginne mit 10 kostenlosen Nachrichten.</div></div>
       <div class="ai-live-compose"><textarea id="aiLiveInput" maxlength="2000" placeholder="Deine Nachricht …" aria-label="Nachricht an die KI"></textarea><button type="button" id="aiLiveSend" onclick="sendAIMessage()" disabled>Senden</button></div>
-      <div class="ai-live-status" id="aiLiveStatus">3 kostenlose Nachrichten · danach 5 CC je KI-Antwort</div>
+      <div class="ai-live-status" id="aiLiveStatus">10 kostenlose Nachrichten · danach 5 CC je KI-Antwort</div>
     </div>
+  </div>
+  <div class="connect-ai-premium" id="connectAiPremium">
+    <div class="eyebrow">CONNECT PREMIUM · VIRTUELLE BEGLEITUNG</div>
+    <h3>Mehr Nähe. Mehr Möglichkeiten.</h3>
+    <p class="connect-ai-premium-intro">Alle Angebote sind virtuelle KI-Dienste. Du weißt jederzeit, dass du mit einer KI sprichst. Kostenpflichtige Funktionen starten nur nach deiner ausdrücklichen Zustimmung.</p>
+    <div class="connect-ai-premium-grid">
+      <article><span>TEXT CHAT</span><strong>10 Nachrichten kostenlos</strong><p>Danach 5 Connect Coins (0,05 €) pro erfolgreicher KI-Antwort. Bei Fehlern wird nicht berechnet bzw. zurückerstattet.</p><small class="connect-ai-active">Bereits vorbereitet</small></article>
+      <article><span>VOICE CHAT</span><strong>Mit deiner KI sprechen</strong><p>Natürliches Sprechen und Zuhören mit deiner gewählten virtuellen Persönlichkeit.</p><small>Premium-Funktion · Anbieter und Minutenpreis werden vor Freischaltung festgelegt.</small><button type="button" disabled>In Vorbereitung</button></article>
+      <article><span>VIRTUELLER ANRUF</span><strong>Dein KI-Begleiter ruft dich an</strong><p>Ein freiwilliger Rückruf zu einer von dir gewählten Zeit – nur nach ausdrücklicher Aktivierung und mit klarer Kostenanzeige.</p><small>Premium-Funktion · technische und rechtliche Prüfung läuft.</small><button type="button" disabled>In Vorbereitung</button></article>
+      <article><span>18+ EDITION</span><strong>Erwachsene virtuelle Begleitung</strong><p>Separat gekennzeichnete Erwachsenen-Version mit Altersprüfung, Grenzen und jederzeitiger Abschaltmöglichkeit.</p><small>Nur für verifizierte Erwachsene · noch nicht freigeschaltet.</small><button type="button" disabled>18+ · In Vorbereitung</button></article>
+    </div>
+    <p class="connect-ai-price-note">Voice- und Anrufpreise veröffentlichen wir erst, wenn Anbietergebühren, Gesprächsminuten und Connect-Kosten kalkuliert sind. So vermeiden wir Angebote, bei denen Connect Verlust macht.</p>
   </div>
 </section>
 
@@ -7075,7 +7100,7 @@ function selectAICharacter(name) {
   const sendButton = document.getElementById("aiLiveSend");
   if (sendButton) sendButton.disabled = false;
   const status = document.getElementById("aiLiveStatus");
-  if (status) status.textContent = "Ausgewählt: " + name + " · 3 kostenlose Nachrichten pro Konto, danach 5 CC je Antwort.";
+  if (status) status.textContent = "Ausgewählt: " + name + " · 10 kostenlose Nachrichten pro Konto, danach 5 CC je Antwort.";
   renderAIConversation();
   const profiles = {
     Mia:{age:"22",tagline:"Blonde Beauty",icon:"M"},
@@ -7099,7 +7124,7 @@ function selectAICharacter(name) {
   const copy = document.getElementById("aiPreviewText");
   const avatar = document.getElementById("aiProfileAvatar");
   if (title) title.textContent = name + (profile.age ? " · " + profile.age : "");
-  if (copy) copy.textContent = profile.tagline + ". Dieses Profil gehört zu einer virtuellen KI-Persönlichkeit von Connect. Starte mit 3 kostenlosen Nachrichten pro Konto; danach kostet jede KI-Antwort 5 CC (0,05 €).";
+  if (copy) copy.textContent = profile.tagline + ". Dieses Profil gehört zu einer virtuellen KI-Persönlichkeit von Connect. Starte mit 10 kostenlosen Nachrichten pro Konto; danach kostet jede KI-Antwort 5 CC (0,05 €).";
   if (avatar) avatar.textContent = profile.icon;
   document.getElementById("aiCharacterPreview")?.classList.add("is-visible");
   document.getElementById("aiCharacterPreview")?.scrollIntoView({behavior:"smooth",block:"nearest"});
@@ -11520,6 +11545,32 @@ function connectMatchNext(){
   }, 3150);
 }
 document.addEventListener("DOMContentLoaded", () => { const start = document.getElementById("connectMatchStart"); if (start) start.addEventListener("click", async () => { const label=document.getElementById("connectMatchWheelText"); const wrap=document.getElementById("connectMatchWheelWrap"); if(wrap)wrap.hidden=false; if (!window.connectMatchProfiles) { if(label)label.textContent="Echte Mitgliederprofile werden geladen …"; await loadMembers(); } if (!window.connectMatchProfiles || !window.connectMatchProfiles.length) { if(label)label.textContent="Im Moment gibt es noch keine weiteren Mitglieder für ein Match."; return; } window.connectMatchSeenIds.clear(); connectMatchNext(); }); });
+
+/* AI discovery wheel — selects only the existing, clearly labelled virtual characters. */
+function connectAIStartMatch(){
+  const cards=[...document.querySelectorAll("#ai .ai-character")];
+  const wrap=document.getElementById("connectAiWheelWrap"),wheel=document.getElementById("connectAiWheel"),label=document.getElementById("connectAiWheelText"),result=document.getElementById("connectAiMatchResult");
+  if(!cards.length){if(label)label.textContent="KI-Persönlichkeiten konnten gerade nicht geladen werden.";return;}
+  if(wrap)wrap.hidden=false;if(result){result.hidden=true;result.replaceChildren();}
+  if(label)label.textContent="Das KI-Match-Rad dreht sich …";
+  if(wheel){wheel.classList.remove("is-spinning");void wheel.offsetWidth;wheel.classList.add("is-spinning");}
+  const card=cards[Math.floor(Math.random()*cards.length)],name=card.querySelector("h3")?.textContent.trim()||"Connect KI";
+  window.setTimeout(()=>{
+    if(wheel)wheel.classList.remove("is-spinning");
+    if(label)label.textContent="Deine virtuelle KI-Persönlichkeit";
+    if(!result)return;result.hidden=false;
+    const clone=card.cloneNode(true);clone.style.width="100%";clone.style.maxWidth="360px";clone.style.margin="0 auto";
+    const button=clone.querySelector("button");if(button){button.textContent="Profil ansehen";button.onclick=()=>openAIProfile(name);}
+    result.appendChild(clone);
+    const startChat=document.createElement("button");startChat.type="button";startChat.className="connect-match-start";startChat.style.marginTop="10px";startChat.textContent="Diese KI kennenlernen";startChat.addEventListener("click",()=>selectAICharacter(name));result.appendChild(startChat);
+  },3150);
+}
+document.addEventListener("DOMContentLoaded",()=>{
+ const start=document.getElementById("connectAiMatchStart");if(start)start.addEventListener("click",connectAIStartMatch);
+ const all=document.getElementById("connectAiDiscoverAll");if(all)all.addEventListener("click",()=>{const grid=document.querySelector("#ai .ai-character-grid");if(grid){grid.classList.toggle("is-visible");all.textContent=grid.classList.contains("is-visible")?"KI-Persönlichkeiten ausblenden":"Alle KI-Persönlichkeiten entdecken";if(grid.classList.contains("is-visible"))grid.scrollIntoView({behavior:"smooth",block:"start"});}});
+ const photos=["photo-1534528741775-53994a69daeb","photo-1524504388940-b1c1722653e1","photo-1529626455594-4ff0802cfb7e","photo-1531123897727-8f129e1688ce","photo-1544005313-94ddf0286df2","photo-1529139574466-a303027c1d8b","photo-1488426862026-3ee34a7d66df","photo-1517841905240-472988babdf9","photo-1508214751196-bcfd4ca60f91","photo-1534528741775-53994a69daeb","photo-1500648767791-00dcc994a43e","photo-1506794778202-cad84cf45f1d","photo-1507003211169-0a1dd7228f2d","photo-1507591064344-4c6ce005b128","photo-1506794778202-cad84cf45f1d"];
+ document.querySelectorAll("#ai .ai-character").forEach((card,index)=>{const portrait=card.querySelector(".ai-portrait");if(!portrait)return;portrait.style.backgroundImage="url(https://images.unsplash.com/"+photos[index]+"?auto=format&fit=crop&w=700&q=85)";portrait.style.backgroundSize="cover";portrait.style.backgroundPosition="center";});
+});
 </script>
 
 <style id="connect-body-style-group-4">
@@ -12068,6 +12119,33 @@ body:has(#feed.page.active) #connectAdRail{
 @keyframes connectMatchSpin{0%{transform:rotate(0)}100%{transform:rotate(1440deg)}}
 @media(max-width:560px){#members .connect-match-intro{align-items:stretch;flex-direction:column;padding:15px}#members .connect-match-start{width:100%}#members .connect-match-person{grid-template-columns:92px minmax(0,1fr);gap:10px;padding:10px}#members .connect-match-person img,#members .connect-match-person .connect-match-placeholder{width:92px;height:116px}}
 @media(prefers-reduced-motion:reduce){#members .connect-match-visual img{animation:none;opacity:0}#members .connect-match-visual img:first-child{opacity:1}#members .connect-match-wheel.is-spinning{animation:none}}
+
+/* Connect AI lounge mirrors the Match discovery layout. */
+#ai .connect-ai-lounge{margin:18px 0 24px}
+#ai .connect-ai-lounge .connect-match-visual{width:min(100%,430px);aspect-ratio:1/1;height:auto;margin:0 auto}
+#ai .connect-ai-discover-all{display:block;width:calc(100% - 32px);max-width:390px;margin:0 auto 18px;padding:11px 14px;border:1px solid rgba(213,183,123,.35);border-radius:7px;background:#151e2a;color:#e9d8b2;font-size:11px;font-weight:700}
+#ai .ai-character-grid{display:none}
+#ai .ai-character-grid.is-visible{display:grid}
+#ai .ai-character{border-radius:10px;padding:10px}
+#ai .ai-portrait{height:auto;aspect-ratio:1/1;border-radius:7px;background-size:cover!important;background-position:center!important}
+#ai .ai-portrait span{display:none}
+#ai .ai-character-tag{top:14px;right:13px;border-radius:5px}
+#ai .connect-ai-premium{margin:26px 0 12px;padding:18px;border:1px solid rgba(213,183,123,.25);border-radius:11px;background:linear-gradient(145deg,#101722,#090d14)}
+#ai .connect-ai-premium h3{margin:5px 0 6px;color:#f4f1e9;font-size:22px}
+#ai .connect-ai-premium-intro,#ai .connect-ai-premium>p{color:#aeb9c8;font-size:11px;line-height:1.55}
+#ai .connect-ai-premium-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+#ai .connect-ai-premium-grid article{min-width:0;padding:13px;border:1px solid rgba(213,183,123,.2);border-radius:8px;background:rgba(255,255,255,.025)}
+#ai .connect-ai-premium-grid article>span{display:block;color:#d5b77b;font-size:9px;font-weight:800;letter-spacing:.13em}
+#ai .connect-ai-premium-grid article>strong{display:block;margin:7px 0;color:#f4f5f7;font-size:14px}
+#ai .connect-ai-premium-grid article p{color:#b4bfcc;font-size:10px;line-height:1.5}
+#ai .connect-ai-premium-grid article small{display:block;color:#93a1b2;font-size:9px;line-height:1.5}
+#ai .connect-ai-premium-grid article .connect-ai-active{color:#8edbc0}
+#ai .connect-ai-premium-grid article button{margin-top:10px;width:100%;padding:8px;border:1px solid rgba(213,183,123,.2);border-radius:6px;background:#182231;color:#9eabb9;font-size:10px}
+#ai .connect-ai-price-note{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+#ai .connect-ai-lounge .connect-match-result{max-width:520px}
+#ai .connect-ai-lounge .connect-match-person{grid-template-columns:100px minmax(0,1fr)}
+#ai .connect-ai-lounge .connect-match-person img{width:100px;height:120px}
+@media(max-width:560px){#ai .connect-ai-premium-grid{grid-template-columns:1fr}#ai .ai-character-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </body>
 </html>
