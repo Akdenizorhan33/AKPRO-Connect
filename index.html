@@ -10291,54 +10291,71 @@ function submitConnectAdRequest(event){
 
 
 <style id="connect-side-menu-and-video-contacts">
-/* Connect: schmales Seitenmenü mit eigenem Scrollbereich; Hintergrund bleibt stehen. */
+/* Connect: aufgeräumtes Seitenmenü als rechter Drawer mit eigenem Scrollbereich. */
 body.connect-menu-open{overflow:hidden!important;overscroll-behavior:none!important}
+body.connect-menu-open::before{
+  content:"";position:fixed;inset:0;z-index:1390;
+  background:rgba(2,8,18,.58);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+}
 header .quick-menu{
   position:fixed!important;
-  top:calc(48px + env(safe-area-inset-top) + 8px)!important;
-  right:10px!important;
-  left:auto!important;
-  width:min(218px,72vw)!important;
-  max-width:218px!important;
-  max-height:calc(100dvh - 70px - env(safe-area-inset-bottom))!important;
-  overflow-y:auto!important;
+  top:0!important;right:0!important;bottom:0!important;left:auto!important;
+  width:min(320px,86vw)!important;max-width:320px!important;
+  height:100vh!important;height:100dvh!important;
+  max-height:100vh!important;max-height:100dvh!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
   overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
   scrollbar-width:thin;
-  padding:9px!important;
-  border-radius:15px!important;
-  transform:translateX(calc(100% + 18px));
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
+  padding:calc(18px + env(safe-area-inset-top)) 13px calc(18px + env(safe-area-inset-bottom))!important;
+  border:1px solid rgba(126,224,242,.38)!important;
+  border-right:0!important;border-radius:20px 0 0 20px!important;
+  background:linear-gradient(155deg,rgba(24,43,65,.99),rgba(7,17,32,.995))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),-18px 0 48px rgba(0,0,0,.48),0 0 24px rgba(48,154,255,.12)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(135%)!important;
+  backdrop-filter:blur(24px) saturate(135%)!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:5px!important;
+  transform:translateX(105%)!important;
+  opacity:0;visibility:hidden;pointer-events:none;
   transition:transform .22s ease,opacity .22s ease,visibility .22s ease!important;
   z-index:1400!important;
 }
 header .quick-menu.open{
   display:flex!important;
-  transform:translateX(0);
-  opacity:1;
-  visibility:visible;
-  pointer-events:auto;
+  transform:translateX(0)!important;
+  opacity:1;visibility:visible;pointer-events:auto;
+}
+header .quick-menu #guestMenuActions{display:contents!important}
+header .quick-menu .menu-caption{
+  padding:11px 10px 3px!important;margin:3px 0 0!important;
+  color:#9bddec!important;font-size:9px!important;letter-spacing:1.35px!important;
+}
+header .quick-menu .menu-divider{
+  display:block!important;flex:0 0 1px!important;height:1px!important;
+  margin:5px 5px!important;
+  background:linear-gradient(90deg,transparent,rgba(130,222,239,.4),transparent)!important;
 }
 header .quick-menu button{
-  min-height:38px!important;
-  padding:9px 10px!important;
-  white-space:normal!important;
-  line-height:1.3!important;
-  font-size:12px!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;min-width:0!important;min-height:43px!important;height:auto!important;
+  padding:10px 12px!important;border:1px solid rgba(174,209,225,.18)!important;
+  border-radius:11px!important;
+  background:linear-gradient(145deg,rgba(111,137,158,.22),rgba(23,39,58,.88))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important;
+  color:#f1f8ff!important;font-size:12px!important;font-weight:700!important;
+  line-height:1.3!important;white-space:normal!important;text-align:left!important;
 }
-header .quick-menu .menu-caption{padding:9px 9px 4px!important}
+header .quick-menu button:hover{
+  border-color:rgba(85,225,245,.5)!important;
+  background:linear-gradient(100deg,rgba(48,154,255,.2),rgba(245,184,72,.09))!important;
+  transform:none!important;
+}
 #feed .feed-short-actions .feed-contact-action{min-width:64px;max-width:86px;white-space:normal}
 #feed .feed-short-actions .feed-contact-action span:last-child{font-size:9px;line-height:1.15;text-align:center}
 #feed .feed-short-actions .feed-contact-action.is-following{color:#75efff;border-color:rgba(105,237,255,.42);background:rgba(105,237,255,.1)}
-@media(max-width:600px){
-  header .quick-menu{
-    top:calc(48px + env(safe-area-inset-top) + 6px)!important;
-    right:7px!important;
-    width:min(205px,70vw)!important;
-    max-height:calc(100dvh - 64px - env(safe-area-inset-bottom))!important;
-  }
-}
 @media(prefers-reduced-motion:reduce){header .quick-menu{transition:none!important}}
 </style>
 
