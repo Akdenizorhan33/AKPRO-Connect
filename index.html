@@ -677,7 +677,7 @@ main{width:min(100% - 24px,1120px);padding-top:22px}
 .feed-post-user small{display:block;color:#8198b4;font-size:11px;margin-top:4px}
 .feed-post-menu{border:0;background:transparent;color:#9eb3cc;font-size:21px;padding:5px 9px}
 .feed-copy{padding:0 17px 15px;color:#d8e5f4;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
-.feed-visual{position:relative;min-height:360px;aspect-ratio:4/5;max-height:650px;display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(ellipse at 70% 22%,rgba(108,235,255,.34),transparent 30%),radial-gradient(ellipse at 28% 72%,rgba(255,92,190,.25),transparent 35%),linear-gradient(145deg,#142c4c,#07101f 65%,#241738)}
+.feed-visual{position:relative;min-height:360px;aspect-ratio:4/5;max-height:650px;display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(ellipse at 70% 22%,rgba(108,235,255,.34),transparent 30%),radial-gradient(ellipse at 28% 72%,rgba(48,154,255,.25),transparent 35%),linear-gradient(145deg,#142c4c,#07101f 65%,#241738)}
 .feed-visual::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,10,20,.02) 25%,rgba(3,10,20,.82) 100%);pointer-events:none}
 .feed-visual.media-image{background-position:center;background-size:cover}
 .feed-visual video,.feed-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -688,7 +688,7 @@ main{width:min(100% - 24px,1120px);padding-top:22px}
 .feed-post-actions{display:flex;align-items:center;gap:7px;padding:13px 15px;border-top:1px solid rgba(133,195,225,.1)}
 .feed-action{display:flex;align-items:center;gap:6px;border:1px solid transparent;background:transparent;color:#a9bdd3;padding:8px 10px;border-radius:11px;font-size:12px;font-weight:750}
 .feed-action:hover{background:rgba(105,237,255,.07);border-color:rgba(105,237,255,.16);color:white}
-.feed-action.liked{color:#ff82bd;background:rgba(245,184,72,.09)}
+.feed-action.liked{color:#f2c46d;background:rgba(245,184,72,.09)}
 .feed-action .action-icon{font-size:17px;line-height:1}
 .feed-action.share{margin-left:auto}
 .feed-comments{padding:0 15px 15px}
@@ -1172,7 +1172,7 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #feed .feed-short-count{padding:6px 9px;border-radius:20px;background:rgba(4,15,29,.55);color:#d9eaf6;font-size:10px}
 #feed .feed-short-actions{position:absolute;right:11px;bottom:132px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:12px}
 #feed .feed-short-actions .feed-action{min-width:49px;min-height:51px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 5px;border:1px solid rgba(48,154,255,.34);border-radius:16px;background:rgba(4,17,31,.72);backdrop-filter:blur(12px);color:#f4fbff;font-size:10px}
-#feed .feed-short-actions .feed-action.liked{color:#ff82c9;border-color:rgba(245,184,72,.6)}
+#feed .feed-short-actions .feed-action.liked{color:#f2c46d;border-color:rgba(245,184,72,.6)}
 #feed .short-action-icon{width:25px;height:25px;display:grid;place-items:center;color:#75efff;font-size:21px}
 #feed .short-action-icon svg{width:24px;height:24px;display:block}
 #feed .feed-short-caption{position:absolute;left:14px;right:76px;bottom:22px;z-index:4;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.9);overflow-wrap:anywhere}
@@ -1589,7 +1589,7 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
     line-height:1!important;
   }
   body:has(#feed.page.active) #feed .feed-short-actions .feed-action.liked{
-    color:#ff82c9!important;
+    color:#f2c46d!important;
     border-color:rgba(245,184,72,.65)!important;
   }
   body:has(#feed.page.active) #feed .feed-short-caption{bottom:88px!important;right:70px!important}
@@ -1683,14 +1683,14 @@ body:has(#feed.page.active) footer,body:has(#feed.page.active) .app-dock{display
 #videoArchive .profile-video-caption{position:absolute;left:5px;right:5px;bottom:44px;padding:4px 5px;border-radius:6px;background:rgba(0,0,0,.62);font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #videoArchive .archive-status{position:absolute;top:5px;left:5px;padding:4px 6px;border-radius:6px;background:rgba(4,17,31,.82);color:#8cecff;font-size:8px;font-weight:900;letter-spacing:.5px}
 #videoArchive .archive-republish-button{position:absolute;left:5px;right:5px;bottom:5px;z-index:3;min-height:30px;padding:4px;border:1px solid rgba(48,154,255,.35);border-radius:8px;background:rgba(4,17,31,.94);color:#eafaff;font-size:9px;font-weight:800}
-.profile-video-delete{display:block;width:100%;margin-top:7px;padding:9px;border:1px solid rgba(255,110,140,.4);border-radius:10px;background:rgba(100,20,45,.22);color:#ffb5c5;font-weight:700}
+.profile-video-delete{display:block;width:100%;margin-top:7px;padding:9px;border:1px solid rgba(242,196,109,.4);border-radius:10px;background:rgba(100,20,45,.22);color:#f2c46d;font-weight:700}
 
 /* CONNECT FEINSCHLIFF — Geschenkabstand, LIVE-Einstieg und verständliche Player-Steuerung */
 @media(max-width:600px){
   #feed .feed-short-actions{bottom:132px!important}
 }
 #feed .feed-short-top-right{position:relative;z-index:31;display:flex;flex:0 0 auto;align-items:center;gap:7px;pointer-events:auto;white-space:nowrap}
-#feed .feed-live-entry{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid rgba(255,83,115,.55);border-radius:18px;background:rgba(35,8,22,.78);color:#fff;font-size:10px;font-weight:950;letter-spacing:1px;box-shadow:0 0 14px rgba(255,72,112,.18)}
+#feed .feed-live-entry{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid rgba(242,196,109,.55);border-radius:18px;background:rgba(35,8,22,.78);color:#fff;font-size:10px;font-weight:950;letter-spacing:1px;box-shadow:0 0 14px rgba(255,72,112,.18)}
 #feed .feed-live-entry i{width:7px;height:7px;border-radius:50%;background:#f2c46d;box-shadow:0 0 9px #f2c46d}
 /* Pause-Overlay vollständig aus dem Shorts-Bild entfernt: Video direkt antippen. */
 #feed .feed-play-toggle{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
@@ -1717,7 +1717,7 @@ body:not(:has(#feed.page.active)) main{position:relative!important;inset:auto!im
 #profile.page.active{display:block!important;height:auto!important;min-height:0!important;overflow:visible!important}
 
 /* CONNECT VIDEO ARCHIVE */
-#profile .profile-archive-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:12px 14px;border:1px solid rgba(245,184,72,.34);border-radius:13px;background:rgba(245,184,72,.08);color:#ffd2ec;font-size:12px;font-weight:800;text-align:left}
+#profile .profile-archive-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:12px 14px;border:1px solid rgba(245,184,72,.34);border-radius:13px;background:rgba(245,184,72,.08);color:#ffe3a3;font-size:12px;font-weight:800;text-align:left}
 #profile .profile-archive-link span{min-width:24px;padding:4px 7px;border-radius:8px;background:rgba(245,184,72,.16);text-align:center}
 #videoArchive .archive-intro{margin:0 0 16px;color:#a8bed2;font-size:13px;line-height:1.5}
 #videoArchive .archive-video-grid{margin-bottom:12px}
@@ -2169,7 +2169,7 @@ body.composer-open header{z-index:6000!important;position:fixed!important;top:0!
 .feed-upload-progress-copy{margin-bottom:5px!important;font-size:10px!important}
 .feed-upload-progress-track{height:5px!important}
 .feed-upload-progress-track span{transition:width .18s linear!important}
-.feed-upload-progress.is-error{border-color:rgba(255,83,104,.65)!important;background:rgba(54,13,25,.97)!important}
+.feed-upload-progress.is-error{border-color:rgba(242,196,109,.65)!important;background:rgba(54,13,25,.97)!important}
 .feed-upload-progress.is-error .feed-upload-progress-copy span{color:#ff8798!important}
 @media(max-height:560px){
   #feedComposer.open{gap:4px!important;padding-top:calc(5px + env(safe-area-inset-top))!important;padding-bottom:calc(5px + env(safe-area-inset-bottom))!important}
@@ -2258,7 +2258,7 @@ body.composer-open header{z-index:6000!important;position:fixed!important;top:0!
   --surface3:#182541;
   --line:rgba(107,174,255,.22);
   --cyan:#39e5ff;
-  --pink:#ff36c9;
+  --pink:#f2c46d;
   --white:#f7f5ff;
   --muted:#a9b5cf;
   --gold:#ffd36f;
@@ -2286,7 +2286,7 @@ header{
 }
 header::after{
   height:2px;
-  background:linear-gradient(90deg,transparent,#ff36c9 20%,#39e5ff 55%,#a56bff 80%,transparent);
+  background:linear-gradient(90deg,transparent,#f2c46d 20%,#39e5ff 55%,#309cf4 80%,transparent);
   opacity:.75;
 }
 .brand{letter-spacing:1.4px;text-shadow:0 0 18px rgba(57,229,255,.25)}
@@ -2348,7 +2348,7 @@ main{width:min(100% - 28px,1040px)}
 button{
   color:#fff;
   border-color:rgba(255,255,255,.14);
-  background:linear-gradient(105deg,#ec22bd 0%,#a52cf4 48%,#14c9f2 100%);
+  background:linear-gradient(105deg,#f2c46d 0%,#309cf4 48%,#14c9f2 100%);
   box-shadow:0 7px 22px rgba(207,39,204,.18),inset 0 1px 0 rgba(255,255,255,.22);
 }
 button.secondary{
@@ -2359,7 +2359,7 @@ button.outline{
   color:#67edff;background:rgba(6,14,30,.5);
   border-color:rgba(57,229,255,.62);box-shadow:0 0 16px rgba(57,229,255,.08);
 }
-button.pink-button{color:#fff;background:linear-gradient(105deg,#ff36c9,#a52cf4)}
+button.pink-button{color:#fff;background:linear-gradient(105deg,#f2c46d,#309cf4)}
 input,textarea,select{
   border-color:rgba(111,157,221,.32);
   background:rgba(5,11,25,.88);
@@ -2373,7 +2373,7 @@ input:focus,textarea:focus,select:focus{
 }
 .personal-mark{
   color:#081020;
-  background:linear-gradient(135deg,#ff36c9,#55F2FF 48%,#39e5ff);
+  background:linear-gradient(135deg,#f2c46d,#55F2FF 48%,#39e5ff);
   box-shadow:0 0 22px rgba(255,54,201,.2);
 }
 .balance-card-compact{
@@ -2625,7 +2625,7 @@ main>.page:not(#feed) .panel{
   width:230px;height:230px;border:1px solid rgba(170,207,255,.25);border-radius:50%;
   box-shadow:0 0 75px rgba(115,112,255,.16),inset 0 0 55px rgba(105,185,255,.1);
 }
-#horoscope .kosmos-orbit span,#tarot .kosmos-orbit span{font-size:70px;color:#f5d9a0;text-shadow:0 0 35px #d8a8ff}
+#horoscope .kosmos-orbit span,#tarot .kosmos-orbit span{font-size:70px;color:#f5d9a0;text-shadow:0 0 35px #65c6e8}
 #horoscope .kosmos-grid,#tarot .kosmos-grid{display:block;max-width:850px;margin:26px auto}
 #horoscope .kosmos-panel,#tarot .kosmos-panel{
   padding:clamp(22px,4vw,40px);border:1px solid rgba(157,190,255,.22);
@@ -2765,8 +2765,8 @@ body:not(:has(#feed.page.active)) main>.page.active::-webkit-scrollbar-thumb{bac
 
 /* CONNECT DATING EXPERIENCE — people first, visual-only redesign */
 :root{
- --connect-rose:#ff9fc9;
- --connect-lilac:#b8a5ff;
+ --connect-rose:#f2c46d;
+ --connect-lilac:#65c6e8;
  --connect-warm:#f3c9a8;
 }
 body:not(:has(#feed.page.active)){
@@ -2781,7 +2781,7 @@ body:not(:has(#feed.page.active)) header{
  backdrop-filter:blur(22px) saturate(145%)!important;
 }
 body:not(:has(#feed.page.active)) .brand span{
- background:linear-gradient(100deg,#a8f3ff,#f6b6d7 55%,#d9c5ff);
+ background:linear-gradient(100deg,#a8f3ff,#f2c46d 55%,#65c6e8);
  -webkit-background-clip:text;background-clip:text;color:transparent!important;
 }
 #home .hero{
@@ -2803,10 +2803,10 @@ body:not(:has(#feed.page.active)) .brand span{
 }
 #home .hero-visual{display:none!important}
 #home .hero-logo{width:78px;height:78px;margin:0 0 18px;filter:drop-shadow(0 8px 24px rgba(255,180,220,.25))}
-#home .hero .eyebrow{color:#ffd2e6;text-shadow:0 2px 18px #1a1025}
+#home .hero .eyebrow{color:#ffe3a3;text-shadow:0 2px 18px #1a1025}
 #home .hero h1{font-size:clamp(36px,7vw,68px);letter-spacing:-.045em;text-shadow:0 5px 30px rgba(0,0,0,.48)}
-#home .hero-subtitle{max-width:620px;color:#fff0f7;font-size:clamp(15px,2vw,19px);line-height:1.65;text-shadow:0 2px 16px rgba(0,0,0,.8)}
-#home .hero button{min-width:170px;margin:7px 5px;border-radius:999px;background:linear-gradient(110deg,#ffb4d4,#d8c2ff);box-shadow:0 10px 28px rgba(222,133,185,.24)}
+#home .hero-subtitle{max-width:620px;color:#eef8ff;font-size:clamp(15px,2vw,19px);line-height:1.65;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+#home .hero button{min-width:170px;margin:7px 5px;border-radius:999px;background:linear-gradient(110deg,#f2c46d,#65c6e8);box-shadow:0 10px 28px rgba(222,133,185,.24)}
 #home .hero button.outline{color:#fff;background:rgba(12,17,35,.52);border:1px solid rgba(255,221,238,.5);box-shadow:none}
 #home .panel[style*="AKPRO SOCIAL"]{
  margin-top:20px!important;padding:24px clamp(20px,4vw,38px)!important;
@@ -2814,7 +2814,7 @@ body:not(:has(#feed.page.active)) .brand span{
  background:linear-gradient(100deg,rgba(20,35,60,.88),rgba(55,30,58,.78))!important;
 }
 #home .section-heading{margin:38px 4px 16px}
-#home .section-heading h2{color:#fff0f7}
+#home .section-heading h2{color:#eef8ff}
 #home .grid{gap:16px}
 #home .grid .tile{
  position:relative;isolation:isolate;overflow:hidden;min-height:230px;
@@ -2846,7 +2846,7 @@ body:not(:has(#feed.page.active)) .brand span{
  backdrop-filter:blur(12px);
 }
 #home .grid .tile h3{margin:4px 0;color:#fff;font-size:18px}
-#home .grid .tile p{color:#f2eaf2;margin:0 0 12px}
+#home .grid .tile p{color:#edf6fa;margin:0 0 12px}
 #home .grid .tile button{align-self:flex-start;border-radius:999px;color:#fff;background:rgba(10,15,31,.7);border:1px solid rgba(255,218,237,.4)}
 #members>h2{max-width:760px}
 #members>p{max-width:720px}
@@ -3610,7 +3610,7 @@ body:has(#activities.page.active) #activities .grid{max-width:1000px}
 body:not(:has(#feed.page.active)){
  background:#101020!important;
  background-image:
-  radial-gradient(ellipse at 12% 10%,rgba(255,111,157,.20),transparent 36%),
+  radial-gradient(ellipse at 12% 10%,rgba(242,196,109,.20),transparent 36%),
   radial-gradient(ellipse at 86% 22%,rgba(89,210,239,.18),transparent 36%),
   linear-gradient(135deg,#17132e 0%,#1d1738 46%,#101b31 100%)!important;
 }
@@ -3736,7 +3736,7 @@ body:has(#tarot.page.active) #tarot .tarot-immersive-hero p{
  mask-image:radial-gradient(ellipse at center,#000 48%,transparent 80%);
 }
 .magic-orbit,.floating-card{position:absolute;display:grid;place-items:center;pointer-events:none}
-.magic-orbit{font-size:clamp(1.2rem,3vw,2.4rem);color:#ffe7a0;text-shadow:0 0 18px #f4a8ff,0 0 32px #8bdcff}
+.magic-orbit{font-size:clamp(1.2rem,3vw,2.4rem);color:#ffe7a0;text-shadow:0 0 18px #65c6e8,0 0 32px #8bdcff}
 .orbit-one{top:12%;left:18%;animation:tarotSpark 3.2s ease-in-out infinite}
 .orbit-two{right:7%;top:36%;animation:tarotSpark 4s ease-in-out infinite reverse}
 .orbit-three{bottom:8%;left:28%;animation:tarotSpark 4.8s ease-in-out infinite}
@@ -3818,8 +3818,8 @@ body:has(#horoscope.page.active) #horoscope .kosmos-hero h2{max-width:56%;font-s
 body:has(#horoscope.page.active) #horoscope .kosmos-hero p{max-width:48%;font-size:clamp(.9rem,1.4vw,1.1rem)!important}
 .horoscope-oracle-scene{position:absolute;z-index:2;right:3%;top:0;width:42%;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .horoscope-oracle-scene img{height:112%;max-height:460px;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 36px rgba(0,0,0,.48)) drop-shadow(0 0 24px rgba(204,145,255,.32));mask-image:radial-gradient(ellipse at 52% 48%,#000 46%,rgba(0,0,0,.9) 65%,transparent 84%)}
-.horoscope-glass-orbit{position:absolute;width:72%;aspect-ratio:1;border:1px solid rgba(185,224,255,.36);border-radius:50%;box-shadow:0 0 42px rgba(131,188,255,.26),inset 0 0 40px rgba(214,157,255,.14);animation:horoscopeOrbit 18s linear infinite;color:#f8d7ff;font-size:30px;display:grid;place-items:start center;padding-top:4%}
-.horoscope-glass-star{position:absolute;right:8%;top:17%;font-size:clamp(22px,3vw,42px);color:#fff1b8;text-shadow:0 0 20px #f4a8ff,0 0 34px #75dfff;animation:horoscopePulse 2.8s ease-in-out infinite}
+.horoscope-glass-orbit{position:absolute;width:72%;aspect-ratio:1;border:1px solid rgba(185,224,255,.36);border-radius:50%;box-shadow:0 0 42px rgba(131,188,255,.26),inset 0 0 40px rgba(214,157,255,.14);animation:horoscopeOrbit 18s linear infinite;color:#eaf7ff;font-size:30px;display:grid;place-items:start center;padding-top:4%}
+.horoscope-glass-star{position:absolute;right:8%;top:17%;font-size:clamp(22px,3vw,42px);color:#fff1b8;text-shadow:0 0 20px #65c6e8,0 0 34px #75dfff;animation:horoscopePulse 2.8s ease-in-out infinite}
 @keyframes horoscopeOrbit{to{transform:rotate(360deg)}}
 @keyframes horoscopePulse{50%{transform:scale(1.25);filter:brightness(1.5)}}
 body:has(#horoscope.page.active) #horoscope .kosmos-panel,
@@ -3882,7 +3882,7 @@ body:has(#horoscope.page.active) #horoscope .kosmos-reading{
 #tarot .tarot-card-back{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-around!important;padding:18px 10px!important;color:#f7dca8!important;background:radial-gradient(circle at 50% 45%,rgba(195,142,255,.26),transparent 42%),repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 8px),linear-gradient(145deg,#172448,#302047 55%,#111b36)!important;border:1px solid rgba(255,226,169,.8)!important;box-shadow:inset 0 0 0 5px rgba(255,221,157,.12),inset 0 0 30px rgba(213,166,255,.16)!important}
 #tarot .tarot-card-back strong{font-size:16px!important;letter-spacing:4px!important}
 #tarot .tarot-card-back small{font-size:8px!important;letter-spacing:2px!important}
-#tarot .tarot-back-moon{font-size:38px!important;text-shadow:0 0 20px #f4c9ff!important;animation:horoscopePulse 3s ease-in-out infinite}
+#tarot .tarot-back-moon{font-size:38px!important;text-shadow:0 0 20px #eaf7ff!important;animation:horoscopePulse 3s ease-in-out infinite}
 #tarot .tarot-back-sigil{font-size:76px!important;line-height:1!important;text-shadow:0 0 24px rgba(232,201,140,.7)!important}
 #tarot .tarot-result-glass{scroll-margin-top:78px!important}
 #tarot .tarot-reading{max-height:none!important;min-height:0!important;height:auto!important;overflow:visible!important;white-space:normal!important}
@@ -3925,7 +3925,7 @@ body:has(#tarot.page.active) #tarot .tarot-card{display:block!important;position
 #tarot .tarot-card-back{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-around!important;width:100%!important;height:100%!important;padding:12px!important;background:radial-gradient(circle at 50% 45%,rgba(195,142,255,.34),transparent 42%),repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 2px,transparent 2px 8px),linear-gradient(145deg,#172448,#302047 55%,#111b36)!important;border:1px solid rgba(255,226,169,.8)!important;box-shadow:inset 0 0 0 5px rgba(255,221,157,.12),inset 0 0 30px rgba(213,166,255,.16)!important}
 #tarot .tarot-card-back strong{font-size:14px!important;letter-spacing:4px!important}
 #tarot .tarot-card-back small{font-size:8px!important;letter-spacing:2px!important}
-#tarot .tarot-back-moon{font-size:36px!important;text-shadow:0 0 20px #f4c9ff!important;animation:tarotSpark 3s ease-in-out infinite}
+#tarot .tarot-back-moon{font-size:36px!important;text-shadow:0 0 20px #eaf7ff!important;animation:tarotSpark 3s ease-in-out infinite}
 #tarot .tarot-back-sigil{font-size:64px!important;line-height:1!important;text-shadow:0 0 24px rgba(232,201,140,.7)!important}
 #tarot .tarot-card:not(.revealed){animation:connectTarotFloat 5.5s ease-in-out infinite!important}
 #tarot .tarot-card.revealed{animation:connectTarotFlip .9s cubic-bezier(.2,.72,.25,1) both,connectTarotFloat 5.5s 1s ease-in-out infinite!important}
