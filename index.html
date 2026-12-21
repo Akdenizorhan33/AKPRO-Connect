@@ -8158,7 +8158,7 @@ async function loadCoinTransactions() {
   list.textContent = "CC-Bewegungen werden geladen …";
   const { data, error } = await db
     .from("coin_transactions")
-    .select("id, created_at, amount, type, description")
+    .select("id, transaction_no, created_at, amount, type, description")
     .eq("user_id", currentUser.id)
     .order("created_at", { ascending: false })
     .limit(30);
@@ -8185,7 +8185,7 @@ async function loadCoinTransactions() {
     const date = document.createElement("small");
     date.textContent = new Date(item.created_at).toLocaleString("de-DE", {
       dateStyle: "short", timeStyle: "short", timeZone: "Europe/Berlin"
-    }) + " · Testbuchung";
+    }) + " · Nr. CC-" + String(item.transaction_no).padStart(8, "0");
     copy.append(title, date);
     const amount = document.createElement("b");
     const value = Number(item.amount) || 0;
