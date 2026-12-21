@@ -6829,6 +6829,7 @@ header .quick-menu button:hover{
 
 <aside id="connectAdRail" class="connect-ad-rail" aria-label="Connect Partnerbereich">
   <button type="button" class="connect-ad-heading" id="connectAdToggle" aria-expanded="false"><span class="connect-ad-live"></span><span class="connect-ad-heading-label">BRANDS</span><span class="connect-ad-toggle-mark">＋</span></button>
+  <button type="button" id="connectAdClose" class="connect-ad-close" aria-label="Werbefläche schließen" title="Schließen">×</button>
   <article class="connect-ad-card connect-ad-feature">
     <div class="connect-ad-art"><span>✦</span><small>SPONSORED</small></div>
     <div class="connect-ad-copy"><span class="connect-ad-kicker">PARTNERPLATZ</span><h3>Deine Marke. Im richtigen Moment.</h3><p>Ein hochwertiger Platz für ausgewählte Angebote und Partner von Connect.</p></div>
@@ -10599,6 +10600,7 @@ body:has(#tarot.page.active) #tarot .tarot-ritual-status{
 <script id="connect-brand-drawer-toggle">
 (()=>{const rail=document.getElementById('connectAdRail');const toggle=document.getElementById('connectAdToggle');if(!rail||!toggle||rail.dataset.drawerReady==='1')return;rail.dataset.drawerReady='1';
 const setOpen=open=>{rail.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));const mark=toggle.querySelector('.connect-ad-toggle-mark');if(mark)mark.textContent=open?'−':'＋';};
+const close=document.getElementById('connectAdClose');if(close)close.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();rail.classList.add('is-dismissed');});
 toggle.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();setOpen(!rail.classList.contains('is-open'));});
 document.addEventListener('click',event=>{if(rail.classList.contains('is-open')&&!rail.contains(event.target))setOpen(false);});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&rail.classList.contains('is-open'))setOpen(false);});
@@ -11976,6 +11978,10 @@ body:has(#feed.page.active) #connectAdRail{
   visibility:hidden!important;
   pointer-events:none!important;
 }
+
+/* BRANDS close control: dismiss only the advertising rail, never the video player. */
+#connectAdRail.connect-ad-rail.is-dismissed{display:none!important;visibility:hidden!important;pointer-events:none!important;}
+#connectAdRail .connect-ad-close{position:absolute!important;z-index:10001!important;top:-9px!important;right:4px!important;width:27px!important;height:27px!important;min-width:27px!important;padding:0!important;border:1px solid rgba(220,240,248,.55)!important;border-radius:6px!important;background:#172b40!important;color:#fff!important;font-size:21px!important;line-height:24px!important;font-weight:600!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 2px 9px rgba(0,0,0,.4)!important;cursor:pointer!important;}
 </style>
 </body>
 </html>
