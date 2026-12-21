@@ -7437,8 +7437,13 @@ function accountAction() {
   window.__connectBackGuardInstalled=true;
   try{history.pushState({connectStay:true},"",location.href);}catch(error){}
   window.addEventListener("popstate",()=>{
-    const active=document.querySelector(".page.active");
-    if(active&&active.id!=="home")showPage("home");
+    const menu=document.getElementById("quickMenu");
+    if(menu&&menu.classList.contains("open")){
+      closeMenu();
+    }else{
+      const active=document.querySelector(".page.active");
+      if(active&&active.id!=="home")showPage("home");
+    }
     try{history.pushState({connectStay:true},"",location.href);}catch(error){}
   });
 })();
