@@ -6682,6 +6682,18 @@ header .quick-menu button:hover{
   <div class="eyebrow">CONNECT · MENSCHEN KENNENLERNEN</div>
   <h2>Finde Menschen, die zu dir passen</h2>
   <p>Entdecke echte Mitglieder, lerne ihre Interessen kennen und schau dir ihre öffentlichen Beiträge an. Ein gutes Gespräch beginnt oft mit einer gemeinsamen Leidenschaft.</p>
+  <div class="connect-match-lounge" id="connectMatchLounge">
+    <div class="connect-match-visual" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="" loading="lazy">
+      <div class="connect-match-visual-shade"></div>
+      <div class="connect-match-visual-copy"><span>CONNECT MATCH</span><strong>Vielleicht beginnt hier etwas Schönes.</strong><small>Entdecke echte Menschen und gemeinsame Interessen.</small></div>
+    </div>
+    <div class="connect-match-intro"><div><b>Neue Begegnungen. Echte Profile.</b><p>Das Match-Rad entdeckt echte Connect-Profile. Du entscheidest selbst, wem du folgen und wen du näher kennenlernen möchtest.</p></div><button type="button" class="connect-match-start" id="connectMatchStart">✦ Match starten</button></div>
+    <div class="connect-match-wheel-wrap" id="connectMatchWheelWrap" hidden><div class="connect-match-wheel" id="connectMatchWheel"><span>CONNECT</span></div><p id="connectMatchWheelText" aria-live="polite">Wir suchen dein nächstes Match …</p></div>
+    <div class="connect-match-result" id="connectMatchResult" hidden></div>
+  </div>
   <div class="notice" style="margin:14px 0">Im Real Chat findest du echte Connect-Mitglieder. Du möchtest sofort ein Gespräch ausprobieren? Unsere separat gekennzeichneten KI-Persönlichkeiten findest du im KI-Chat. <button type="button" class="secondary" style="margin:8px 0 0" onclick="showPage('ai')">KI-Persönlichkeiten ansehen</button></div>
   <div class="member-search-panel">
     <label for="memberSearch">Nach Namen, Hobbys oder Interessen suchen</label>
@@ -8256,6 +8268,7 @@ async function loadMembers() {
 
     if (error) throw error;
 
+    window.connectMatchProfiles = (data || []).filter(member => String(member.id) !== String(currentUser.id));
     list.innerHTML = "";
 
     if (!data || data.length === 0) {
@@ -11466,6 +11479,47 @@ body:has(#horoscope.page.active) #horoscope.page.active{
  window.connectBrainPremium=function(){$("cbQuotaNote").textContent="Connect Brain Plus ist in Vorbereitung. Bezahlte Trainings werden erst freigeschaltet, wenn Preis, Zahlungsablauf und sichere Kontozuordnung eingerichtet sind. Bis dahin bleibt der Zugang kostenlos im Tageslimit.";document.querySelector(".cb-premium").scrollIntoView({behavior:"smooth",block:"center"})};
  document.addEventListener("DOMContentLoaded",refresh);if(document.readyState!=="loading")refresh();
 })();
+
+/* CONNECT MATCH — selects only real profiles loaded from public.profiles. */
+window.connectMatchSeenIds = window.connectMatchSeenIds || new Set();
+function connectMatchNext(){
+  const profiles = (window.connectMatchProfiles || []).filter(member => !window.connectMatchSeenIds.has(String(member.id)));
+  const wrap = document.getElementById("connectMatchWheelWrap");
+  const wheel = document.getElementById("connectMatchWheel");
+  const result = document.getElementById("connectMatchResult");
+  const label = document.getElementById("connectMatchWheelText");
+  if (!profiles.length) {
+    if (label) label.textContent = "Du hast alle derzeit verfügbaren Mitglieder entdeckt.";
+    if (result) { result.hidden = false; result.textContent = "Schau später wieder vorbei – neue Mitglieder kommen hinzu."; }
+    return;
+  }
+  if (wrap) wrap.hidden = false;
+  if (result) { result.hidden = true; result.innerHTML = ""; }
+  if (label) label.textContent = "Das Rad dreht sich …";
+  if (wheel) { wheel.classList.remove("is-spinning"); void wheel.offsetWidth; wheel.classList.add("is-spinning"); }
+  const member = profiles[Math.floor(Math.random() * profiles.length)];
+  window.connectMatchSeenIds.add(String(member.id));
+  window.setTimeout(() => {
+    if (wheel) wheel.classList.remove("is-spinning");
+    if (label) label.textContent = "Ein echtes Connect-Profil für dich";
+    if (!result) return;
+    result.hidden = false;
+    const card = document.createElement("div"); card.className = "connect-match-person";
+    if (member.avatar_url) { const img = document.createElement("img"); img.src = member.avatar_url; img.alt = "Profilbild von " + (member.username || "Mitglied"); card.appendChild(img); }
+    else { const placeholder = document.createElement("div"); placeholder.className = "connect-match-placeholder"; placeholder.textContent = (member.username || "C").charAt(0).toUpperCase(); placeholder.style.cssText = "display:grid;place-items:center;color:#d5b77b;font-size:34px"; card.appendChild(placeholder); }
+    const info = document.createElement("div");
+    const name = document.createElement("strong"); name.textContent = member.username || "Connect-Mitglied"; info.appendChild(name);
+    const interests = document.createElement("p"); interests.textContent = member.interests ? "Interessen: " + member.interests : (member.about || "Dieses Mitglied freut sich darauf, neue Menschen kennenzulernen."); info.appendChild(interests);
+    const status = document.createElement("div"); status.className = "connect-match-status"; const online = window.akproOnlineMemberIds?.has(member.id) || false; status.textContent = connectSetting("showOnline", true) ? (online ? "● Online" : "○ Offline") : "Connect-Mitglied"; info.appendChild(status);
+    const actions = document.createElement("div"); actions.className = "connect-match-actions";
+    const like = document.createElement("button"); like.type = "button"; like.textContent = akproFollowedUserIds.has(String(member.id)) ? "✓ Folge ich" : "♡ Gefällt mir"; like.addEventListener("click", async () => { await toggleFollowCreator(String(member.id), like); if (isConnectFriend(String(member.id))) { like.textContent = "✓ Gegenseitiges Interesse"; status.textContent = "Ihr folgt euch gegenseitig – ein Match!"; } else { like.textContent = "✓ Interesse gezeigt"; } like.disabled = true; });
+    const profile = document.createElement("button"); profile.type = "button"; profile.textContent = "Profil ansehen"; profile.addEventListener("click", () => openMemberProfile(member.id));
+    const message = document.createElement("button"); message.type = "button"; message.textContent = "Nachricht"; message.addEventListener("click", () => openChat(member.id, member.username || "Mitglied"));
+    const next = document.createElement("button"); next.type = "button"; next.textContent = "Nächstes Profil"; next.addEventListener("click", connectMatchNext);
+    actions.append(like, profile, message, next); info.appendChild(actions); card.appendChild(info); result.appendChild(card);
+  }, 3150);
+}
+document.addEventListener("DOMContentLoaded", () => { const start = document.getElementById("connectMatchStart"); if (start) start.addEventListener("click", () => { if (!window.connectMatchProfiles || !window.connectMatchProfiles.length) { const label=document.getElementById("connectMatchWheelText"); const wrap=document.getElementById("connectMatchWheelWrap"); if(wrap)wrap.hidden=false; if(label)label.textContent="Melde dich an und lade die Mitgliederliste, damit das Match-Rad echte Profile entdecken kann."; return; } window.connectMatchSeenIds.clear(); connectMatchNext(); }); });
 </script>
 
 <style id="connect-body-style-group-4">
@@ -11982,6 +12036,38 @@ body:has(#feed.page.active) #connectAdRail{
 /* BRANDS close control: dismiss only the advertising rail, never the video player. */
 #connectAdRail.connect-ad-rail.is-dismissed{display:none!important;visibility:hidden!important;pointer-events:none!important;}
 #connectAdRail .connect-ad-close{position:absolute!important;z-index:10001!important;top:-9px!important;right:4px!important;width:27px!important;height:27px!important;min-width:27px!important;padding:0!important;border:1px solid rgba(220,240,248,.55)!important;border-radius:6px!important;background:#172b40!important;color:#fff!important;font-size:21px!important;line-height:24px!important;font-weight:600!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 2px 9px rgba(0,0,0,.4)!important;cursor:pointer!important;}
+
+/* CONNECT MATCH LOUNGE — real member discovery, separate from AI companions. */
+#members .connect-match-lounge{max-width:920px;margin:22px 0 26px;overflow:hidden;border:1px solid rgba(213,183,123,.32);border-radius:13px;background:linear-gradient(145deg,#101722,#090d14);box-shadow:0 16px 38px rgba(0,0,0,.28)}
+#members .connect-match-visual{height:clamp(210px,32vw,330px);position:relative;overflow:hidden;background:#101722}
+#members .connect-match-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:connectMatchPhotos 18s infinite}
+#members .connect-match-visual img:nth-child(2){animation-delay:6s}#members .connect-match-visual img:nth-child(3){animation-delay:12s}
+#members .connect-match-visual-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,9,15,.84),rgba(5,9,15,.18) 85%),linear-gradient(0deg,rgba(5,9,15,.68),transparent 65%)}
+#members .connect-match-visual-copy{position:absolute;left:clamp(17px,4vw,34px);right:18px;bottom:clamp(18px,4vw,34px);display:flex;flex-direction:column;gap:8px;max-width:540px;color:#fff}
+#members .connect-match-visual-copy span{color:#e2c58d;font-size:10px;font-weight:800;letter-spacing:.2em}
+#members .connect-match-visual-copy strong{font-size:clamp(23px,4vw,38px);line-height:1.08;letter-spacing:-.03em}
+#members .connect-match-visual-copy small{font-size:12px;color:#e0e5ec}
+#members .connect-match-intro{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px}
+#members .connect-match-intro b{color:#f4f1e9;font-size:15px}#members .connect-match-intro p{max-width:540px;margin:5px 0 0;color:#aeb9c8;font-size:11px;line-height:1.5}
+#members .connect-match-start{flex:0 0 auto;min-height:44px;padding:0 20px;border:1px solid #d5b77b;border-radius:7px;background:linear-gradient(110deg,#d5b77b,#b99a61);color:#11151b;font-size:12px;font-weight:850;box-shadow:0 6px 18px rgba(213,183,123,.18)}
+#members .connect-match-wheel-wrap{padding:18px 16px 22px;text-align:center;border-top:1px solid rgba(210,220,235,.12)}
+#members .connect-match-wheel{width:128px;height:128px;margin:0 auto 12px;display:grid;place-items:center;border:5px solid #d5b77b;border-radius:50%;background:conic-gradient(#182536 0 45deg,#d5b77b 45deg 90deg,#26394b 90deg 135deg,#d5b77b 135deg 180deg,#182536 180deg 225deg,#d5b77b 225deg 270deg,#26394b 270deg 315deg,#d5b77b 315deg);box-shadow:0 0 0 5px rgba(213,183,123,.12),0 0 34px rgba(213,183,123,.2)}
+#members .connect-match-wheel span{width:66px;height:66px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:#0b111a;color:#f5e5bd;font-size:10px;font-weight:900;letter-spacing:.08em}
+#members .connect-match-wheel.is-spinning{animation:connectMatchSpin 3.1s cubic-bezier(.12,.72,.15,1) both}
+#members #connectMatchWheelText{margin:0;color:#c9d2df;font-size:12px}
+#members .connect-match-result{max-width:540px;margin:0 auto 20px;padding:0 16px 18px}
+#members .connect-match-person{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;padding:13px;border:1px solid rgba(213,183,123,.28);border-radius:10px;background:rgba(255,255,255,.035)}
+#members .connect-match-person img,#members .connect-match-person .connect-match-placeholder{width:112px;height:132px;object-fit:cover;border-radius:7px;background:#1a2634}
+#members .connect-match-person strong{display:block;color:#f5f6f8;font-size:17px}
+#members .connect-match-person p{margin:7px 0;color:#b8c2d0;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+#members .connect-match-person .connect-match-status{color:#d5b77b;font-size:10px}
+#members .connect-match-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+#members .connect-match-actions button{min-height:34px;padding:7px 11px;border:1px solid rgba(213,183,123,.36);border-radius:6px;background:#151e2a;color:#f1f3f6;font-size:10px}
+#members .connect-match-actions button:first-child{background:#d5b77b;color:#11151b;font-weight:800}
+@keyframes connectMatchPhotos{0%,28%{opacity:1}34%,94%{opacity:0}100%{opacity:1}}
+@keyframes connectMatchSpin{0%{transform:rotate(0)}100%{transform:rotate(1440deg)}}
+@media(max-width:560px){#members .connect-match-intro{align-items:stretch;flex-direction:column;padding:15px}#members .connect-match-start{width:100%}#members .connect-match-person{grid-template-columns:92px minmax(0,1fr);gap:10px;padding:10px}#members .connect-match-person img,#members .connect-match-person .connect-match-placeholder{width:92px;height:116px}}
+@media(prefers-reduced-motion:reduce){#members .connect-match-visual img{animation:none;opacity:0}#members .connect-match-visual img:first-child{opacity:1}#members .connect-match-wheel.is-spinning{animation:none}}
 </style>
 </body>
 </html>
