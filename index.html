@@ -8930,9 +8930,11 @@ function updateHomeShowcaseVideo(){
     video.removeAttribute("src");
     delete video.dataset.clipUrl;
     video.load();
+    video.style.display="none";
     const empty=document.querySelector('#home .home-feed-empty-note');if(empty)empty.hidden=false;
     return;
   }
+  video.style.display="block";
   const empty=document.querySelector('#home .home-feed-empty-note');if(empty)empty.hidden=true;
   const current=homeShowcaseClips.findIndex(clip=>clip.mediaUrl===video.dataset.clipUrl);
   if(current>=0)homeShowcaseIndex=current;
@@ -11430,6 +11432,157 @@ header .quick-menu a{
   #home .discover-feed-panel{grid-template-columns:.82fr 1.18fr!important;height:220px!important;min-height:220px!important;max-height:220px!important}
   #home .discover-feed-art{height:220px!important;min-height:220px!important;max-height:220px!important;padding:12px!important}
   #home .discover-feed-copy{padding:11px!important}
+}
+</style>
+
+
+
+<style id="connect-glossy-editorial-home-2026-12-21">
+/* CONNECT EDITORIAL MAGAZINE — visual redesign of the Discover home only. */
+#home.connect-discover-home{
+  width:min(100%,1440px)!important;margin:0 auto!important;
+  padding:clamp(12px,2.1vw,28px)!important;color:#f5f7fb!important;
+}
+#home .discover-hero{
+  position:relative!important;display:grid!important;
+  grid-template-columns:minmax(0,1.08fr) minmax(270px,.92fr)!important;
+  gap:0!important;min-height:360px!important;overflow:hidden!important;
+  padding:clamp(25px,4.2vw,58px)!important;border:1px solid rgba(220,239,249,.42)!important;
+  border-radius:0!important;
+  background:
+   linear-gradient(90deg,rgba(5,13,25,.94) 0%,rgba(7,18,31,.78) 46%,rgba(7,18,31,.2) 100%),
+   url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=90') center 43%/cover no-repeat!important;
+  box-shadow:0 28px 65px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.36),inset 0 -1px 0 rgba(255,255,255,.12)!important;
+}
+#home .discover-hero:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+ background:linear-gradient(112deg,transparent 0 36%,rgba(255,255,255,.13) 49%,transparent 62%),linear-gradient(0deg,rgba(3,8,16,.22),transparent 40%);
+}
+#home .discover-hero-copy{z-index:2!important;align-self:center!important;max-width:620px!important}
+#home .discover-eyebrow{color:#b7eff6!important;letter-spacing:2.2px!important}
+#home .discover-hero h1{font-size:clamp(38px,5.5vw,70px)!important;line-height:.98!important;letter-spacing:-2.3px!important;text-shadow:0 5px 25px rgba(0,0,0,.48)!important}
+#home .discover-hero h1 span{color:#9cecf4!important;text-shadow:0 0 24px rgba(75,222,239,.28)!important}
+#home .discover-hero-copy>p{color:#e0eaf0!important;font-size:clamp(12px,1.15vw,15px)!important;line-height:1.75!important;text-shadow:0 2px 9px #000!important}
+#home .discover-hero-actions button{
+ min-height:46px!important;border-radius:0!important;border:1px solid rgba(221,246,251,.58)!important;
+ background:linear-gradient(115deg,#c8f6f7,#6bd8e8 45%,#d49cbe)!important;color:#081522!important;
+ box-shadow:0 9px 26px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.85)!important;
+ font-weight:850!important;
+}
+#home .discover-hero-actions .discover-ghost-button{
+ color:#f4fbff!important;background:rgba(7,18,32,.52)!important;
+ border:1px solid rgba(220,241,248,.42)!important;backdrop-filter:blur(14px)!important;
+}
+#home .discover-proof{color:#d9e8ed!important}
+#home .discover-hero-art{
+ z-index:2!important;min-height:260px!important;height:100%!important;
+ border:1px solid rgba(216,244,249,.34)!important;border-radius:0!important;
+ background:linear-gradient(145deg,rgba(9,24,39,.32),rgba(7,13,25,.64))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 18px 42px rgba(0,0,0,.24)!important;
+ backdrop-filter:blur(8px) saturate(130%)!important;
+}
+#home .connect-showcase-slide{padding:28px!important;background:linear-gradient(90deg,rgba(4,12,23,.84),rgba(4,12,23,.34))!important}
+#home .connect-showcase-slide strong{max-width:90%!important;font-size:clamp(22px,2.8vw,34px)!important;text-shadow:0 3px 15px #000!important}
+#home .connect-showcase-slide span{max-width:90%!important;color:#e3edf2!important}
+#home .discover-section-head{margin:30px 0 12px!important;padding:0 0 12px!important;border-bottom:1px solid rgba(190,225,238,.28)!important}
+#home .discover-section-head h2{font-size:clamp(20px,2.5vw,29px)!important;color:#f7fbff!important}
+#home .discover-head-note{color:#b8cbd5!important}
+
+/* Feature selector becomes one editorial showcase, not a pile of small tiles. */
+#home .discover-feature-grid{
+ position:relative!important;display:block!important;width:100%!important;
+ height:clamp(205px,24vw,275px)!important;min-height:205px!important;
+ margin:14px 0 24px!important;padding:0!important;overflow:hidden!important;
+ border:1px solid rgba(206,238,247,.5)!important;border-radius:0!important;
+ background:linear-gradient(120deg,#10283a,#0a1424 58%,#241c34)!important;
+ box-shadow:0 20px 46px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.32),0 0 26px rgba(90,221,238,.11)!important;
+}
+#home .discover-feature-grid>.discover-feature{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ min-height:0!important;margin:0!important;padding:clamp(24px,4vw,48px)!important;
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+ gap:8px!important;text-align:left!important;border:0!important;border-radius:0!important;
+ background:linear-gradient(90deg,rgba(4,13,25,.94),rgba(4,13,25,.68) 58%,rgba(4,13,25,.12))!important;
+ box-shadow:none!important;opacity:0;visibility:hidden;pointer-events:none;transform:translateX(10px);
+ transition:opacity .45s ease,transform .45s ease,visibility .45s!important;
+}
+#home .discover-feature-grid>.discover-feature.is-player-active{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+#home .discover-feature-grid>.discover-feature.is-player-before{opacity:0;visibility:hidden}
+#home .discover-feature-icon{width:auto!important;height:auto!important;margin:0 0 4px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;font-size:28px!important;color:#b8f4fa!important}
+#home .discover-feature-tag{font-size:9px!important;letter-spacing:2px!important;color:#a8e7ef!important}
+#home .discover-feature strong{font-size:clamp(22px,3vw,34px)!important;color:#fff!important}
+#home .discover-feature small{max-width:520px!important;font-size:12px!important;color:#d6e3eb!important;line-height:1.65!important}
+#home .discover-feature-link{padding-top:6px!important;color:#e7d4a3!important;font-size:11px!important}
+#home .discover-feature-player-dots{position:absolute!important;right:24px!important;bottom:20px!important;z-index:10!important;display:flex!important;gap:7px!important}
+#home .discover-feature-player-dots span{display:block!important;width:22px!important;height:3px!important;border-radius:0!important;background:rgba(255,255,255,.28)!important}
+#home .discover-feature-player-dots span.is-active{background:#a5eff4!important;box-shadow:0 0 12px #65dff2!important}
+
+/* Brain and Feed are broad editorial bands, not nested cards. */
+#home .connect-brain-home-preview{margin:0 0 22px!important}
+#home .connect-brain-home-image{
+ display:block!important;position:relative!important;width:100%!important;height:205px!important;min-height:205px!important;max-height:205px!important;
+ padding:0!important;overflow:hidden!important;border:1px solid rgba(218,239,245,.46)!important;border-radius:0!important;
+ clip-path:none!important;mask:none!important;
+ background:linear-gradient(90deg,rgba(6,15,28,.94),rgba(7,18,31,.75) 55%,rgba(7,18,31,.18)),
+ url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1600&q=88') center 48%/cover no-repeat!important;
+ box-shadow:0 18px 42px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.3)!important;
+}
+#home .connect-brain-home-image img,#home .connect-brain-home-image:before,#home .connect-brain-home-image:after,#home .connect-brain-home-image .cb-home-image-shade{display:none!important;content:none!important}
+#home .cb-home-image-copy{left:clamp(20px,4vw,48px)!important;right:20px!important;top:50%!important;transform:translateY(-50%)!important;max-width:620px!important}
+#home .cb-home-image-copy small{color:#aeeef3!important;letter-spacing:2px!important}
+#home .cb-home-image-copy strong{font-size:clamp(23px,3.2vw,39px)!important;line-height:1.08!important;text-shadow:0 3px 15px #000!important}
+#home .cb-home-image-copy>span{color:#e4edf1!important}
+#home .cb-home-image-copy b{display:inline-block!important;margin-top:12px!important;padding:10px 15px!important;border:1px solid rgba(223,247,250,.55)!important;border-radius:0!important;background:linear-gradient(110deg,#bff2f3,#68d3e2 58%,#d39abd)!important;color:#071523!important}
+#home .cb-home-image-caption{display:none!important}
+#home .discover-lower-grid{display:block!important;margin:0!important}
+#home .discover-feed-panel{
+ display:grid!important;grid-template-columns:1fr 1fr!important;gap:0!important;
+ width:100%!important;height:205px!important;min-height:205px!important;max-height:205px!important;
+ margin:0!important;overflow:hidden!important;border:1px solid rgba(216,240,246,.48)!important;border-radius:0!important;
+ background:linear-gradient(110deg,#102a3d,#0b1525 70%,#1d1b30)!important;
+ box-shadow:0 18px 42px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.25)!important;
+}
+#home .discover-feed-art{
+ position:relative!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+ height:205px!important;min-height:205px!important;padding:15px!important;overflow:hidden!important;isolation:isolate!important;
+ background:linear-gradient(0deg,rgba(4,12,23,.45),rgba(4,12,23,.08)),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=88') center/cover no-repeat!important;
+}
+#home .discover-feed-showcase-video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important;object-fit:cover!important;opacity:.96!important;pointer-events:none!important}
+#home .discover-feed-art>span,#home .discover-feed-art>b{position:relative!important;z-index:2!important;text-shadow:0 2px 10px #000!important}
+#home .discover-feed-art .home-feed-empty-note{position:relative!important;z-index:2!important;color:#f4fbff!important;text-shadow:0 2px 10px #000!important}
+#home .discover-feed-copy{display:flex!important;flex-direction:column!important;justify-content:center!important;padding:clamp(14px,2.5vw,28px)!important;background:linear-gradient(135deg,rgba(23,43,61,.96),rgba(8,17,30,.98))!important}
+#home .discover-feed-copy .discover-eyebrow{font-size:8px!important}
+#home .discover-feed-copy h3{font-size:clamp(17px,2.4vw,24px)!important;color:#fff!important}
+#home .discover-feed-copy p{font-size:11px!important;line-height:1.6!important;color:#c4d2dc!important}
+#home .discover-small-button{align-self:flex-start!important;border:1px solid rgba(216,245,249,.5)!important;border-radius:0!important;background:linear-gradient(110deg,#c7f5f4,#70d9e5 60%,#d5a2c2)!important;color:#071523!important;font-weight:850!important}
+#home .discover-creator-panel{margin-top:20px!important;padding:20px 0!important;border:0!important;border-top:1px solid rgba(190,225,238,.3)!important;border-bottom:1px solid rgba(190,225,238,.3)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#home .discover-creator-symbol{display:none!important}
+#home .discover-creator-panel h3{max-width:none!important;margin:7px 0!important;font-size:22px!important}
+#home .discover-creator-panel p{max-width:620px!important;color:#bdcbd5!important}
+#home .discover-footer-line{color:#a9becb!important;margin-top:22px!important}
+
+/* No rounded menu pills, menu tiles or circular menu controls anywhere in Connect. */
+header .menu-toggle,header .quick-menu,header .quick-menu button,header .quick-menu a,
+nav button,.bottom-nav button,.bottom-nav a{border-radius:0!important}
+@media(max-width:700px){
+ #home .discover-hero{grid-template-columns:1fr!important;min-height:0!important;padding:23px 18px!important}
+ #home .discover-hero-art{min-height:205px!important;height:205px!important;margin-top:18px!important}
+ #home .discover-hero h1{font-size:clamp(36px,10vw,50px)!important}
+ #home .discover-section-head{margin-top:23px!important}
+ #home .discover-feature-grid{height:220px!important;min-height:220px!important}
+ #home .discover-feature-grid>.discover-feature{padding:22px!important}
+ #home .connect-brain-home-image{height:190px!important;min-height:190px!important;max-height:190px!important}
+ #home .discover-feed-panel{grid-template-columns:.9fr 1.1fr!important;height:190px!important;min-height:190px!important;max-height:190px!important}
+ #home .discover-feed-art{height:190px!important;min-height:190px!important;padding:11px!important}
+ #home .discover-feed-copy{padding:11px!important}
+ #home .discover-feed-copy p{font-size:10px!important;line-height:1.4!important}
+}
+@media(max-width:370px){
+ #home .discover-feed-panel{grid-template-columns:.82fr 1.18fr!important}
+ #home .discover-feed-copy p{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .discover-feature-grid>.discover-feature{transition:none!important}
 }
 </style>
 
