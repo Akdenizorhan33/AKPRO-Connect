@@ -5763,7 +5763,9 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
 <div class="menu-caption">Entdecken</div>
 <button type="button" onclick="menuGo('horoscope')">☼ &nbsp;Connect Horoskop</button>
 <button type="button" onclick="menuGo('tarot')">✦ &nbsp;Connect Tarot</button>
-<button type="button" onclick="menuGo('advertise')">✧ &nbsp;Bei Connect werben</button>
+<div class="menu-divider"></div>
+<div class="menu-caption">Für Unternehmen</div>
+<button type="button" onclick="menuGo('advertise')">✧ &nbsp;Unternehmenswerbung · Connect Spotlight</button>
 <div class="menu-divider"></div>
 <div class="menu-caption">Kommunikation</div>
 <button type="button" onclick="menuGo('ai')">🤖 &nbsp;KI-Chat</button>
@@ -10040,10 +10042,10 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&rail.classL
 <script id="connect-language-foundation-script-2026">
 (function(){
  const dict={
-  de:{login:"Anmelden",account:"Mein Bereich",social:"Social Feed",welcome:"Willkommen bei Connect",register:"Kostenlos registrieren",publish:"Video veröffentlichen",discover:"Entdecken",horoscope:"Connect Horoskop",tarot:"Connect Tarot",communication:"Kommunikation",ai:"KI-Chat",real:"Real Chat",messages:"Nachrichten",myarea:"Mein Bereich",wallet:"Wallet Connect Coins",profile:"Mein Profil",settings:"Einstellungen",home:"Startseite",match:"Match",create:"Erstellen",post:"Post",language:"Sprache"},
-  tr:{login:"Giriş yap",account:"Hesabım",social:"Sosyal Akış",welcome:"Connect'e hoş geldin",register:"Ücretsiz kayıt ol",publish:"Video yayınla",discover:"Keşfet",horoscope:"Connect Burçlar",tarot:"Connect Tarot",communication:"İletişim",ai:"Yapay Zekâ Sohbeti",real:"Gerçek Sohbet",messages:"Mesajlar",myarea:"Hesabım",wallet:"Connect Coin Cüzdanı",profile:"Profilim",settings:"Ayarlar",home:"Ana sayfa",match:"Eşleşme",create:"Oluştur",post:"Gönderi",language:"Dil"},
-  en:{login:"Log in",account:"My area",social:"Social feed",welcome:"Welcome to Connect",register:"Sign up for free",publish:"Publish video",discover:"Discover",horoscope:"Connect Horoscope",tarot:"Connect Tarot",communication:"Communication",ai:"AI chat",real:"Member chat",messages:"Messages",myarea:"My area",wallet:"Connect Coins Wallet",profile:"My profile",settings:"Settings",home:"Home",match:"Match",create:"Create",post:"Post",language:"Language"},
-  fr:{login:"Connexion",account:"Mon espace",social:"Fil social",welcome:"Bienvenue sur Connect",register:"Inscription gratuite",publish:"Publier une vidéo",discover:"Découvrir",horoscope:"Horoscope Connect",tarot:"Tarot Connect",communication:"Communication",ai:"Chat IA",real:"Chat membres",messages:"Messages",myarea:"Mon espace",wallet:"Portefeuille Connect Coins",profile:"Mon profil",settings:"Paramètres",home:"Accueil",match:"Rencontres",create:"Créer",post:"Publier",language:"Langue"}
+  de:{login:"Anmelden",account:"Mein Bereich",social:"Social Feed",welcome:"Willkommen bei Connect",register:"Kostenlos registrieren",publish:"Video veröffentlichen",discover:"Entdecken",business:"Für Unternehmen",advertise:"Unternehmenswerbung · Connect Spotlight",horoscope:"Connect Horoskop",tarot:"Connect Tarot",communication:"Kommunikation",ai:"KI-Chat",real:"Real Chat",messages:"Nachrichten",myarea:"Mein Bereich",wallet:"Wallet Connect Coins",profile:"Mein Profil",settings:"Einstellungen",home:"Startseite",match:"Match",create:"Erstellen",post:"Post",language:"Sprache"},
+  tr:{login:"Giriş yap",account:"Hesabım",social:"Sosyal Akış",welcome:"Connect'e hoş geldin",register:"Ücretsiz kayıt ol",publish:"Video yayınla",discover:"Keşfet",business:"Şirketler için",advertise:"Şirket reklamları · Connect Spotlight",horoscope:"Connect Burçlar",tarot:"Connect Tarot",communication:"İletişim",ai:"Yapay Zekâ Sohbeti",real:"Gerçek Sohbet",messages:"Mesajlar",myarea:"Hesabım",wallet:"Connect Coin Cüzdanı",profile:"Profilim",settings:"Ayarlar",home:"Ana sayfa",match:"Eşleşme",create:"Oluştur",post:"Gönderi",language:"Dil"},
+  en:{login:"Log in",account:"My area",social:"Social feed",welcome:"Welcome to Connect",register:"Sign up for free",publish:"Publish video",discover:"Discover",business:"For businesses",advertise:"Business advertising · Connect Spotlight",horoscope:"Connect Horoscope",tarot:"Connect Tarot",communication:"Communication",ai:"AI chat",real:"Member chat",messages:"Messages",myarea:"My area",wallet:"Connect Coins Wallet",profile:"My profile",settings:"Settings",home:"Home",match:"Match",create:"Create",post:"Post",language:"Language"},
+  fr:{login:"Connexion",account:"Mon espace",social:"Fil social",welcome:"Bienvenue sur Connect",register:"Inscription gratuite",publish:"Publier une vidéo",discover:"Découvrir",business:"Pour les entreprises",advertise:"Publicité professionnelle · Connect Spotlight",horoscope:"Horoscope Connect",tarot:"Tarot Connect",communication:"Communication",ai:"Chat IA",real:"Chat membres",messages:"Messages",myarea:"Mon espace",wallet:"Portefeuille Connect Coins",profile:"Mon profil",settings:"Paramètres",home:"Accueil",match:"Rencontres",create:"Créer",post:"Publier",language:"Langue"}
  };
  const detected=()=>{const l=(navigator.language||"de").slice(0,2).toLowerCase();return dict[l]?l:"en";};
  window.setConnectLanguage=function(lang){
@@ -10056,10 +10058,10 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&rail.classL
   const menu=document.getElementById("quickMenu");
   if(menu){
    const buttons=[...menu.querySelectorAll("button")];
-   const replacements=[t.social,t.login,t.register,t.publish,t.horoscope,t.tarot,t.ai,t.real,t.messages,t.myarea,t.wallet,t.profile,t.settings];
+   const replacements=[t.social,t.login,t.register,t.publish,t.horoscope,t.tarot,t.advertise,t.ai,t.real,t.messages,t.myarea,t.wallet,t.profile,t.settings];
    buttons.forEach((b,i)=>{if(replacements[i]&&b.id!=="memberLogoutButton"){const icon=(b.textContent.match(/^[^A-Za-zÄÖÜäöüÇĞİÖŞÜçğıöşü]+/)||[""])[0];b.textContent=icon+" "+replacements[i];}});
    const captions=[...menu.querySelectorAll(".menu-caption")];
-   [t.welcome,t.discover,t.communication,t.myarea].forEach((v,i)=>{if(captions[i])captions[i].textContent=v;});
+   [t.welcome,t.discover,t.business,t.communication,t.myarea].forEach((v,i)=>{if(captions[i])captions[i].textContent=v;});
   }
   document.querySelectorAll("[data-connect-i18n]").forEach(el=>{const key=el.getAttribute("data-connect-i18n");if(t[key])el.textContent=t[key];});
   document.dispatchEvent(new CustomEvent("connect:languagechange",{detail:{language:lang}}));
