@@ -11519,7 +11519,7 @@ function connectMatchNext(){
     actions.append(like, profile, message, next); info.appendChild(actions); card.appendChild(info); result.appendChild(card);
   }, 3150);
 }
-document.addEventListener("DOMContentLoaded", () => { const start = document.getElementById("connectMatchStart"); if (start) start.addEventListener("click", () => { if (!window.connectMatchProfiles || !window.connectMatchProfiles.length) { const label=document.getElementById("connectMatchWheelText"); const wrap=document.getElementById("connectMatchWheelWrap"); if(wrap)wrap.hidden=false; if(label)label.textContent="Melde dich an und lade die Mitgliederliste, damit das Match-Rad echte Profile entdecken kann."; return; } window.connectMatchSeenIds.clear(); connectMatchNext(); }); });
+document.addEventListener("DOMContentLoaded", () => { const start = document.getElementById("connectMatchStart"); if (start) start.addEventListener("click", async () => { const label=document.getElementById("connectMatchWheelText"); const wrap=document.getElementById("connectMatchWheelWrap"); if(wrap)wrap.hidden=false; if (!window.connectMatchProfiles) { if(label)label.textContent="Echte Mitgliederprofile werden geladen …"; await loadMembers(); } if (!window.connectMatchProfiles || !window.connectMatchProfiles.length) { if(label)label.textContent="Im Moment gibt es noch keine weiteren Mitglieder für ein Match."; return; } window.connectMatchSeenIds.clear(); connectMatchNext(); }); });
 </script>
 
 <style id="connect-body-style-group-4">
@@ -12039,7 +12039,7 @@ body:has(#feed.page.active) #connectAdRail{
 
 /* CONNECT MATCH LOUNGE — real member discovery, separate from AI companions. */
 #members .connect-match-lounge{max-width:920px;margin:22px 0 26px;overflow:hidden;border:1px solid rgba(213,183,123,.32);border-radius:13px;background:linear-gradient(145deg,#101722,#090d14);box-shadow:0 16px 38px rgba(0,0,0,.28)}
-#members .connect-match-visual{height:clamp(210px,32vw,330px);position:relative;overflow:hidden;background:#101722}
+#members .connect-match-visual{position:relative;width:min(100%,430px);aspect-ratio:1/1;height:auto;margin:0 auto;overflow:hidden;background:#101722}
 #members .connect-match-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:connectMatchPhotos 18s infinite}
 #members .connect-match-visual img:nth-child(2){animation-delay:6s}#members .connect-match-visual img:nth-child(3){animation-delay:12s}
 #members .connect-match-visual-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,9,15,.84),rgba(5,9,15,.18) 85%),linear-gradient(0deg,rgba(5,9,15,.68),transparent 65%)}
