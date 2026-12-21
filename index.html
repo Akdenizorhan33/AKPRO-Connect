@@ -6075,7 +6075,7 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
   </div>
   <div class="panel">
     <h3>Virtuelle Geschenke</h3>
-    <p>Die sechs Geschenkideen werden direkt im jeweiligen Chat angezeigt. Der echte Versand und die Coin-Abbuchung sind noch nicht freigeschaltet.</p>
+    <p>Die sechs Geschenkideen werden direkt im jeweiligen Chat angezeigt. Der echte Versand und die CC-Abbuchung sind noch nicht freigeschaltet.</p>
     <button onclick="showPage('members')">Mitglieder entdecken</button>
   </div>
   <div class="panel">
@@ -8341,7 +8341,7 @@ async function sendFeedGift(name, price) {
 
   document.getElementById("feedGiftModal")?.remove();
   await loadCoinBalance();
-  alert(name + " wurde versendet! Die Test-Coins wurden abgebucht und dem Empfänger gutgeschrieben.");
+  alert(name + " wurde versendet! Die Test-CC wurden abgebucht und dem Empfänger gutgeschrieben.");
 }
 
 /* LOGOUT */
