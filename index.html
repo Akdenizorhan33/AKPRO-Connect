@@ -6147,8 +6147,8 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
 
 <section id="advertise" class="page connect-spotlight-page">
   <div class="connect-spotlight-hero">
-    <div class="connect-spotlight-kicker">CONNECT SPOTLIGHT · FÜR UNTERNEHMEN</div>
-    <h2>Deine Marke.<br><span>Deine Bühne.</span></h2>
+    <div class="connect-spotlight-kicker">FÜR UNTERNEHMEN</div>
+    <h2>Connect Spotlight</h2>
     <p>Präsentiere dein Unternehmen, deine Produkte oder dein lokales Angebot in der Connect-Community.</p>
     <div class="connect-spotlight-trust">✦ Persönliche Prüfung · Klare Werbekennzeichnung · Transparente Laufzeiten</div>
   </div>
@@ -10480,6 +10480,57 @@ body:has(#quickMenu.open) header #quickMenu .menu-divider{display:block!importan
 body:has(#quickMenu.open) header #quickMenu button:hover{border-color:rgba(85,225,245,.5)!important;background:linear-gradient(100deg,rgba(48,154,255,.2),rgba(245,184,72,.09))!important;transform:none!important}
 @media(max-height:700px){body:has(#quickMenu.open) header #quickMenu{padding-top:calc(9px + env(safe-area-inset-top))!important}body:has(#quickMenu.open) header #quickMenu button{min-height:32px!important;padding:6px 9px!important;font-size:10.5px!important}}
 @media(prefers-reduced-motion:reduce){header #quickMenu{transition:none!important}}
+</style>
+
+
+<style id="connect-menu-cinematic-polish-2026">
+/* Connect-Menü: dezente Kino-Bildwelt, kompakte Rubriken und sicherer Scroll-Auslauf. */
+body:has(#quickMenu.open) header #quickMenu{
+  padding:calc(14px + env(safe-area-inset-top)) 13px calc(118px + env(safe-area-inset-bottom))!important;
+  background:
+    linear-gradient(180deg,rgba(5,13,25,.86),rgba(6,16,30,.91)),
+    url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85') center/cover no-repeat!important;
+  background-blend-mode:normal!important;
+  border-left:1px solid rgba(145,218,235,.42)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),-20px 0 58px rgba(0,0,0,.58),inset 0 0 55px rgba(16,87,126,.13)!important;
+  scroll-padding-bottom:120px!important;
+}
+body:has(#quickMenu.open) header #quickMenu button{
+  min-height:36px!important;
+  margin:0 0 5px!important;
+  padding:8px 11px!important;
+  border:1px solid rgba(178,218,232,.23)!important;
+  border-radius:10px!important;
+  background:linear-gradient(110deg,rgba(17,34,52,.76),rgba(34,54,70,.56))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 4px 12px rgba(0,0,0,.13)!important;
+  -webkit-backdrop-filter:blur(7px)!important;
+  backdrop-filter:blur(7px)!important;
+}
+body:has(#quickMenu.open) header #quickMenu button:active{
+  border-color:rgba(104,224,242,.68)!important;
+  background:linear-gradient(110deg,rgba(30,93,119,.78),rgba(34,54,70,.72))!important;
+}
+body:has(#quickMenu.open) header #quickMenu .menu-caption{
+  padding:11px 9px 5px!important;
+  color:#a9e8f2!important;
+  font-size:9px!important;
+  font-weight:800!important;
+  letter-spacing:1.55px!important;
+  text-shadow:0 2px 8px rgba(0,0,0,.8)!important;
+}
+body:has(#quickMenu.open) header #quickMenu .menu-divider{
+  margin:7px 8px!important;
+  background:linear-gradient(90deg,transparent,rgba(124,219,238,.5),rgba(255,255,255,.14),transparent)!important;
+}
+#advertise .connect-spotlight-hero h2{
+  font-size:clamp(28px,5vw,42px)!important;
+  letter-spacing:-.7px!important;
+}
+@media(max-height:700px){
+  body:has(#quickMenu.open) header #quickMenu{
+    padding-bottom:calc(118px + env(safe-area-inset-bottom))!important;
+  }
+}
 </style>
 
 </body>
