@@ -10484,53 +10484,73 @@ body:has(#quickMenu.open) header #quickMenu button:hover{border-color:rgba(85,22
 
 
 <style id="connect-menu-cinematic-polish-2026">
-/* Connect-Menü: dezente Kino-Bildwelt, kompakte Rubriken und sicherer Scroll-Auslauf. */
-body:has(#quickMenu.open) header #quickMenu{
-  padding:calc(14px + env(safe-area-inset-top)) 13px calc(118px + env(safe-area-inset-bottom))!important;
-  background:
-    linear-gradient(180deg,rgba(5,13,25,.86),rgba(6,16,30,.91)),
-    url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85') center/cover no-repeat!important;
-  background-blend-mode:normal!important;
-  border-left:1px solid rgba(145,218,235,.42)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),-20px 0 58px rgba(0,0,0,.58),inset 0 0 55px rgba(16,87,126,.13)!important;
-  scroll-padding-bottom:120px!important;
+/* Connect-Menü: schmaler Kinodrawer, echte Connect-Bildwelt, kompakte Typografie und eigener Scrollbereich. */
+body:has(#quickMenu.open) header{
+  position:fixed!important;top:0!important;left:0!important;right:0!important;
+  z-index:100000!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  filter:none!important;transform:none!important;perspective:none!important;contain:none!important;
 }
+body:has(#quickMenu.open) header #quickMenu{
+  box-sizing:border-box!important;position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+  width:min(278px,78vw)!important;max-width:278px!important;
+  height:100vh!important;height:100dvh!important;max-height:100vh!important;max-height:100dvh!important;min-height:0!important;
+  margin:0!important;padding:calc(10px + env(safe-area-inset-top)) 11px calc(10px + env(safe-area-inset-bottom))!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+  gap:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y pinch-zoom!important;
+  scrollbar-width:thin!important;scrollbar-color:rgba(125,224,241,.72) rgba(255,255,255,.07)!important;
+  border:1px solid rgba(151,224,240,.42)!important;border-right:0!important;border-radius:17px 0 0 17px!important;
+  background:
+    linear-gradient(180deg,rgba(3,10,21,.78) 0%,rgba(5,14,27,.73) 48%,rgba(3,9,19,.91) 100%),
+    url('https://raw.githubusercontent.com/Akdenizorhan33/AKPRO-Connect/main/AKPRO%20CONNECT%20%C3%BCber%20der%20Erde.png') 54% center/cover no-repeat!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.19),inset 0 0 48px rgba(53,193,220,.13),-18px 0 48px rgba(0,0,0,.62)!important;
+  transform:translateX(0)!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;z-index:100002!important;
+  scroll-padding-block:10px!important;
+}
+body:has(#quickMenu.open) header #quickMenu::-webkit-scrollbar{width:3px!important}
+body:has(#quickMenu.open) header #quickMenu::-webkit-scrollbar-track{background:rgba(255,255,255,.07)!important;border-radius:8px!important}
+body:has(#quickMenu.open) header #quickMenu::-webkit-scrollbar-thumb{background:rgba(125,224,241,.72)!important;border-radius:8px!important}
+body:has(#quickMenu.open) header #quickMenu > *,
+body:has(#quickMenu.open) header #quickMenu #guestMenuActions > *{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;flex:0 0 auto!important;
+}
+body:has(#quickMenu.open) header #quickMenu #guestMenuActions{display:contents!important}
 body:has(#quickMenu.open) header #quickMenu button{
-  min-height:36px!important;
-  margin:0 0 5px!important;
-  padding:8px 11px!important;
-  border:1px solid rgba(178,218,232,.23)!important;
-  border-radius:10px!important;
-  background:linear-gradient(110deg,rgba(17,34,52,.76),rgba(34,54,70,.56))!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 4px 12px rgba(0,0,0,.13)!important;
-  -webkit-backdrop-filter:blur(7px)!important;
-  backdrop-filter:blur(7px)!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;min-width:0!important;min-height:29px!important;height:auto!important;
+  flex:0 0 auto!important;margin:0 0 3px!important;padding:5px 8px!important;
+  border:1px solid rgba(178,218,232,.19)!important;border-radius:8px!important;
+  background:linear-gradient(105deg,rgba(13,30,47,.70),rgba(25,43,59,.43))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09)!important;
+  color:#f0f7fb!important;font-size:10.5px!important;font-weight:430!important;
+  line-height:1.18!important;letter-spacing:.08px!important;white-space:normal!important;text-align:left!important;
+  -webkit-backdrop-filter:blur(5px)!important;backdrop-filter:blur(5px)!important;touch-action:pan-y!important;
 }
 body:has(#quickMenu.open) header #quickMenu button:active{
   border-color:rgba(104,224,242,.68)!important;
-  background:linear-gradient(110deg,rgba(30,93,119,.78),rgba(34,54,70,.72))!important;
+  background:linear-gradient(105deg,rgba(22,91,115,.78),rgba(25,43,59,.62))!important;
 }
 body:has(#quickMenu.open) header #quickMenu .menu-caption{
-  padding:11px 9px 5px!important;
-  color:#a9e8f2!important;
-  font-size:9px!important;
-  font-weight:800!important;
-  letter-spacing:1.55px!important;
-  text-shadow:0 2px 8px rgba(0,0,0,.8)!important;
+  display:block!important;flex:0 0 auto!important;
+  padding:7px 7px 3px!important;margin:1px 0 0!important;
+  color:#a9e8f2!important;font-size:8px!important;font-weight:650!important;
+  letter-spacing:1.25px!important;text-shadow:0 2px 8px rgba(0,0,0,.85)!important;
 }
 body:has(#quickMenu.open) header #quickMenu .menu-divider{
-  margin:7px 8px!important;
-  background:linear-gradient(90deg,transparent,rgba(124,219,238,.5),rgba(255,255,255,.14),transparent)!important;
+  display:block!important;flex:0 0 1px!important;width:100%!important;height:1px!important;
+  margin:4px 3px!important;
+  background:linear-gradient(90deg,transparent,rgba(124,219,238,.48),rgba(255,255,255,.12),transparent)!important;
 }
 #advertise .connect-spotlight-hero h2{
-  font-size:clamp(28px,5vw,42px)!important;
-  letter-spacing:-.7px!important;
+  font-size:clamp(28px,5vw,42px)!important;letter-spacing:-.7px!important;
 }
 @media(max-height:700px){
-  body:has(#quickMenu.open) header #quickMenu{
-    padding-bottom:calc(118px + env(safe-area-inset-bottom))!important;
-  }
+  body:has(#quickMenu.open) header #quickMenu{padding-top:calc(7px + env(safe-area-inset-top))!important;padding-bottom:calc(7px + env(safe-area-inset-bottom))!important}
+  body:has(#quickMenu.open) header #quickMenu button{min-height:27px!important;margin-bottom:2px!important;padding:4px 7px!important;font-size:10px!important}
+  body:has(#quickMenu.open) header #quickMenu .menu-caption{padding-top:5px!important}
+  body:has(#quickMenu.open) header #quickMenu .menu-divider{margin:3px 3px!important}
 }
+@media(prefers-reduced-motion:reduce){header #quickMenu{transition:none!important}}
 </style>
 
 </body>
