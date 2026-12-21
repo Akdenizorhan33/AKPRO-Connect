@@ -5791,7 +5791,7 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
 <div class="menu-divider"></div>
 <div class="menu-caption">Mein Bereich</div>
 <button type="button" onclick="menuGo('dashboard')">✦ &nbsp;Übersicht</button>
-<button type="button" onclick="menuGo('wallet')">🪙 &nbsp;Connect CC (CC) – Wallet</button>
+<button type="button" onclick="menuGo('wallet')">🪙 &nbsp;Connect Coins (CC) – Wallet</button>
 <button type="button" onclick="menuGo('profile')">👤 &nbsp;Mein Profil</button>
 <button type="button" onclick="menuGo('settings')">⚙ &nbsp;Einstellungen</button>
 <button type="button" id="memberLogoutButton" style="display:none" onclick="logoutUser()">↪ &nbsp;Abmelden</button>
@@ -6058,7 +6058,7 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
   </div>
   <div class="balance-card balance-card-compact">
     <div class="balance-copy">
-      <p>Deine Connect CC (CC) für virtuelle Geschenke.</p>
+      <p>Deine Connect Coins (CC) für virtuelle Geschenke.</p>
     </div>
     <div class="coin-orb" aria-hidden="true">🪙</div>
     <button onclick="showPage('wallet')">Wallet öffnen</button>
@@ -6067,11 +6067,11 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
 
 <section id="wallet" class="page">
   <div class="eyebrow">Dein virtuelles Guthaben</div>
-  <h2 class="gold">🪙 Connect CC (CC) – Wallet</h2>
+  <h2 class="gold">🪙 Connect Coins (CC) – Wallet</h2>
   <div class="balance-card">
     <h3>Verfügbare CC</h3>
     <div class="balance-number"><span id="coinBalance">0</span></div>
-    <p>Dein aktueller Connect CC (CC)-Stand</p>
+    <p>Dein aktueller Connect Coins (CC)-Stand</p>
   </div>
   <div class="panel">
     <h3>Virtuelle Geschenke</h3>
@@ -6147,7 +6147,7 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
   <div class="panel settings-panel">
     <h3>Mein Konto</h3>
     <button type="button" class="outline" onclick="showPage('profile')">Profil bearbeiten</button>
-    <button type="button" class="secondary" onclick="showPage('wallet')">Connect CC & Wallet</button>
+    <button type="button" class="secondary" onclick="showPage('wallet')">Connect Coins (CC) & Wallet</button>
     <button type="button" class="secondary" onclick="logoutUser()">Abmelden</button>
   </div>
   <p class="settings-note">Datenschutz-, Sichtbarkeits- und Benachrichtigungseinstellungen werden später mit deinem Konto verbunden. Diese Geräteoptionen ändern noch keine Kontodaten auf dem Server.</p>
@@ -6507,7 +6507,7 @@ async function sendAIMessage() {
     const failedUserIndex = aiConversation.map(entry => entry.role).lastIndexOf("user");
     if (failedUserIndex >= 0) aiConversation.splice(failedUserIndex, 1);
     if (input && !input.value.trim()) input.value = message;
-    console.error("Connect KI-Anfrage:", error); const detail = "Connect: Unser KI-Dienst antwortet gerade nicht. Es wurden keine Connect CC berechnet. Bitte versuche es später erneut."; if (status) status.textContent = detail;
+    console.error("Connect KI-Anfrage:", error); const detail = "Connect: Unser KI-Dienst antwortet gerade nicht. Es wurden keine Connect Coins (CC) berechnet. Bitte versuche es später erneut."; if (status) status.textContent = detail;
   } finally {
     aiRequestPending = false;
     button.disabled = !selectedAICharacter;
@@ -10097,10 +10097,10 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&rail.classL
 <script id="connect-language-foundation-script-2026">
 (function(){
  const dict={
-  de:{login:"Anmelden",account:"Mein Bereich",social:"Social Feed",welcome:"Willkommen bei Connect",register:"Kostenlos registrieren",publish:"Video veröffentlichen",discover:"Entdecken",business:"Für Unternehmen",advertise:"Connect Spotlight",horoscope:"Connect Horoskop",tarot:"Connect Tarot",communication:"Kommunikation",ai:"KI-Chat",real:"Real Chat",messages:"Nachrichten",myarea:"Mein Bereich",wallet:"Connect CC (CC) – Wallet",profile:"Mein Profil",settings:"Einstellungen",home:"Startseite",match:"Match",create:"Erstellen",post:"Post",language:"Sprache"},
-  tr:{login:"Giriş yap",account:"Hesabım",social:"Sosyal Akış",welcome:"Connect'e hoş geldin",register:"Ücretsiz kayıt ol",publish:"Video yayınla",discover:"Keşfet",business:"Şirketler için",advertise:"Connect Spotlight",horoscope:"Connect Burçlar",tarot:"Connect Tarot",communication:"İletişim",ai:"Yapay Zekâ Sohbeti",real:"Gerçek Sohbet",messages:"Mesajlar",myarea:"Hesabım",wallet:"Connect CC (CC) Cüzdanı",profile:"Profilim",settings:"Ayarlar",home:"Ana sayfa",match:"Eşleşme",create:"Oluştur",post:"Gönderi",language:"Dil"},
-  en:{login:"Log in",account:"My area",social:"Social feed",welcome:"Welcome to Connect",register:"Sign up for free",publish:"Publish video",discover:"Discover",business:"For businesses",advertise:"Connect Spotlight",horoscope:"Connect Horoscope",tarot:"Connect Tarot",communication:"Communication",ai:"AI chat",real:"Member chat",messages:"Messages",myarea:"My area",wallet:"Connect CC (CC) Wallet",profile:"My profile",settings:"Settings",home:"Home",match:"Match",create:"Create",post:"Post",language:"Language"},
-  fr:{login:"Connexion",account:"Mon espace",social:"Fil social",welcome:"Bienvenue sur Connect",register:"Inscription gratuite",publish:"Publier une vidéo",discover:"Découvrir",business:"Pour les entreprises",advertise:"Connect Spotlight",horoscope:"Horoscope Connect",tarot:"Tarot Connect",communication:"Communication",ai:"Chat IA",real:"Chat membres",messages:"Messages",myarea:"Mon espace",wallet:"Portefeuille Connect CC (CC)",profile:"Mon profil",settings:"Paramètres",home:"Accueil",match:"Rencontres",create:"Créer",post:"Publier",language:"Langue"}
+  de:{login:"Anmelden",account:"Mein Bereich",social:"Social Feed",welcome:"Willkommen bei Connect",register:"Kostenlos registrieren",publish:"Video veröffentlichen",discover:"Entdecken",business:"Für Unternehmen",advertise:"Connect Spotlight",horoscope:"Connect Horoskop",tarot:"Connect Tarot",communication:"Kommunikation",ai:"KI-Chat",real:"Real Chat",messages:"Nachrichten",myarea:"Mein Bereich",wallet:"Connect Coins (CC) – Wallet",profile:"Mein Profil",settings:"Einstellungen",home:"Startseite",match:"Match",create:"Erstellen",post:"Post",language:"Sprache"},
+  tr:{login:"Giriş yap",account:"Hesabım",social:"Sosyal Akış",welcome:"Connect'e hoş geldin",register:"Ücretsiz kayıt ol",publish:"Video yayınla",discover:"Keşfet",business:"Şirketler için",advertise:"Connect Spotlight",horoscope:"Connect Burçlar",tarot:"Connect Tarot",communication:"İletişim",ai:"Yapay Zekâ Sohbeti",real:"Gerçek Sohbet",messages:"Mesajlar",myarea:"Hesabım",wallet:"Connect Coins (CC) Cüzdanı",profile:"Profilim",settings:"Ayarlar",home:"Ana sayfa",match:"Eşleşme",create:"Oluştur",post:"Gönderi",language:"Dil"},
+  en:{login:"Log in",account:"My area",social:"Social feed",welcome:"Welcome to Connect",register:"Sign up for free",publish:"Publish video",discover:"Discover",business:"For businesses",advertise:"Connect Spotlight",horoscope:"Connect Horoscope",tarot:"Connect Tarot",communication:"Communication",ai:"AI chat",real:"Member chat",messages:"Messages",myarea:"My area",wallet:"Connect Coins (CC) Wallet",profile:"My profile",settings:"Settings",home:"Home",match:"Match",create:"Create",post:"Post",language:"Language"},
+  fr:{login:"Connexion",account:"Mon espace",social:"Fil social",welcome:"Bienvenue sur Connect",register:"Inscription gratuite",publish:"Publier une vidéo",discover:"Découvrir",business:"Pour les entreprises",advertise:"Connect Spotlight",horoscope:"Horoscope Connect",tarot:"Tarot Connect",communication:"Communication",ai:"Chat IA",real:"Chat membres",messages:"Messages",myarea:"Mon espace",wallet:"Portefeuille Connect Coins (CC)",profile:"Mon profil",settings:"Paramètres",home:"Accueil",match:"Rencontres",create:"Créer",post:"Publier",language:"Langue"}
  };
  const detected=()=>{const l=(navigator.language||"de").slice(0,2).toLowerCase();return dict[l]?l:"en";};
  window.setConnectLanguage=function(lang){
