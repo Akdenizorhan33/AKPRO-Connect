@@ -5935,6 +5935,45 @@ header #quickMenu .menu-divider{flex:0 0 1px!important}
   #home .cb-home-image-copy{max-width:65%!important}
 }
 
+/* CONNECT BRAIN HOME — rectangular banner with a luminous digital brain image. */
+#home .connect-brain-home-image{
+  border-radius:0!important;
+  min-height:250px!important;
+  height:clamp(250px,32vw,330px)!important;
+  max-height:330px!important;
+  overflow:hidden!important;
+}
+#home .connect-brain-home-image::before{
+  background:
+    linear-gradient(90deg,rgba(5,11,17,.97) 0%,rgba(5,11,17,.88) 35%,rgba(5,11,17,.24) 72%,rgba(5,11,17,.08) 100%),
+    url('https://images.stockcake.com/public/8/c/8/8c8c0577-b687-47d9-afbe-cfd009d5072b_medium/glowing-brain-visualization-stockcake.jpg') 68% center/cover no-repeat!important;
+  filter:none!important;
+}
+#home .connect-brain-home-image::after{display:none!important;content:none!important}
+#home .connect-brain-home-image .cb-home-brain-visual{display:none!important}
+#home .cb-home-image-copy{
+  left:clamp(18px,4vw,46px)!important;
+  right:18px!important;
+  max-width:min(62%,650px)!important;
+}
+#home .cb-home-image-copy strong{font-size:clamp(24px,3.8vw,40px)!important}
+#home .cb-home-image-copy b{border-radius:0!important}
+#home .discover-feature-grid .discover-feature-icon{
+  border-radius:0!important;
+}
+@media(max-width:760px){
+  #home .connect-brain-home-image{
+    height:230px!important;min-height:230px!important;max-height:230px!important;
+  }
+  #home .connect-brain-home-image::before{
+    background:
+      linear-gradient(90deg,rgba(5,11,17,.95) 0%,rgba(5,11,17,.82) 48%,rgba(5,11,17,.22) 100%),
+      url('https://images.stockcake.com/public/8/c/8/8c8c0577-b687-47d9-afbe-cfd009d5072b_medium/glowing-brain-visualization-stockcake.jpg') 66% center/cover no-repeat!important;
+  }
+  #home .cb-home-image-copy{max-width:70%!important;left:15px!important;right:10px!important}
+  #home .cb-home-image-copy strong{font-size:clamp(20px,5.7vw,28px)!important}
+}
+
 </style>
 </head>
 
