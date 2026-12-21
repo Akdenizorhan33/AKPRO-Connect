@@ -6978,7 +6978,7 @@ function updateHeader() {
   const guestMenuActions = document.getElementById("guestMenuActions");
   const memberLogoutButton = document.getElementById("memberLogoutButton");
   if (guestMenuActions) guestMenuActions.style.display = currentUser ? "none" : "block";
-  if (memberLogoutButton) memberLogoutButton.style.display = currentUser ? "flex" : "none";
+  if (memberLogoutButton) memberLogoutButton.hidden = !currentUser;
 
   if (logoutButton) {
     logoutButton.style.display =
@@ -10789,6 +10789,21 @@ body:has(#quickMenu.open) header #quickMenu .menu-divider{margin:2px 3px!importa
  body:has(#quickMenu.open) header #quickMenu button{min-height:28px!important;padding:4px 7px!important;font-size:11.5px!important}
 }
 </style>
+
+<style id="connect-logout-visible-fix-2026">
+/* Abmelden bleibt für angemeldete Mitglieder im Menü sichtbar und erreichbar. */
+#memberLogoutButton[hidden]{display:none!important}
+body:has(#quickMenu.open) header #quickMenu #memberLogoutButton:not([hidden]){
+  position:sticky!important;bottom:0!important;z-index:5!important;
+  flex:0 0 auto!important;min-height:44px!important;margin:10px 0 0!important;
+  padding:11px 12px!important;justify-content:center!important;
+  border:1px solid rgba(255,112,112,.58)!important;border-radius:10px!important;
+  background:linear-gradient(105deg,rgba(120,39,48,.96),rgba(67,35,48,.98))!important;
+  color:#fff!important;font-size:12px!important;font-weight:750!important;
+  box-shadow:0 -8px 18px rgba(3,9,19,.35),inset 0 1px 0 rgba(255,255,255,.13)!important;
+}
+</style>
+
 </body>
 </html>
 
