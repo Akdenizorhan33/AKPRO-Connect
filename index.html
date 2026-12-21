@@ -9824,7 +9824,8 @@ loadFeedPosts();
 </nav>
 
 
-<style id="connect-menu-dock-refinement">
+<style id="connect-body-style-group-1">
+
 /* Shorts-Navigation: Beschriftungen ausblenden; Navigation und Upload bleiben unverändert. */
 @media(max-width:600px){
  body:has(#feed.page.active) #feed .feed-player-dock button{gap:0!important;padding:3px 1px!important}
@@ -9832,10 +9833,8 @@ loadFeedPosts();
  body:has(#feed.page.active) #feed .feed-player-dock button span{font-size:27px!important;line-height:1!important}
  body:has(#feed.page.active) #feed .feed-player-dock #dockCreate .dock-create-icon{width:38px!important;height:34px!important;border-radius:10px!important;font-size:29px!important}
 }
-</style>
 
 
-<style id="connect-glass-refinement-2026">
 /* CONNECT GLASS REFINEMENT — visual only; preserves layout, behavior and video player. */
 :root{
   --glass-edge:rgba(222,237,247,.19);
@@ -10002,10 +10001,8 @@ body:not(:has(#feed.page.active)) .brand span{
   body:not(:has(#feed.page.active)) main button,
   body:not(:has(#feed.page.active)) .connect-global-dock button{transition:none!important}
 }
-</style>
 
 
-<style id="connect-tarot-static-glass-2026">
 /* Tarot follows the calm horoscope glass treatment. Background artwork stays fixed and still. */
 body:has(#tarot.page.active) #tarot.page.active{
   background-attachment:fixed!important;
@@ -10046,10 +10043,8 @@ body:has(#tarot.page.active) #tarot .tarot-ritual-status{
   body:has(#tarot.page.active) #tarot.page.active{background-attachment:fixed!important}
   body:has(#tarot.page.active) #tarot .tarot-immersive-hero{background-attachment:fixed!important}
 }
-</style>
 
 
-<style id="connect-premium-shell-pass-2026">
 /* CONNECT PREMIUM SHELL — non-feed pages only. Feed/player/upload logic intentionally untouched. */
 @media (min-width: 761px){
   body:not(:has(#feed.page.active)) main{
@@ -10136,9 +10131,8 @@ body:has(#tarot.page.active) #tarot .tarot-ritual-status{
 @media(max-width:380px){
   body:not(:has(#feed.page.active)) main>#connectAdRail{grid-template-columns:1fr!important}
 }
-</style>
 
-<style id="connect-discover-premium-home">
+
 /* Static premium Discover identity. No feed/player/upload selectors are modified here. */
 .connect-discover-home{color:#f3f7fb}
 .discover-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(320px,.96fr);gap:22px;align-items:center;min-height:410px;overflow:hidden;padding:clamp(24px,4vw,48px);border:1px solid rgba(188,220,239,.17);border-radius:28px;background:radial-gradient(ellipse at 76% 48%,rgba(48,154,255,.12),transparent 35%),radial-gradient(ellipse at 18% 0%,rgba(245,184,72,.10),transparent 40%),linear-gradient(135deg,#18283c 0%,#101b2c 53%,#17182d 100%);box-shadow:0 24px 60px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09)}
@@ -10332,6 +10326,7 @@ body:has(#tarot.page.active) #tarot .tarot-ritual-status{
 @media(max-width:700px){#tarot .tarot-immersive-hero{min-height:650px!important;display:flex!important;justify-content:flex-start!important;padding:24px 18px!important}#tarot .tarot-immersive-hero h2,#tarot .tarot-immersive-hero p,#tarot .tarot-immersive-hero>.eyebrow{max-width:100%!important}#tarot .tarot-unfold-stage{top:auto!important;bottom:18px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:94%!important;height:330px!important}#tarot .tarot-unfold-panel{width:46%;height:37%;padding:12px!important;border-radius:13px 22px 13px 22px!important}#tarot .tarot-unfold-panel small{font-size:10px}#tarot .panel-day{--x:-52%;--y:-108%}#tarot .panel-love{--x:6%;--y:-108%}#tarot .panel-partnership{--x:-52%;--y:8%}#tarot .panel-decision{--x:6%;--y:8%}}
 @media(prefers-reduced-motion:reduce){#tarot .tarot-unfold-panel{animation:none!important;opacity:1!important;transform:translate(var(--x),var(--y))!important}#tarot .tarot-unfold-core{animation:none!important}}
 
+
 </style>
 
 <script id="connect-brand-drawer-toggle">
@@ -10454,7 +10449,8 @@ function submitConnectAdRequest(event){
  else initDiscoverPhotoPlayer();
 })();
 </script>\n
-<style id="connect-discover-single-magazine-final">
+<style id="connect-body-style-group-2">
+
 /* Connect Discover: one premium rectangular magazine player, no round icon tiles. */
 #home .discover-feature-grid{
   position:relative!important;display:block!important;isolation:isolate!important;
@@ -10530,9 +10526,8 @@ function submitConnectAdRequest(event){
  #home .discover-feature-grid>.discover-feature{transition:none!important}
  #home .discover-feature-grid>.discover-feature:before{transition:none!important}
 }
-</style>
 
-<style id="connect-compact-member-rows-final">
+
 /* Mitgliederliste: kompakte horizontale Profilzeilen. */
 #members #memberList{display:grid!important;grid-template-columns:1fr!important;gap:7px!important;max-width:920px!important}
 #members .member{display:grid!important;grid-template-columns:76px minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:center!important;gap:0 10px!important;min-height:0!important;padding:7px!important;margin:0!important;overflow:hidden!important;border-radius:9px!important;border:1px solid rgba(210,220,235,.16)!important;background:linear-gradient(110deg,rgba(8,10,15,.98),rgba(17,21,29,.97))!important;box-shadow:none!important}
@@ -10558,9 +10553,8 @@ function submitConnectAdRequest(event){
  #members .member-compact-stats{gap:9px!important;font-size:8px!important}
  #members .member-info button{min-height:22px!important;padding:4px 6px!important;font-size:8px!important}
 }
-</style>
 
-<style id="connect-chat-large-balanced-final">
+
 /* Connect Chat: großer Nachrichtenbereich, symmetrische kompakte Eingabezeile. */
 #chat>.panel{width:100%!important;max-width:none!important;padding:14px!important;margin:10px 0!important;display:flex!important;flex-direction:column!important;gap:0!important}
 #chat #chatMessages.chat-box{width:100%!important;height:clamp(420px,58vh,680px)!important;min-height:420px!important;max-height:680px!important;flex:1 1 auto!important;overflow-y:auto!important;padding:16px!important;margin:0!important;border-radius:12px!important}
@@ -10578,10 +10572,8 @@ function submitConnectAdRequest(event){
  #chat .chat-compose button[aria-label="Geschenke öffnen"]{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;font-size:18px!important}
  #chat .chat-compose button:not([aria-label="Geschenke öffnen"]){min-width:58px!important;height:38px!important;min-height:38px!important;padding:0 8px!important;font-size:10px!important}
 }
-</style>
 
 
-<style id="connect-side-menu-and-video-contacts">
 /* Connect: aufgeräumtes Seitenmenü als rechter Drawer mit eigenem Scrollbereich. */
 body.connect-menu-open{overflow:hidden!important;overscroll-behavior:none!important}
 body.connect-menu-open::before{
@@ -10648,10 +10640,8 @@ header .quick-menu button:hover{
 #feed .feed-short-actions .feed-contact-action span:last-child{font-size:9px;line-height:1.15;text-align:center}
 #feed .feed-short-actions .feed-contact-action.is-following{color:#75efff;border-color:rgba(105,237,255,.42);background:rgba(105,237,255,.1)}
 @media(prefers-reduced-motion:reduce){header .quick-menu{transition:none!important}}
-</style>
 
 
-<style id="connect-spotlight-clean-layout-2026">
 /* Connect Spotlight: ruhige Metalloptik, klare Abstände – ausschließlich Werbeseite. */
 #advertise.connect-spotlight-page{
   box-sizing:border-box!important;
@@ -10797,10 +10787,8 @@ header .quick-menu button:hover{
   #advertise .connect-ad-form .connect-ad-form-row{grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
 }
 @media(prefers-reduced-motion:reduce){#advertise .connect-ad-package{transition:none!important}}
-</style>
 
 
-<style id="connect-menu-one-column-scroll-fix-2026">
 /* Connect Hauptmenü – Design bleibt erhalten; Scrollfläche auf Mobilgeräten zuverlässig bedienbar. */
 body.connect-menu-open{overflow:hidden!important;overscroll-behavior:none!important}
 body.connect-menu-open::before{content:"";position:fixed;inset:0;z-index:99990!important;background:rgba(2,8,18,.66);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
@@ -10833,10 +10821,8 @@ body:has(#quickMenu.open) header #quickMenu .menu-divider{display:block!importan
 body:has(#quickMenu.open) header #quickMenu button:hover{border-color:rgba(85,225,245,.5)!important;background:linear-gradient(100deg,rgba(48,154,255,.2),rgba(245,184,72,.09))!important;transform:none!important}
 @media(max-height:700px){body:has(#quickMenu.open) header #quickMenu{padding-top:calc(9px + env(safe-area-inset-top))!important}body:has(#quickMenu.open) header #quickMenu button{min-height:32px!important;padding:6px 9px!important;font-size:10.5px!important}}
 @media(prefers-reduced-motion:reduce){header #quickMenu{transition:none!important}}
-</style>
 
 
-<style id="connect-menu-cinematic-polish-2026">
 /* Connect-Menü: klarer Spotlight-Name, kompakter Drawer und vollständig eigener Scrollbereich. */
 body:has(#quickMenu.open) header{
   position:fixed!important;top:0!important;left:0!important;right:0!important;
@@ -10903,9 +10889,8 @@ body:has(#quickMenu.open) header #quickMenu .menu-divider{
 }
 #advertise .connect-spotlight-hero h2{font-size:clamp(28px,5vw,42px)!important;letter-spacing:-.7px!important}
 @media(prefers-reduced-motion:reduce){header #quickMenu{transition:none!important}}
-</style>
 
-<style id="connect-brand-tab-label-fix-2026">
+
 /* BRANDS-Beschriftung der schmalen Partnerleiste sauber ausrichten. */
 #connectAdRail .connect-ad-heading{align-items:center!important;justify-content:center!important;overflow:visible!important}
 #connectAdRail .connect-ad-heading-label{
@@ -10918,10 +10903,8 @@ body:has(#quickMenu.open) header #quickMenu .menu-divider{
 #connectAdRail.is-open .connect-ad-heading-label{
  writing-mode:horizontal-tb!important;text-orientation:mixed!important;transform:none!important;line-height:1.2!important
 }
-</style>
 
 
-<style id="connect-metal-tarot-spotlight-pass-2026">
 /* Connect Spotlight: kantige Metallkarten statt runder, bunter Preisblasen. */
 #advertise .connect-ad-package{
   border-radius:6px!important;
@@ -11016,13 +10999,8 @@ body:has(#tarot.page.active) #tarot.page.active{
  #tarot .tarot-unfold-panel{min-height:78px!important;padding:11px!important}
  #tarot .tarot-unfold-panel strong{font-size:12px!important}
 }
-</style>
 
 
-
-
-
-<style id="connect-tarot-remove-duplicate-portal-choices-and-menu-readability-2026">
 /* Tarot: Die vier großen Portal-Kreise/Schaltflächen wiederholen die Auswahl im Dropdown.
    Nur diesen doppelten Auswahlblock ausblenden; Dropdown, Karten und Legung bleiben bestehen. */
 #tarot .tarot-unfold-stage{display:none!important}
@@ -11052,9 +11030,8 @@ body:has(#quickMenu.open) header #quickMenu .menu-divider{margin:2px 3px!importa
 @media(max-height:700px){
  body:has(#quickMenu.open) header #quickMenu button{min-height:28px!important;padding:4px 7px!important;font-size:11.5px!important}
 }
-</style>
 
-<style id="connect-logout-visible-fix-2026">
+
 /* Abmelden bleibt für angemeldete Mitglieder im Menü sichtbar und erreichbar. */
 #memberLogoutButton[hidden]{display:none!important}
 body:has(#quickMenu.open) header #quickMenu #memberLogoutButton:not([hidden]){
@@ -11066,10 +11043,8 @@ body:has(#quickMenu.open) header #quickMenu #memberLogoutButton:not([hidden]){
   color:#fff!important;font-size:12px!important;font-weight:750!important;
   box-shadow:0 -8px 18px rgba(3,9,19,.35),inset 0 1px 0 rgba(255,255,255,.13)!important;
 }
-</style>
 
 
-<style id="connect-bottom-dock-compact-legal-strip-2026">
 /* Untere Hauptnavigation kompakter; Rechtliches sitzt darunter in einer eigenen Leiste. */
 @media(max-width:600px){
   #connectGlobalDock{box-sizing:border-box!important;left:8px!important;right:8px!important;height:52px!important;min-height:52px!important;padding:3px 5px!important;gap:2px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;border-radius:14px!important}
@@ -11083,10 +11058,8 @@ body:has(#quickMenu.open) header #quickMenu #memberLogoutButton:not([hidden]){
   body:not(:has(#feed.page.active))>footer a{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:16px!important;font-size:8px!important;line-height:1!important}
   body:not(:has(#feed.page.active))>main{bottom:calc(79px + env(safe-area-inset-bottom))!important}
 }
-</style>
 
 
-<style id="connect-quick-menu-narrow-width-2026">
 /* Drei-Punkte-Menü: nochmals deutlich schmaler und platzsparender. */
 body:has(#quickMenu.open) header #quickMenu{
   box-sizing:border-box!important;
@@ -11111,13 +11084,8 @@ body:has(#quickMenu.open) header #quickMenu button{
     max-width:180px!important;
   }
 }
-</style>
 
 
-
-
-
-<style id="connect-system-notifications-style-2026">
 #connectNoticeLayer{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(3,9,19,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 #connectNoticeLayer.is-open{display:flex}
 #connectNoticeCard{box-sizing:border-box;width:min(430px,100%);padding:18px;border:1px solid rgba(101,223,242,.38);border-radius:18px;background:linear-gradient(145deg,#1b2b40,#0b1424 72%);box-shadow:0 24px 70px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.12);color:#f3f7fb;text-align:left}
@@ -11130,6 +11098,7 @@ body:has(#quickMenu.open) header #quickMenu button{
 #connectNoticeOk{min-width:94px;padding:10px 18px;border:1px solid rgba(101,223,242,.48);border-radius:9px;background:linear-gradient(110deg,#83e4f0,#b5dce9);color:#071522;font-size:12px;font-weight:800}
 @media(max-width:380px){#connectNoticeCard{padding:15px}#connectNoticeLogo{flex-basis:50px;width:50px;height:50px}#connectNoticeBrand{gap:12px}}
 @media(prefers-reduced-motion:no-preference){#connectNoticeCard{animation:connectNoticeIn .18s ease-out}@keyframes connectNoticeIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}}
+
 </style>
 <script id="connect-system-notifications-2026">
 (function(){
@@ -11152,7 +11121,8 @@ body:has(#quickMenu.open) header #quickMenu button{
 </script>
 
 
-<style id="connect-horoscope-stable-background-2026-12-21">
+<style id="connect-body-style-group-3">
+
 /* Horoskop-Hintergrund: kein fixed/parallax, damit das Bild beim Scrollen ruhig bleibt. */
 body:has(#horoscope.page.active) #horoscope.page.active{
   background-attachment:scroll!important;
@@ -11160,6 +11130,7 @@ body:has(#horoscope.page.active) #horoscope.page.active{
   background-size:cover!important;
   background-position:78% 35%!important;
 }
+
 </style>
 
 <script id="connect-love-showcase-rotation-2026">
@@ -11228,7 +11199,8 @@ body:has(#horoscope.page.active) #horoscope.page.active{
 })();
 </script>
 
-<style id="connect-square-discover-fix-2026-12-21">
+<style id="connect-body-style-group-4">
+
 #home .discover-hero-art{display:none!important}
 header .quick-menu button{border-radius:4px!important}
 header .quick-menu{border-radius:8px 0 0 8px!important}
@@ -11240,9 +11212,8 @@ header .quick-menu{border-radius:8px 0 0 8px!important}
 #home .discover-feed-art:after{z-index:1!important}
 #home .discover-feed-art>*{position:relative;z-index:2}
 #home .home-feed-empty-note[hidden]{display:none!important}
-</style>
 
-<style id="connect-restore-player-size-square-2026-12-21">
+
 /* Player wie zuvor kompakt lassen; nur die gewünschte eckige Form behalten. */
 #home .discover-feature-grid{
   height:205px!important;min-height:205px!important;
@@ -11257,8 +11228,8 @@ header .quick-menu,header .quick-menu button{border-radius:0!important}
  display:none!important;visibility:hidden!important;opacity:0!important;
 }
 #home .discover-hero-art{display:none!important}
-</style>
-<style id="connect-glossy-editorial-home-2026-12-21">
+
+
 /* CONNECT EDITORIAL MAGAZINE — visual redesign of the Discover home only. */
 #home.connect-discover-home{
   width:min(100%,1440px)!important;margin:0 auto!important;
@@ -11405,8 +11376,8 @@ nav button,.bottom-nav button,.bottom-nav a{border-radius:0!important}
 @media(prefers-reduced-motion:reduce){
  #home .discover-feature-grid>.discover-feature{transition:none!important}
 }
-</style>
-<style id="connect-clean-brain-spotlight-menu-2026-12-21">
+
+
 /* CONNECT CLEANUP: eine konsolidierte Regelbasis statt widersprüchlicher Brain-Nachbesserungen. */
 
 /* Brain-Banner: echtes Gehirn als breite Bildfläche; Bild entsättigt, keine rosa Elemente oder Emoji-Kachel. */
@@ -11590,6 +11561,7 @@ body:has(#quickMenu.open) header #quickMenu button:hover{
   #home .discover-feed-art{height:220px!important;min-height:220px!important;max-height:220px!important;padding:12px!important}
   #home .discover-feed-copy{padding:11px!important}
 }
+
 </style>
 </body>
 </html>
