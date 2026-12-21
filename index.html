@@ -5928,12 +5928,40 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
   <h2>Login</h2>
   <div class="panel">
     <label>E-Mail-Adresse</label>
-    <input id="loginEmail" type="email" placeholder="Deine E-Mail">
+    <input id="loginEmail" type="email" autocomplete="email" placeholder="Deine E-Mail">
     <label>Passwort</label>
-    <input id="loginPassword" type="password" placeholder="Dein Passwort">
+    <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Dein Passwort">
     <button onclick="loginUser()">Anmelden</button>
-    <p id="loginMessage"></p>
+    <button type="button" class="outline" style="margin-top:10px" onclick="showPage('forgotPassword')">Passwort vergessen?</button>
+    <p id="loginMessage" role="status" aria-live="polite"></p>
     <button class="secondary" onclick="showPage('register')">Neuen Account erstellen</button>
+  </div>
+</section>
+
+<section id="forgotPassword" class="page">
+  <div class="eyebrow">Kontozugang wiederherstellen</div>
+  <h2>Passwort vergessen?</h2>
+  <div class="panel">
+    <p>Gib die E-Mail-Adresse ein, mit der du dich bei Connect registriert hast. Wir senden dir einen sicheren Link zum Zurücksetzen deines Passworts.</p>
+    <label for="recoveryEmail">E-Mail-Adresse</label>
+    <input id="recoveryEmail" type="email" autocomplete="email" placeholder="Deine registrierte E-Mail">
+    <button type="button" onclick="sendPasswordReset()">Link per E-Mail senden</button>
+    <p id="recoveryMessage" role="status" aria-live="polite"></p>
+    <button type="button" class="secondary" onclick="showPage('login')">Zurück zum Login</button>
+  </div>
+</section>
+
+<section id="resetPassword" class="page">
+  <div class="eyebrow">Sicherer Kontozugang</div>
+  <h2>Neues Passwort festlegen</h2>
+  <div class="panel">
+    <p>Wähle ein neues Passwort für dein Connect-Konto.</p>
+    <label for="newPassword">Neues Passwort</label>
+    <input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Mindestens 8 Zeichen">
+    <label for="confirmNewPassword">Neues Passwort wiederholen</label>
+    <input id="confirmNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Passwort erneut eingeben">
+    <button type="button" onclick="saveNewPassword()">Neues Passwort speichern</button>
+    <p id="resetPasswordMessage" role="status" aria-live="polite"></p>
   </div>
 </section>
 
@@ -7082,6 +7110,62 @@ async function loginUser() {
   } catch (error) {
     message.textContent =
       "Login fehlgeschlagen: " + error.message;
+  }
+}
+
+/* PASSWORT-ZURÜCKSETZEN */
+async function sendPasswordReset() {
+  const email = document.getElementById("recoveryEmail").value.trim();
+  const message = document.getElementById("recoveryMessage");
+  if (!email) {
+    message.textContent = "Bitte gib deine registrierte E-Mail-Adresse ein.";
+    return;
+  }
+  if (!db) {
+    message.textContent = "Der Kontodienst ist gerade nicht erreichbar.";
+    return;
+  }
+  message.textContent = "Wiederherstellungslink wird angefordert ...";
+  try {
+    const { error } = await db.auth.resetPasswordForEmail(email);
+    if (error) throw error;
+    message.textContent = "Wenn diese E-Mail-Adresse zu einem Connect-Konto gehört, erhältst du in Kürze einen Link zum Zurücksetzen. Bitte prüfe auch deinen Spam-Ordner.";
+  } catch (error) {
+    message.textContent = "Der Link konnte gerade nicht angefordert werden. Bitte versuche es später erneut.";
+    console.error("Passwort-Reset fehlgeschlagen:", error);
+  }
+}
+
+async function saveNewPassword() {
+  const password = document.getElementById("newPassword").value;
+  const confirmation = document.getElementById("confirmNewPassword").value;
+  const message = document.getElementById("resetPasswordMessage");
+  if (password.length < 8) {
+    message.textContent = "Das neue Passwort muss mindestens 8 Zeichen haben.";
+    return;
+  }
+  if (password !== confirmation) {
+    message.textContent = "Die beiden Passwörter stimmen nicht überein.";
+    return;
+  }
+  if (!db) {
+    message.textContent = "Der Kontodienst ist gerade nicht erreichbar.";
+    return;
+  }
+  message.textContent = "Neues Passwort wird gespeichert ...";
+  try {
+    const { error } = await db.auth.updateUser({ password });
+    if (error) throw error;
+    message.textContent = "Dein Passwort wurde erfolgreich geändert. Du kannst dich jetzt mit deinem neuen Passwort anmelden.";
+    document.getElementById("newPassword").value = "";
+    document.getElementById("confirmNewPassword").value = "";
+    await db.auth.signOut();
+    currentUser = null;
+    updateHeader();
+    setTimeout(() => showPage("login"), 1200);
+  } catch (error) {
+    message.textContent = "Das Passwort konnte nicht geändert werden. Bitte öffne den Link aus der E-Mail erneut und versuche es noch einmal.";
+    console.error("Neues Passwort konnte nicht gespeichert werden:", error);
   }
 }
 
@@ -8329,6 +8413,11 @@ if (db) {
   db.auth.onAuthStateChange((event, session) => {
     currentUser = session?.user || null;
     updateHeader();
+    if (event === "PASSWORD_RECOVERY") {
+      showPage("resetPassword");
+      const recoveryMessage = document.getElementById("resetPasswordMessage");
+      if (recoveryMessage) recoveryMessage.textContent = "E-Mail bestätigt. Lege jetzt dein neues Passwort fest.";
+    }
     if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") startPresence();
     if (event === "SIGNED_OUT") {
       if (presenceChannel) db.removeChannel(presenceChannel);
