@@ -5656,7 +5656,27 @@ button:focus-visible,.page button:focus-visible{outline-color:#55f2ff!important}
 #home .discover-orbit,
 #home .discover-profile-card,
 #home .discover-art-caption{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
-</style>\n</head>
+</style>\n<style id="connect-remove-pink-egg-visual">
+/* Entfernt die komplette alte dekorative Hero-Grafik rechts auf der Connect-Startseite. */
+#home .discover-hero-art,
+#home .discover-hero-art.connect-home-showcase{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  width:0!important;
+  min-width:0!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:0!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+}
+#home .discover-hero{
+  grid-template-columns:minmax(0,1fr)!important;
+}
+</style>
+
+</head>
 
 <body>
 <header>
