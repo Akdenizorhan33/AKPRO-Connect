@@ -7682,42 +7682,32 @@ async function loadMembers() {
           (member.username || "M").charAt(0).toUpperCase();
       }
 
+      const memberId = String(member.id);
+      const avatarColumn = document.createElement("div");
+      avatarColumn.className = "member-avatar-column";
+      const isOnline = window.akproOnlineMemberIds?.has(member.id) || false;
+      const showOnline = connectSetting("showOnline", true);
+      const status = document.createElement("div");
+      status.className = "member-status" + (showOnline && isOnline ? " online" : "");
+      status.textContent = showOnline ? (isOnline ? "Online" : "Offline") : "Mitglied";
+      avatarColumn.append(avatar, status);
+
       const info = document.createElement("div");
       info.className = "member-info";
-
       const title = document.createElement("strong");
       title.textContent = member.username || "Mitglied";
       title.classList.add("member-profile-link");
-      title.style.cursor="pointer";
-      title.addEventListener("click",()=>openMemberProfile(member.id));
+      title.style.cursor = "pointer";
+      title.addEventListener("click", () => openMemberProfile(member.id));
       info.appendChild(title);
 
-      const status = document.createElement("div");
-      const isOnline = window.akproOnlineMemberIds?.has(member.id) || false;
-      const showOnline=connectSetting("showOnline",true);
-      status.className = "member-status" + (showOnline && isOnline ? " online" : "");
-      status.textContent = showOnline ? (isOnline ? "Online" : "Offline") : "Mitglied";
-      info.appendChild(status);
-
-      if (member.interests) {
-        const interests = document.createElement("p");
-        interests.className = "member-interests";
-        interests.textContent = "Hobbys & Interessen: " + member.interests;
-        info.appendChild(interests);
-      } else if (member.about) {
-        const about = document.createElement("p");
-        about.className = "member-interests";
-        about.textContent = member.about;
-        info.appendChild(about);
-      }
-
-      const memberId = String(member.id);
       const followerCount = akproFollowRows.filter(row => String(row.following_id) === memberId).length;
+      const followingCount = akproFollowRows.filter(row => String(row.follower_id) === memberId).length;
+      const stats = document.createElement("div");
+      stats.className = "member-compact-stats";
+      stats.innerHTML = '<span><b>' + followerCount + '</b> Follower</span><span><b>' + followingCount + '</b> Folgt</span>';
+      info.appendChild(stats);
       const mutualFollow = isConnectFriend(memberId);
-      const followInfo = document.createElement("div");
-      followInfo.className = "member-interests";
-      followInfo.textContent = followerCount + (followerCount === 1 ? " Follower" : " Follower");
-      info.appendChild(followInfo);
 
       if (member.id === currentUser.id) {
         const self = document.createElement("div");
@@ -7755,7 +7745,7 @@ async function loadMembers() {
         info.appendChild(messageButton);
       }
 
-      card.appendChild(avatar);
+      card.appendChild(avatarColumn);
       card.appendChild(info);
       list.appendChild(card);
     });
@@ -10232,6 +10222,33 @@ function submitConnectAdRequest(event){
 }
 </style>
 
+<style id="connect-compact-member-rows-final">
+/* Mitgliederliste: kompakte horizontale Profilzeilen. */
+#members #memberList{display:grid!important;grid-template-columns:1fr!important;gap:7px!important;max-width:920px!important}
+#members .member{display:grid!important;grid-template-columns:76px minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:center!important;gap:0 10px!important;min-height:0!important;padding:7px!important;margin:0!important;overflow:hidden!important;border-radius:9px!important;border:1px solid rgba(210,220,235,.16)!important;background:linear-gradient(110deg,rgba(8,10,15,.98),rgba(17,21,29,.97))!important;box-shadow:none!important}
+#members .member-avatar-column{grid-column:1;grid-row:1;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important}
+#members .member-avatar-column>.avatar{width:66px!important;height:66px!important;min-height:66px!important;max-height:66px!important;flex:0 0 66px!important;border-radius:7px!important;border:1px solid rgba(210,220,235,.18)!important;background:#151a22!important;font-size:25px!important}
+#members .member-avatar-column>.avatar img{width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:cover!important;border-radius:6px!important}
+#members .member-avatar-column .member-status{margin:0!important;font-size:8px!important;line-height:1.1!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap!important}
+#members .member-info{grid-column:2;grid-row:1;align-self:stretch!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;gap:4px!important;width:100%!important;min-width:0!important;margin:0!important;padding:2px 3px!important;background:transparent!important}
+#members .member-info>strong{font-size:13px!important;line-height:1.2!important;color:#f3f5f8!important;text-shadow:none!important}
+#members .member-compact-stats{display:flex!important;align-items:center!important;gap:12px!important;flex-wrap:wrap!important;margin:0!important;color:#b8c0ce!important;font-size:9px!important;line-height:1.2!important}
+#members .member-compact-stats span{white-space:nowrap!important}
+#members .member-compact-stats b{color:#d5b77b!important;font-size:10px!important}
+#members .member-self{display:inline-flex!important;width:max-content!important;padding:2px 5px!important;margin:0!important;border-radius:4px!important;font-size:8px!important}
+#members .member-info button,#members .member>button{display:inline-flex!important;align-items:center!important;justify-content:center!important;align-self:flex-start!important;width:auto!important;min-width:0!important;min-height:23px!important;padding:4px 7px!important;margin:1px 4px 0 0!important;border-radius:5px!important;border:1px solid rgba(195,205,220,.2)!important;background:#171c25!important;color:#e5eaf2!important;font-size:9px!important;font-weight:650!important;line-height:1!important;box-shadow:none!important}
+#members .member-info button.secondary{background:#d5b77b!important;color:#111!important;border-color:#d5b77b!important}
+#members .member-info button.outline{background:#151a22!important;color:#e1e6ee!important}
+@media(max-width:480px){
+ #members #memberList{grid-template-columns:1fr!important;gap:6px!important}
+ #members .member{grid-template-columns:68px minmax(0,1fr)!important;padding:6px!important;gap:0 8px!important}
+ #members .member-avatar-column>.avatar{width:58px!important;height:58px!important;min-height:58px!important;max-height:58px!important;flex-basis:58px!important}
+ #members .member-info{padding:1px 2px!important;gap:3px!important}
+ #members .member-info>strong{font-size:12px!important}
+ #members .member-compact-stats{gap:9px!important;font-size:8px!important}
+ #members .member-info button{min-height:22px!important;padding:4px 6px!important;font-size:8px!important}
+}
+</style>
 </body>
 </html>
 
