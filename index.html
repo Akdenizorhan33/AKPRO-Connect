@@ -6171,6 +6171,7 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
 
 <section id="tarot" class="page">
  <div class="kosmos-hero tarot-immersive-hero"><div class="eyebrow">CONNECT · TAROT-MAGIE</div><h2>Öffne das Tor zu deiner Intuition <span class="pink">✦</span></h2><p>Eine Karte, ein Symbol, ein neuer Blick auf deinen Weg.</p>
+ <div class="tarot-oracle-scene tarot-unfold-stage" aria-label="Vier Tarot-Themen öffnen sich"><div class="tarot-unfold-core" aria-hidden="true"><span>✦</span></div><button type="button" class="tarot-unfold-panel panel-day" onclick="selectTarotThemeFromPortal('day')" aria-label="Tageskarte wählen"><b>01</b><strong>Tageskarte</strong><small>Dein Impuls für heute</small><i>✧</i></button><button type="button" class="tarot-unfold-panel panel-love" onclick="selectTarotThemeFromPortal('love')" aria-label="Liebe wählen"><b>02</b><strong>Liebe</strong><small>Herz und Gefühl</small><i>♡</i></button><button type="button" class="tarot-unfold-panel panel-partnership" onclick="selectTarotThemeFromPortal('partnership')" aria-label="Partnerschaft wählen"><b>03</b><strong>Partnerschaft</strong><small>Nähe und Verbindung</small><i>∞</i></button><button type="button" class="tarot-unfold-panel panel-decision" onclick="selectTarotThemeFromPortal('decision')" aria-label="Entscheidung wählen"><b>04</b><strong>Entscheidung</strong><small>Dein nächster Schritt</small><i>⌁</i></button></div>
  <div class="kosmos-grid"><article class="panel kosmos-panel tarot-panel"><div class="eyebrow">☾ DEINE TAROT-LEGUNG</div><h3>Eine Karte für deinen Moment</h3><label for="kosmosTarotTheme">Thema deiner Legung</label><select id="kosmosTarotTheme" onchange="updateKosmosTarotTheme()"><option value="day">Tageskarte</option><option value="love">Liebe</option><option value="partnership">Partnerschaft</option><option value="decision">Persönliche Entscheidung</option></select><div class="tarot-ritual-status" id="tarotRitualStatus" aria-live="polite">Wenn du bereit bist, öffne das Tor zu deiner Karte.</div><div class="tarot-card" id="kosmosTarotCard"><div class="tarot-card-inner"><span class="tarot-stars" aria-hidden="true"></span><strong>CONNECT</strong><span class="tarot-card-mark"></span><small>DEIN TAGESIMPULS</small></div></div><button type="button" id="kosmosTarotButton" class="cosmic-action-button tarot-draw-button" onclick="drawKosmosCard()">Tageskarte ziehen</button><section class="tarot-result-glass" id="kosmosTarotResult" aria-live="polite"><div class="eyebrow">✧ DEINE PERSÖNLICHE BOTSCHAFT</div><h4 id="kosmosTarotResultTitle">Dein Ergebnis erscheint hier</h4><p id="kosmosTarotText" class="kosmos-reading tarot-reading">Wähle ein Thema und ziehe deine Karte. Nach dem Aufdecken erscheint hier die ausführliche Deutung.</p><p id="kosmosTarotAdvice" class="tarot-advice">Dein persönlicher Impuls folgt nach dem Aufdecken.</p><div class="tarot-email-offer"><div><strong>Dein Ergebnis per E-Mail</strong><small>An deine registrierte Connect-Adresse · 30 Coins</small></div><button type="button" id="tarotEmailButton" class="cosmic-action-button tarot-email-button" data-symbol="✉" disabled onclick="sendKosmosTarotEmail()">E-Mail vorbereiten · 30 Coins</button></div><small class="tarot-email-note" id="tarotEmailNote">Ziehe zuerst deine Karte. Danach kannst du dein Ergebnis sicher an deine registrierte Connect-Adresse senden.</small></section><p class="kosmos-disclaimer">Tarot ist Inspiration und Unterhaltung – keine sichere Vorhersage.</p></article></div>
  </div>
  <div class="kosmos-footer panel"><strong>Dein Moment mit Connect Tarot.</strong><p>Die Karten sind Inspiration und Unterhaltung – keine sichere Vorhersage.</p><button type="button" class="cosmic-portal-button cosmic-horoscope-link" onclick="showPage('horoscope')">Zurück zum Horoskop</button></div>
@@ -10853,70 +10854,7 @@ body:has(#quickMenu.open) header #quickMenu button{
 </style>
 
 
-<style id="connect-magazine-side-menu-visual-2026">
-/* CONNECT: rechte Menüleiste als Bildmagazin – echte Fotomotive, klare Lesbarkeit, eigene Scrollfläche. */
-body:has(#quickMenu.open) header{position:fixed!important;inset:0!important;z-index:2147483000!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;transform:none!important;perspective:none!important;contain:none!important}
-body:has(#quickMenu.open) header #quickMenu{
- box-sizing:border-box!important;position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
- width:min(292px,84vw)!important;max-width:292px!important;height:100dvh!important;max-height:100dvh!important;min-height:0!important;
- margin:0!important;padding:calc(12px + env(safe-area-inset-top)) 11px calc(18px + env(safe-area-inset-bottom))!important;
- display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;
- overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;
- scrollbar-width:thin!important;scrollbar-color:rgba(255,208,157,.85) rgba(255,255,255,.1)!important;
- border:1px solid rgba(255,224,190,.48)!important;border-right:0!important;border-radius:22px 0 0 22px!important;
- background:linear-gradient(155deg,rgba(17,23,42,.97),rgba(8,13,27,.99))!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 45px rgba(245,165,127,.10),-20px 0 60px rgba(0,0,0,.62)!important;
- z-index:2147483001!important;scroll-padding-block:16px!important;
-}
-body:has(#quickMenu.open) header #quickMenu:before{
- content:"CONNECT  ·  BEGEGNUNGEN";display:block;flex:0 0 auto;margin:0 0 10px;padding:13px 12px 12px;
- border:1px solid rgba(255,255,255,.28);border-radius:14px;
- background:linear-gradient(90deg,rgba(15,22,42,.25),rgba(15,22,42,.72)),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85') center 43%/cover;
- color:#fff;font-size:12px;font-weight:850;letter-spacing:2px;text-shadow:0 2px 9px rgba(0,0,0,.8);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 22px rgba(0,0,0,.25)
-}
-body:has(#quickMenu.open) header #quickMenu > *,
-body:has(#quickMenu.open) header #quickMenu #guestMenuActions > *{box-sizing:border-box!important;width:100%!important;max-width:100%!important;flex:0 0 auto!important}
-body:has(#quickMenu.open) header #quickMenu #guestMenuActions{display:contents!important}
-body:has(#quickMenu.open) header #quickMenu button{
- position:relative!important;isolation:isolate!important;display:flex!important;align-items:flex-end!important;justify-content:flex-start!important;
- width:100%!important;min-width:0!important;min-height:66px!important;height:auto!important;flex:0 0 auto!important;
- margin:0 0 7px!important;padding:12px 11px!important;overflow:hidden!important;
- border:1px solid rgba(255,255,255,.35)!important;border-radius:13px!important;
- background-color:#20283c!important;background-size:cover!important;background-position:center!important;
- color:#fff!important;font-size:12px!important;font-weight:780!important;line-height:1.2!important;letter-spacing:.1px!important;
- white-space:normal!important;text-align:left!important;text-shadow:0 2px 7px rgba(0,0,0,.95)!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 7px 17px rgba(0,0,0,.26)!important;
- -webkit-backdrop-filter:none!important;backdrop-filter:none!important;touch-action:pan-y!important
-}
-body:has(#quickMenu.open) header #quickMenu button:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,9,20,.84),rgba(5,9,20,.24) 100%),linear-gradient(0deg,rgba(5,9,20,.62),transparent 80%)!important}
-body:has(#quickMenu.open) header #quickMenu button:hover{border-color:rgba(255,222,178,.9)!important;filter:saturate(1.12) brightness(1.08)!important;transform:translateX(-2px)!important}
-body:has(#quickMenu.open) header #quickMenu .menu-caption{
- display:block!important;flex:0 0 auto!important;padding:9px 8px 5px!important;margin:2px 0 1px!important;
- color:#ffd8b3!important;font-size:9px!important;font-weight:900!important;letter-spacing:1.6px!important;text-shadow:0 2px 7px #000!important
-}
-body:has(#quickMenu.open) header #quickMenu .menu-divider{display:block!important;flex:0 0 1px!important;width:100%!important;height:1px!important;margin:4px 3px!important;background:linear-gradient(90deg,transparent,rgba(255,213,174,.7),rgba(255,255,255,.15),transparent)!important}
-body:has(#quickMenu.open) header #quickMenu button[onclick*="menuGo('feed')"]{background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85')!important}
-body:has(#quickMenu.open) header #quickMenu button[onclick*="menuGo('login')"]{background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=85')!important}
-body:has(#quickMenu.open) header #quickMenu button[onclick*="menuGo('register')"]{background-image:url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=85')!important}
-body:has(#quickMenu.open) header #quickMenu button[onclick*="openFeedComposer"]{background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85')!important}
-body:has(#quickMenu.open) header #quickMenu button[onclick*="menuGo('horoscope')"]{background-image:url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=85')!important}
-body:has(#quickMenu.open) header #quickMenu button[onclick*="menuGo('tarot')"]{background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=85')!important}
-body:has(#quickMenu.open) header #quickMenu button[onclick*="openConnectSpotlight"]{background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85')!important}
-body:has(#quickMenu.open) header #quickMenu button[onclick*="menuGo('ai')"]{background-image:url('https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=900&q=85')!important}
-body:has(#quickMenu.open) header #quickMenu button[onclick*="menuGo('members')"]{background-image:url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=85')!important}
-body:has(#quickMenu.open) header #quickMenu button[onclick*="menuGo('inbox')"]{background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85')!important}
-body:has(#quickMenu.open) header #quickMenu button[onclick*="menuGo('dashboard')"]{background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85')!important}
-body:has(#quickMenu.open) header #quickMenu button[onclick*="menuGo('wallet')"]{background-image:url('https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=85')!important}
-body:has(#quickMenu.open) header #quickMenu button[onclick*="menuGo('profile')"]{background-image:url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=85')!important}
-body:has(#quickMenu.open) header #quickMenu button[onclick*="menuGo('settings')"]{background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85')!important}
-body:has(#quickMenu.open) header #quickMenu #memberLogoutButton:not([hidden]){position:static!important;min-height:44px!important;justify-content:center!important;background:linear-gradient(110deg,#8c354c,#3a253c)!important}
-body:has(#quickMenu.open) header #quickMenu::-webkit-scrollbar{width:3px!important}
-body:has(#quickMenu.open) header #quickMenu::-webkit-scrollbar-thumb{background:rgba(255,208,157,.85)!important;border-radius:8px!important}
-@media(max-height:700px){body:has(#quickMenu.open) header #quickMenu button{min-height:58px!important;margin-bottom:5px!important;padding:9px!important}}
-@media(max-width:700px){body:has(#feed.page.active):has(#quickMenu.open) header #quickMenu{bottom:76px!important;height:calc(100dvh - 76px)!important;max-height:calc(100dvh - 76px)!important;padding-bottom:calc(12px + env(safe-area-inset-bottom))!important}}
-@media(prefers-reduced-motion:reduce){body:has(#quickMenu.open) header #quickMenu button{transition:none!important}}
-</style>
+
 
 </body>
 </html>
