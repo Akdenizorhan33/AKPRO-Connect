@@ -5323,6 +5323,56 @@ body:has(#tarot.page.active) #tarot.page.active{background:
 }
 @media(prefers-reduced-motion:reduce){#members .member:hover{transform:none!important}}
 </style>
+
+<style id="connect-cinematic-editorial-pass-2">
+/* Homepage: replace the oversized pseudo-profile wheel with a cinematic editorial image panel. */
+#home .discover-hero{grid-template-columns:minmax(0,1.02fr) minmax(270px,.82fr)!important;gap:clamp(16px,3vw,34px)!important;min-height:clamp(340px,38vw,420px)!important;padding:clamp(22px,3vw,36px)!important;align-items:stretch!important}
+#home .discover-hero-art{position:relative!important;min-height:300px!important;height:100%!important;overflow:hidden!important;border-radius:22px!important;border:1px solid rgba(220,205,255,.32)!important;background:
+linear-gradient(180deg,rgba(13,16,34,.04) 18%,rgba(13,16,34,.16) 43%,rgba(9,12,28,.9) 100%),
+linear-gradient(120deg,rgba(166,107,255,.16),rgba(215,139,203,.12)),
+url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=88') center 38%/cover!important;
+box-shadow:0 20px 46px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.22)!important}
+#home .discover-hero-art:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 75% 15%,rgba(226,191,255,.28),transparent 40%),linear-gradient(125deg,rgba(13,17,37,.08),transparent 52%,rgba(10,14,30,.3));mix-blend-mode:screen}
+#home .discover-hero-art:after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.23);border-radius:15px;pointer-events:none}
+#home .discover-wheel{display:none!important}
+#home .discover-orbit{display:none!important}
+#home .discover-art-caption{position:absolute!important;z-index:2!important;left:20px!important;right:20px!important;bottom:20px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;padding:14px 16px!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:13px!important;background:rgba(9,13,29,.54)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;color:#fff!important;font-size:11px!important;letter-spacing:.16em!important}
+#home .discover-art-caption .discover-pulse{display:none!important}
+#home .discover-art-caption:before{content:"CONNECT · REAL PEOPLE";font-size:9px;letter-spacing:.2em;color:#e5cfff}
+#home .discover-art-caption small{display:block!important;font-size:10px!important;letter-spacing:.08em!important;color:#d4d7e8!important}
+#home .discover-eyebrow{letter-spacing:.18em!important}
+#home .discover-hero-copy>p{max-width:510px!important;line-height:1.7!important}
+#home .discover-section-head{margin-top:clamp(24px,3vw,38px)!important}
+#home .discover-feature-grid{gap:13px!important}
+#home .discover-feature{position:relative!important;min-height:155px!important;padding:17px!important;border-radius:16px!important;border:1px solid rgba(209,190,255,.2)!important;background:linear-gradient(145deg,rgba(30,34,61,.76),rgba(13,21,41,.9))!important;box-shadow:0 12px 30px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.08)!important;backdrop-filter:blur(13px)!important;-webkit-backdrop-filter:blur(13px)!important;text-align:left!important}
+#home .discover-feature:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.07),transparent 38%);opacity:.7}
+#home .discover-feature-icon{width:34px!important;height:34px!important;border-radius:11px!important;display:grid!important;place-items:center!important;background:linear-gradient(135deg,rgba(166,107,255,.25),rgba(215,139,203,.16))!important;border:1px solid rgba(222,204,255,.22)!important;box-shadow:0 0 18px rgba(166,107,255,.1)!important}
+#home .discover-feature strong{font-size:14px!important;letter-spacing:-.01em!important}
+#home .discover-feature small{font-size:11px!important;line-height:1.5!important;color:#c0c9dc!important}
+#home .discover-feature-link{font-size:10px!important;letter-spacing:.04em!important}
+#home .discover-lower-grid{gap:15px!important;margin-top:18px!important}
+#home .discover-feed-panel,#home .discover-creator-panel{border:1px solid rgba(209,190,255,.22)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(22,31,54,.9),rgba(13,19,38,.94))!important;box-shadow:0 16px 36px rgba(0,0,0,.18)!important;overflow:hidden!important}
+#home .discover-creator-panel{position:relative!important}
+#home .discover-creator-panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 85% 10%,rgba(215,139,203,.15),transparent 42%)}
+@media(max-width:760px){
+ #home .discover-hero{grid-template-columns:1fr!important;gap:15px!important;min-height:0!important;padding:19px 15px!important}
+ #home .discover-hero-art{min-height:205px!important;height:205px!important;border-radius:17px!important}
+ #home .discover-art-caption{left:15px!important;right:15px!important;bottom:14px!important;padding:10px 12px!important}
+ #home .discover-feature{min-height:142px!important;padding:12px!important}
+ #home .discover-feature strong{font-size:12px!important}
+ #home .discover-feature small{font-size:10px!important}
+}
+@media(max-width:370px){#home .discover-feature-grid{grid-template-columns:1fr 1fr!important}#home .discover-feature{min-height:135px!important}}
+/* Tarot: photographic, inviting atmosphere with readable glass cards. */
+#tarot .tarot-immersive-hero{background:
+linear-gradient(110deg,rgba(11,10,29,.82),rgba(20,14,42,.53) 52%,rgba(12,21,39,.76)),
+url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=88') center 48%/cover!important}
+#tarot .tarot-unfold-stage{filter:drop-shadow(0 14px 28px rgba(0,0,0,.26))}
+#tarot .tarot-unfold-panel{border:1px solid rgba(244,220,181,.34)!important;background:linear-gradient(135deg,rgba(45,34,65,.72),rgba(26,30,58,.68) 55%,rgba(13,24,44,.86))!important;backdrop-filter:blur(15px)!important;-webkit-backdrop-filter:blur(15px)!important}
+#tarot .tarot-unfold-panel:focus-visible{outline:2px solid #e8c98c!important;outline-offset:4px!important}
+#tarot .tarot-unfold-core{background:radial-gradient(circle,rgba(255,232,184,.9),rgba(185,133,255,.5) 52%,rgba(35,25,61,.9))!important;border:1px solid rgba(255,230,184,.58)!important}
+@media(max-width:700px){#tarot .tarot-immersive-hero{background-position:center!important}}
+</style>
 </head>
 
 <body>
