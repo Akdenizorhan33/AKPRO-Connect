@@ -6926,7 +6926,8 @@ function showPage(id) {
     loadCoinBalance();
     loadCoinTransactions();
   }
-  if (id === "feed") renderFeed();
+  if (id === "home") loadFeedPosts();
+  if (id === "feed") loadFeedPosts();
   if (id === "horoscope") updateKosmosHoroscope();
   if (id === "tarot") updateKosmosTarotTheme();
 
@@ -10901,6 +10902,17 @@ body:has(#quickMenu.open) header #quickMenu button{
  window.alert=function(message){show(message);};
 })();
 </script>
+
+
+<style id="connect-horoscope-stable-background-2026-12-21">
+/* Horoskop-Hintergrund: kein fixed/parallax, damit das Bild beim Scrollen ruhig bleibt. */
+body:has(#horoscope.page.active) #horoscope.page.active{
+  background-attachment:scroll!important;
+  background-repeat:no-repeat!important;
+  background-size:cover!important;
+  background-position:78% 35%!important;
+}
+</style>
 
 </body>
 </html>
