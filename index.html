@@ -10804,6 +10804,23 @@ body:has(#quickMenu.open) header #quickMenu #memberLogoutButton:not([hidden]){
 }
 </style>
 
+
+<style id="connect-bottom-dock-compact-legal-strip-2026">
+/* Untere Hauptnavigation kompakter; Rechtliches sitzt darunter in einer eigenen Leiste. */
+@media(max-width:600px){
+  #connectGlobalDock{box-sizing:border-box!important;left:8px!important;right:8px!important;height:52px!important;min-height:52px!important;padding:3px 5px!important;gap:2px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;border-radius:14px!important}
+  #connectGlobalDock button{min-width:0!important;min-height:0!important;height:44px!important;padding:2px 1px!important;margin:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;text-align:center!important;border-radius:9px!important;font-size:8px!important;line-height:1!important;letter-spacing:0!important}
+  #connectGlobalDock button span{display:block!important;font-size:17px!important;line-height:1!important}
+  #connectGlobalDock button small{display:block!important;font-size:7px!important;line-height:1.1!important;text-align:center!important;white-space:nowrap!important}
+  #connectGlobalDock button .dock-create-icon{width:25px!important;height:23px!important;display:grid!important;place-items:center!important;border-radius:7px!important;font-size:20px!important;line-height:1!important}
+  body:has(#feed.page.active) #connectGlobalDock{bottom:calc(6px + env(safe-area-inset-bottom))!important}
+  body:not(:has(#feed.page.active)) #connectGlobalDock{bottom:calc(27px + env(safe-area-inset-bottom))!important}
+  body:not(:has(#feed.page.active))>footer{left:0!important;right:0!important;bottom:0!important;box-sizing:border-box!important;width:100%!important;min-height:23px!important;height:23px!important;padding:3px 8px calc(3px + env(safe-area-inset-bottom))!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;font-size:8px!important;line-height:1!important;letter-spacing:.2px!important;border-radius:0!important}
+  body:not(:has(#feed.page.active))>footer a{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:16px!important;font-size:8px!important;line-height:1!important}
+  body:not(:has(#feed.page.active))>main{bottom:calc(79px + env(safe-area-inset-bottom))!important}
+}
+</style>
+
 </body>
 </html>
 
