@@ -6201,7 +6201,7 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
     </div>
 
     <div class="chat-compose">
-      <textarea id="chatInput" rows="1" placeholder="Deine Nachricht ..."></textarea>
+      <textarea id="chatInput" rows="2" placeholder="Deine Nachricht ..."></textarea>
       <button class="secondary" onclick="openGiftShop()" aria-label="Geschenke öffnen" title="Geschenke">🎁</button>
       <button onclick="sendMessage()">Senden</button>
     </div>
@@ -10249,6 +10249,27 @@ function submitConnectAdRequest(event){
  #members .member-info button{min-height:22px!important;padding:4px 6px!important;font-size:8px!important}
 }
 </style>
+
+<style id="connect-chat-large-balanced-final">
+/* Connect Chat: großer Nachrichtenbereich, symmetrische kompakte Eingabezeile. */
+#chat>.panel{width:100%!important;max-width:none!important;padding:14px!important;margin:10px 0!important;display:flex!important;flex-direction:column!important;gap:0!important}
+#chat #chatMessages.chat-box{width:100%!important;height:clamp(420px,58vh,680px)!important;min-height:420px!important;max-height:680px!important;flex:1 1 auto!important;overflow-y:auto!important;padding:16px!important;margin:0!important;border-radius:12px!important}
+#chat .chat-compose{display:grid!important;grid-template-columns:minmax(0,1fr) 44px auto!important;align-items:stretch!important;gap:7px!important;width:100%!important;margin:10px 0 0!important}
+#chat .chat-compose textarea,#chat #chatInput{grid-column:1!important;grid-row:1!important;width:100%!important;min-width:0!important;height:72px!important;min-height:72px!important;max-height:150px!important;resize:vertical!important;margin:0!important;padding:12px 13px!important;border-radius:9px!important;border:1px solid rgba(180,205,220,.25)!important;background:rgba(7,15,26,.88)!important;color:#f1f5f8!important;font-size:14px!important;line-height:1.45!important;box-shadow:none!important}
+#chat .chat-compose button[aria-label="Geschenke öffnen"]{grid-column:2!important;grid-row:1!important;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;align-self:center!important;padding:0!important;margin:0!important;border-radius:9px!important;border:1px solid rgba(180,195,210,.25)!important;background:rgba(95,112,128,.18)!important;color:#e8edf2!important;font-size:19px!important;box-shadow:none!important}
+#chat .chat-compose button:not([aria-label="Geschenke öffnen"]){grid-column:3!important;grid-row:1!important;width:auto!important;min-width:68px!important;height:40px!important;min-height:40px!important;align-self:center!important;padding:0 12px!important;margin:0!important;border-radius:8px!important;border:1px solid rgba(180,195,210,.22)!important;background:rgba(105,120,135,.22)!important;color:#e5eaf0!important;font-size:11px!important;font-weight:650!important;letter-spacing:0!important;box-shadow:none!important}
+#chat .chat-compose button:hover{filter:brightness(1.08)!important;transform:none!important}
+#chat .chat-hint{margin:5px 2px 0!important;font-size:10px!important;line-height:1.2!important}
+@media(max-width:600px){
+ #chat>.panel{padding:9px!important;margin:7px 0!important}
+ #chat #chatMessages.chat-box{height:55vh!important;min-height:360px!important;max-height:620px!important;padding:12px!important}
+ #chat .chat-compose{grid-template-columns:minmax(0,1fr) 40px auto!important;gap:6px!important;margin-top:8px!important}
+ #chat .chat-compose textarea,#chat #chatInput{height:68px!important;min-height:68px!important;padding:10px!important;font-size:14px!important}
+ #chat .chat-compose button[aria-label="Geschenke öffnen"]{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;font-size:18px!important}
+ #chat .chat-compose button:not([aria-label="Geschenke öffnen"]){min-width:58px!important;height:38px!important;min-height:38px!important;padding:0 8px!important;font-size:10px!important}
+}
+</style>
+
 </body>
 </html>
 
