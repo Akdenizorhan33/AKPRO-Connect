@@ -5751,7 +5751,7 @@ header:after,footer:before{background:linear-gradient(90deg,transparent,#36bfff 
 
 
 <style id="connect-horoscope-love-showcase-2026">
-/* Horoskop kompakt, darunter ein großer wechselnder Connect-Momente-Player. */
+/* Horoskop kompakt oben; Erlebnisvorschau und Lesebereiche darunter mit normalem Seiten-Scroll. */
 body:has(#horoscope.page.active) main{
   height:auto!important;max-height:none!important;min-height:0!important;
   overflow:visible!important;position:relative!important;bottom:auto!important;
@@ -5768,9 +5768,9 @@ body:has(#horoscope.page.active) main>#horoscope.page.active{
 #horoscope .kosmos-hero h2{font-size:clamp(20px,3vw,29px)!important;margin:5px 0!important;max-width:76%!important}
 #horoscope .kosmos-hero p{font-size:12px!important;line-height:1.45!important;margin:4px 0 0!important;max-width:76%!important}
 #horoscope .horoscope-oracle-scene{opacity:.55!important;transform:scale(.72)!important;transform-origin:right center!important;right:0!important}
-#horoscope .connect-love-showcase{width:100%;margin:14px auto 16px}
+#horoscope .connect-love-showcase{width:100%;margin:20px auto 18px}
 #horoscope .connect-love-screen{
-  position:relative;isolation:isolate;overflow:hidden;min-height:clamp(300px,54vw,470px);
+  position:relative;isolation:isolate;overflow:hidden;min-height:clamp(260px,38vw,390px);
   display:flex;flex-direction:column;justify-content:space-between;
   padding:clamp(17px,3vw,28px);border-radius:18px;
   border:1px solid rgba(226,239,250,.48);
@@ -5805,7 +5805,7 @@ body:has(#horoscope.page.active) main>#horoscope.page.active{
 #horoscope .connect-love-progress{height:3px;margin:7px 4px 0;background:rgba(255,255,255,.13);overflow:hidden;border-radius:8px}
 #horoscope .connect-love-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#65dff2,#f4c77d,#f39cb8);box-shadow:0 0 10px rgba(101,223,242,.6)}
 #horoscope .connect-love-caption{margin:6px 4px 0;color:#b8c5d2;font-size:11px;line-height:1.45}
-#horoscope .kosmos-grid{display:block!important;max-width:850px!important;margin:14px auto!important}
+#horoscope .kosmos-grid{display:block!important;max-width:850px!important;margin:12px auto!important}
 #horoscope .kosmos-panel{height:auto!important;min-height:0!important;overflow:visible!important;padding:17px 19px!important}
 #horoscope .kosmos-footer{margin:12px auto!important}
 @media(max-width:600px){
@@ -5813,7 +5813,7 @@ body:has(#horoscope.page.active) main>#horoscope.page.active{
  #horoscope .kosmos-hero h2{font-size:20px!important;max-width:79%!important}
  #horoscope .kosmos-hero p{font-size:11px!important;max-width:79%!important}
  #horoscope .horoscope-oracle-scene{transform:scale(.56)!important;right:-7px!important}
- #horoscope .connect-love-screen{min-height:330px;padding:15px;border-radius:14px;background-position:58% center}
+ #horoscope .connect-love-screen{min-height:260px;padding:15px;border-radius:14px;background-position:58% center}
  #horoscope .connect-love-copy{max-width:88%;margin:28px 0}
  #horoscope .connect-love-copy h3{font-size:29px}
  #horoscope .connect-love-player-top,#horoscope .connect-love-player-bottom{font-size:8px;letter-spacing:.8px}
@@ -5823,6 +5823,20 @@ body:has(#horoscope.page.active) main>#horoscope.page.active{
 @media(prefers-reduced-motion:reduce){
  #horoscope .connect-love-equalizer i{animation:none!important}
 }
+
+#horoscope .connect-experience-library{max-width:1100px;margin:20px auto 26px;padding:20px;border-radius:20px;border:1px solid rgba(195,222,239,.22);background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(12,24,43,.48));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 16px 38px rgba(0,0,0,.2);backdrop-filter:blur(15px)}
+#horoscope .connect-experience-heading{max-width:760px;margin:0 0 17px}
+#horoscope .connect-experience-heading h3{margin:5px 0 8px;font-size:clamp(22px,3vw,31px);color:#f7fbff;letter-spacing:-.5px}
+#horoscope .connect-experience-heading p{margin:0;color:#c5d2df;line-height:1.6;font-size:14px}
+#horoscope .connect-experience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+#horoscope .connect-experience-card{padding:17px;border-radius:16px;border:1px solid rgba(207,230,245,.2);background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(5,15,30,.4));box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+#horoscope .connect-experience-icon{font-size:27px;margin-bottom:12px}
+#horoscope .connect-experience-card .eyebrow{font-size:9px;letter-spacing:1.1px;color:#8ce5ef}
+#horoscope .connect-experience-card h4{margin:7px 0;color:#fff;font-size:17px;line-height:1.25}
+#horoscope .connect-experience-card p{margin:0 0 15px;color:#c5d2df;font-size:12px;line-height:1.6}
+#horoscope .connect-experience-card button{min-height:37px;padding:8px 12px;border-radius:11px;border:1px solid rgba(143,226,240,.42);background:rgba(70,174,197,.14);color:#eafaff;font-size:11px;font-weight:700}
+#horoscope .connect-experience-note{margin:13px 2px 0;color:#91a5b8;font-size:10px;line-height:1.45}
+@media(max-width:700px){#horoscope .connect-experience-grid{grid-template-columns:1fr}#horoscope .connect-experience-library{padding:15px;margin:16px auto 20px}#horoscope .connect-experience-card{padding:15px}}
 </style>
 </head>
 
@@ -6239,6 +6253,8 @@ body:has(#horoscope.page.active) main>#horoscope.page.active{
 
 <section id="horoscope" class="page">
  <div class="kosmos-hero"><div class="eyebrow">CONNECT · HOROSKOP</div><h2>Dein Sternenhimmel. Dein Tagesimpuls. <span class="cyan">✨</span></h2><p>Wähle dein Sternzeichen und entdecke einen kleinen Impuls für deinen Tag.</p><div class="horoscope-oracle-scene" aria-hidden="true"><img src="https://mysticchart.com/web/image/1291-cbbcfb75/avatar%201.jpg" alt=""><span class="horoscope-glass-orbit">✧</span><span class="horoscope-glass-star">✦</span><div class="horoscope-constellation-stage" id="horoscopeConstellationStage"><svg id="horoscopeConstellationSvg" viewBox="0 0 100 100" role="presentation"></svg></div></div></div>
+
+<div class="kosmos-grid"><article class="panel kosmos-panel"><div class="eyebrow">✦ DEIN TAGESHOROSKOP</div><h3>Was hält der Tag bereit?</h3><label for="kosmosZodiac">Wähle dein Sternzeichen</label><select id="kosmosZodiac" onchange="updateKosmosHoroscope(true)"><option value="widder">♈ Widder</option><option value="stier">♉ Stier</option><option value="zwillinge">♊ Zwillinge</option><option value="krebs">♋ Krebs</option><option value="loewe">♌ Löwe</option><option value="jungfrau">♍ Jungfrau</option><option value="waage">♎ Waage</option><option value="skorpion">♏ Skorpion</option><option value="schuetze">♐ Schütze</option><option value="steinbock">♑ Steinbock</option><option value="wassermann">♒ Wassermann</option><option value="fische">♓ Fische</option></select><div class="kosmos-reading" id="kosmosHoroscope" aria-live="polite">Wähle dein Sternzeichen für deinen Tagesimpuls.</div><p class="kosmos-disclaimer">Ein spielerischer Impuls zur Unterhaltung und Selbstreflexion.</p></article></div>
  <section class="connect-love-showcase" aria-label="Connect gemeinsame Momente">
   <div class="connect-love-screen" id="connectLoveScreen">
     <div class="connect-love-screen-shade"></div>
@@ -6253,7 +6269,16 @@ body:has(#horoscope.page.active) main>#horoscope.page.active{
   <div class="connect-love-progress" aria-hidden="true"><span id="connectLoveProgress"></span></div>
   <p class="connect-love-caption">Schöne Momente, wie sie entstehen können – vielleicht beginnt eure gemeinsame Geschichte hier.</p>
 </section>
-<div class="kosmos-grid"><article class="panel kosmos-panel"><div class="eyebrow">✦ DEIN TAGESHOROSKOP</div><h3>Was hält der Tag bereit?</h3><label for="kosmosZodiac">Wähle dein Sternzeichen</label><select id="kosmosZodiac" onchange="updateKosmosHoroscope(true)"><option value="widder">♈ Widder</option><option value="stier">♉ Stier</option><option value="zwillinge">♊ Zwillinge</option><option value="krebs">♋ Krebs</option><option value="loewe">♌ Löwe</option><option value="jungfrau">♍ Jungfrau</option><option value="waage">♎ Waage</option><option value="skorpion">♏ Skorpion</option><option value="schuetze">♐ Schütze</option><option value="steinbock">♑ Steinbock</option><option value="wassermann">♒ Wassermann</option><option value="fische">♓ Fische</option></select><div class="kosmos-reading" id="kosmosHoroscope" aria-live="polite">Wähle dein Sternzeichen für deinen Tagesimpuls.</div><p class="kosmos-disclaimer">Ein spielerischer Impuls zur Unterhaltung und Selbstreflexion.</p></article></div>
+
+<section class="connect-experience-library" aria-label="Ideen und Inspiration für gemeinsame Erlebnisse">
+ <div class="connect-experience-heading"><div class="eyebrow">CONNECT · INSPIRATION</div><h3>Gemeinsame Erlebnisse beginnen mit einer Idee</h3><p>Entdecke kleine Anregungen für das erste Gespräch, ein entspanntes Treffen oder einen besonderen Tag zu zweit.</p></div>
+ <div class="connect-experience-grid">
+  <article class="connect-experience-card"><div class="connect-experience-icon">☕</div><div class="eyebrow">DER ERSTE MOMENT</div><h4>Ein Kaffee und ein gutes Gespräch</h4><p>Ein unkomplizierter Treffpunkt nimmt die Aufregung. Sprecht über Lieblingsorte, Musik, Reisen oder Dinge, die euch zum Lachen bringen.</p><button type="button" onclick="showPage('members')">Menschen kennenlernen ↗</button></article>
+  <article class="connect-experience-card"><div class="connect-experience-icon">🌿</div><div class="eyebrow">ZUSAMMEN ENTDECKEN</div><h4>Ein Spaziergang mit neuen Eindrücken</h4><p>Ein Park, ein See oder eine kleine Altstadt-Runde: Gemeinsam unterwegs sein schafft Raum für natürliche Gespräche und neue Erinnerungen.</p><button type="button" onclick="showPage('members')">Gemeinsame Interessen finden ↗</button></article>
+  <article class="connect-experience-card"><div class="connect-experience-icon">🎶</div><div class="eyebrow">EURE GEMEINSAME WELT</div><h4>Musik, Kultur und Lieblingsmomente</h4><p>Teilt eure Lieblingssongs, entdeckt Veranstaltungen oder plant etwas, das ihr beide schon lange ausprobieren wolltet.</p><button type="button" onclick="showPage('members')">Connect entdecken ↗</button></article>
+ </div>
+ <p class="connect-experience-note">Diese Ideen sind Inspiration für mögliche Begegnungen – keine Erfahrungsberichte oder Erfolgsversprechen.</p>
+</section>
  <div class="kosmos-footer panel"><strong>Dein Connect Horoskop begleitet dich durch den Tag.</strong><p>Das Horoskop ist ein spielerischer Impuls zur Unterhaltung und Selbstreflexion.</p><button type="button" class="cosmic-portal-button cosmic-tarot-link" onclick="showPage('tarot')">Das Tarot-Orakel öffnen</button></div>
 </section>
 
