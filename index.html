@@ -6149,12 +6149,25 @@ header .quick-menu{
   left:auto!important;
   width:min(258px,calc(100vw - 28px))!important;
   max-width:calc(100vw - 28px)!important;
-  transform:none!important;
+  display:flex!important;
+  flex-direction:column!important;
+  transform:translateY(-8px)!important;
   transform-origin:top right!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  transition:transform .18s ease,opacity .16s ease,visibility .16s linear!important;
 }
 header .quick-menu.open{
   display:flex!important;
   flex-direction:column!important;
+  transform:translateY(0)!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
+@media(prefers-reduced-motion:reduce){
+  header .quick-menu{transition:none!important}
 }
 
 </style>
