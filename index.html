@@ -6718,6 +6718,15 @@ header .quick-menu.open{
   <div class="eyebrow">CONNECT · MENSCHEN KENNENLERNEN</div>
   <h2>Finde Menschen, die zu dir passen</h2>
   <p>Entdecke echte Mitglieder, lerne ihre Interessen kennen und schau dir ihre öffentlichen Beiträge an. Ein gutes Gespräch beginnt oft mit einer gemeinsamen Leidenschaft.</p>
+  <section class="real-chat-carousel-section" aria-labelledby="realChatCarouselTitle">
+    <div class="real-chat-carousel-heading">
+      <div><span class="real-chat-kicker">CONNECT · REAL PEOPLE</span><h3 id="realChatCarouselTitle">Menschen kennenlernen</h3><p>Wische durch Profile und entdecke, wer zu dir passen könnte.</p></div>
+      <span class="real-chat-swipe-hint" aria-hidden="true">WISCHEN ↔</span>
+    </div>
+    <div id="realChatCarousel" class="real-chat-carousel" aria-live="polite">
+      <div class="real-chat-carousel-loading">Mitglieder werden geladen …</div>
+    </div>
+  </section>
   <div class="connect-match-lounge" id="connectMatchLounge">
     <div class="connect-match-visual" aria-hidden="true">
       <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="" loading="lazy">
@@ -8397,6 +8406,87 @@ document.addEventListener("input", async function(event) {
   results.appendChild(item);
 });
 });
+function renderRealChatCarousel(members) {
+  const carousel = document.getElementById("realChatCarousel");
+  if (!carousel) return;
+  const profiles = (members || []).filter(member => String(member.id) !== String(currentUser?.id));
+  carousel.innerHTML = "";
+  if (profiles.length) {
+    profiles.slice(0, 12).forEach(member => {
+      const card = document.createElement("article");
+      card.className = "real-chat-person-card";
+      const photo = document.createElement("div");
+      photo.className = "real-chat-person-photo";
+      if (member.avatar_url) {
+        const image = document.createElement("img");
+        image.src = member.avatar_url;
+        image.alt = "Profilbild von " + (member.username || "Connect-Mitglied");
+        image.loading = "lazy";
+        photo.appendChild(image);
+      } else {
+        photo.style.background = "linear-gradient(145deg,#34516b,#17243a)";
+        photo.textContent = (member.username || "C").slice(0,1).toUpperCase();
+        photo.style.cssText += ";display:grid;place-items:center;color:#b9c0c5;font-size:48px;font-weight:900";
+      }
+      const online = !!window.akproOnlineMemberIds?.has(member.id) && connectSetting("showOnline", true);
+      const status = document.createElement("span");
+      status.className = "real-chat-person-status" + (online ? " online" : "");
+      status.textContent = online ? "Online" : "Connect-Mitglied";
+      photo.appendChild(status);
+      const copy = document.createElement("div");
+      copy.className = "real-chat-person-copy";
+      const name = document.createElement("strong");
+      name.textContent = member.username || "Mitglied";
+      const interests = [member.interests, member.about].map(value => Array.isArray(value) ? value.join(" · ") : String(value || "").trim()).filter(Boolean).join(" · ");
+      const details = document.createElement("p");
+      details.textContent = interests || "Lerne dieses Mitglied kennen.";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Profil ansehen";
+      button.addEventListener("click", () => openMemberProfile(member.id));
+      copy.append(name, details, button);
+      card.append(photo, copy);
+      carousel.appendChild(card);
+    });
+    return;
+  }
+  const demos = [
+    {name:"Mia, 28",interest:"Musik · Reisen · Natur",photo:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=520&q=82"},
+    {name:"Alex, 32",interest:"Sport · Kochen · Fotografie",photo:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=520&q=82"},
+    {name:"Sofia, 30",interest:"Kunst · Kino · Stadtleben",photo:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=520&q=82"}
+  ];
+  demos.forEach(demo => {
+    const card = document.createElement("article");
+    card.className = "real-chat-person-card";
+    const photo = document.createElement("div");
+    photo.className = "real-chat-person-photo";
+    const image = document.createElement("img");
+    image.src = demo.photo;
+    image.alt = "Symbolisches Beispielporträt";
+    image.loading = "lazy";
+    photo.appendChild(image);
+    const label = document.createElement("span");
+    label.className = "real-chat-demo-label";
+    label.textContent = "BEISPIEL";
+    photo.appendChild(label);
+    const copy = document.createElement("div");
+    copy.className = "real-chat-person-copy";
+    const name = document.createElement("strong");
+    name.textContent = demo.name;
+    const details = document.createElement("p");
+    details.textContent = demo.interest;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Vorschau";
+    button.addEventListener("click", () => {
+      alert("Das ist ein unverbindliches Connect-Beispielprofil. Echte Profile und Nachrichten erscheinen hier, sobald weitere Mitglieder registriert sind.");
+    });
+    copy.append(name, details, button);
+    card.append(photo, copy);
+    carousel.appendChild(card);
+  });
+}
+
 async function loadMembers() {
   const list =
     document.getElementById("memberList");
@@ -8416,6 +8506,7 @@ async function loadMembers() {
     if (error) throw error;
 
     window.connectMatchProfiles = (data || []).filter(member => String(member.id) !== String(currentUser.id));
+    renderRealChatCarousel(data || []);
     list.innerHTML = "";
 
     if (!data || data.length === 0) {
@@ -12326,6 +12417,31 @@ body:has(#feed.page.active) #connectAdRail{
 #ai .connect-ai-lounge .connect-match-person{grid-template-columns:100px minmax(0,1fr)}
 #ai .connect-ai-lounge .connect-match-person img{width:100px;height:120px}
 @media(max-width:560px){#ai .connect-ai-premium-grid{grid-template-columns:1fr}#aiDiscover .ai-character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#ai .connect-ai-lounge .connect-match-visual{width:100%;max-width:560px;aspect-ratio:16/6;max-height:150px}}
+</style>
+<style id="connect-real-chat-carousel-2026">
+#members .real-chat-carousel-section{margin:0 0 20px;padding:17px 15px 15px;border:1px solid rgba(185,192,197,.26);border-radius:16px;background:linear-gradient(120deg,rgba(9,20,36,.94),rgba(22,31,47,.88));box-shadow:0 12px 30px rgba(0,0,0,.24);overflow:hidden}
+#members .real-chat-carousel-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 1px 13px}
+#members .real-chat-kicker{display:block;color:#b9c0c5;font-size:9px;font-weight:900;letter-spacing:2px}
+#members .real-chat-carousel-heading h3{margin:5px 0 3px;color:#f5f7fb;font-size:clamp(17px,2.4vw,22px)}
+#members .real-chat-carousel-heading p{margin:0;color:#aab8c9;font-size:11px;line-height:1.45}
+#members .real-chat-swipe-hint{flex:0 0 auto;padding:6px 8px;border:1px solid rgba(185,192,197,.28);border-radius:20px;color:#c0c6ca;font-size:8px;font-weight:900;letter-spacing:1px}
+#members .real-chat-carousel{display:flex;gap:11px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 11px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(185,192,197,.55) rgba(255,255,255,.06)}
+#members .real-chat-carousel::-webkit-scrollbar{height:4px}
+#members .real-chat-carousel::-webkit-scrollbar-thumb{background:rgba(185,192,197,.5);border-radius:8px}
+#members .real-chat-person-card{position:relative;flex:0 0 clamp(142px,22vw,178px);min-width:0;overflow:hidden;scroll-snap-align:start;border:1px solid rgba(185,192,197,.25);border-radius:12px;background:linear-gradient(160deg,#1b2b42,#0c1728);box-shadow:0 7px 18px rgba(0,0,0,.24)}
+#members .real-chat-person-photo{position:relative;height:160px;background:linear-gradient(145deg,#263c52,#111b2d);overflow:hidden}
+#members .real-chat-person-photo img{display:block;width:100%;height:100%;object-fit:cover}
+#members .real-chat-person-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(5,12,22,.75))}
+#members .real-chat-person-status{position:absolute;z-index:1;left:8px;top:8px;padding:5px 7px;border:1px solid rgba(255,255,255,.22);border-radius:20px;background:rgba(4,15,28,.78);color:#eafaff;font-size:8px;font-weight:900;letter-spacing:.5px}
+#members .real-chat-person-status.online:before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#65e8c1;box-shadow:0 0 8px #65e8c1}
+#members .real-chat-person-copy{padding:10px}
+#members .real-chat-person-copy strong{display:block;color:#f4f7fc;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#members .real-chat-person-copy p{min-height:30px;margin:5px 0 9px;color:#aebdce;font-size:10px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#members .real-chat-person-copy button{width:100%;min-height:32px;padding:7px 8px;border:1px solid rgba(185,192,197,.42);border-radius:7px;background:linear-gradient(105deg,rgba(185,192,197,.17),rgba(255,82,82,.12));color:#eafaff;font-size:10px;font-weight:850}
+#members .real-chat-demo-label{position:absolute;right:7px;top:8px;z-index:2;padding:4px 6px;border-radius:5px;background:rgba(232,201,140,.94);color:#171b22;font-size:7px;font-weight:950;letter-spacing:.7px}
+#members .real-chat-carousel-empty{flex:1 0 100%;padding:14px;border:1px dashed rgba(185,192,197,.25);border-radius:10px;color:#aebdce;font-size:11px;line-height:1.5}
+@media(max-width:600px){#members .real-chat-carousel-section{padding:14px 11px 12px;margin-bottom:16px}#members .real-chat-person-card{flex-basis:146px}#members .real-chat-person-photo{height:148px}#members .real-chat-carousel-heading p{max-width:230px}}
+@media(prefers-reduced-motion:reduce){#members .real-chat-carousel{scroll-behavior:auto}}
 </style>
 
 <style id="connect-romantic-editorial-backdrops">
