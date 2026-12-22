@@ -7531,7 +7531,7 @@ async function sendKosmosTarotEmail(){
  }
 }function loadKosmos(){updateKosmosHoroscope();updateKosmosTarotTheme();}
 
-/* CONNECT MINI PLAYER — bleibt beim Seitenwechsel sichtbar und lässt sich schließen. */
+/* CONNECT MINI PLAYER — eindeutige Übergabe, verschiebbar und vollständig schließbar. */
 function connectOpenMiniPlayer(){
   const source=document.querySelector("#feedList .feed-player-screen video.feed-media");
   if(!source || !source.currentSrc) return;
@@ -7540,6 +7540,7 @@ function connectOpenMiniPlayer(){
   wrap.id="connectMiniPlayer";
   wrap.className="connect-mini-player";
   wrap.setAttribute("aria-label","Weiterlaufendes Connect-Video");
+  wrap._connectSource=source;
   const mini=source.cloneNode(false);
   mini.removeAttribute("id");
   mini.className="connect-mini-player-video";
@@ -7554,7 +7555,10 @@ function connectOpenMiniPlayer(){
   const close=document.createElement("button");
   close.type="button";close.className="connect-mini-player-close";
   close.setAttribute("aria-label","Video-Player schließen");close.textContent="×";
-  close.addEventListener("click",()=>connectCloseMiniPlayer(false));
+  close.addEventListener("click",event=>{
+    event.preventDefault();event.stopPropagation();
+    connectCloseMiniPlayer(false);
+  });
   const dragHandle=document.createElement("div");
   dragHandle.className="connect-mini-player-drag";
   dragHandle.setAttribute("aria-label","Videoplayer verschieben");
@@ -7562,9 +7566,11 @@ function connectOpenMiniPlayer(){
   wrap.append(mini,dragHandle,close);
   document.body.appendChild(wrap);
   connectMakeMiniPlayerDraggable(wrap,dragHandle);
-  const play=mini.play();
-  if(play&&typeof play.catch==="function")play.catch(()=>{mini.muted=true;mini.play().catch(()=>{});});
+  /* Erst den Originalplayer anhalten, dann ausschließlich den Mini-Player starten. */
   source.pause();
+  document.querySelectorAll("#feedList video").forEach(video=>{if(video!==source)video.pause();});
+  const play=mini.play();
+  if(play&&typeof play.catch==="function")play.catch(()=>{});
 }
 function connectMakeMiniPlayerDraggable(wrap,handle){
   if(!wrap||!handle||wrap.dataset.dragReady==="true")return;
@@ -7576,7 +7582,7 @@ function connectMakeMiniPlayerDraggable(wrap,handle){
     pointerId=event.pointerId;
     startX=event.clientX;startY=event.clientY;
     startLeft=rect.left;startTop=rect.top;
-    handle.setPointerCapture?.(pointerId);
+    try{handle.setPointerCapture(pointerId);}catch(error){}
     event.preventDefault();
   });
   handle.addEventListener("pointermove",event=>{
@@ -7585,8 +7591,8 @@ function connectMakeMiniPlayerDraggable(wrap,handle){
     const maxTop=Math.max(0,window.innerHeight-wrap.offsetHeight);
     const left=Math.min(maxLeft,Math.max(0,startLeft+event.clientX-startX));
     const top=Math.min(maxTop,Math.max(0,startTop+event.clientY-startY));
-    wrap.style.left=left+"px";
-    wrap.style.top=top+"px";
+    wrap.style.setProperty("left",left+"px","important");
+    wrap.style.setProperty("top",top+"px","important");
     wrap.style.setProperty("right","auto","important");
     wrap.style.setProperty("bottom","auto","important");
   });
@@ -7596,19 +7602,27 @@ function connectMakeMiniPlayerDraggable(wrap,handle){
   };
   handle.addEventListener("pointerup",stop);
   handle.addEventListener("pointercancel",stop);
+  handle.addEventListener("lostpointercapture",stop);
 }
 
-/* Mini-Player bleibt beim Seitenwechsel sichtbar und lässt sich verschieben. */
+/* Beim Schließen: Mini- und Originalvideo stoppen; nur beim Zurückwechseln gezielt fortsetzen. */
 function connectCloseMiniPlayer(resumeFeed){
   const wrap=document.getElementById("connectMiniPlayer");
-  if(!wrap)return;
-  const mini=wrap.querySelector("video");
-  const source=document.querySelector("#feedList .feed-player-screen video.feed-media");
+  const mini=wrap?.querySelector("video");
+  const source=wrap?._connectSource || document.querySelector("#feedList .feed-player-screen video.feed-media");
   if(resumeFeed&&mini&&source){
     try{source.currentTime=mini.currentTime;}catch(e){}
   }
-  if(mini)mini.pause();
-  wrap.remove();
+  if(mini){
+    mini.pause();
+    mini.removeAttribute("src");
+    mini.srcObject=null;
+    try{mini.load();}catch(e){}
+  }
+  if(!resumeFeed){
+    document.querySelectorAll("#feedList video").forEach(video=>video.pause());
+  }
+  if(wrap)wrap.remove();
   if(resumeFeed&&source){
     const play=source.play();
     if(play&&typeof play.catch==="function")play.catch(()=>{});
@@ -12764,7 +12778,7 @@ main>.page:not(#feed){
 }
 .connect-mini-player-video{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;background:#050b14!important}
 .connect-mini-player-close{
-  position:absolute!important;top:5px!important;right:5px!important;z-index:2!important;
+  position:absolute!important;top:5px!important;right:5px!important;z-index:6!important;
   width:28px!important;height:28px!important;padding:0!important;border:1px solid rgba(255,255,255,.55)!important;
   border-radius:50%!important;background:rgba(0,0,0,.72)!important;color:#fff!important;font-size:21px!important;line-height:1!important;
 }
@@ -12911,7 +12925,7 @@ body:has(#feed.page.active) main{
 .connect-browser-nav button:not(:disabled):active{transform:translateY(1px);background:rgba(185,192,197,.2)}
 .connect-mini-player{touch-action:auto!important}
 .connect-mini-player-drag{
-  position:absolute;z-index:4;left:0;right:38px;top:0;height:22px;
+  position:absolute;z-index:4;left:0;right:40px;top:0;height:38px;
   cursor:grab;touch-action:none;
   background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0));
 }
