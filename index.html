@@ -6163,7 +6163,6 @@ header .quick-menu button:hover{
 
 <div class="menu-divider"></div>
 <div class="menu-caption">Entdecken</div>
-<button type="button" onclick="menuGo('ai')">🤖 &nbsp;Connect KI-Lounge</button>
 <button type="button" onclick="menuGo('connectBrain')">🧠 &nbsp;Connect Brain · IQ-Training</button>
 <button type="button" onclick="menuGo('horoscope')">☼ &nbsp;Connect Horoskop</button>
 <button type="button" onclick="menuGo('tarot')">✦ &nbsp;Connect Tarot</button>
@@ -6172,6 +6171,7 @@ header .quick-menu button:hover{
 <button type="button" onclick="openConnectSpotlight()">✧ &nbsp;Connect Spotlight</button>
 <div class="menu-divider"></div>
 <div class="menu-caption">Kommunikation</div>
+<button type="button" onclick="menuGo('ai')">🤖 &nbsp;KI-Chat</button>
 <button type="button" onclick="menuGo('members')">💬 &nbsp;Real Chat</button>
 <button type="button" onclick="menuGo('inbox')">✉ &nbsp;Nachrichten</button>
 
@@ -7130,16 +7130,38 @@ function selectAICharacter(name) {
   document.getElementById("aiCharacterPreview")?.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
+/* Drei-Punkte-Menü: feste Größe und Position, kein Aufskalieren oder seitliches Springen. */
+header .menu-toggle,
+header .menu-toggle:hover,
+header .menu-toggle:active{
+  transform:none!important;
+  transition:none!important;
+}
+header .quick-menu{
+  position:absolute!important;
+  top:calc(100% + 8px)!important;
+  right:0!important;
+  left:auto!important;
+  width:min(258px,calc(100vw - 28px))!important;
+  max-width:calc(100vw - 28px)!important;
+  transform:none!important;
+  transform-origin:top right!important;
+}
+header .quick-menu.open{
+  display:flex!important;
+  flex-direction:column!important;
+}
+
 /* HAUPTMENÜ */
 function toggleMenu() {
   const menu = document.getElementById("quickMenu");
   const toggle = document.getElementById("menuToggle");
   if (!menu || !toggle) return;
   const isOpen = menu.classList.toggle("open");
-  if (isOpen) {
-    window.__connectMenuBackEntry = true;
-    try { history.pushState({connectMenu: true}, "", location.href); } catch (error) {}
-  }
+  // Der bestehende Connect-Zurück-Handler schließt das Menü beim Zurückgehen.
+  // Kein zusätzlicher History-Eintrag: verhindert Seitenwechsel beim Menü-Klick.
+  window.__connectMenuBackEntry = false;
+  window.__connectIgnoreMenuPopstate = false;
   document.body.classList.toggle("connect-menu-open", isOpen);
   toggle.setAttribute("aria-expanded", String(isOpen));
   toggle.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
@@ -7148,11 +7170,10 @@ function toggleMenu() {
 function closeMenu() {
   const menu = document.getElementById("quickMenu");
   const toggle = document.getElementById("menuToggle");
-  if (window.__connectMenuBackEntry) {
-    window.__connectMenuBackEntry = false;
-    window.__connectIgnoreMenuPopstate = true;
-    try { history.back(); } catch (error) { window.__connectIgnoreMenuPopstate = false; }
-  }
+  // Menü schließen, ohne den Browser-Verlauf zurückzusetzen.
+  // So bleibt die anschließend gewählte Zielseite stabil geöffnet.
+  window.__connectMenuBackEntry = false;
+  window.__connectIgnoreMenuPopstate = false;
   if (menu) menu.classList.remove("open");
   document.body.classList.remove("connect-menu-open");
   if (toggle) {
