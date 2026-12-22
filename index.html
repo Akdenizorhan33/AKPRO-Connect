@@ -7524,8 +7524,9 @@ function connectOpenMiniPlayer(){
   mini.loop=true;
   mini.muted=source.muted;
   mini.volume=source.volume;
+  const resumeAt=Number.isFinite(source.currentTime)?source.currentTime:0;
+  mini.addEventListener("loadedmetadata",()=>{try{mini.currentTime=resumeAt;}catch(e){}},{once:true});
   mini.src=source.currentSrc;
-  mini.currentTime=Number.isFinite(source.currentTime)?source.currentTime:0;
   const close=document.createElement("button");
   close.type="button";close.className="connect-mini-player-close";
   close.setAttribute("aria-label","Video-Player schließen");close.textContent="×";
