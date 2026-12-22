@@ -12780,6 +12780,37 @@ main>.page:not(#feed){
 }
 </style>
 
+
+<style id="connect-feed-locationbar-layout">
+/* Feed-only: breadcrumb sits between the compact header and the main video player. */
+body:has(#feed.page.active) #connectLocationBar{
+  position:relative!important;
+  top:auto!important;
+  z-index:31!important;
+  min-height:30px!important;
+  height:30px!important;
+  padding:5px 14px!important;
+  margin:0!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:7px!important;
+  border-top:0!important;
+  border-bottom:1px solid rgba(220,198,157,.24)!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.18)!important;
+  font-size:10px!important;
+}
+body:has(#feed.page.active) #connectLocationBar strong{font-size:10px!important}
+body:has(#feed.page.active) main{
+  height:calc(100dvh - 80px)!important;
+}
+@media(max-width:600px){
+  body:has(#feed.page.active) #connectLocationBar{
+    min-height:29px!important;height:29px!important;padding:5px 12px!important;
+  }
+  body:has(#feed.page.active) main{height:calc(100dvh - 79px)!important}
+}
+</style>
+
 </body>
 </html>
 
