@@ -6873,7 +6873,7 @@ header .quick-menu.open{
     <div class="ai-profile-modal-backdrop" onclick="closeAIProfile()"></div>
     <section class="ai-profile-modal-card">
       <button type="button" class="ai-profile-modal-close" onclick="closeAIProfile()" aria-label="Profil schließen">×</button>
-      <div class="ai-profile-modal-photo" id="aiModalPhoto"></div>
+      <div class="ai-profile-modal-photo" id="aiModalPhoto"><button type="button" class="ai-profile-nav ai-profile-prev" onclick="navigateAIProfile(-1)" aria-label="Vorherige KI-Persönlichkeit">‹</button><button type="button" class="ai-profile-nav ai-profile-next" onclick="navigateAIProfile(1)" aria-label="Nächste KI-Persönlichkeit">›</button></div>
       <div class="ai-profile-modal-copy">
         <span class="ai-character-tag">VIRTUELLE KI-PERSÖNLICHKEIT</span>
         <h3 id="aiModalTitle">Profil</h3>
@@ -7123,6 +7123,14 @@ function openAIProfile(name){
   if(bookmark)bookmark.textContent=getAICharacterBookmarks().includes(name)?"♥ Vorgemerkt":"♡ Vormerken";
   const modal=document.getElementById("aiProfileModal");
   if(modal){modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("ai-profile-open");}
+}
+function navigateAIProfile(direction){
+  const cards=[...document.querySelectorAll("#aiDiscover .ai-character")];
+  const index=cards.findIndex(card=>card.querySelector("h3")?.textContent.trim()===activeAIProfileName);
+  if(!cards.length||index<0)return;
+  const next=cards[(index+direction+cards.length)%cards.length];
+  const name=next.querySelector("h3")?.textContent.trim();
+  if(name)openAIProfile(name);
 }
 function closeAIProfile(){
   const modal=document.getElementById("aiProfileModal");
@@ -12458,6 +12466,28 @@ main>.page:not(#feed){
 #aiDiscover .connect-match-intro,#aiDiscover .connect-match-wheel-wrap,#aiDiscover #connectAiMatchResult,#aiDiscover #connectAiDiscoverAll{display:none!important}
 #aiDiscover .ai-profile-modal-photo{background-size:cover!important;background-position:center 25%!important}
 @media(max-width:600px){#aiDiscover .connect-match-visual{height:calc(100dvh - 150px)!important;min-height:610px!important;max-height:850px!important}#aiDiscover .connect-match-visual-copy{top:13px!important;left:13px!important;right:13px!important}#aiDiscover .ai-character-grid{top:126px!important;left:7px!important;right:7px!important;bottom:7px!important;gap:6px!important;padding:3px!important}#aiDiscover .ai-character{padding:5px!important}#aiDiscover .ai-portrait{height:clamp(68px,17vw,105px)!important}#aiDiscover .ai-character h3{font-size:11px!important}#aiDiscover .ai-character small{font-size:7px!important}#aiDiscover .ai-character button{font-size:8px!important;min-height:25px!important}}
+</style>
+
+
+<style id="connect-ai-personality-photos-and-swipe">
+#aiDiscover .ai-character:nth-child(1) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=85')!important}
+#aiDiscover .ai-character:nth-child(2) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=85')!important}
+#aiDiscover .ai-character:nth-child(3) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=600&q=85')!important}
+#aiDiscover .ai-character:nth-child(4) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=600&q=85')!important}
+#aiDiscover .ai-character:nth-child(5) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=85')!important}
+#aiDiscover .ai-character:nth-child(6) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=600&q=85')!important}
+#aiDiscover .ai-character:nth-child(7) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=85')!important}
+#aiDiscover .ai-character:nth-child(8) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=85')!important}
+#aiDiscover .ai-character:nth-child(9) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=85')!important}
+#aiDiscover .ai-character:nth-child(10) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=600&q=85')!important}
+#aiDiscover .ai-character:nth-child(11) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=85')!important}
+#aiDiscover .ai-character:nth-child(12) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=85')!important}
+#aiDiscover .ai-character:nth-child(13) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=85')!important}
+#aiDiscover .ai-character:nth-child(14) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=85')!important}
+#aiDiscover .ai-character:nth-child(15) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=85')!important}
+#aiDiscover .ai-profile-modal-photo{position:relative!important}
+#aiDiscover .ai-profile-nav{position:absolute!important;top:50%!important;transform:translateY(-50%)!important;width:42px!important;height:52px!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:2px!important;background:rgba(7,15,27,.72)!important;color:#fff!important;font-size:32px!important;line-height:1!important;z-index:5!important;backdrop-filter:blur(8px)!important}
+#aiDiscover .ai-profile-prev{left:9px!important}#aiDiscover .ai-profile-next{right:9px!important}
 </style>
 
 </body>
