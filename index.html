@@ -6225,8 +6225,8 @@ header .quick-menu.open{
 </header>
 <div id="connectLocationBar" role="status" aria-live="polite">
   <nav class="connect-browser-nav" aria-label="Seitenverlauf">
-    <button type="button" id="connectNavBack" onclick="goBack()" aria-label="Zurück" title="Zurück">‹</button>
-    <button type="button" id="connectNavForward" onclick="goForward()" aria-label="Vorwärts" title="Vorwärts">›</button>
+    <button type="button" id="connectNavBack" onclick="goBack()" aria-label="Zurück" title="Zurück" disabled>‹</button>
+    <button type="button" id="connectNavForward" onclick="goForward()" aria-label="Vorwärts" title="Vorwärts" disabled>›</button>
     <button type="button" id="connectNavHome" onclick="connectGoHome()" aria-label="Zum Feed" title="Zum Feed">⌂</button>
   </nav>
   <span>Du befindest dich hier:</span><strong id="connectLocationName">Startseite</strong>
@@ -7587,8 +7587,8 @@ function connectMakeMiniPlayerDraggable(wrap,handle){
     const top=Math.min(maxTop,Math.max(0,startTop+event.clientY-startY));
     wrap.style.left=left+"px";
     wrap.style.top=top+"px";
-    wrap.style.right="auto";
-    wrap.style.bottom="auto";
+    wrap.style.setProperty("right","auto","important");
+    wrap.style.setProperty("bottom","auto","important");
   });
   const stop=event=>{
     if(pointerId===null||event.pointerId!==pointerId)return;
