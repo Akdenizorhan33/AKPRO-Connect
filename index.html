@@ -7183,6 +7183,37 @@ function closeMenu() {
   }
 }
 
+/* Drei-Punkte-Dropdown: durch Wischen nach rechts schließen */
+(function connectQuickMenuSwipeClose() {
+  let startX = 0;
+  let startY = 0;
+  let tracking = false;
+
+  document.addEventListener("touchstart", (event) => {
+    const menu = document.getElementById("quickMenu");
+    tracking = !!(menu && menu.classList.contains("open") &&
+      event.target && event.target.closest &&
+      event.target.closest("#quickMenu") && event.touches.length);
+    if (!tracking) return;
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+  }, { passive: true, capture: true });
+
+  document.addEventListener("touchend", (event) => {
+    if (!tracking) return;
+    tracking = false;
+    const menu = document.getElementById("quickMenu");
+    if (!menu || !menu.classList.contains("open") || !event.changedTouches.length) return;
+    const deltaX = event.changedTouches[0].clientX - startX;
+    const deltaY = event.changedTouches[0].clientY - startY;
+    if (deltaX >= 65 && deltaX > Math.abs(deltaY) * 1.2) closeMenu();
+  }, { passive: true, capture: true });
+
+  document.addEventListener("touchcancel", () => {
+    tracking = false;
+  }, { passive: true, capture: true });
+})();
+
 function menuGo(id) {
   closeMenu();
   if (id === "home") {
