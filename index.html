@@ -6223,7 +6223,14 @@ header .quick-menu.open{
     </div>
   </div>
 </header>
-<div id="connectLocationBar" role="status" aria-live="polite"><span>Du befindest dich hier:</span><strong id="connectLocationName">Startseite</strong></div>
+<div id="connectLocationBar" role="status" aria-live="polite">
+  <nav class="connect-browser-nav" aria-label="Seitenverlauf">
+    <button type="button" id="connectNavBack" onclick="goBack()" aria-label="Zurück" title="Zurück">‹</button>
+    <button type="button" id="connectNavForward" onclick="goForward()" aria-label="Vorwärts" title="Vorwärts">›</button>
+    <button type="button" id="connectNavHome" onclick="connectGoHome()" aria-label="Zum Feed" title="Zum Feed">⌂</button>
+  </nav>
+  <span>Du befindest dich hier:</span><strong id="connectLocationName">Startseite</strong>
+</div>
 
 <main>
 
@@ -7548,12 +7555,50 @@ function connectOpenMiniPlayer(){
   close.type="button";close.className="connect-mini-player-close";
   close.setAttribute("aria-label","Video-Player schließen");close.textContent="×";
   close.addEventListener("click",()=>connectCloseMiniPlayer(false));
-  wrap.append(mini,close);
+  const dragHandle=document.createElement("div");
+  dragHandle.className="connect-mini-player-drag";
+  dragHandle.setAttribute("aria-label","Videoplayer verschieben");
+  dragHandle.setAttribute("title","Zum Verschieben ziehen");
+  wrap.append(mini,dragHandle,close);
   document.body.appendChild(wrap);
+  connectMakeMiniPlayerDraggable(wrap,dragHandle);
   const play=mini.play();
   if(play&&typeof play.catch==="function")play.catch(()=>{mini.muted=true;mini.play().catch(()=>{});});
   source.pause();
 }
+function connectMakeMiniPlayerDraggable(wrap,handle){
+  if(!wrap||!handle||wrap.dataset.dragReady==="true")return;
+  wrap.dataset.dragReady="true";
+  let pointerId=null,startX=0,startY=0,startLeft=0,startTop=0;
+  handle.addEventListener("pointerdown",event=>{
+    if(event.pointerType==="mouse"&&event.button!==0)return;
+    const rect=wrap.getBoundingClientRect();
+    pointerId=event.pointerId;
+    startX=event.clientX;startY=event.clientY;
+    startLeft=rect.left;startTop=rect.top;
+    handle.setPointerCapture?.(pointerId);
+    event.preventDefault();
+  });
+  handle.addEventListener("pointermove",event=>{
+    if(pointerId===null||event.pointerId!==pointerId)return;
+    const maxLeft=Math.max(0,window.innerWidth-wrap.offsetWidth);
+    const maxTop=Math.max(0,window.innerHeight-wrap.offsetHeight);
+    const left=Math.min(maxLeft,Math.max(0,startLeft+event.clientX-startX));
+    const top=Math.min(maxTop,Math.max(0,startTop+event.clientY-startY));
+    wrap.style.left=left+"px";
+    wrap.style.top=top+"px";
+    wrap.style.right="auto";
+    wrap.style.bottom="auto";
+  });
+  const stop=event=>{
+    if(pointerId===null||event.pointerId!==pointerId)return;
+    pointerId=null;
+  };
+  handle.addEventListener("pointerup",stop);
+  handle.addEventListener("pointercancel",stop);
+}
+
+/* Mini-Player bleibt beim Seitenwechsel sichtbar und lässt sich verschieben. */
 function connectCloseMiniPlayer(resumeFeed){
   const wrap=document.getElementById("connectMiniPlayer");
   if(!wrap)return;
@@ -7571,7 +7616,7 @@ function connectCloseMiniPlayer(resumeFeed){
 }
 
 /* NAVIGATION */
-function showPage(id) {
+function renderConnectPage(id) {
   closeMenu();
   const activePageBeforeNav=document.querySelector(".page.active");
   if(id==="feed") connectCloseMiniPlayer(true);
@@ -7633,7 +7678,7 @@ function showPage(id) {
   if (id === "horoscope") updateKosmosHoroscope();
   if (id === "tarot") updateKosmosTarotTheme();
 
-  const dockKey = id==="home"?"globalDockFeed":id==="members"?"globalDockDiscover":id==="inbox"?"globalDockChat":id==="profile"?"globalDockProfile":"";
+  const dockKey = id==="feed"?"globalDockFeed":id==="members"?"globalDockDiscover":id==="inbox"||id==="chat"?"globalDockChat":id==="profile"||id==="publicProfile"?"globalDockProfile":"";
   document.querySelectorAll("#connectGlobalDock button").forEach(button=>button.classList.remove("active"));
   const dockButton=document.getElementById(dockKey);
   if(dockButton)dockButton.classList.add("active");
@@ -7641,19 +7686,64 @@ function showPage(id) {
   updateHeader();
 }
 
-function goHome() {
-  showPage("home");
+/* CONNECT NAVIGATION — Verlauf für Zurück/Vorwärts und feste Home-Aktion. */
+let connectPageHistory = ["home"];
+let connectPageHistoryIndex = 0;
+
+function updateConnectNavigationControls(){
+  const back=document.getElementById("connectNavBack");
+  const forward=document.getElementById("connectNavForward");
+  if(back)back.disabled=connectPageHistoryIndex<=0;
+  if(forward)forward.disabled=connectPageHistoryIndex>=connectPageHistory.length-1;
 }
 
-function goBack() {
-  showPage("home");
+function showPage(id, navigationMode){
+  const before=document.querySelector(".page.active")?.id || "";
+  renderConnectPage(id);
+  const after=document.querySelector(".page.active")?.id || "";
+  if(!after || after===before || after!==id){
+    updateConnectNavigationControls();
+    return;
+  }
+  if(navigationMode==="back"){
+    connectPageHistoryIndex=Math.max(0,connectPageHistoryIndex-1);
+  }else if(navigationMode==="forward"){
+    connectPageHistoryIndex=Math.min(connectPageHistory.length-1,connectPageHistoryIndex+1);
+  }else{
+    connectPageHistory=connectPageHistory.slice(0,connectPageHistoryIndex+1);
+    connectPageHistory.push(after);
+    connectPageHistoryIndex=connectPageHistory.length-1;
+  }
+  updateConnectNavigationControls();
+}
+
+function goHome(){
+  showPage("feed");
+}
+
+function goBack(){
+  if(connectPageHistoryIndex>0){
+    showPage(connectPageHistory[connectPageHistoryIndex-1],"back");
+  }else if(document.querySelector(".page.active")?.id!=="feed"){
+    showPage("feed");
+  }
+}
+
+function goForward(){
+  if(connectPageHistoryIndex<connectPageHistory.length-1){
+    showPage(connectPageHistory[connectPageHistoryIndex+1],"forward");
+  }
+}
+
+function connectGoHome(){
+  showPage("feed");
 }
 
 function accountAction() {
   showPage(currentUser ? "dashboard" : "login");
 }
 
-/* Android/Browser-Zurueck: Connect bleibt offen; von Unterseiten zurueck zum Feed */
+/* Android-/Browser-Zurück nutzt denselben Connect-Seitenverlauf. */
 (function keepConnectOpen(){
   if(window.__connectBackGuardInstalled)return;
   window.__connectBackGuardInstalled=true;
@@ -7661,13 +7751,7 @@ function accountAction() {
   window.addEventListener("popstate",()=>{
     const menu=document.getElementById("quickMenu");
     const toggle=document.getElementById("menuToggle");
-    if (window.__connectIgnoreMenuPopstate) {
-      window.__connectIgnoreMenuPopstate = false;
-    } else if(menu&&menu.classList.contains("open")){
-      // Android-/Browser-Zurück schließt den seitlichen Menü-Drawer direkt.
-      // Keine zweite history.back()-Aktion auslösen.
-      window.__connectMenuBackEntry = false;
-      window.__connectIgnoreMenuPopstate = false;
+    if(menu&&menu.classList.contains("open")){
       menu.classList.remove("open");
       document.body.classList.remove("connect-menu-open");
       if(toggle){
@@ -7675,8 +7759,7 @@ function accountAction() {
         toggle.setAttribute("aria-label","Menü öffnen");
       }
     }else{
-      const active=document.querySelector(".page.active");
-      if(active&&active.id!=="home")showPage("home");
+      goBack();
     }
     try{history.pushState({connectStay:true},"",location.href);}catch(error){}
   });
@@ -10415,10 +10498,10 @@ loadFeedPosts();
 
 
 <nav class="app-dock connect-global-dock" id="connectGlobalDock" aria-label="Connect Hauptnavigation">
-  <button type="button" onclick="dockGo('home')" id="globalDockFeed" aria-label="Connect Discover"><span>⌂</span><small>HOME</small></button>
-  <button type="button" onclick="dockGo('members')" id="globalDockDiscover" aria-label="Match und Mitglieder"><span>♡</span><small>MATCH</small></button>
-  <button type="button" onclick="dockCreate()" id="globalDockCreate" aria-label="Video veröffentlichen"><span class="dock-create-icon">＋</span><small>ERSTELLEN</small></button>
-  <button type="button" onclick="dockGo('inbox')" id="globalDockChat" aria-label="Nachrichten"><span>▣</span><small>POST</small></button>
+  <button type="button" onclick="dockGo('feed')" id="globalDockFeed" aria-label="Social Feed"><span>⌂</span><small>FEED</small></button>
+  <button type="button" onclick="dockGo('members')" id="globalDockDiscover" aria-label="Matches und Mitglieder"><span>♡</span><small>MATCHES</small></button>
+  <button type="button" onclick="dockCreate()" id="globalDockCreate" aria-label="Video hochladen"><span class="dock-create-icon">＋</span><small>UPLOAD</small></button>
+  <button type="button" onclick="dockGo('inbox')" id="globalDockChat" aria-label="Chats"><span>▣</span><small>CHATS</small></button>
   <button type="button" onclick="dockGo('profile')" id="globalDockProfile" aria-label="Mein Profil"><span>◉</span><small>PROFIL</small></button>
 </nav>
 
@@ -12811,6 +12894,82 @@ body:has(#feed.page.active) main{
 }
 </style>
 
+<style id="connect-browser-navigation-and-draggable-player">
+#connectLocationBar{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  flex-wrap:wrap!important;
+}
+.connect-browser-nav{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto}
+.connect-browser-nav button{
+  display:grid;place-items:center;width:30px;height:28px;min-height:28px;
+  padding:0;border:1px solid rgba(185,192,197,.28);border-radius:7px;
+  background:linear-gradient(145deg,rgba(190,205,216,.16),rgba(22,37,54,.78));
+  color:#e8f4fa;font-size:21px;line-height:1;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 8px rgba(0,0,0,.18);
+}
+.connect-browser-nav button:disabled{opacity:.32;cursor:default;filter:saturate(.4)}
+.connect-browser-nav button:not(:disabled):active{transform:translateY(1px);background:rgba(185,192,197,.2)}
+.connect-mini-player{touch-action:auto!important}
+.connect-mini-player-drag{
+  position:absolute;z-index:4;left:0;right:38px;top:0;height:22px;
+  cursor:grab;touch-action:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0));
+}
+.connect-mini-player-drag:active{cursor:grabbing}
+#connectGlobalDock{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:5px!important;padding:7px!important;
+  position:fixed!important;left:50%!important;right:auto!important;
+  bottom:calc(8px + env(safe-area-inset-bottom))!important;
+  transform:translateX(-50%)!important;width:min(560px,calc(100vw - 24px))!important;
+  height:68px!important;z-index:100!important;
+  border:1px solid rgba(185,192,197,.28)!important;border-radius:16px!important;
+  background:rgba(8,17,30,.94)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(135%)!important;
+  backdrop-filter:blur(20px) saturate(135%)!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.42),0 0 20px rgba(101,223,242,.07)!important;
+}
+#connectGlobalDock button{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:3px!important;min-width:0!important;
+  padding:5px 2px!important;border:0!important;border-radius:10px!important;
+  background:transparent!important;color:#aab8c8!important;
+  font-size:9px!important;font-weight:800!important;letter-spacing:.35px!important;
+}
+#connectGlobalDock button span{font-size:20px!important;line-height:1.1!important}
+#connectGlobalDock button small{display:block!important;font-size:8px!important;line-height:1.1!important}
+#connectGlobalDock button.active{
+  color:#b9eaf4!important;background:linear-gradient(145deg,rgba(101,223,242,.15),rgba(255,82,82,.08))!important;
+  box-shadow:inset 0 0 0 1px rgba(101,223,242,.19),0 0 13px rgba(101,223,242,.07)!important;
+}
+#connectGlobalDock #globalDockCreate .dock-create-icon{
+  display:grid!important;place-items:center!important;width:31px!important;height:29px!important;
+  border:1px solid rgba(101,223,242,.5)!important;border-radius:9px!important;
+  background:linear-gradient(145deg,rgba(101,223,242,.23),rgba(255,82,82,.16))!important;
+  color:#e9fbff!important;font-size:25px!important;line-height:1!important;
+  box-shadow:0 0 12px rgba(101,223,242,.12)!important;
+}
+body{padding-bottom:92px!important}
+main{padding-bottom:94px!important}
+@media(min-width:601px){
+  #connectLocationBar{min-height:38px!important;padding:6px 20px!important}
+  #connectGlobalDock{height:72px!important;width:min(620px,calc(100vw - 40px))!important}
+  #connectGlobalDock button span{font-size:22px!important}
+  #connectGlobalDock button small{font-size:9px!important}
+  body{padding-bottom:100px!important}
+}
+@media(max-width:600px){
+  #connectLocationBar{gap:7px!important;padding:5px 10px!important}
+  .connect-browser-nav{gap:4px}
+  .connect-browser-nav button{width:28px;height:26px;min-height:26px}
+  #connectGlobalDock{left:8px!important;right:8px!important;width:auto!important;transform:none!important;height:64px!important;bottom:calc(7px + env(safe-area-inset-bottom))!important}
+  #connectGlobalDock button{font-size:8px!important}
+  #connectGlobalDock button span{font-size:19px!important}
+  #connectGlobalDock button small{font-size:7px!important}
+  body{padding-bottom:82px!important}
+  main{padding-bottom:82px!important}
+}
+</style>
 </body>
 </html>
 
