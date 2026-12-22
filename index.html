@@ -7175,6 +7175,7 @@ function selectAICharacter(name) {
   if (copy) copy.textContent = profile.tagline + ". Dieses Profil gehört zu einer virtuellen KI-Persönlichkeit von Connect. Starte mit 3 kostenlosen Nachrichten pro Konto; danach kostet jede KI-Antwort 5 CC (0,05 €).";
   if (avatar) avatar.textContent = profile.icon;
   document.getElementById("aiCharacterPreview")?.classList.add("is-visible");
+  showPage("ai");
   document.getElementById("aiCharacterPreview")?.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
@@ -12435,6 +12436,6 @@ main>.page:not(#feed){
 #aiDiscover .ai-portrait{border-radius:2px!important}
 @media(max-width:650px){#ai.page,#aiDiscover.page{padding:10px!important;background-position:center top!important}#ai .connect-ai-entry{margin:14px auto!important;padding:20px!important}#aiDiscover .ai-discover-heading{padding:16px!important}}
 </style>
-</body>
+\n<style id="connect-ai-entry-compact">\n#ai .connect-ai-premium{display:none!important}\n#ai:has(#aiCharacterPreview.is-visible) .connect-ai-premium{display:block!important}\n</style>\n</body>
 </html>
 
