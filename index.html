@@ -6233,7 +6233,7 @@ header .quick-menu.open{
       <h1>Discover Your<br><span>Connection.</span></h1>
       <p>Entdecke Menschen, die zu deinem Leben passen. Echte Profile, persönliche Videos und Begegnungen auf Augenhöhe.</p>
       <div class="discover-hero-actions">
-        <button type="button" onclick="showPage(currentUser?'members':'register')">Menschen entdecken <span>↗</span></button>
+        <button type="button" onclick="showPage(currentUser?'members':'register')">Mitglieder entdecken <span>↗</span></button>
         <button type="button" class="discover-ghost-button" onclick="showPage('feed')">Social Feed ansehen</button>
       </div>
       <div class="discover-proof"><span>✦</span> Kennenlernen steht im Mittelpunkt <i></i> Connect by AKPROMEDIA</div>
@@ -8444,6 +8444,8 @@ async function loadMembers() {
       stats.className = "member-compact-stats";
       stats.innerHTML = '<span><b>' + followerCount + '</b> Follower</span><span><b>' + followingCount + '</b> Folgt</span>';
       info.appendChild(stats);
+      const profileDetails = [member.about, member.interests].map(value => Array.isArray(value) ? value.join(' · ') : String(value || '').trim()).filter(Boolean).join(' · ');
+      if (profileDetails) { const details = document.createElement('p'); details.className = 'member-profile-details'; details.textContent = profileDetails; info.appendChild(details); }
       const mutualFollow = isConnectFriend(memberId);
 
       if (member.id === currentUser.id) {
@@ -12334,6 +12336,38 @@ main>.page:not(#feed){
   main>.page:not(#feed){background-position:center top!important;background-attachment:scroll!important}
 }
 </style>
-</body>
+<style id="connect-modular-discovery-layout">
+/* CONNECT MODULAR DISCOVERY LAYOUT — compact entry page + dedicated member discovery. */
+#home.connect-discover-home{padding-top:12px!important;padding-bottom:16px!important}
+#home .discover-hero{min-height:260px!important;padding:clamp(20px,3vw,34px)!important}
+#home .discover-hero h1{font-size:clamp(30px,4.2vw,52px)!important}
+#home .discover-section-head{margin:16px 0 8px!important;padding-bottom:8px!important}
+#home .discover-section-head h2{font-size:clamp(17px,2vw,22px)!important}
+#home .discover-feature-grid{height:150px!important;min-height:150px!important;margin:8px 0 0!important}
+#home .discover-feature-grid>.discover-feature{padding:18px 22px!important;gap:5px!important}
+#home .discover-feature-grid .discover-feature strong{font-size:clamp(19px,2.4vw,27px)!important}
+#home .discover-feature-grid .discover-feature small{font-size:11px!important;line-height:1.4!important}
+#home .discover-lower-grid,#home .discover-footer-line{display:none!important}
+#members.page{width:min(100%,1180px)!important;margin:0 auto!important;padding:clamp(12px,2vw,24px)!important;min-height:calc(100vh - 90px)!important;background-image:linear-gradient(180deg,rgba(7,12,24,.48),rgba(7,12,24,.80)),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1800&q=88')!important;background-size:cover!important;background-position:center top!important}
+#members>.eyebrow{margin-bottom:5px!important;letter-spacing:.16em!important}
+#members>h2{margin:0 0 12px!important;font-size:clamp(23px,3vw,34px)!important}
+#members>p{display:none!important}
+#members #connectMatchLounge,#members>.notice{display:none!important}
+#members .member-search-panel{position:relative!important;margin:0 0 16px!important;padding:12px!important;border:1px solid rgba(226,239,247,.35)!important;border-radius:4px!important;background:linear-gradient(110deg,rgba(10,20,35,.76),rgba(35,30,45,.58))!important;box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(18px) saturate(130%)!important;backdrop-filter:blur(18px) saturate(130%)!important}
+#members .member-search-panel label{display:block;margin:0 0 7px!important;color:#e8d8b8!important;font-size:10px!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+#members #memberSearch{width:100%!important;height:46px!important;margin:0!important;padding:0 14px!important;border:1px solid rgba(218,235,244,.32)!important;border-radius:3px!important;background:rgba(5,13,25,.58)!important;color:#fff!important;font-size:14px!important}
+#members #memberSearch::placeholder{color:rgba(235,241,247,.62)!important}
+#members #memberList{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:12px!important}
+#members #memberList>.member{min-width:0!important;display:flex!important;align-items:flex-start!important;gap:12px!important;padding:13px!important;border:1px solid rgba(220,237,246,.28)!important;border-radius:4px!important;background:linear-gradient(135deg,rgba(19,30,48,.84),rgba(24,22,37,.72))!important;box-shadow:0 10px 26px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
+#members #memberList .member-avatar-column{flex:0 0 82px!important;width:82px!important}
+#members #memberList .avatar{width:82px!important;height:98px!important;border-radius:2px!important;overflow:hidden!important}
+#members #memberList .avatar img{border-radius:2px!important}
+#members #memberList .member-info{min-width:0!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:7px!important}
+#members #memberList .member-profile-link{width:100%!important;color:#fff!important;font-size:16px!important}
+#members #memberList .member-compact-stats{width:100%!important;color:#d4dfe8!important;font-size:10px!important}
+#members #memberList .member-profile-details{width:100%!important;margin:0!important;color:#d9cdbd!important;font-size:11px!important;line-height:1.45!important;overflow-wrap:anywhere!important}
+#members #memberList .member-info button{min-height:32px!important;padding:7px 9px!important;font-size:10px!important;border-radius:2px!important}
+@media(max-width:650px){#home .discover-hero{min-height:230px!important;padding:20px!important}#home .discover-feature-grid{height:138px!important;min-height:138px!important}#members #memberList{grid-template-columns:1fr!important}#members #memberList>.member{padding:11px!important}}
+</style></body>
 </html>
 
