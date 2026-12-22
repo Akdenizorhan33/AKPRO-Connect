@@ -6845,6 +6845,12 @@ header .quick-menu.open{
       <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&amp;fit=crop&amp;w=1200&amp;q=88" alt="Mode- und Lifestyle-Aufnahme einer Frau" loading="lazy">
       <div class="connect-match-visual-shade"></div>
       <div class="connect-match-visual-copy"><span>CONNECT VIRTUAL COMPANIONS</span><strong>Dein Gespräch. Deine virtuelle Persönlichkeit.</strong><small>Entdecke KI-Begleiterinnen und KI-Begleiter – immer klar als KI gekennzeichnet.</small></div>
+    </div>
+    <div class="connect-match-intro"><div><b>Finde deinen KI-Gesprächspartner</b><p>Starte das Rad und entdecke eine virtuelle Persönlichkeit. Du entscheidest, wen du kennenlernen möchtest.</p></div><button type="button" class="connect-match-start" id="connectAiMatchStart">✦ KI-Match starten</button></div>
+    <div class="connect-match-wheel-wrap" id="connectAiWheelWrap" hidden><div class="connect-match-wheel" id="connectAiWheel"><span>CONNECT AI</span></div><p id="connectAiWheelText" aria-live="polite">Wir entdecken deine KI-Persönlichkeit …</p></div>
+    <div class="connect-match-result" id="connectAiMatchResult" hidden></div>
+    <button type="button" class="connect-ai-discover-all" id="connectAiDiscoverAll">Alle KI-Persönlichkeiten entdecken</button>
+  </div>
   <div class="ai-character-grid">
     <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" role="button" tabindex="0" aria-label="Profil Mia vergrößern" onclick="openAIProfile('Mia')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIProfile('Mia')} " style="--portrait-a:#a56c91;--portrait-b:#273b65"><span>M</span></div><h3>Mia</h3><small>22 · Blonde Beauty</small><button type="button" onclick="openAIProfile('Mia')">Profil ansehen</button></article>
     <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" role="button" tabindex="0" aria-label="Profil Sevda vergrößern" onclick="openAIProfile('Sevda')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIProfile('Sevda')} " style="--portrait-a:#c07d71;--portrait-b:#51375c"><span>S</span></div><h3>Sevda</h3><small>20 · Warmherzig</small><button type="button" onclick="openAIProfile('Sevda')">Profil ansehen</button></article>
@@ -6862,18 +6868,11 @@ header .quick-menu.open{
     <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" role="button" tabindex="0" aria-label="Profil David vergrößern" onclick="openAIProfile('David')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIProfile('David')}" style="--portrait-a:#8d8fae;--portrait-b:#33334d"><span>D</span></div><h3>David</h3><small>34 · Sport · Gespräche · Bücher</small><button type="button" onclick="openAIProfile('David')">Profil ansehen</button></article>
     <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" role="button" tabindex="0" aria-label="Profil Rafael vergrößern" onclick="openAIProfile('Rafael')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIProfile('Rafael')}" style="--portrait-a:#b17e70;--portrait-b:#4b3546"><span>R</span></div><h3>Rafael</h3><small>29 · Kunst · Reisen · Sprachen</small><button type="button" onclick="openAIProfile('Rafael')">Profil ansehen</button></article>
   </div>
-    </div>
-    <div class="connect-match-intro"><div><b>Finde deinen KI-Gesprächspartner</b><p>Starte das Rad und entdecke eine virtuelle Persönlichkeit. Du entscheidest, wen du kennenlernen möchtest.</p></div><button type="button" class="connect-match-start" id="connectAiMatchStart">✦ KI-Match starten</button></div>
-    <div class="connect-match-wheel-wrap" id="connectAiWheelWrap" hidden><div class="connect-match-wheel" id="connectAiWheel"><span>CONNECT AI</span></div><p id="connectAiWheelText" aria-live="polite">Wir entdecken deine KI-Persönlichkeit …</p></div>
-    <div class="connect-match-result" id="connectAiMatchResult" hidden></div>
-    <button type="button" class="connect-ai-discover-all" id="connectAiDiscoverAll">Alle KI-Persönlichkeiten entdecken</button>
-  </div>
-
   <div class="ai-profile-modal" id="aiProfileModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
     <div class="ai-profile-modal-backdrop" onclick="closeAIProfile()"></div>
     <section class="ai-profile-modal-card">
       <button type="button" class="ai-profile-modal-close" onclick="closeAIProfile()" aria-label="Profil schließen">×</button>
-      <div class="ai-profile-modal-photo" id="aiModalPhoto"><button type="button" class="ai-profile-nav ai-profile-prev" onclick="navigateAIProfile(-1)" aria-label="Vorherige KI-Persönlichkeit">‹</button><button type="button" class="ai-profile-nav ai-profile-next" onclick="navigateAIProfile(1)" aria-label="Nächste KI-Persönlichkeit">›</button></div>
+      <div class="ai-profile-modal-photo" id="aiModalPhoto"></div>
       <div class="ai-profile-modal-copy">
         <span class="ai-character-tag">VIRTUELLE KI-PERSÖNLICHKEIT</span>
         <h3 id="aiModalTitle">Profil</h3>
@@ -7123,14 +7122,6 @@ function openAIProfile(name){
   if(bookmark)bookmark.textContent=getAICharacterBookmarks().includes(name)?"♥ Vorgemerkt":"♡ Vormerken";
   const modal=document.getElementById("aiProfileModal");
   if(modal){modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("ai-profile-open");}
-}
-function navigateAIProfile(direction){
-  const cards=[...document.querySelectorAll("#aiDiscover .ai-character")];
-  const index=cards.findIndex(card=>card.querySelector("h3")?.textContent.trim()===activeAIProfileName);
-  if(!cards.length||index<0)return;
-  const next=cards[(index+direction+cards.length)%cards.length];
-  const name=next.querySelector("h3")?.textContent.trim();
-  if(name)openAIProfile(name);
 }
 function closeAIProfile(){
   const modal=document.getElementById("aiProfileModal");
@@ -12445,51 +12436,6 @@ main>.page:not(#feed){
 #aiDiscover .ai-portrait{border-radius:2px!important}
 @media(max-width:650px){#ai.page,#aiDiscover.page{padding:10px!important;background-position:center top!important}#ai .connect-ai-entry{margin:14px auto!important;padding:20px!important}#aiDiscover .ai-discover-heading{padding:16px!important}}
 </style>
-\n<style id="connect-ai-entry-compact">\n#ai .connect-ai-premium{display:none!important}\n#ai:has(#aiCharacterPreview.is-visible) .connect-ai-premium{display:block!important}\n</style>\n
-<style id="connect-ai-glossy-personality-overlay">
-#aiDiscover .connect-ai-lounge{max-width:1120px!important;margin:12px auto!important;padding:0!important;overflow:hidden!important;border:1px solid rgba(226,202,163,.42)!important;border-radius:4px!important;background:rgba(8,15,27,.88)!important;box-shadow:0 22px 60px rgba(0,0,0,.34)!important}
-#aiDiscover .connect-match-visual{position:relative!important;width:100%!important;max-width:none!important;height:clamp(650px,86vh,900px)!important;aspect-ratio:auto!important;margin:0!important;overflow:hidden!important;background:#101722!important}
-#aiDiscover .connect-match-visual img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:0!important;animation:connectMatchPhotos 18s infinite!important}
-#aiDiscover .connect-match-visual img:nth-child(2){animation-delay:6s!important}#aiDiscover .connect-match-visual img:nth-child(3){animation-delay:12s!important}
-#aiDiscover .connect-match-visual-shade{position:absolute!important;inset:0!important;z-index:1!important;background:linear-gradient(180deg,rgba(5,9,15,.18),rgba(5,9,15,.48) 35%,rgba(5,9,15,.94) 100%)!important}
-#aiDiscover .connect-match-visual-copy{position:absolute!important;z-index:2!important;top:20px!important;left:20px!important;right:20px!important;bottom:auto!important;max-width:760px!important}
-#aiDiscover .connect-match-visual-copy strong{font-size:clamp(23px,4vw,36px)!important}
-#aiDiscover .ai-character-grid{position:absolute!important;z-index:3!important;left:12px!important;right:12px!important;top:145px!important;bottom:12px!important;overflow-y:auto!important;overscroll-behavior:contain!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-content:start!important;gap:9px!important;margin:0!important;padding:5px!important}
-#aiDiscover .ai-character{padding:7px!important;border-radius:3px!important;border:1px solid rgba(244,224,193,.42)!important;background:linear-gradient(180deg,rgba(8,17,30,.48),rgba(8,17,30,.91))!important;backdrop-filter:blur(8px)!important;box-shadow:0 8px 20px rgba(0,0,0,.24)!important}
-#aiDiscover .ai-character:hover{transform:translateY(-2px)!important}
-#aiDiscover .ai-character-tag{top:10px!important;right:10px!important;font-size:7px!important}
-#aiDiscover .ai-portrait{height:clamp(76px,13vw,132px)!important;margin:0 0 6px!important;border-radius:2px!important;background-size:cover!important;background-position:center 30%!important}
-#aiDiscover .ai-portrait span{display:none!important}
-#aiDiscover .ai-character h3{color:#fff!important;font-size:12px!important}
-#aiDiscover .ai-character small{color:#e5d9c9!important;font-size:8px!important;line-height:1.25!important}
-#aiDiscover .ai-character button{min-height:28px!important;margin-top:5px!important;padding:5px!important;border-radius:2px!important;font-size:9px!important}
-#aiDiscover .connect-match-intro,#aiDiscover .connect-match-wheel-wrap,#aiDiscover #connectAiMatchResult,#aiDiscover #connectAiDiscoverAll{display:none!important}
-#aiDiscover .ai-profile-modal-photo{background-size:cover!important;background-position:center 25%!important}
-@media(max-width:600px){#aiDiscover .connect-match-visual{height:calc(100dvh - 150px)!important;min-height:610px!important;max-height:850px!important}#aiDiscover .connect-match-visual-copy{top:13px!important;left:13px!important;right:13px!important}#aiDiscover .ai-character-grid{top:126px!important;left:7px!important;right:7px!important;bottom:7px!important;gap:6px!important;padding:3px!important}#aiDiscover .ai-character{padding:5px!important}#aiDiscover .ai-portrait{height:clamp(68px,17vw,105px)!important}#aiDiscover .ai-character h3{font-size:11px!important}#aiDiscover .ai-character small{font-size:7px!important}#aiDiscover .ai-character button{font-size:8px!important;min-height:25px!important}}
-</style>
-
-
-<style id="connect-ai-personality-photos-and-swipe">
-#aiDiscover .ai-character:nth-child(1) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=85')!important}
-#aiDiscover .ai-character:nth-child(2) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=85')!important}
-#aiDiscover .ai-character:nth-child(3) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=600&q=85')!important}
-#aiDiscover .ai-character:nth-child(4) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=600&q=85')!important}
-#aiDiscover .ai-character:nth-child(5) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=85')!important}
-#aiDiscover .ai-character:nth-child(6) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=600&q=85')!important}
-#aiDiscover .ai-character:nth-child(7) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=85')!important}
-#aiDiscover .ai-character:nth-child(8) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=85')!important}
-#aiDiscover .ai-character:nth-child(9) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=85')!important}
-#aiDiscover .ai-character:nth-child(10) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=600&q=85')!important}
-#aiDiscover .ai-character:nth-child(11) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=85')!important}
-#aiDiscover .ai-character:nth-child(12) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=85')!important}
-#aiDiscover .ai-character:nth-child(13) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=85')!important}
-#aiDiscover .ai-character:nth-child(14) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=85')!important}
-#aiDiscover .ai-character:nth-child(15) .ai-portrait{background-image:url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=85')!important}
-#aiDiscover .ai-profile-modal-photo{position:relative!important}
-#aiDiscover .ai-profile-nav{position:absolute!important;top:50%!important;transform:translateY(-50%)!important;width:42px!important;height:52px!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:2px!important;background:rgba(7,15,27,.72)!important;color:#fff!important;font-size:32px!important;line-height:1!important;z-index:5!important;backdrop-filter:blur(8px)!important}
-#aiDiscover .ai-profile-prev{left:9px!important}#aiDiscover .ai-profile-next{right:9px!important}
-</style>
-
-</body>
+\n<style id="connect-ai-entry-compact">\n#ai .connect-ai-premium{display:none!important}\n#ai:has(#aiCharacterPreview.is-visible) .connect-ai-premium{display:block!important}\n</style>\n</body>
 </html>
 
