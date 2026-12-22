@@ -6231,11 +6231,11 @@ header .quick-menu.open{
   <div class="discover-hero">
     <div class="discover-hero-copy">
       <div class="discover-eyebrow"><span class="discover-pulse"></span> CONNECT · ECHTE BEGEGNUNGEN</div>
-      <h1>Discover Your<br><span>Connection.</span></h1>
-      <p>Entdecke Menschen, die zu deinem Leben passen. Echte Profile, persönliche Videos und Begegnungen auf Augenhöhe.</p>
+      <h1>Lerne Menschen kennen.<br><span>Zeig, wer du bist.</span></h1>
+      <p>Erstelle dein Connect-Profil und erzähle mit einem persönlichen Video, was dich ausmacht: deine Hobbys, Interessen, Lieblingsmomente und das, was du gerne mit anderen teilen möchtest.</p>
       <div class="discover-hero-actions">
-        <button type="button" onclick="showPage(currentUser?'members':'register')">Mitglieder entdecken <span>↗</span></button>
-        <button type="button" class="discover-ghost-button" onclick="showPage('feed')">Social Feed ansehen</button>
+        <button type="button" onclick="showPage(currentUser?'profile':'register')">Jetzt registrieren <span>↗</span></button>
+        <button type="button" class="discover-ghost-button" onclick="showPage('members')">Mitglieder entdecken</button>
       </div>
       <div class="discover-proof"><span>✦</span> Kennenlernen steht im Mittelpunkt <i></i> Connect by AKPROMEDIA</div>
     </div>
@@ -6255,6 +6255,16 @@ header .quick-menu.open{
       <div class="connect-showcase-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     </div>
   </div>
+
+  <section class="connect-intro-video-card" aria-label="Persönliches Vorstellungsvideo">
+    <div class="connect-intro-video-copy">
+      <div class="discover-eyebrow">DEIN ERSTER EINDRUCK</div>
+      <h2>Nimm ein Video auf und präsentiere dich.</h2>
+      <p>Erzähl frei von deinen Hobbys, deiner Freizeit, deinen Interessen und davon, wen du gerne kennenlernen möchtest. Ein Video zeigt mehr als ein Foto allein: Stimme, Persönlichkeit und echte Eindrücke machen es anderen leichter, dich anzusprechen.</p>
+      <p class="connect-intro-video-gift"><strong>Dein Geschenk zum Start:</strong> 7 Tage zusätzliche Präsentation kostenlos. Dein Video bleibt danach weiterhin kostenlos in deinem Profil. Eine spätere Hervorhebung ist freiwillig und kann mit kleinen Connect-Coins angeboten werden.</p>
+      <button type="button" onclick="currentUser?openFeedComposer():showPage('register')">Vorstellungsvideo aufnehmen <span>↗</span></button>
+    </div>
+  </section>
 
   <div class="discover-section-head"><div><div class="discover-eyebrow">DEIN CONNECT</div><h2>Finde deinen Weg zur Begegnung</h2></div><span class="discover-head-note">Eine Plattform. Viele Möglichkeiten.</span></div>
   <div class="discover-feature-grid">
@@ -6599,6 +6609,7 @@ header .quick-menu.open{
   </div>
   <div class="profile-videos-section">
     <div class="profile-videos-heading"><div><div class="eyebrow">DEIN CREATOR-BEREICH</div><h3>Meine Videos</h3></div><span id="profileVideoCount">0 ONLINE</span></div>
+    <div class="connect-profile-intro-note"><strong>Dein Vorstellungsvideo</strong><p>Bleibt dauerhaft kostenlos in deinem Profil. Wenn du möchtest, kannst du es zusätzlich im Social Feed zeigen und später freiwillig mit Connect-Coins hervorheben.</p><button type="button" onclick="openFeedComposer()">＋ Vorstellungsvideo hinzufügen</button></div>
     <button type="button" class="profile-archive-link" onclick="showPage('videoArchive')">▣ &nbsp; Herausgenommene Videos verwalten <span id="profileArchiveCount">0</span></button>
     <div id="profileVideoGrid" class="profile-video-grid"><p class="profile-videos-empty">Deine veröffentlichten Videos erscheinen hier.</p></div>
   </div>
@@ -6618,6 +6629,12 @@ header .quick-menu.open{
     <label class="settings-option"><span><strong>Videos automatisch abspielen</strong><small>Videos starten automatisch, wenn du den Feed öffnest.</small></span><input id="settingAutoplay" type="checkbox" checked onchange="saveConnectSettings()"></label>
     <label class="settings-option"><span><strong>Online-Status anzeigen</strong><small>Dein Online-Status wird in der Mitgliederübersicht angezeigt.</small></span><input id="settingOnline" type="checkbox" checked onchange="saveConnectSettings()"></label>
     <label class="settings-option"><span><strong>Bewegungen reduzieren</strong><small>Weniger Animationen und Übergänge in Connect.</small></span><input id="settingMotion" type="checkbox" onchange="saveConnectSettings()"></label>
+  </div>
+  <div class="panel settings-panel connect-video-visibility-info">
+    <h3>Vorstellungsvideo & Sichtbarkeit</h3>
+    <p>Deine veröffentlichten Videos erscheinen in deinem Profil und – wenn sie öffentlich sind – im Social Feed. Über „Aus Feed nehmen“ kannst du ein Video offline stellen; es bleibt in deiner privaten Videoverwaltung.</p>
+    <p class="settings-note">Die Auswahl einzelner Zielgruppen wie Kontakte, Follower oder Matches wird als eigener Datenschutzbereich vorbereitet. Diese Freigaben sind noch nicht aktiv und werden hier nicht vorgetäuscht.</p>
+    <button type="button" class="outline" onclick="showPage('profile')">Meine Videos verwalten</button>
   </div>
   <div class="panel settings-panel">
     <h3>Mein Konto</h3>
@@ -12734,6 +12751,32 @@ main>.page:not(#feed){
   #aiDiscover .ai-character{height:108px!important;grid-template-columns:78px minmax(0,1fr)!important;column-gap:9px!important}
   #aiDiscover .ai-character .ai-portrait{width:78px!important;height:90px!important}
   #aiDiscover .ai-character h3{font-size:14px!important}
+}
+</style>
+
+
+<style id="connect-intro-video-presentation-2026">
+/* Connect: klare Kennenlern-Startseite ohne dekorative Show-Formen */
+#home .discover-hero{grid-template-columns:minmax(0,1fr)!important}
+#home .discover-hero-art.connect-home-showcase{display:none!important}
+#home .discover-hero-copy{max-width:820px!important}
+#home .discover-hero h1{max-width:780px!important}
+.connect-intro-video-card{margin:18px 0 30px;padding:clamp(18px,3vw,30px);border:1px solid rgba(185,192,197,.2);border-radius:12px;background:linear-gradient(115deg,rgba(23,38,57,.96),rgba(12,21,35,.98));}
+.connect-intro-video-copy{max-width:850px}
+.connect-intro-video-card h2{margin:7px 0 10px;font-size:clamp(21px,3.5vw,30px);color:#f4f7fc}
+.connect-intro-video-card p{font-size:13px;line-height:1.65;margin:8px 0;color:#b9c7d7}
+.connect-intro-video-card .connect-intro-video-gift{padding:11px 13px;border-left:3px solid #b9c0c5;background:rgba(185,192,197,.07);border-radius:5px}
+.connect-intro-video-gift strong{color:#dbe4eb}
+.connect-intro-video-card button,.connect-profile-intro-note button{margin-top:8px}
+.connect-profile-intro-note{margin:14px 0;padding:15px;border:1px solid rgba(185,192,197,.18);border-radius:10px;background:rgba(185,192,197,.055)}
+.connect-profile-intro-note strong{color:#eaf2fa;font-size:14px}
+.connect-profile-intro-note p{font-size:12px;line-height:1.55;margin:5px 0;color:#aebdd0}
+.connect-video-visibility-info p{font-size:12px;line-height:1.6;margin:0;color:#aebdd0}
+.connect-video-visibility-info .settings-note{margin-top:5px}
+@media(max-width:600px){
+ #home .discover-hero{padding:28px 17px!important}
+ .connect-intro-video-card{margin:14px 0 23px;padding:17px}
+ .connect-intro-video-card h2{font-size:21px}
 }
 </style>
 
