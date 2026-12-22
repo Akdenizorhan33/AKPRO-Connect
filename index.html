@@ -6163,10 +6163,10 @@ header .quick-menu button:hover{
 
 <div class="menu-divider"></div>
 <div class="menu-caption">Entdecken</div>
+<button type="button" onclick="menuGo('ai')">🤖 &nbsp;Connect KI-Lounge</button>
+<button type="button" onclick="menuGo('connectBrain')">🧠 &nbsp;Connect Brain · IQ-Training</button>
 <button type="button" onclick="menuGo('horoscope')">☼ &nbsp;Connect Horoskop</button>
 <button type="button" onclick="menuGo('tarot')">✦ &nbsp;Connect Tarot</button>
-<button type="button" onclick="menuGo('connectBrain')">🧠 &nbsp;Connect Brain · IQ-Training</button>
-<button type="button" onclick="menuGo('ai')">🤖 &nbsp;Connect KI-Lounge</button>
 <div class="menu-divider"></div>
 <div class="menu-caption">Für Unternehmen</div>
 <button type="button" onclick="openConnectSpotlight()">✧ &nbsp;Connect Spotlight</button>
@@ -7485,12 +7485,20 @@ function accountAction() {
   try{history.pushState({connectStay:true},"",location.href);}catch(error){}
   window.addEventListener("popstate",()=>{
     const menu=document.getElementById("quickMenu");
+    const toggle=document.getElementById("menuToggle");
     if (window.__connectIgnoreMenuPopstate) {
       window.__connectIgnoreMenuPopstate = false;
     } else if(menu&&menu.classList.contains("open")){
-      // Die Zurück-Geste schließt zuerst nur das Menü. Connect bleibt auf der Seite.
+      // Android-/Browser-Zurück schließt den seitlichen Menü-Drawer direkt.
+      // Keine zweite history.back()-Aktion auslösen.
       window.__connectMenuBackEntry = false;
-      closeMenu();
+      window.__connectIgnoreMenuPopstate = false;
+      menu.classList.remove("open");
+      document.body.classList.remove("connect-menu-open");
+      if(toggle){
+        toggle.setAttribute("aria-expanded","false");
+        toggle.setAttribute("aria-label","Menü öffnen");
+      }
     }else{
       const active=document.querySelector(".page.active");
       if(active&&active.id!=="home")showPage("home");
