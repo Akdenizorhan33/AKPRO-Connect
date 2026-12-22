@@ -6842,23 +6842,9 @@ header .quick-menu.open{
 <section id="aiDiscover" class="page">
   <div class="ai-discover-heading">
     <div class="eyebrow">CONNECT VIRTUAL COMPANIONS</div>
-    <h2>Wähle deine <span class="cyan">KI-Persönlichkeit.</span></h2>
-    <p>Entdecke die virtuellen Profile und entscheide, wen du kennenlernen möchtest.</p>
+    <h2>Entdecke <span class="cyan">KI-Persönlichkeiten.</span></h2>
+    <p>Stöbere durch die Persönlichkeiten. Wische nach oben, um die nächste kennenzulernen.</p>
     <button type="button" class="ai-discover-back" onclick="showPage('ai')">← Zurück zum KI-Chat</button>
-  </div>
-  <div class="section-heading"><div class="eyebrow">CONNECT VIRTUAL COMPANIONS</div><h2>Finde deine Gesprächspartner</h2></div>
-  <div class="connect-match-lounge connect-ai-lounge" id="connectAiLounge">
-    <div class="connect-match-visual">
-      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=1200&amp;q=88" alt="Stilvolles Porträt einer Frau" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=1200&amp;q=88" alt="Frau in modischer Streetstyle-Szene" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&amp;fit=crop&amp;w=1200&amp;q=88" alt="Mode- und Lifestyle-Aufnahme einer Frau" loading="lazy">
-      <div class="connect-match-visual-shade"></div>
-      <div class="connect-match-visual-copy"><span>CONNECT VIRTUAL COMPANIONS</span><strong>Dein Gespräch. Deine virtuelle Persönlichkeit.</strong><small>Entdecke KI-Begleiterinnen und KI-Begleiter – immer klar als KI gekennzeichnet.</small></div>
-    </div>
-    <div class="connect-match-intro"><div><b>Finde deinen KI-Gesprächspartner</b><p>Starte das Rad und entdecke eine virtuelle Persönlichkeit. Du entscheidest, wen du kennenlernen möchtest.</p></div><button type="button" class="connect-match-start" id="connectAiMatchStart">✦ KI-Match starten</button></div>
-    <div class="connect-match-wheel-wrap" id="connectAiWheelWrap" hidden><div class="connect-match-wheel" id="connectAiWheel"><span>CONNECT AI</span></div><p id="connectAiWheelText" aria-live="polite">Wir entdecken deine KI-Persönlichkeit …</p></div>
-    <div class="connect-match-result" id="connectAiMatchResult" hidden></div>
-    <button type="button" class="connect-ai-discover-all" id="connectAiDiscoverAll">Alle KI-Persönlichkeiten entdecken</button>
   </div>
   <div class="ai-character-grid">
     <article class="ai-character"><span class="ai-character-tag">KI-CHARAKTER</span><div class="ai-portrait" role="button" tabindex="0" aria-label="Profil Mia vergrößern" onclick="openAIProfile('Mia')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIProfile('Mia')} " style="--portrait-a:#a56c91;--portrait-b:#273b65"><span>M</span></div><h3>Mia</h3><small>22 · Blonde Beauty</small><button type="button" onclick="openAIProfile('Mia')">Profil ansehen</button></article>
@@ -7521,9 +7507,57 @@ async function sendKosmosTarotEmail(){
  }
 }function loadKosmos(){updateKosmosHoroscope();updateKosmosTarotTheme();}
 
+/* CONNECT MINI PLAYER — bleibt beim Seitenwechsel sichtbar und lässt sich schließen. */
+function connectOpenMiniPlayer(){
+  const source=document.querySelector("#feedList .feed-player-screen video.feed-media");
+  if(!source || !source.currentSrc) return;
+  connectCloseMiniPlayer(false);
+  const wrap=document.createElement("aside");
+  wrap.id="connectMiniPlayer";
+  wrap.className="connect-mini-player";
+  wrap.setAttribute("aria-label","Weiterlaufendes Connect-Video");
+  const mini=source.cloneNode(false);
+  mini.removeAttribute("id");
+  mini.className="connect-mini-player-video";
+  mini.controls=true;
+  mini.playsInline=true;
+  mini.loop=true;
+  mini.muted=source.muted;
+  mini.volume=source.volume;
+  mini.src=source.currentSrc;
+  mini.currentTime=Number.isFinite(source.currentTime)?source.currentTime:0;
+  const close=document.createElement("button");
+  close.type="button";close.className="connect-mini-player-close";
+  close.setAttribute("aria-label","Video-Player schließen");close.textContent="×";
+  close.addEventListener("click",()=>connectCloseMiniPlayer(false));
+  wrap.append(mini,close);
+  document.body.appendChild(wrap);
+  const play=mini.play();
+  if(play&&typeof play.catch==="function")play.catch(()=>{mini.muted=true;mini.play().catch(()=>{});});
+  source.pause();
+}
+function connectCloseMiniPlayer(resumeFeed){
+  const wrap=document.getElementById("connectMiniPlayer");
+  if(!wrap)return;
+  const mini=wrap.querySelector("video");
+  const source=document.querySelector("#feedList .feed-player-screen video.feed-media");
+  if(resumeFeed&&mini&&source){
+    try{source.currentTime=mini.currentTime;}catch(e){}
+  }
+  if(mini)mini.pause();
+  wrap.remove();
+  if(resumeFeed&&source){
+    const play=source.play();
+    if(play&&typeof play.catch==="function")play.catch(()=>{});
+  }
+}
+
 /* NAVIGATION */
 function showPage(id) {
   closeMenu();
+  const activePageBeforeNav=document.querySelector(".page.active");
+  if(id==="feed") connectCloseMiniPlayer(true);
+  else if(activePageBeforeNav?.id==="feed") connectOpenMiniPlayer();
   if(id!=="feed"){closeFeedComposer();document.querySelectorAll("#feedList video").forEach(video=>video.pause());}
   const page = document.getElementById(id);
   if (!page) return;
@@ -12568,6 +12602,78 @@ main>.page:not(#feed){
   #home .discover-feed-panel{grid-template-columns:.82fr 1.18fr!important;height:220px!important;min-height:220px!important;max-height:220px!important}
 }
 </style>
+
+<style id="connect-ai-discovery-swipe-and-mini-player">
+/* KI-Persönlichkeiten: eine Karte pro Wischbewegung, ohne großes Titelbild. */
+#aiDiscover.page.active{
+  height:calc(100dvh - 102px)!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior-y:contain!important;
+  scroll-snap-type:y mandatory!important;
+  padding:12px clamp(10px,2vw,22px) 24px!important;
+}
+#aiDiscover .ai-discover-heading{
+  max-width:680px!important;
+  margin:0 auto 14px!important;
+  padding:13px 15px!important;
+  border-radius:12px!important;
+  background:linear-gradient(110deg,rgba(13,27,45,.92),rgba(22,27,39,.88))!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.18)!important;
+}
+#aiDiscover .ai-discover-heading h2{font-size:clamp(21px,4vw,29px)!important;margin:3px 0!important}
+#aiDiscover .ai-discover-heading p{font-size:11px!important;margin:3px 0 8px!important}
+#aiDiscover .ai-discover-back{padding:7px 10px!important;font-size:10px!important}
+#aiDiscover .ai-character-grid{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:13px!important;
+  width:min(100%,560px)!important;
+  margin:0 auto!important;
+  padding:0 2px 22px!important;
+}
+#aiDiscover .ai-character{
+  flex:0 0 min(70dvh,620px)!important;
+  min-height:440px!important;
+  display:grid!important;
+  grid-template-rows:auto minmax(0,1fr) auto auto auto!important;
+  gap:7px!important;
+  padding:12px!important;
+  border-radius:15px!important;
+  scroll-snap-align:start!important;
+  scroll-snap-stop:always!important;
+  background:linear-gradient(155deg,rgba(20,39,61,.98),rgba(7,18,33,.98))!important;
+  border:1px solid rgba(185,192,197,.25)!important;
+}
+#aiDiscover .ai-character .ai-portrait{
+  width:100%!important;height:100%!important;min-height:0!important;max-height:430px!important;
+  aspect-ratio:auto!important;margin:0!important;border-radius:10px!important;
+  background-size:cover!important;background-position:center!important;
+}
+#aiDiscover .ai-character h3{font-size:19px!important;margin:0!important}
+#aiDiscover .ai-character small{font-size:11px!important;min-height:0!important}
+#aiDiscover .ai-character button{min-height:39px!important;font-size:11px!important;margin:0!important}
+.connect-mini-player{
+  position:fixed!important;z-index:9998!important;right:12px!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;
+  width:clamp(118px,30vw,190px)!important;aspect-ratio:9/16!important;max-height:34vh!important;
+  overflow:hidden!important;border:1px solid rgba(185,192,197,.65)!important;border-radius:13px!important;
+  background:#050b14!important;box-shadow:0 12px 34px rgba(0,0,0,.5)!important;
+}
+.connect-mini-player-video{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;background:#050b14!important}
+.connect-mini-player-close{
+  position:absolute!important;top:5px!important;right:5px!important;z-index:2!important;
+  width:28px!important;height:28px!important;padding:0!important;border:1px solid rgba(255,255,255,.55)!important;
+  border-radius:50%!important;background:rgba(0,0,0,.72)!important;color:#fff!important;font-size:21px!important;line-height:1!important;
+}
+@media(max-width:600px){
+  #aiDiscover.page.active{height:calc(100dvh - 94px - env(safe-area-inset-bottom))!important}
+  #aiDiscover .ai-character{flex-basis:68dvh!important;min-height:390px!important}
+  .connect-mini-player{right:9px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;width:124px!important;max-height:29vh!important}
+}
+</style>
+
 </body>
 </html>
 
