@@ -6166,12 +6166,12 @@ header .quick-menu button:hover{
 <button type="button" onclick="menuGo('horoscope')">☼ &nbsp;Connect Horoskop</button>
 <button type="button" onclick="menuGo('tarot')">✦ &nbsp;Connect Tarot</button>
 <button type="button" onclick="menuGo('connectBrain')">🧠 &nbsp;Connect Brain · IQ-Training</button>
+<button type="button" onclick="menuGo('ai')">🤖 &nbsp;Connect KI-Lounge</button>
 <div class="menu-divider"></div>
 <div class="menu-caption">Für Unternehmen</div>
 <button type="button" onclick="openConnectSpotlight()">✧ &nbsp;Connect Spotlight</button>
 <div class="menu-divider"></div>
 <div class="menu-caption">Kommunikation</div>
-<button type="button" onclick="menuGo('ai')">🤖 &nbsp;KI-Chat</button>
 <button type="button" onclick="menuGo('members')">💬 &nbsp;Real Chat</button>
 <button type="button" onclick="menuGo('inbox')">✉ &nbsp;Nachrichten</button>
 
@@ -12121,14 +12121,18 @@ body:has(#feed.page.active) #connectAdRail{
 @media(prefers-reduced-motion:reduce){#members .connect-match-visual img{animation:none;opacity:0}#members .connect-match-visual img:first-child{opacity:1}#members .connect-match-wheel.is-spinning{animation:none}}
 
 /* Connect AI lounge mirrors the Match discovery layout. */
-#ai .connect-ai-lounge{margin:18px 0 24px}
-#ai .connect-ai-lounge .connect-match-visual{width:min(100%,430px);aspect-ratio:1/1;height:auto;margin:0 auto}
-#ai .connect-ai-discover-all{display:block;width:calc(100% - 32px);max-width:390px;margin:0 auto 18px;padding:11px 14px;border:1px solid rgba(213,183,123,.35);border-radius:7px;background:#151e2a;color:#e9d8b2;font-size:11px;font-weight:700}
-#ai .ai-character-grid{display:none}
+#ai .connect-ai-lounge{margin:14px 0 20px}
+#ai .connect-ai-lounge .connect-match-visual{width:min(100%,330px);aspect-ratio:4/3;height:auto;margin:0 auto;max-height:248px}
+#ai .connect-ai-lounge .connect-match-visual img{object-fit:cover}
+#ai .connect-ai-discover-all{display:block;width:calc(100% - 32px);max-width:390px;margin:0 auto 18px;padding:10px 12px;border:1px solid rgba(213,183,123,.35);border-radius:6px;background:#151e2a;color:#e9d8b2;font-size:11px;font-weight:700}
+#ai .ai-character-grid{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #ai .ai-character-grid.is-visible{display:grid}
-#ai .ai-character{border-radius:10px;padding:10px}
-#ai .ai-portrait{height:auto;aspect-ratio:1/1;border-radius:7px;background-size:cover!important;background-position:center!important}
+#ai .ai-character{min-width:0;border-radius:7px;padding:7px;overflow:hidden}
+#ai .ai-portrait{height:auto;aspect-ratio:4/5;max-height:150px;border-radius:5px;background-size:cover!important;background-position:center!important}
 #ai .ai-portrait span{display:none}
+#ai .ai-character h3{margin:7px 0 2px;font-size:13px}
+#ai .ai-character small{display:block;min-height:26px;font-size:9px;line-height:1.3}
+#ai .ai-character button{min-height:30px;padding:6px 8px;font-size:9px;border-radius:4px}
 #ai .ai-character-tag{top:14px;right:13px;border-radius:5px}
 #ai .connect-ai-premium{margin:26px 0 12px;padding:18px;border:1px solid rgba(213,183,123,.25);border-radius:11px;background:linear-gradient(145deg,#101722,#090d14)}
 #ai .connect-ai-premium h3{margin:5px 0 6px;color:#f4f1e9;font-size:22px}
@@ -12145,7 +12149,7 @@ body:has(#feed.page.active) #connectAdRail{
 #ai .connect-ai-lounge .connect-match-result{max-width:520px}
 #ai .connect-ai-lounge .connect-match-person{grid-template-columns:100px minmax(0,1fr)}
 #ai .connect-ai-lounge .connect-match-person img{width:100px;height:120px}
-@media(max-width:560px){#ai .connect-ai-premium-grid{grid-template-columns:1fr}#ai .ai-character-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#ai .connect-ai-premium-grid{grid-template-columns:1fr}#ai .ai-character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#ai .connect-ai-lounge .connect-match-visual{width:min(100%,300px);max-height:225px}}
 </style>
 </body>
 </html>
