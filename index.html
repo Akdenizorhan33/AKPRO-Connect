@@ -6223,6 +6223,7 @@ header .quick-menu.open{
     </div>
   </div>
 </header>
+<div id="connectLocationBar" role="status" aria-live="polite"><span>Du befindest dich hier:</span><strong id="connectLocationName">Startseite</strong></div>
 
 <main>
 
@@ -7526,6 +7527,18 @@ function showPage(id) {
   });
 
   page.classList.add("active");
+  const locationNames = {
+    home:"Startseite", connectBrain:"Connect Brain", register:"Registrierung",
+    agb:"AGB", datenschutz:"Datenschutz", impressum:"Impressum",
+    login:"Anmelden", forgotPassword:"Passwort vergessen", resetPassword:"Passwort zurücksetzen",
+    feed:"Social Feed", dashboard:"Übersicht", wallet:"Connect Coins · Wallet",
+    profile:"Mein Profil", publicProfile:"Mitgliederprofil", settings:"Einstellungen",
+    videoArchive:"Meine Videos", horoscope:"Connect Horoskop", tarot:"Connect Tarot",
+    advertise:"Werbung", members:"Mitglieder entdecken", inbox:"Nachrichten",
+    chat:"Real Chat", ai:"KI-Chat", community:"Community", activities:"Aktivitäten"
+  };
+  const locationName = document.getElementById("connectLocationName");
+  if(locationName) locationName.textContent = locationNames[id] || page.querySelector("h1,h2")?.textContent?.trim() || id;
   const homeShowcase=document.getElementById("homeShowcaseVideo");
   if(homeShowcase){
     if(id==="home"){const playPromise=homeShowcase.play();if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(()=>{});}
@@ -12368,6 +12381,21 @@ main>.page:not(#feed){
 #members #memberList .member-profile-details{width:100%!important;margin:0!important;color:#d9cdbd!important;font-size:11px!important;line-height:1.45!important;overflow-wrap:anywhere!important}
 #members #memberList .member-info button{min-height:32px!important;padding:7px 9px!important;font-size:10px!important;border-radius:2px!important}
 @media(max-width:650px){#home .discover-hero{min-height:230px!important;padding:20px!important}#home .discover-feature-grid{height:138px!important;min-height:138px!important}#members #memberList{grid-template-columns:1fr!important}#members #memberList>.member{padding:11px!important}}
-</style></body>
+</style><style id="connect-current-location-navigation">
+#connectLocationBar{
+  position:sticky;top:62px;z-index:29;
+  min-height:34px;padding:7px clamp(14px,3vw,28px);
+  display:flex;align-items:center;gap:7px;
+  color:rgba(232,239,247,.72);
+  background:linear-gradient(90deg,rgba(13,23,39,.96),rgba(25,31,44,.94),rgba(13,23,39,.96));
+  border-bottom:1px solid rgba(220,198,157,.24);
+  box-shadow:0 5px 16px rgba(0,0,0,.14);
+  font-size:11px;letter-spacing:.025em;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+#connectLocationBar strong{color:#e8c98c;font-size:11px;font-weight:700}
+@media(max-width:600px){#connectLocationBar{top:60px;min-height:32px;padding:6px 13px;font-size:10px}#connectLocationBar strong{font-size:10px}}
+</style>
+</body>
 </html>
 
