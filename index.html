@@ -12950,7 +12950,7 @@ body:has(#feed.page.active) main{
   box-shadow:0 0 12px rgba(101,223,242,.12)!important;
 }
 body{padding-bottom:92px!important}
-main{padding-bottom:94px!important}
+body:not(:has(#feed.page.active)) main{padding-bottom:94px!important}
 @media(min-width:601px){
   #connectLocationBar{min-height:38px!important;padding:6px 20px!important}
   #connectGlobalDock{height:72px!important;width:min(620px,calc(100vw - 40px))!important}
@@ -12967,7 +12967,7 @@ main{padding-bottom:94px!important}
   #connectGlobalDock button span{font-size:19px!important}
   #connectGlobalDock button small{font-size:7px!important}
   body{padding-bottom:82px!important}
-  main{padding-bottom:82px!important}
+  body:not(:has(#feed.page.active)) main{padding-bottom:82px!important}
 }
 </style>
 </body>
