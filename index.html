@@ -12436,6 +12436,46 @@ main>.page:not(#feed){
 #aiDiscover .ai-portrait{border-radius:2px!important}
 @media(max-width:650px){#ai.page,#aiDiscover.page{padding:10px!important;background-position:center top!important}#ai .connect-ai-entry{margin:14px auto!important;padding:20px!important}#aiDiscover .ai-discover-heading{padding:16px!important}}
 </style>
-\n<style id="connect-ai-entry-compact">\n#ai .connect-ai-premium{display:none!important}\n#ai:has(#aiCharacterPreview.is-visible) .connect-ai-premium{display:block!important}\n</style>\n</body>
+\n<style id="connect-ai-entry-compact">\n#ai .connect-ai-premium{display:none!important}\n#ai:has(#aiCharacterPreview.is-visible) .connect-ai-premium{display:block!important}\n</style>\n
+<style id="connect-feed-preview-restored-2026-12-22">
+/* Restore the compact, visible Social Feed preview without changing other pages or functions. */
+#home .discover-lower-grid{display:block!important;margin-top:12px!important}
+#home .discover-feed-panel{
+  display:grid!important;grid-template-columns:.82fr 1.18fr!important;
+  width:100%!important;height:220px!important;min-height:220px!important;max-height:220px!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;align-items:stretch!important;
+  border-radius:0!important;
+}
+#home .discover-feed-art{
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  justify-content:space-between!important;align-items:flex-start!important;
+  width:100%!important;height:220px!important;min-height:220px!important;max-height:220px!important;
+  padding:13px!important;overflow:hidden!important;isolation:isolate!important;
+  background:
+    linear-gradient(0deg,rgba(4,10,20,.62),rgba(4,10,20,.08)),
+    url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=84') center/cover no-repeat!important;
+}
+#home .discover-feed-showcase-video{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  z-index:0!important;opacity:.94!important;object-fit:cover!important;pointer-events:none!important;
+}
+#home .discover-feed-art:after{z-index:1!important;pointer-events:none!important}
+#home .discover-feed-art>span,
+#home .discover-feed-art>b{position:relative!important;z-index:2!important}
+#home .discover-feed-art .home-feed-empty-note{display:none!important;visibility:hidden!important}
+#home .discover-feed-copy{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  min-width:0!important;padding:13px!important;align-self:stretch!important;
+}
+#home .discover-feed-copy h3{font-size:clamp(14px,2.3vw,18px)!important;line-height:1.2!important}
+#home .discover-feed-copy p{font-size:10px!important;line-height:1.45!important;margin-bottom:9px!important}
+#home .discover-feed-copy .discover-small-button{padding:8px 10px!important;font-size:9px!important;align-self:flex-start!important}
+@media(max-width:760px){
+  #home .discover-feed-panel{grid-template-columns:.82fr 1.18fr!important;height:220px!important;min-height:220px!important;max-height:220px!important}
+  #home .discover-feed-art{height:220px!important;min-height:220px!important;max-height:220px!important;padding:12px!important}
+  #home .discover-feed-copy{padding:11px!important}
+}
+</style>
+</body>
 </html>
 
