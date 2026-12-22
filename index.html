@@ -6834,7 +6834,7 @@ header .quick-menu.open{
         <span class="ai-character-tag">VIRTUELLE KI-PERSÖNLICHKEIT</span>
         <h3 id="aiModalTitle">Profil</h3>
         <p id="aiModalTagline"></p>
-        <div class="ai-profile-modal-facts"><span>Virtuelles Profil</span><span>Connect KI-Chat</span><span>10 Nachrichten kostenlos</span></div>
+        <div class="ai-profile-modal-facts"><span>Virtuelles Profil</span><span>Connect KI-Chat</span><span>3 Nachrichten kostenlos</span></div>
         <div class="ai-profile-modal-actions">
           <button type="button" class="secondary" id="aiBookmarkButton" onclick="toggleAICharacterBookmark()">♡ Vormerken</button>
           <button type="button" onclick="meetAICharacter()">💗 Will ich kennenlernen</button>
@@ -6853,12 +6853,12 @@ header .quick-menu.open{
     <div class="ai-live-chat" id="aiLiveChat" aria-label="Connect KI-Unterhaltung">
       <div class="ai-pricing-notice">
         <strong>CONNECT KI-CHAT · FAIR & TRANSPARENT</strong>
-        <p>Die ersten <b>10 Nachrichten pro Konto sind kostenlos.</b> Danach kostet jede KI-Antwort <b>5 CC (0,05 €)</b>.</p>
+        <p>Die ersten <b>3 Nachrichten pro Konto sind kostenlos.</b> Danach kostet jede KI-Antwort <b>5 CC (0,05 €)</b>.</p>
         <label class="ai-paid-consent"><input type="checkbox" id="aiPaidConsent" onchange="updateAIConsent()"> Ich stimme der kostenpflichtigen Fortsetzung zu. Jede weitere KI-Antwort kostet 5 CC (0,05 €).</label>
       </div>
-      <div class="ai-live-messages" id="aiLiveMessages" aria-live="polite"><div class="ai-live-message assistant">Wähle eine virtuelle Persönlichkeit und beginne mit 10 kostenlosen Nachrichten.</div></div>
+      <div class="ai-live-messages" id="aiLiveMessages" aria-live="polite"><div class="ai-live-message assistant">Wähle eine virtuelle Persönlichkeit und beginne mit 3 kostenlosen Nachrichten.</div></div>
       <div class="ai-live-compose"><textarea id="aiLiveInput" maxlength="2000" placeholder="Deine Nachricht …" aria-label="Nachricht an die KI"></textarea><button type="button" id="aiLiveSend" onclick="sendAIMessage()" disabled>Senden</button></div>
-      <div class="ai-live-status" id="aiLiveStatus">10 kostenlose Nachrichten · danach 5 CC je KI-Antwort</div>
+      <div class="ai-live-status" id="aiLiveStatus">3 kostenlose Nachrichten · danach 5 CC je KI-Antwort</div>
     </div>
   </div>
   <div class="connect-ai-premium" id="connectAiPremium">
@@ -6866,7 +6866,7 @@ header .quick-menu.open{
     <h3>Mehr Nähe. Mehr Möglichkeiten.</h3>
     <p class="connect-ai-premium-intro">Alle Angebote sind virtuelle KI-Dienste. Du weißt jederzeit, dass du mit einer KI sprichst. Kostenpflichtige Funktionen starten nur nach deiner ausdrücklichen Zustimmung.</p>
     <div class="connect-ai-premium-grid">
-      <article><span>TEXT CHAT</span><strong>10 Nachrichten kostenlos</strong><p>Danach 5 Connect Coins (0,05 €) pro erfolgreicher KI-Antwort. Bei Fehlern wird nicht berechnet bzw. zurückerstattet.</p><small class="connect-ai-active">Bereits vorbereitet</small></article>
+      <article><span>TEXT CHAT</span><strong>3 Nachrichten kostenlos</strong><p>Danach 5 Connect Coins (0,05 €) pro erfolgreicher KI-Antwort. Bei Fehlern wird nicht berechnet bzw. zurückerstattet.</p><small class="connect-ai-active">Bereits vorbereitet</small></article>
       <article><span>VOICE CHAT</span><strong>Mit deiner KI sprechen</strong><p>Natürliches Sprechen und Zuhören mit deiner gewählten virtuellen Persönlichkeit.</p><small>Premium-Funktion · Anbieter und Minutenpreis werden vor Freischaltung festgelegt.</small><button type="button" disabled>In Vorbereitung</button></article>
       <article><span>VIRTUELLER ANRUF</span><strong>Dein KI-Begleiter ruft dich an</strong><p>Ein freiwilliger Rückruf zu einer von dir gewählten Zeit – nur nach ausdrücklicher Aktivierung und mit klarer Kostenanzeige.</p><small>Premium-Funktion · technische und rechtliche Prüfung läuft.</small><button type="button" disabled>In Vorbereitung</button></article>
       <article><span>18+ EDITION</span><strong>Erwachsene virtuelle Begleitung</strong><p>Separat gekennzeichnete Erwachsenen-Version mit Altersprüfung, Grenzen und jederzeitiger Abschaltmöglichkeit.</p><small>Nur für verifizierte Erwachsene · noch nicht freigeschaltet.</small><button type="button" disabled>18+ · In Vorbereitung</button></article>
@@ -7135,7 +7135,7 @@ function selectAICharacter(name) {
   const sendButton = document.getElementById("aiLiveSend");
   if (sendButton) sendButton.disabled = false;
   const status = document.getElementById("aiLiveStatus");
-  if (status) status.textContent = "Ausgewählt: " + name + " · 10 kostenlose Nachrichten pro Konto, danach 5 CC je Antwort.";
+  if (status) status.textContent = "Ausgewählt: " + name + " · 3 kostenlose Nachrichten pro Konto, danach 5 CC je Antwort.";
   renderAIConversation();
   const profiles = {
     Mia:{age:"22",tagline:"Blonde Beauty",icon:"M"},
@@ -7159,7 +7159,7 @@ function selectAICharacter(name) {
   const copy = document.getElementById("aiPreviewText");
   const avatar = document.getElementById("aiProfileAvatar");
   if (title) title.textContent = name + (profile.age ? " · " + profile.age : "");
-  if (copy) copy.textContent = profile.tagline + ". Dieses Profil gehört zu einer virtuellen KI-Persönlichkeit von Connect. Starte mit 10 kostenlosen Nachrichten pro Konto; danach kostet jede KI-Antwort 5 CC (0,05 €).";
+  if (copy) copy.textContent = profile.tagline + ". Dieses Profil gehört zu einer virtuellen KI-Persönlichkeit von Connect. Starte mit 3 kostenlosen Nachrichten pro Konto; danach kostet jede KI-Antwort 5 CC (0,05 €).";
   if (avatar) avatar.textContent = profile.icon;
   document.getElementById("aiCharacterPreview")?.classList.add("is-visible");
   document.getElementById("aiCharacterPreview")?.scrollIntoView({behavior:"smooth",block:"nearest"});
