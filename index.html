@@ -10760,8 +10760,30 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&rail.classL
   const menu=document.getElementById("quickMenu");
   if(menu){
    const buttons=[...menu.querySelectorAll("button")];
-   const replacements=[t.social,t.login,t.register,t.publish,t.horoscope,t.tarot,t.brain,t.advertise,t.ai,t.real,t.messages,t.overview,t.wallet,t.profile,t.settings];
-   buttons.forEach((b,i)=>{if(replacements[i]&&b.id!=="memberLogoutButton"){const icon=(b.textContent.match(/^[^A-Za-zÄÖÜäöüÇĞİÖŞÜçğıöşü]+/)||[""])[0];b.textContent=icon+" "+replacements[i];}});
+   const replacements=new Map([
+    ["menuGo('feed')",t.social],
+    ["menuGo('login')",t.login],
+    ["menuGo('register')",t.register],
+    ["openFeedComposer()",t.publish],
+    ["menuGo('connectBrain')",t.brain],
+    ["menuGo('horoscope')",t.horoscope],
+    ["menuGo('tarot')",t.tarot],
+    ["openConnectSpotlight()",t.advertise],
+    ["menuGo('ai')",t.ai],
+    ["menuGo('members')",t.real],
+    ["menuGo('inbox')",t.messages],
+    ["menuGo('dashboard')",t.overview],
+    ["menuGo('wallet')",t.wallet],
+    ["menuGo('profile')",t.profile],
+    ["menuGo('settings')",t.settings]
+   ]);
+   buttons.forEach(b=>{
+    const label=replacements.get(b.getAttribute("onclick")||"");
+    if(label&&b.id!=="memberLogoutButton"){
+     const icon=(b.textContent.match(/^[^A-Za-zÄÖÜäöüÇĞİÖŞÜçğıöşü]+/)||[""])[0];
+     b.textContent=icon+" "+label;
+    }
+   });
    const captions=[...menu.querySelectorAll(".menu-caption")];
    [t.welcome,t.discover,t.business,t.communication,t.myarea].forEach((v,i)=>{if(captions[i])captions[i].textContent=v;});
   }
