@@ -9939,10 +9939,36 @@ function resetFeedEditor(){
   const preview=document.getElementById("feedMediaPreview");
   if(preview){preview.textContent="";preview.style.display="none";}
 }
-function previewFeedMedia(event){
-  const file=event.target.files?.[0];
+async function previewFeedMedia(event){
+  const input=event.target;
+  const file=input.files?.[0];
   const preview=document.getElementById("feedMediaPreview");
   if(!file||!preview)return;
+
+  // Zusätzliche Anmeldungskontrolle direkt bei der Dateiauswahl:
+  // Auch ein direkter Aufruf des Datei-Inputs darf Gästen keinen Upload ermöglichen.
+  if(!db){
+    input.value="";
+    alert("Connect kann deine Anmeldung gerade nicht prüfen. Bitte lade die Seite neu.");
+    return;
+  }
+  try{
+    const {data,error}=await db.auth.getSession();
+    if(error)throw error;
+    currentUser=data?.session?.user||null;
+  }catch(error){
+    console.error("Connect Anmeldung bei Videoauswahl prüfen:",error);
+    input.value="";
+    alert("Deine Anmeldung konnte gerade nicht geprüft werden. Bitte versuche es erneut.");
+    return;
+  }
+  if(!currentUser){
+    input.value="";
+    akproFeedMedia=null;
+    alert("Du musst dich zuerst anmelden, um Videos auszuwählen und hochzuladen.");
+    showPage("login");
+    return;
+  }
 
   const fileName=(file.name||"").toLowerCase();
   const detectedType=file.type||(fileName.endsWith(".webm")?"video/webm":fileName.endsWith(".mp4")?"video/mp4":"");
