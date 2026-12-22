@@ -6135,6 +6135,28 @@ header .quick-menu button:hover{
   background:linear-gradient(110deg,rgba(35,65,84,.98),rgba(63,39,70,.98))!important;
 }
 
+/* Drei-Punkte-Menü: feste Größe und Position, kein Aufskalieren oder seitliches Springen. */
+header .menu-toggle,
+header .menu-toggle:hover,
+header .menu-toggle:active{
+  transform:none!important;
+  transition:none!important;
+}
+header .quick-menu{
+  position:absolute!important;
+  top:calc(100% + 8px)!important;
+  right:0!important;
+  left:auto!important;
+  width:min(258px,calc(100vw - 28px))!important;
+  max-width:calc(100vw - 28px)!important;
+  transform:none!important;
+  transform-origin:top right!important;
+}
+header .quick-menu.open{
+  display:flex!important;
+  flex-direction:column!important;
+}
+
 </style>
 </head>
 
@@ -7130,27 +7152,6 @@ function selectAICharacter(name) {
   document.getElementById("aiCharacterPreview")?.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
-/* Drei-Punkte-Menü: feste Größe und Position, kein Aufskalieren oder seitliches Springen. */
-header .menu-toggle,
-header .menu-toggle:hover,
-header .menu-toggle:active{
-  transform:none!important;
-  transition:none!important;
-}
-header .quick-menu{
-  position:absolute!important;
-  top:calc(100% + 8px)!important;
-  right:0!important;
-  left:auto!important;
-  width:min(258px,calc(100vw - 28px))!important;
-  max-width:calc(100vw - 28px)!important;
-  transform:none!important;
-  transform-origin:top right!important;
-}
-header .quick-menu.open{
-  display:flex!important;
-  flex-direction:column!important;
-}
 
 /* HAUPTMENÜ */
 function toggleMenu() {
