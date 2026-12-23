@@ -6207,7 +6207,7 @@ header .quick-menu.open{
 <div class="menu-divider"></div>
 <div class="menu-caption">Kommunikation</div>
 <button type="button" onclick="menuGo('ai')">🤖 &nbsp;KI-Chat</button>
-<button type="button" onclick="menuGo('members')">💬 &nbsp;Real Chat</button>
+<button type="button" onclick="menuGo('chat')">💬 &nbsp;Real Chat</button>
 <button type="button" onclick="menuGo('inbox')">✉ &nbsp;Nachrichten</button>
 
 <div class="menu-divider"></div>
@@ -7283,7 +7283,6 @@ function closeMenu() {
 })();
 
 function menuGo(id) {
-  closeMenu();
   if (id === "home") {
     goHome();
     return;
@@ -7292,7 +7291,6 @@ function menuGo(id) {
 }
 
 function openConnectSpotlight() {
-  closeMenu();
   showPage("advertise");
 }
 
@@ -7631,7 +7629,6 @@ function connectCloseMiniPlayer(resumeFeed){
 
 /* NAVIGATION */
 function renderConnectPage(id) {
-  closeMenu();
   const activePageBeforeNav=document.querySelector(".page.active");
   if(id==="feed") connectCloseMiniPlayer(true);
   else if(activePageBeforeNav?.id==="feed") connectOpenMiniPlayer();
@@ -7712,6 +7709,7 @@ function updateConnectNavigationControls(){
 }
 
 function showPage(id, navigationMode){
+  closeMenu();
   const before=document.querySelector(".page.active")?.id || "";
   renderConnectPage(id);
   const after=document.querySelector(".page.active")?.id || "";
