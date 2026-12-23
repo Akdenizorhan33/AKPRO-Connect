@@ -13238,6 +13238,45 @@ body:has(#quickMenu.open) header #quickMenu #memberLogoutButton:not([hidden]){
 #home .connect-app-slide:nth-child(2){background-image:linear-gradient(90deg,rgba(4,11,20,.78),rgba(4,11,20,.08)),url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=88')!important;background-position:center 35%!important;background-size:cover!important}
 #home .connect-app-slide:nth-child(3){background-image:linear-gradient(90deg,rgba(4,11,20,.78),rgba(4,11,20,.08)),url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1100&q=88')!important;background-position:center!important;background-size:cover!important}
 </style>
+
+<style id="connect-photo-app-homepage-approved">
+/* Photo-led Connect app dashboard: homepage only. */
+#home.connect-app-home{width:min(100%,1120px)!important;margin:0 auto!important;padding:clamp(10px,2.2vw,24px)!important;overflow:visible!important}
+body:has(#home.page.active) #home.page.active{min-height:calc(100vh - 105px)!important;height:auto!important;max-height:none!important;overflow:visible!important;padding-top:clamp(12px,2.5vw,26px)!important;background:linear-gradient(145deg,#17263b 0%,#20213b 48%,#122b3b 100%)!important;border-radius:0 0 24px 24px!important}
+#home .connect-app-hero{grid-template-columns:.82fr 1.18fr!important;min-height:clamp(250px,34vw,360px)!important;gap:16px!important;padding:clamp(16px,2.5vw,26px)!important;border-radius:20px!important;background:linear-gradient(120deg,rgba(8,18,33,.88),rgba(8,18,33,.28)),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1600&q=90') center/cover!important}
+#home .connect-app-hero-copy{padding:8px 4px!important}
+#home .connect-app-hero h1{font-size:clamp(27px,4vw,45px)!important}
+#home .connect-app-hero-art{min-height:230px!important;border-radius:15px!important}
+#home .connect-app-tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:11px!important}
+#home .connect-app-tile{min-height:145px!important;align-items:flex-end!important;gap:5px!important;padding:12px!important;border-radius:15px!important;border:1px solid rgba(255,255,255,.42)!important;overflow:hidden!important;position:relative!important;background-position:center!important;background-size:cover!important;box-shadow:0 10px 24px rgba(0,0,0,.24)!important}
+#home .connect-app-tile::before{content:"";position:absolute!important;inset:0!important;background:linear-gradient(0deg,rgba(4,10,22,.92),rgba(4,10,22,.08) 80%)!important;pointer-events:none!important}
+#home .connect-app-tile>*{position:relative!important;z-index:1!important}
+#home .connect-app-tile-icon{display:none!important}
+#home .connect-app-tile-copy{gap:4px!important}
+#home .connect-app-tile-copy strong{font-size:clamp(12px,1.35vw,15px)!important;text-shadow:0 2px 8px #000!important}
+#home .connect-app-tile-copy small{font-size:10px!important;color:#f0f5fa!important;text-shadow:0 1px 5px #000!important}
+#home .connect-app-tile>b{align-self:flex-end!important;font-size:22px!important}
+#home .connect-app-tile:nth-child(1){background-image:url('https://images.unsplash.com/photo-152 couple?auto=format&fit=crop&w=700&q=85')!important}
+#home .connect-app-tile:nth-child(1){background-image:url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=85')!important}
+#home .connect-app-tile:nth-child(2){background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=85')!important}
+#home .connect-app-tile:nth-child(3){background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85')!important}
+#home .connect-app-tile:nth-child(4){background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=85')!important}
+#home .connect-app-feed{min-height:72px!important;border-radius:14px!important;background:linear-gradient(100deg,rgba(10,74,94,.96),rgba(16,39,65,.98))!important}
+#home .connect-app-extras button{min-height:78px!important;border-radius:12px!important;background:linear-gradient(140deg,rgba(40,54,78,.96),rgba(17,34,52,.98))!important}
+#home .connect-app-intro{border-radius:15px!important;background:linear-gradient(110deg,rgba(40,57,79,.96),rgba(18,36,55,.98))!important}
+#home .discover-footer-line{padding:12px 0 4px!important}
+@media(max-width:760px){
+ #home.connect-app-home{padding:9px 9px 18px!important}
+ #home .connect-app-hero{grid-template-columns:1fr!important;gap:10px!important;min-height:0!important;padding:12px!important}
+ #home .connect-app-hero-art{height:205px!important;min-height:205px!important}
+ #home .connect-app-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #home .connect-app-tile{min-height:128px!important;padding:10px!important}
+ #home .connect-app-tile-copy strong{font-size:13px!important}
+ #home .connect-app-extras{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:370px){#home .connect-app-tile{min-height:112px!important;padding:8px!important}#home .connect-app-tile-copy small{font-size:8px!important}}
+</style>
+
 </body>
 </html>
 
