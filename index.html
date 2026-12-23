@@ -13434,6 +13434,170 @@ body:has(#quickMenu.open) header #quickMenu #memberLogoutButton:not([hidden]){
 }
 </style>
 
+
+<style id="connect-premium-visual-system-2026-12-23">
+/* Connect Premium: gemeinsames Erscheinungsbild für alle bestehenden App-Bereiche.
+   Nur CSS – keine Navigation, Datenbank-, Auth-, Chat- oder Player-Logik wird verändert. */
+:root{
+ --bg:#08091d!important;
+ --surface:#11132d!important;
+ --surface2:#191b3b!important;
+ --surface3:#22244b!important;
+ --line:rgba(177,151,255,.25)!important;
+ --cyan:#63e7ff!important;
+ --ak-cyan:#63e7ff!important;
+ --pink:#ff4fc8!important;
+ --ak-pink:#ff4fc8!important;
+ --gold:#ffd36d!important;
+ --white:#f8f5ff!important;
+ --muted:#c0bdd8!important;
+ --shadow:0 18px 48px rgba(0,0,0,.42),0 0 24px rgba(126,75,255,.12)!important;
+ --connect-glass:rgba(15,16,43,.78)!important;
+ --connect-line:rgba(177,151,255,.25)!important;
+}
+html{background:#08091d!important}
+body{
+ color:#f8f5ff!important;
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(83,91,255,.25),transparent 34%),
+  radial-gradient(ellipse at 88% 18%,rgba(255,58,194,.17),transparent 32%),
+  radial-gradient(ellipse at 50% 100%,rgba(27,139,255,.12),transparent 42%),
+  #08091d!important;
+}
+header{
+ background:linear-gradient(115deg,rgba(13,15,43,.97),rgba(22,14,48,.94))!important;
+ border-bottom:1px solid rgba(115,207,255,.32)!important;
+ box-shadow:0 8px 30px rgba(0,0,0,.28),0 1px 18px rgba(117,73,255,.12)!important;
+ backdrop-filter:blur(18px)!important;
+}
+.brand,.brand a{color:#fff!important}
+.brand-mark.brand-logo{filter:drop-shadow(0 0 12px rgba(255,79,200,.42))}
+main{color:#f8f5ff!important}
+main>.page.active:not(#home){
+ color:#f8f5ff!important;
+}
+main>.page.active:not(#feed){
+ animation:connectPremiumAppear .22s ease-out both;
+}
+@keyframes connectPremiumAppear{from{opacity:.82;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.page h1,.page h2,.page h3,.page h4,
+.panel h1,.panel h2,.panel h3,.panel h4{color:#fbf8ff!important}
+.page p,.panel p,.page small{color:#c6c2df}
+.eyebrow,.page .eyebrow{color:#79eaff!important;letter-spacing:1.55px!important}
+.panel,.card,.profile-summary-card,.profile-follow-dialog,.settings-panel,
+.ai-chat-preview,.ai-profile-panel,.gift-shop,.coin-wallet-card,
+.connect-ai-entry,.connect-ai-entry-note,.feed-composer,.creator-screen-head,
+.members-toolbar,.member-card,.message-card,.inbox-item{
+ border:1px solid rgba(170,145,255,.25)!important;
+ border-radius:15px!important;
+ background:linear-gradient(145deg,rgba(29,28,69,.88),rgba(13,17,43,.94))!important;
+ box-shadow:0 14px 36px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.055)!important;
+}
+button,.button,.primary,.secondary,.outline,
+input[type=button],input[type=submit]{
+ border-radius:10px!important;
+ transition:filter .18s ease,transform .18s ease,box-shadow .18s ease!important;
+}
+button:not(.creator-close):not(.menu-toggle):not(.icon-button),
+.button,.primary{
+ border-color:rgba(255,104,220,.55)!important;
+ background:linear-gradient(110deg,#5b4bdf 0%,#a83fd1 52%,#ef4cb8 100%)!important;
+ color:#fff!important;
+ box-shadow:0 7px 22px rgba(161,65,215,.22)!important;
+}
+button:hover,.button:hover{filter:brightness(1.12)!important;transform:translateY(-1px)}
+button.secondary,.button.secondary,.outline,
+.connect-home-actions .connect-home-secondary{
+ background:rgba(42,47,94,.58)!important;
+ border:1px solid rgba(99,231,255,.46)!important;
+ color:#eafaff!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+input,textarea,select{
+ color:#f8f5ff!important;
+ border:1px solid rgba(143,151,255,.34)!important;
+ border-radius:10px!important;
+ background:rgba(8,11,34,.78)!important;
+}
+input::placeholder,textarea::placeholder{color:#9695b8!important}
+input:focus,textarea:focus,select:focus{
+ border-color:#63e7ff!important;
+ box-shadow:0 0 0 3px rgba(99,231,255,.12),0 0 18px rgba(99,231,255,.12)!important;
+ outline:none!important;
+}
+hr{border-color:rgba(170,145,255,.2)!important}
+a{color:#8cecff}
+#home.connect-home-shell{color:#f8f5ff!important}
+#home .connect-home-hero{
+ border:1px solid rgba(126,163,255,.42)!important;
+ border-radius:20px!important;
+ background:linear-gradient(125deg,rgba(22,23,63,.97),rgba(37,18,66,.94))!important;
+ box-shadow:0 22px 58px rgba(0,0,0,.42),0 0 28px rgba(103,83,255,.16)!important;
+}
+#home .connect-home-hero-copy{
+ background:radial-gradient(ellipse at 0% 0%,rgba(112,81,255,.24),transparent 60%),linear-gradient(145deg,#191a49,#11152f)!important;
+}
+#home .connect-home-kicker,#home .connect-home-section-head small,
+#home .connect-home-intro>div>small{color:#70eaff!important}
+#home .connect-home-kicker span{background:linear-gradient(90deg,#63e7ff,#ff4fc8)!important}
+#home .connect-home-hero h1{color:#fff!important}
+#home .connect-home-hero h1 em{color:#ff83dc!important}
+#home .connect-home-hero-copy>p{color:#d0cce8!important}
+#home .connect-home-actions button{
+ border:1px solid rgba(255,105,220,.72)!important;
+ border-radius:11px!important;
+ background:linear-gradient(110deg,#514ce0,#a43ed2 58%,#ed4cb9)!important;
+ color:#fff!important;
+ box-shadow:0 8px 24px rgba(178,58,206,.24)!important;
+}
+#home .connect-home-actions .connect-home-secondary{
+ background:rgba(31,42,88,.62)!important;
+ border-color:rgba(99,231,255,.56)!important;
+ color:#effcff!important;
+}
+#home .connect-home-proof{color:#b9b8d7!important}
+#home .connect-home-proof span{color:#63e7ff!important}
+#home .connect-home-visual{
+ border:1px solid rgba(255,93,214,.48)!important;
+ border-radius:15px!important;
+ box-shadow:0 18px 44px rgba(0,0,0,.36),0 0 26px rgba(255,79,200,.12)!important;
+}
+#home .connect-home-photo-caption small,#home .connect-home-photo-index span{color:#72eaff!important}
+#home .discover-feed-panel{
+ border:1px solid rgba(117,195,255,.42)!important;
+ border-radius:17px!important;
+ background:linear-gradient(120deg,rgba(25,28,72,.98),rgba(20,18,52,.98))!important;
+ box-shadow:0 15px 38px rgba(0,0,0,.3),0 0 22px rgba(86,106,255,.12)!important;
+}
+#home .discover-feed-art{border-right:1px solid rgba(255,79,200,.28)!important}
+#home .discover-feed-copy{background:linear-gradient(120deg,#1d1b50,#121632)!important}
+#home .discover-feed-copy .discover-eyebrow{color:#63e7ff!important}
+#home .discover-small-button{
+ border:1px solid rgba(99,231,255,.5)!important;
+ border-radius:9px!important;
+ background:linear-gradient(110deg,rgba(76,75,190,.65),rgba(171,51,158,.62))!important;
+ color:#fff!important;
+}
+#home .discover-footer-line span{color:#ff79d8!important}
+#home .discover-footer-line i{background:#63e7ff!important}
+#chat .panel{
+ background:linear-gradient(155deg,rgba(26,27,67,.96),rgba(11,15,39,.98))!important;
+ border-color:rgba(99,231,255,.3)!important;
+}
+#chat .chat-box{
+ border:1px solid rgba(157,133,255,.2)!important;
+ border-radius:14px!important;
+ background:rgba(7,10,31,.64)!important;
+}
+#chat .chat-compose textarea{border-radius:13px!important}
+@media(max-width:760px){
+ #home .connect-home-hero{border-radius:16px!important}
+ #home .connect-home-visual{border-radius:13px!important}
+ .panel,.card,.profile-summary-card,.settings-panel,.ai-chat-preview{border-radius:13px!important}
+}
+@media(prefers-reduced-motion:reduce){main>.page.active:not(#feed){animation:none!important}}
+</style>
+
 </body>
 </html>
 
