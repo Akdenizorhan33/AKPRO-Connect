@@ -6392,7 +6392,7 @@ main{width:min(100% - 34px,1220px);padding:24px 0 64px}
   <nav class="connect-browser-nav" aria-label="Seitenverlauf">
     <button type="button" id="connectNavBack" onclick="goBack()" aria-label="Zurück" title="Zurück" disabled>‹</button>
     <button type="button" id="connectNavForward" onclick="goForward()" aria-label="Vorwärts" title="Vorwärts" disabled>›</button>
-    <button type="button" id="connectNavHome" onclick="connectGoHome()" aria-label="Zum Feed" title="Zum Feed">⌂</button>
+    <button type="button" id="connectNavHome" onclick="connectGoHome()" aria-label="Zur Startseite" title="Zur Startseite">⌂</button>
   </nav>
   <span>Du befindest dich hier:</span><strong id="connectLocationName">Startseite</strong>
 </div>
@@ -6419,22 +6419,44 @@ main{width:min(100% - 34px,1220px);padding:24px 0 64px}
     </div>
   </div>
 
-  <div class="discover-lower-grid">
-    <article class="discover-feed-panel">
-      <div class="discover-feed-art" role="button" tabindex="0" onclick="showPage('feed')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('feed')}">
-        <video id="homeShowcaseVideo" class="discover-feed-showcase-video" muted autoplay playsinline webkit-playsinline preload="metadata" aria-label="Connect Social Vorschau"></video>
-        <span>CONNECT SOCIAL</span>
-        <b>Momente teilen.<br>Menschen entdecken.</b>
-        <small class="home-feed-empty-note">Öffne den Feed und entdecke die Community.</small>
-      </div>
-      <div class="discover-feed-copy">
-        <div class="discover-eyebrow">DEINE COMMUNITY</div>
-        <h3>Der Connect Feed</h3>
-        <p>Videos und Einblicke aus dem Alltag der Community – als eigener Bereich neben dem Kennenlernen.</p>
-        <button type="button" class="discover-small-button" onclick="showPage('feed')">Zum Social Feed ↗</button>
-      </div>
-    </article>
-  </div>
+  <section class="connect-home-features" aria-label="Connect Bereiche">
+    <div class="connect-home-section-title">
+      <div><small>ENTDECKE CONNECT</small><h2>Alles beginnt mit einer Begegnung.</h2></div>
+      <span>MEET · CONNECT · DISCOVER</span>
+    </div>
+    <div class="connect-home-feature-grid">
+      <button type="button" class="connect-home-feature" style="--feature-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85')" onclick="showPage(currentUser?'members':'register')">
+        <span class="feature-number">01</span><span class="feature-copy"><small>NEUE MENSCHEN</small><strong>Kennenlernen</strong><em>Finde Menschen, die zu dir passen.</em></span><b class="feature-arrow">↗</b>
+      </button>
+      <button type="button" class="connect-home-feature" style="--feature-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85')" onclick="showPage(currentUser?'ai':'register')">
+        <span class="feature-number">02</span><span class="feature-copy"><small>DEIN GESPRÄCH</small><strong>KI-Chat</strong><em>Unterhalte dich mit deinem KI-Begleiter.</em></span><b class="feature-arrow">↗</b>
+      </button>
+      <button type="button" class="connect-home-feature" style="--feature-image:url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85')" onclick="showPage('feed')">
+        <span class="feature-number">03</span><span class="feature-copy"><small>DEINE MOMENTE</small><strong>Connect Feed</strong><em>Zeig, was dich bewegt und begeistert.</em></span><b class="feature-arrow">↗</b>
+      </button>
+      <button type="button" class="connect-home-feature" style="--feature-image:url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85')" onclick="showPage(currentUser?'inbox':'register')">
+        <span class="feature-number">04</span><span class="feature-copy"><small>IN VERBINDUNG BLEIBEN</small><strong>Posteingang</strong><em>Deine echten Gespräche an einem Ort.</em></span><b class="feature-arrow">↗</b>
+      </button>
+    </div>
+  </section>
+
+  <section class="connect-home-moments">
+    <div class="connect-home-moments-copy">
+      <small>CONNECT MOMENTE</small><h2>Einblicke, die Menschen näherbringen.</h2>
+      <p>Entdecke Vorstellungsvideos und kleine Ausschnitte aus dem Alltag der Connect Community – in unserem eigenen Videoplayer.</p>
+      <button type="button" onclick="showPage('feed')">Zum Connect Feed <span>↗</span></button>
+    </div>
+    <div class="connect-home-video-frame" role="button" tabindex="0" aria-label="Connect Feed öffnen" onclick="showPage('feed')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('feed')}">
+      <video id="homeShowcaseVideo" class="discover-feed-showcase-video" muted autoplay playsinline webkit-playsinline preload="metadata" controls aria-label="Connect Momente Videovorschau"></video>
+      <div class="connect-home-video-overlay"><span>CONNECT ORIGINALS</span><strong>Dein Moment.<br>Deine Geschichte.</strong><b>▶</b></div>
+    </div>
+  </section>
+
+  <section class="connect-home-wallet">
+    <div class="connect-home-wallet-icon">✦</div>
+    <div><small>DEIN CONNECT WALLET</small><h2>Connect Coins</h2><p>Verschenke kleine Aufmerksamkeiten und entdecke die Extras von Connect.</p></div>
+    <button type="button" onclick="showPage(currentUser?'wallet':'register')">Wallet öffnen <span>→</span></button>
+  </section>
   <div class="discover-footer-line"><span>CONNECT</span><i></i> Meet. Connect. Discover. <i></i> by AKPROMEDIA</div>
 </section>
 
@@ -13601,3 +13623,105 @@ a{color:#8cecff}
 </body>
 </html>
 
+\n<style id="connect-light-home-opening-2026-12-23">
+/* Connect Startseite – freigegebene helle Lavender-Milk-Richtung. */
+body:has(#home.page.active){
+  color:#554a68!important;
+  background:radial-gradient(ellipse at 12% 0%,rgba(226,210,249,.78),transparent 40%),linear-gradient(180deg,#f8f5fc 0%,#fdfaff 58%,#f4effa 100%)!important;
+}
+body:has(#home.page.active) header{
+  background:rgba(255,255,255,.9)!important;border-bottom:1px solid #e8def2!important;
+  box-shadow:0 6px 24px rgba(111,83,145,.08)!important;backdrop-filter:blur(18px)!important;
+}
+body:has(#home.page.active) .brand,body:has(#home.page.active) .brand a{color:#65527e!important}
+body:has(#home.page.active) #connectLocationBar{background:rgba(255,255,255,.76)!important;color:#887b99!important;border-color:#eee6f5!important}
+body:has(#home.page.active) #connectLocationBar strong{color:#725a92!important}
+body:has(#home.page.active) main{color:#594e69!important}
+#home.page.active{display:block!important}
+#home.connect-home-shell{max-width:1220px!important;padding:12px 0 42px!important;color:#594e69!important}
+#home .connect-home-hero{
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;min-height:450px!important;
+  border:1px solid rgba(220,207,236,.95)!important;border-radius:26px!important;
+  background:linear-gradient(135deg,#fff 0%,#f4edfb 100%)!important;
+  box-shadow:0 18px 48px rgba(110,84,145,.13)!important;
+}
+#home .connect-home-hero-copy{padding:clamp(28px,4.6vw,58px)!important;background:linear-gradient(145deg,#fff 0%,#f4effb 100%)!important}
+#home .connect-home-kicker{color:#9a78bd!important;letter-spacing:1.7px!important}
+#home .connect-home-kicker span{background:linear-gradient(90deg,#c7a6e9,#e8b6d2)!important}
+#home .connect-home-hero h1{color:#57466f!important;font-size:clamp(36px,4.4vw,58px)!important;letter-spacing:-1.7px!important}
+#home .connect-home-hero h1 em{color:#a27cbe!important}
+#home .connect-home-hero-copy>p{color:#786b88!important;font-size:14px!important;line-height:1.8!important}
+#home .connect-home-actions button{min-height:46px!important;padding:0 18px!important;border:1px solid #c9afe2!important;border-radius:13px!important;background:linear-gradient(110deg,#a98bcf,#d5a9d2)!important;color:#fff!important;box-shadow:0 8px 20px rgba(157,122,190,.18)!important}
+#home .connect-home-actions .connect-home-secondary{background:#fff!important;color:#80659c!important;border-color:#e1d4ed!important}
+#home .connect-home-proof{color:#9a8da8!important}
+#home .connect-home-proof span{color:#bb91d5!important}
+#home .connect-home-visual{min-height:450px!important;border-radius:0 24px 24px 0!important;background:#eee5f6!important;box-shadow:none!important;border:0!important}
+#home .connect-home-main-photo{min-height:450px!important;object-fit:cover!important}
+#home .connect-home-photo-shade{background:linear-gradient(0deg,rgba(45,29,60,.55),transparent 64%)!important}
+#home .connect-home-photo-caption small,#home .connect-home-photo-index span{color:#f5e9ff!important}
+#home .connect-home-section-title{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:34px 2px 16px}
+#home .connect-home-section-title small,#home .connect-home-moments-copy>small,#home .connect-home-wallet small{color:#a17cbd;font-size:10px;font-weight:850;letter-spacing:1.8px}
+#home .connect-home-section-title h2{margin:6px 0 0;color:#5d4c73;font-size:clamp(22px,3vw,31px);letter-spacing:-.7px}
+#home .connect-home-section-title>span{color:#a395b1;font-size:9px;letter-spacing:1.5px}
+#home .connect-home-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#home .connect-home-feature{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;
+  min-height:228px;padding:15px;text-align:left;overflow:hidden;border:1px solid rgba(226,214,238,.9)!important;
+  border-radius:19px!important;background-image:linear-gradient(0deg,rgba(48,34,65,.82),rgba(48,34,65,.02) 76%),var(--feature-image)!important;
+  background-size:cover!important;background-position:center!important;box-shadow:0 12px 28px rgba(111,84,140,.13)!important;
+}
+#home .connect-home-feature:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(255,255,255,.16),transparent 42%);pointer-events:none}
+#home .connect-home-feature .feature-number{position:relative;align-self:flex-start;padding:6px 9px;border:1px solid rgba(255,255,255,.52);border-radius:20px;background:rgba(255,255,255,.2);color:white;font-size:10px;backdrop-filter:blur(8px)}
+#home .connect-home-feature .feature-copy{position:relative;display:flex;flex-direction:column;gap:5px;color:#fff}
+#home .connect-home-feature .feature-copy small{color:#f0e5f8;font-size:9px;font-weight:800;letter-spacing:1.3px}
+#home .connect-home-feature .feature-copy strong{color:#fff;font-size:21px;letter-spacing:-.4px}
+#home .connect-home-feature .feature-copy em{color:#f6effb;font-size:11px;font-style:normal;line-height:1.4}
+#home .connect-home-feature .feature-arrow{position:absolute;right:14px;bottom:15px;color:#fff;font-size:18px}
+#home .connect-home-moments{display:grid;grid-template-columns:.82fr 1.18fr;gap:24px;align-items:center;margin-top:34px;padding:22px;border:1px solid #e8dff0;border-radius:23px;background:linear-gradient(125deg,#fff,#f3edf9);box-shadow:0 14px 34px rgba(111,84,140,.09)}
+#home .connect-home-moments-copy h2{margin:8px 0;color:#5d4c73;font-size:clamp(23px,3vw,34px);line-height:1.12}
+#home .connect-home-moments-copy p{color:#82758f;font-size:13px;line-height:1.7}
+#home .connect-home-moments-copy button,#home .connect-home-wallet button{min-height:42px;padding:0 15px;border:1px solid #c9afe2!important;border-radius:12px!important;background:linear-gradient(110deg,#a98bcf,#d5a9d2)!important;color:#fff!important}
+#home .connect-home-video-frame{position:relative;min-height:260px;overflow:hidden;border-radius:17px;background:linear-gradient(135deg,#cdb8e4,#9b83b9);cursor:pointer}
+#home .connect-home-video-frame video{display:block;width:100%;height:100%;min-height:260px;object-fit:cover;background:transparent}
+#home .connect-home-video-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:end;align-items:flex-start;gap:7px;padding:20px;background:linear-gradient(0deg,rgba(42,27,56,.65),transparent 65%);pointer-events:none}
+#home .connect-home-video-overlay span{color:#f5eafa;font-size:9px;font-weight:800;letter-spacing:1.5px}
+#home .connect-home-video-overlay strong{color:white;font-size:clamp(20px,3vw,29px);line-height:1.1}
+#home .connect-home-video-overlay b{position:absolute;right:18px;top:18px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.83);color:#9674b1;font-size:15px}
+#home .connect-home-wallet{display:flex;align-items:center;gap:17px;margin-top:20px;padding:18px 21px;border:1px solid #e5d8ef;border-radius:20px;background:linear-gradient(110deg,#fff,#f5edf9);box-shadow:0 10px 28px rgba(111,84,140,.08)}
+#home .connect-home-wallet-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#e7d8f4,#f6dce9);color:#9c78ba;font-size:25px}
+#home .connect-home-wallet h2{margin:3px 0;color:#655078;font-size:20px}
+#home .connect-home-wallet p{margin:0;color:#897c95;font-size:12px;line-height:1.5}
+#home .connect-home-wallet button{margin-left:auto;white-space:nowrap}
+#home .discover-footer-line{color:#a395b1!important;margin-top:28px!important}
+#home .discover-footer-line span{color:#9d7cba!important}
+#home .discover-footer-line i{background:#d2b7e5!important}
+@media(max-width:850px){
+ #home .connect-home-hero{grid-template-columns:1fr!important}
+ #home .connect-home-visual{height:300px!important;min-height:300px!important;border-radius:0 0 22px 22px!important}
+ #home .connect-home-main-photo{height:300px!important;min-height:300px!important}
+ #home .connect-home-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #home .connect-home-moments{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ #home.connect-home-shell{padding:5px 0 28px!important}
+ #home .connect-home-hero{gap:0!important;padding:0!important}
+ #home .connect-home-hero-copy{padding:24px 19px!important}
+ #home .connect-home-hero h1{font-size:clamp(34px,9vw,44px)!important}
+ #home .connect-home-hero-copy>p{font-size:12px!important}
+ #home .connect-home-visual{height:250px!important;min-height:250px!important}
+ #home .connect-home-main-photo{height:250px!important;min-height:250px!important}
+ #home .connect-home-section-title{display:block;margin:27px 2px 13px}
+ #home .connect-home-section-title>span{display:block;margin-top:7px}
+ #home .connect-home-feature-grid{gap:10px}
+ #home .connect-home-feature{min-height:185px;padding:12px;border-radius:16px!important}
+ #home .connect-home-feature .feature-copy strong{font-size:17px}
+ #home .connect-home-feature .feature-copy em{font-size:10px}
+ #home .connect-home-moments{gap:14px;margin-top:24px;padding:14px;border-radius:18px}
+ #home .connect-home-video-frame,#home .connect-home-video-frame video{min-height:220px}
+ #home .connect-home-wallet{align-items:flex-start;flex-wrap:wrap;padding:15px}
+ #home .connect-home-wallet-icon{flex-basis:42px;width:42px;height:42px}
+ #home .connect-home-wallet>div:nth-child(2){flex:1;min-width:0}
+ #home .connect-home-wallet button{margin:0 0 0 58px}
+}
+@media(max-width:390px){#home .connect-home-feature{min-height:170px}}
+</style>
