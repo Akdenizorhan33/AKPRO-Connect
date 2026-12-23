@@ -7919,14 +7919,14 @@ function showPage(id, navigationMode){
 }
 
 function goHome(){
-  showPage("feed");
+  showPage("home");
 }
 
 function goBack(){
   if(connectPageHistoryIndex>0){
     showPage(connectPageHistory[connectPageHistoryIndex-1],"back");
-  }else if(document.querySelector(".page.active")?.id!=="feed"){
-    showPage("feed");
+  }else if(document.querySelector(".page.active")?.id!=="home"){
+    showPage("home");
   }
 }
 
@@ -7937,7 +7937,7 @@ function goForward(){
 }
 
 function connectGoHome(){
-  showPage("feed");
+  showPage("home");
 }
 
 function accountAction() {
@@ -13620,10 +13620,7 @@ a{color:#8cecff}
 @media(prefers-reduced-motion:reduce){main>.page.active:not(#feed){animation:none!important}}
 </style>
 
-</body>
-</html>
-
-\n<style id="connect-light-home-opening-2026-12-23">
+<style id="connect-light-home-opening-2026-12-23">
 /* Connect Startseite – freigegebene helle Lavender-Milk-Richtung. */
 body:has(#home.page.active){
   color:#554a68!important;
@@ -13725,3 +13722,8 @@ body:has(#home.page.active) main{color:#594e69!important}
 }
 @media(max-width:390px){#home .connect-home-feature{min-height:170px}}
 </style>
+
+</body>
+</html>
+
+\n
