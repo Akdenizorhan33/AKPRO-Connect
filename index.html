@@ -7765,9 +7765,20 @@ function accountAction() {
   window.addEventListener("popstate",()=>{
     const menu=document.getElementById("quickMenu");
     const toggle=document.getElementById("menuToggle");
+
+    // Ein Zurück-Schritt, den closeMenu() selbst ausgelöst hat,
+    // darf NICHT zusätzlich die Connect-Seite zurücknavigieren.
+    if(window.__connectIgnoreMenuPopstate){
+      window.__connectIgnoreMenuPopstate=false;
+      window.__connectMenuBackEntry=false;
+      try{history.pushState({connectStay:true},"",location.href);}catch(error){}
+      return;
+    }
+
     if(menu&&menu.classList.contains("open")){
       menu.classList.remove("open");
       document.body.classList.remove("connect-menu-open");
+      window.__connectMenuBackEntry=false;
       if(toggle){
         toggle.setAttribute("aria-expanded","false");
         toggle.setAttribute("aria-label","Menü öffnen");
@@ -13126,6 +13137,37 @@ footer{color:#91a4b2!important}
  .panel,.member,.profile-summary-card,.connect-intro-video-card{border-radius:15px!important}
 }
 @media(prefers-reduced-motion:reduce){.page.active{animation:none!important}}
+</style>
+
+
+<style id="connect-navigation-repair-2026-12">
+/* Reparatur: Menü darf nicht durch alte, widersprüchliche Breitenregeln schrumpfen. */
+body:has(#quickMenu.open) header #quickMenu{
+  box-sizing:border-box!important;
+  width:min(286px,82vw)!important;
+  max-width:286px!important;
+  padding:calc(12px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom))!important;
+  gap:3px!important;
+}
+body:has(#quickMenu.open) header #quickMenu button{
+  width:100%!important;max-width:100%!important;min-height:34px!important;
+  margin:0 0 3px!important;padding:8px 10px!important;
+  font-size:12px!important;line-height:1.25!important;
+  white-space:normal!important;overflow-wrap:normal!important;
+}
+body:has(#quickMenu.open) header #quickMenu .menu-caption{
+  padding:8px 9px 3px!important;margin:2px 0 0!important;
+  font-size:9px!important;line-height:1.2!important;
+}
+body:has(#quickMenu.open) header #quickMenu .menu-divider{
+  margin:4px 4px!important;flex:0 0 1px!important;
+}
+body:has(#quickMenu.open) header #quickMenu #memberLogoutButton:not([hidden]){
+  position:sticky!important;bottom:0!important;min-height:42px!important;
+}
+@media(max-width:380px){
+  body:has(#quickMenu.open) header #quickMenu{width:min(270px,84vw)!important;max-width:270px!important}
+}
 </style>
 
 </body>
