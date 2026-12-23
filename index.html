@@ -6246,8 +6246,10 @@ header .quick-menu.open{
       </div>
     </div>
     <div class="connect-v2-hero-photo" aria-label="Connect – Menschen kennenlernen">
-      <div class="connect-v2-photo-caption"><small>CONNECT · DEIN MOMENT</small><strong>Neue Menschen.<br>Neue Möglichkeiten.</strong></div>
-      <div class="connect-v2-photo-dots"><i></i><i></i><i></i></div>
+      <div class="connect-v2-photo-slide is-active" data-v2-slide="0"><div class="connect-v2-photo-caption"><small>01 · KENNENLERNEN</small><strong>Neue Menschen.<br>Neue Möglichkeiten.</strong></div></div>
+      <div class="connect-v2-photo-slide" data-v2-slide="1"><div class="connect-v2-photo-caption"><small>02 · CONNECT KI</small><strong>Entdecke neue<br>Gesprächspartner.</strong></div></div>
+      <div class="connect-v2-photo-slide" data-v2-slide="2"><div class="connect-v2-photo-caption"><small>03 · DEIN AUFTRITT</small><strong>Zeig der Welt,<br>wer du bist.</strong></div></div>
+      <div class="connect-v2-photo-dots"><i class="active"></i><i></i><i></i></div>
     </div>
   </div>
 
@@ -13260,6 +13262,20 @@ body:has(#quickMenu.open) header #quickMenu #memberLogoutButton:not([hidden]){
 }
 @media(max-width:370px){#home .connect-v2-app{min-height:116px!important;padding:8px!important}#home .connect-v2-app small{font-size:8px!important}}
 </style>
+
+
+<style id="connect-v2-carousel-style">
+#home .connect-v2-photo-slide{position:absolute!important;inset:0!important;display:block!important;opacity:0!important;visibility:hidden!important;transition:opacity .55s ease!important;background-position:center!important;background-size:cover!important}
+#home .connect-v2-photo-slide.is-active{opacity:1!important;visibility:visible!important}
+#home .connect-v2-photo-slide:nth-child(1){background-image:linear-gradient(0deg,rgba(5,15,28,.76),rgba(5,15,28,.02) 70%),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=88')!important}
+#home .connect-v2-photo-slide:nth-child(2){background-image:linear-gradient(0deg,rgba(5,15,28,.76),rgba(5,15,28,.02) 70%),url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=88')!important}
+#home .connect-v2-photo-slide:nth-child(3){background-image:linear-gradient(0deg,rgba(5,15,28,.76),rgba(5,15,28,.02) 70%),url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1400&q=88')!important}
+#home .connect-v2-photo-slide .connect-v2-photo-caption{position:absolute!important;left:20px!important;bottom:28px!important}
+#home .connect-v2-photo-dots i.active{width:30px!important;background:#9cebf3!important}
+</style>
+<script id="connect-v2-home-carousel">
+(function(){function init(){const root=document.querySelector('#home .connect-v2-hero-photo');if(!root||root.dataset.v2Ready)return;const slides=[...root.querySelectorAll('.connect-v2-photo-slide')],dots=[...root.querySelectorAll('.connect-v2-photo-dots i')];if(!slides.length)return;let n=0;function show(i){n=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('is-active',j===n));dots.forEach((d,j)=>d.classList.toggle('active',j===n))}root.dataset.v2Ready='1';show(0);window.setInterval(()=>{if(document.getElementById('home')?.classList.contains('active'))show(n+1)},5200)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();
+</script>
 
 </body>
 </html>
