@@ -13279,153 +13279,191 @@ body:has(#quickMenu.open) header #quickMenu #memberLogoutButton:not([hidden]){
 
 
 <style id="connect-home-premium-redesign-2026-12-23">
-/* CONNECT HOME — premium, image-led app landing. Functionality and destinations stay unchanged. */
+
+/* CONNECT — HIGH-TECH EDITORIAL REDESIGN
+   Nur Darstellung: bestehende HTML-Struktur, Navigation und Funktionen bleiben erhalten. */
+:root{
+ --connect-steel:#aebdc8;--connect-cyan:#8fe5ee;--connect-red:#ff626d;
+ --connect-ink:#08131f;--connect-panel:#132435;--connect-line:rgba(193,218,231,.22);
+}
 #home.page.active{
-  width:100%!important;max-width:none!important;margin:0!important;
-  padding:clamp(10px,2.2vw,26px)!important;
-  background:
-    radial-gradient(ellipse at 12% 0%,rgba(83,190,207,.12),transparent 36%),
-    linear-gradient(160deg,#0a1420 0%,#101e2b 52%,#0a111c 100%)!important;
-  color:#f7fbff!important;overflow-x:hidden!important;
+ width:100%!important;max-width:none!important;margin:0!important;
+ padding:clamp(10px,2.4vw,30px)!important;overflow-x:hidden!important;
+ background:linear-gradient(145deg,#091521 0%,#102334 52%,#09131f 100%)!important;
+ color:#f5f8fa!important;
 }
 #home .connect-v2-hero{
-  position:relative!important;display:block!important;
-  width:100%!important;height:clamp(540px,76svh,780px)!important;min-height:540px!important;
-  padding:0!important;margin:0!important;overflow:hidden!important;
-  border:1px solid rgba(208,238,245,.28)!important;border-radius:26px!important;
-  background:#132537!important;
-  box-shadow:0 28px 75px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.28)!important;
+ display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+ gap:0!important;min-height:clamp(440px,54vw,620px)!important;padding:0!important;
+ overflow:hidden!important;border:1px solid var(--connect-line)!important;border-radius:8px!important;
+ background:#102131!important;box-shadow:0 24px 60px rgba(0,0,0,.38)!important;
+}
+#home .connect-v2-hero-copy{
+ align-self:center!important;padding:clamp(24px,5vw,68px)!important;order:1!important;
+ background:linear-gradient(135deg,#172c3e,#0d1c2a)!important;
+}
+#home .connect-v2-eyebrow,#home .connect-v2-heading small{
+ color:var(--connect-cyan)!important;font-size:9px!important;letter-spacing:2.2px!important;font-weight:850!important;
+}
+#home .connect-v2-hero h1{
+ margin:18px 0!important;font-size:clamp(36px,5.2vw,66px)!important;
+ line-height:1.01!important;letter-spacing:-2px!important;color:#fff!important;
+}
+#home .connect-v2-hero h1 em{font-style:normal!important;color:#9cebf0!important}
+#home .connect-v2-hero-copy p{
+ max-width:490px!important;color:#d1dee6!important;font-size:14px!important;line-height:1.75!important;
+}
+#home .connect-v2-hero-actions{display:flex!important;gap:9px!important;flex-wrap:wrap!important}
+#home .connect-v2-hero-actions button{
+ min-height:44px!important;padding:0 17px!important;border-radius:5px!important;
+ background:linear-gradient(110deg,#a5edf0,#d8e8eb)!important;color:#0c1d29!important;
+ font-size:12px!important;box-shadow:none!important;
+}
+#home .connect-v2-hero-actions .connect-v2-ghost{
+ background:transparent!important;color:#eaf5f7!important;border:1px solid rgba(204,231,238,.5)!important;
 }
 #home .connect-v2-hero-photo{
-  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
-  min-height:0!important;border-radius:0!important;background:none!important;
+ position:relative!important;order:2!important;min-height:100%!important;height:100%!important;
+ border-radius:0!important;overflow:hidden!important;background:#172b3b!important;
 }
 #home .connect-v2-photo-slide{background-position:center 38%!important;background-size:cover!important}
 #home .connect-v2-photo-slide:after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,rgba(4,12,22,.86) 0%,rgba(4,12,22,.5) 45%,rgba(4,12,22,.08) 100%),
-    linear-gradient(0deg,rgba(3,10,18,.74),transparent 58%);
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,rgba(4,12,20,.78),transparent 58%),linear-gradient(90deg,rgba(4,12,20,.16),transparent 60%);
 }
-#home .connect-v2-hero-copy{
-  position:absolute!important;z-index:3!important;left:clamp(22px,5vw,68px)!important;
-  bottom:clamp(62px,10vh,105px)!important;width:min(600px,78%)!important;
-  padding:0!important;align-self:auto!important;
-}
-#home .connect-v2-eyebrow{font-size:10px!important;letter-spacing:2.5px!important;color:#b9f4f7!important}
-#home .connect-v2-hero h1{
-  max-width:650px!important;font-size:clamp(38px,6.6vw,76px)!important;
-  line-height:.99!important;letter-spacing:-2.2px!important;margin:18px 0!important;
-  text-shadow:0 4px 24px rgba(0,0,0,.35)!important;
-}
-#home .connect-v2-hero h1 em{color:#a7f1f3!important}
-#home .connect-v2-hero-copy p{max-width:490px!important;font-size:clamp(14px,1.5vw,17px)!important;line-height:1.65!important;color:#eef6fa!important}
-#home .connect-v2-hero-actions{gap:11px!important}
-#home .connect-v2-hero-actions button{
-  min-height:49px!important;padding:0 22px!important;border-radius:12px!important;
-  font-size:13px!important;font-weight:750!important;
-  background:linear-gradient(120deg,#a8eff2,#e3f5f3)!important;color:#102334!important;
-  box-shadow:0 9px 26px rgba(5,14,24,.25)!important;
-}
-#home .connect-v2-hero-actions .connect-v2-ghost{
-  background:rgba(7,18,31,.38)!important;color:#fff!important;
-  border:1px solid rgba(230,250,255,.62)!important;backdrop-filter:blur(16px)!important;
-}
-#home .connect-v2-photo-caption{left:auto!important;right:24px!important;bottom:24px!important;z-index:3!important}
-#home .connect-v2-photo-caption strong{font-size:13px!important;text-align:right!important}
-#home .connect-v2-photo-dots{left:clamp(22px,5vw,68px)!important;bottom:25px!important;z-index:4!important}
-#home .connect-v2-heading{margin:34px 3px 14px!important}
-#home .connect-v2-heading h2{font-size:clamp(22px,3vw,30px)!important;letter-spacing:-.6px!important}
-#home .connect-v2-app-grid{
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:14px!important;
-}
+#home .connect-v2-photo-caption{left:25px!important;right:20px!important;bottom:30px!important;z-index:2!important}
+#home .connect-v2-photo-caption small{font-size:9px!important;letter-spacing:2px!important;color:#a6edf1!important}
+#home .connect-v2-photo-caption strong{font-size:clamp(22px,3vw,34px)!important;line-height:1.12!important;color:#fff!important}
+#home .connect-v2-photo-dots{left:25px!important;bottom:15px!important;z-index:3!important}
+#home .connect-v2-photo-dots i{height:3px!important;border-radius:0!important}
+#home .connect-v2-heading{margin:38px 2px 15px!important}
+#home .connect-v2-heading h2{margin:5px 0 0!important;font-size:clamp(21px,3vw,29px)!important;color:#f5f9fb!important}
+#home .connect-v2-app-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
 #home .connect-v2-app{
-  min-height:clamp(175px,25vw,260px)!important;padding:20px!important;
-  border-radius:20px!important;border:1px solid rgba(215,241,247,.3)!important;
-  box-shadow:0 16px 34px rgba(0,0,0,.28)!important;
-  transition:transform .2s ease,border-color .2s ease!important;
+ min-height:clamp(170px,22vw,245px)!important;padding:17px!important;
+ border-radius:6px!important;border:1px solid rgba(215,237,243,.25)!important;
+ box-shadow:0 14px 30px rgba(0,0,0,.27)!important;
 }
-#home .connect-v2-app:before{
-  background:linear-gradient(0deg,rgba(3,10,18,.94) 0%,rgba(3,10,18,.25) 75%)!important;
-}
-#home .connect-v2-app:active{transform:scale(.985)!important}
-#home .connect-v2-app-label{font-size:9px!important;letter-spacing:1.7px!important}
-#home .connect-v2-app strong{font-size:clamp(19px,2.5vw,27px)!important}
-#home .connect-v2-app small{font-size:11px!important}
+#home .connect-v2-app:before{background:linear-gradient(0deg,rgba(3,10,18,.94),rgba(3,10,18,.05) 82%)!important}
+#home .connect-v2-app-label{font-size:8px!important;letter-spacing:1.5px!important;color:#a9edf1!important}
+#home .connect-v2-app strong{font-size:clamp(16px,2vw,22px)!important;color:#fff!important}
+#home .connect-v2-app small{font-size:10px!important;color:#e1eaf0!important}
 #home .connect-v2-feed{
-  min-height:145px!important;margin-top:16px!important;padding:20px!important;
-  border-radius:20px!important;border:1px solid rgba(196,235,243,.26)!important;
-  background:linear-gradient(110deg,rgba(27,52,68,.96),rgba(12,28,42,.96))!important;
-  box-shadow:0 15px 32px rgba(0,0,0,.25)!important;
+ min-height:112px!important;margin-top:14px!important;padding:12px!important;
+ border-radius:6px!important;border:1px solid rgba(151,221,231,.35)!important;
+ background:linear-gradient(100deg,#193c50,#10283a)!important;box-shadow:none!important;
 }
-#home .connect-v2-feed-copy strong{font-size:25px!important}
-#home .connect-v2-feed-copy em{font-size:12px!important}
-#home .connect-v2-discover{margin-top:24px!important}
-#home .connect-v2-extra-grid{gap:12px!important}
+#home .connect-v2-feed-photo{border-radius:3px!important}
+#home .connect-v2-feed-copy strong{font-size:22px!important}
+#home .connect-v2-feed-copy em{font-size:11px!important}
+#home .connect-v2-discover{margin-top:32px!important}
+#home .connect-v2-extra-grid{gap:10px!important}
 #home .connect-v2-extra-grid button{
-  min-height:115px!important;border-radius:16px!important;
-  border:1px solid rgba(194,229,238,.2)!important;
-  background:linear-gradient(145deg,rgba(38,59,76,.94),rgba(14,29,44,.96))!important;
+ min-height:88px!important;padding:13px!important;border-radius:5px!important;
+ border:1px solid rgba(185,215,228,.22)!important;
+ background:linear-gradient(120deg,#1b3448,#102333)!important;text-align:left!important;
 }
+#home .connect-v2-extra-grid button span{font-size:17px!important;color:#9cebf0!important}
+#home .connect-v2-extra-grid button strong{font-size:12px!important}
 #home .connect-v2-intro{
-  margin-top:22px!important;padding:clamp(20px,4vw,36px)!important;
-  border-radius:22px!important;border:1px solid rgba(192,231,239,.24)!important;
-  background:linear-gradient(120deg,rgba(39,66,79,.96),rgba(17,34,49,.96))!important;
-  box-shadow:0 16px 36px rgba(0,0,0,.24)!important;
+ margin-top:22px!important;padding:clamp(20px,3vw,32px)!important;
+ border-radius:6px!important;border:1px solid rgba(185,215,228,.24)!important;
+ background:linear-gradient(110deg,#1b3548,#102333)!important;
 }
-#home .connect-v2-intro h2{font-size:clamp(24px,3vw,34px)!important}
+#home .connect-v2-intro h2{font-size:clamp(22px,3vw,30px)!important;color:#fff!important}
+#home .connect-v2-intro p{color:#d0dce4!important}
 #home .connect-v2-intro button{
-  min-height:48px!important;padding:0 20px!important;border-radius:11px!important;
-  background:linear-gradient(120deg,#a8eff2,#e3f5f3)!important;color:#102334!important;
+ min-height:44px!important;padding:0 17px!important;border-radius:5px!important;
+ background:linear-gradient(110deg,#a5edf0,#d8e8eb)!important;color:#0c1d29!important;
 }
-#home .discover-footer-line{
-  padding:30px 8px 18px!important;color:#b8d5dc!important;
-  letter-spacing:2px!important;font-size:10px!important;
-}
-#home .discover-footer-line span{color:#eafcff!important;font-weight:900!important}
+#home .discover-footer-line{padding:28px 8px 14px!important;color:#9eb4c2!important;letter-spacing:2px!important}
+#home .discover-footer-line span{color:#eafcff!important}
+
+/* Schlankes Drei-Punkte-Menü mit klaren Funktionsgruppen und Farbcodierung. */
 header .menu-toggle{
-  width:48px!important;height:48px!important;min-width:48px!important;
-  border-radius:15px!important;border:1px solid rgba(182,238,245,.65)!important;
-  background:linear-gradient(145deg,rgba(110,157,174,.48),rgba(19,38,57,.92))!important;
-  color:#f4fdff!important;font-size:27px!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 8px 22px rgba(0,0,0,.3)!important;
+ width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;
+ border-radius:6px!important;border:1px solid rgba(174,222,233,.38)!important;
+ background:linear-gradient(145deg,#20394b,#102232)!important;
+ color:#dffaff!important;font-size:23px!important;box-shadow:none!important;
 }
 header .quick-menu{
-  width:min(340px,calc(100vw - 24px))!important;padding:12px!important;
-  border-radius:20px!important;border:1px solid rgba(176,228,237,.45)!important;
-  background:linear-gradient(155deg,rgba(26,48,67,.98),rgba(7,17,29,.99))!important;
-  box-shadow:0 24px 64px rgba(0,0,0,.58)!important;
+ width:min(300px,calc(100vw - 22px))!important;padding:9px!important;gap:4px!important;
+ border-radius:8px!important;border:1px solid rgba(168,216,229,.32)!important;
+ background:rgba(8,19,31,.985)!important;box-shadow:0 20px 50px rgba(0,0,0,.55)!important;
 }
 header .quick-menu button{
-  min-height:48px!important;padding:0 14px!important;border-radius:12px!important;
-  text-align:left!important;font-size:13px!important;
+ display:flex!important;align-items:center!important;width:100%!important;min-height:38px!important;
+ margin:0!important;padding:8px 11px!important;border-radius:5px!important;
+ text-align:left!important;font-size:12px!important;font-weight:700!important;
+ color:#edf5f8!important;background:rgba(155,183,199,.09)!important;
+ border:1px solid rgba(190,218,230,.12)!important;box-shadow:none!important;
 }
-@media(max-width:700px){
-  #home.page.active{padding:9px!important}
-  #home .connect-v2-hero{height:74svh!important;min-height:550px!important;border-radius:21px!important}
-  #home .connect-v2-hero-copy{left:20px!important;bottom:72px!important;width:calc(100% - 40px)!important}
-  #home .connect-v2-hero h1{font-size:clamp(37px,10vw,54px)!important;letter-spacing:-1.6px!important}
-  #home .connect-v2-hero-copy p{max-width:340px!important;font-size:13px!important}
-  #home .connect-v2-hero-actions{display:grid!important;grid-template-columns:1fr!important;max-width:280px!important}
-  #home .connect-v2-hero-actions button{width:100%!important;min-height:47px!important}
-  #home .connect-v2-photo-caption{right:15px!important;bottom:19px!important}
-  #home .connect-v2-photo-caption strong{font-size:11px!important}
-  #home .connect-v2-photo-dots{left:20px!important;bottom:22px!important}
-  #home .connect-v2-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
-  #home .connect-v2-app{min-height:180px!important;padding:13px!important;border-radius:16px!important}
-  #home .connect-v2-app strong{font-size:18px!important}
-  #home .connect-v2-app small{font-size:9px!important}
-  #home .connect-v2-feed{min-height:120px!important;padding:14px!important}
-  #home .connect-v2-feed-copy strong{font-size:21px!important}
-  #home .connect-v2-extra-grid{grid-template-columns:1fr!important}
-  #home .connect-v2-extra-grid button{min-height:82px!important}
-  #home .connect-v2-intro{padding:20px!important}
+header .quick-menu button[onclick*="menuGo('feed')"],
+header .quick-menu button[onclick*="openFeedComposer"]{
+ background:linear-gradient(100deg,rgba(25,112,130,.42),rgba(18,57,76,.58))!important;
+ border-color:rgba(101,215,230,.32)!important;
 }
-@media(max-width:360px){
-  #home .connect-v2-hero{min-height:520px!important}
-  #home .connect-v2-hero h1{font-size:35px!important}
-  #home .connect-v2-app{min-height:160px!important;padding:11px!important}
+header .quick-menu button[onclick*="menuGo('login')"],
+header .quick-menu button[onclick*="menuGo('register')"]{
+ background:linear-gradient(100deg,rgba(37,112,83,.42),rgba(19,67,61,.58))!important;
+ border-color:rgba(104,222,174,.3)!important;
 }
+header .quick-menu button[onclick*="menuGo('connectBrain')"],
+header .quick-menu button[onclick*="menuGo('horoscope')"],
+header .quick-menu button[onclick*="menuGo('tarot')"]{
+ background:linear-gradient(100deg,rgba(93,70,139,.42),rgba(47,39,86,.58))!important;
+ border-color:rgba(180,151,244,.28)!important;
+}
+header .quick-menu button[onclick*="openConnectSpotlight"]{
+ background:linear-gradient(100deg,rgba(133,99,39,.45),rgba(74,54,27,.6))!important;
+ border-color:rgba(235,195,112,.3)!important;
+}
+header .quick-menu button[onclick*="menuGo('ai')"],
+header .quick-menu button[onclick*="menuGo('chat')"],
+header .quick-menu button[onclick*="menuGo('inbox')"]{
+ background:linear-gradient(100deg,rgba(30,89,139,.44),rgba(20,49,82,.6))!important;
+ border-color:rgba(117,184,239,.3)!important;
+}
+header .quick-menu button[onclick*="menuGo('dashboard')"],
+header .quick-menu button[onclick*="menuGo('wallet')"],
+header .quick-menu button[onclick*="menuGo('profile')"],
+header .quick-menu button[onclick*="menuGo('settings')"]{
+ background:linear-gradient(100deg,rgba(75,91,105,.42),rgba(35,49,62,.62))!important;
+ border-color:rgba(172,195,210,.25)!important;
+}
+header .quick-menu #memberLogoutButton{
+ min-height:40px!important;margin-top:5px!important;
+ background:linear-gradient(100deg,#a92f3d,#721e30)!important;
+ border:1px solid rgba(255,132,142,.6)!important;color:#fff!important;
+ box-shadow:0 5px 16px rgba(145,26,47,.22)!important;
+}
+header .quick-menu .menu-caption{padding:8px 10px 3px!important;color:#8da9bb!important;font-size:8px!important;letter-spacing:1.6px!important}
+header .quick-menu .menu-divider{height:1px!important;margin:4px 5px!important;background:rgba(180,211,225,.16)!important}
+header .quick-menu button:hover{filter:brightness(1.18)!important;transform:none!important}
+
+/* Dekorative Ballon-/Orb-Grafiken entfernen; echte Profilbilder und Statuspunkte bleiben erhalten. */
+.hero-visual,.hero-heart,.hero-person,.discover-orbit,.discover-wheel-track,
+.discover-silhouette,.discover-play,.coin-orb{display:none!important}
+.personal-mark{border-radius:5px!important}
+@media(max-width:720px){
+ #home.page.active{padding:8px!important}
+ #home .connect-v2-hero{grid-template-columns:1fr!important;min-height:0!important}
+ #home .connect-v2-hero-photo{height:34vh!important;min-height:220px!important;order:1!important}
+ #home .connect-v2-hero-copy{order:2!important;padding:25px 20px!important}
+ #home .connect-v2-hero h1{font-size:clamp(35px,9vw,49px)!important}
+ #home .connect-v2-hero-copy p{font-size:13px!important}
+ #home .connect-v2-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #home .connect-v2-app{min-height:160px!important;padding:12px!important}
+ #home .connect-v2-extra-grid{grid-template-columns:1fr!important}
+ #home .connect-v2-extra-grid button{min-height:70px!important}
+ #home .connect-v2-intro{align-items:flex-start!important;flex-direction:column!important}
+ #home .connect-v2-intro button{width:100%!important}
+ header .menu-toggle{width:34px!important;height:34px!important;min-width:34px!important}
+}
+@media(max-width:370px){
+ #home .connect-v2-app{min-height:142px!important}
+}
+
 </style>
 
 </body>
