@@ -6171,6 +6171,139 @@ header .quick-menu.open{
 }
 
 </style>
+<style id="connect-complete-visual-system-2026-12">
+:root{
+ --connect-ink:#0b141e;--connect-ink-2:#111f2c;--connect-steel:#aebbc4;
+ --connect-cyan:#8edce5;--connect-red:#e65d64;--connect-paper:#f2f5f6;
+ --connect-muted:#a8b5bd;--connect-line:rgba(185,207,218,.19);
+}
+html{background:var(--connect-ink)}
+body{background:linear-gradient(145deg,#0b141e 0%,#101e2a 52%,#0a141e 100%);color:var(--connect-paper);font-family:Inter,"Segoe UI",Arial,sans-serif}
+header{min-height:64px;padding:8px clamp(12px,3vw,30px);background:rgba(8,17,26,.96);border-bottom:1px solid rgba(164,205,216,.18);box-shadow:0 8px 26px rgba(0,0,0,.2);backdrop-filter:blur(18px)}
+header::after{height:1px;background:linear-gradient(90deg,transparent,rgba(142,220,229,.5),rgba(230,93,100,.32),transparent)}
+.brand{gap:10px;font-size:16px;letter-spacing:2px;font-weight:850}
+.brand-mark.brand-logo{width:39px;height:39px;object-fit:contain;padding:2px;border-radius:5px;background:#132331;border:1px solid rgba(142,220,229,.3);box-shadow:none}
+.brand span{color:#f4f7f8}
+.header-actions{gap:8px}
+.connect-language-wrap{display:flex;align-items:center;gap:4px;color:#a8c6ce;font-size:12px}
+.connect-language-wrap select{width:auto;margin:0;padding:7px 5px;border:0;background:transparent;color:#eaf1f3;font-size:11px}
+header #accountButton{min-height:36px;padding:8px 13px;border-radius:5px;background:#1a3040;border:1px solid rgba(142,220,229,.28);color:#eaf5f6;font-size:11px}
+header .menu-toggle{width:36px;height:36px;min-width:36px;padding:0;border-radius:5px;background:#162a39;border:1px solid rgba(142,220,229,.34);color:#dffaff;font-size:22px;box-shadow:none}
+header .quick-menu{width:min(292px,calc(100vw - 24px));padding:9px;gap:4px;border-radius:7px;border:1px solid rgba(142,220,229,.3);background:rgba(8,18,28,.99);box-shadow:0 18px 48px rgba(0,0,0,.55)}
+header .quick-menu button{display:flex;align-items:center;width:100%;min-height:39px;margin:0;padding:9px 11px;border-radius:4px;text-align:left;font-size:12px;font-weight:700;color:#edf4f6;background:rgba(160,187,200,.08);border:1px solid rgba(190,216,226,.1);box-shadow:none}
+header .quick-menu .menu-caption{padding:9px 10px 3px;color:#8daeb9;font-size:8px;letter-spacing:1.6px}
+header .quick-menu .menu-divider{height:1px;margin:4px 5px;background:rgba(180,211,225,.15)}
+header .quick-menu button[onclick*="menuGo('feed')"],header .quick-menu button[onclick*="openFeedComposer"]{background:rgba(26,104,121,.34);border-color:rgba(103,206,220,.25)}
+header .quick-menu button[onclick*="menuGo('login')"],header .quick-menu button[onclick*="menuGo('register')"]{background:rgba(37,111,82,.3);border-color:rgba(104,222,174,.22)}
+header .quick-menu button[onclick*="menuGo('connectBrain')"],header .quick-menu button[onclick*="menuGo('horoscope')"],header .quick-menu button[onclick*="menuGo('tarot')"]{background:rgba(81,67,119,.3);border-color:rgba(180,151,244,.2)}
+header .quick-menu button[onclick*="openConnectSpotlight"]{background:rgba(133,99,39,.32);border-color:rgba(235,195,112,.22)}
+header .quick-menu button[onclick*="menuGo('ai')"],header .quick-menu button[onclick*="menuGo('chat')"],header .quick-menu button[onclick*="menuGo('inbox')"]{background:rgba(30,89,139,.32);border-color:rgba(117,184,239,.22)}
+header .quick-menu button[onclick*="menuGo('dashboard')"],header .quick-menu button[onclick*="menuGo('wallet')"],header .quick-menu button[onclick*="menuGo('profile')"],header .quick-menu button[onclick*="menuGo('settings')"]{background:rgba(75,91,105,.3);border-color:rgba(172,195,210,.2)}
+header .quick-menu #memberLogoutButton{min-height:40px;margin-top:5px;background:linear-gradient(100deg,#a92f3d,#721e30);border:1px solid rgba(255,132,142,.55);color:#fff;box-shadow:none}
+header .quick-menu button:hover{filter:brightness(1.16);transform:none}
+main{width:min(100% - 34px,1220px);padding:24px 0 64px}
+#home.connect-home-shell{width:100%;max-width:1220px;margin:0 auto;padding:0 0 18px;overflow:visible;color:#f4f7f8}
+#home .connect-home-hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);min-height:440px;overflow:hidden;border:1px solid var(--connect-line);border-radius:7px;background:#142534;box-shadow:0 22px 48px rgba(0,0,0,.28)}
+#home .connect-home-hero-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(25px,4.7vw,62px);background:linear-gradient(145deg,#1b2d3b,#101e2b)}
+#home .connect-home-kicker,#home .connect-home-section-head small,#home .connect-home-intro>div>small{display:flex;align-items:center;gap:9px;color:var(--connect-cyan);font-size:9px;font-weight:850;letter-spacing:2px}
+#home .connect-home-kicker span{width:22px;height:2px;background:var(--connect-red)}
+#home .connect-home-hero h1{margin:19px 0 15px;color:#fff;font-size:clamp(35px,4.7vw,61px);line-height:1.04;letter-spacing:-1.9px;font-weight:800}
+#home .connect-home-hero h1 em{font-style:normal;color:#a7e5e9}
+#home .connect-home-hero-copy>p{max-width:490px;margin:0 0 24px;color:#c5d1d7;font-size:14px;line-height:1.75}
+#home .connect-home-actions{display:flex;flex-wrap:wrap;gap:9px}
+#home .connect-home-actions button,#home .connect-home-intro button{min-height:43px;padding:0 16px;border-radius:4px;background:linear-gradient(105deg,#a7e6e9,#d4e4e6);color:#10202b;font-size:11px;font-weight:800}
+#home .connect-home-actions button b{padding-left:12px;font-size:17px}
+#home .connect-home-actions .connect-home-secondary{background:transparent;color:#edf5f6;border:1px solid rgba(200,225,232,.4)}
+#home .connect-home-proof{margin-top:30px;color:#93a9b4;font-size:9px;letter-spacing:.6px}
+#home .connect-home-proof span{margin-right:9px;color:var(--connect-red);font-weight:900}
+#home .connect-home-visual{position:relative;min-height:440px;overflow:hidden;background:#182c3b}
+#home .connect-home-main-photo{width:100%;height:100%;min-height:440px;display:block;object-fit:cover;object-position:center 42%}
+#home .connect-home-photo-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,13,20,.78),transparent 58%),linear-gradient(90deg,rgba(5,13,20,.12),transparent 60%)}
+#home .connect-home-photo-caption{position:absolute;left:clamp(20px,4vw,42px);bottom:42px;display:flex;flex-direction:column;gap:9px}
+#home .connect-home-photo-caption small{color:#a7e8ed;font-size:9px;letter-spacing:2px;font-weight:850}
+#home .connect-home-photo-caption strong{color:#fff;font-size:clamp(22px,3vw,36px);line-height:1.08}
+#home .connect-home-photo-index{position:absolute;right:22px;bottom:18px;color:#d9e7ea;font-size:8px;letter-spacing:1.6px}
+#home .connect-home-photo-index span{margin-left:10px;color:#9be0e6}
+#home .connect-home-section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:36px 2px 14px}
+#home .connect-home-section-head h2{margin:6px 0 0;color:#f4f7f8;font-size:clamp(20px,2.7vw,28px);letter-spacing:-.4px}
+#home .connect-home-section-head>p{margin:0;color:#9cabb4;font-size:11px}
+#home .connect-home-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#home .connect-home-feature{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:205px;overflow:hidden;padding:18px;text-align:left;border:1px solid rgba(200,222,230,.2);border-radius:5px;background:#1a2c39 center/cover no-repeat;color:#fff;box-shadow:0 12px 24px rgba(0,0,0,.2)}
+#home .connect-home-feature:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,13,20,.96),rgba(5,13,20,.08) 88%)}
+#home .connect-home-feature>*{position:relative;z-index:1}
+#home .connect-home-feature-no{margin-bottom:auto;color:#a7e6eb;font-size:8px;font-weight:850;letter-spacing:1.5px}
+#home .connect-home-feature strong{font-size:clamp(16px,1.7vw,21px);line-height:1.15}
+#home .connect-home-feature small{margin-top:6px;color:#d2dde1;font-size:10px;line-height:1.4}
+#home .connect-home-feature>b{position:absolute;right:15px;bottom:14px;color:#a7e6eb;font-size:22px}
+#home .connect-home-feature-match{background-image:url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=85')}
+#home .connect-home-feature-search{background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=85')}
+#home .connect-home-feature-ai{background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85')}
+#home .connect-home-feature-video{background-image:url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=700&q=85')}
+#home .connect-home-feature:hover{border-color:rgba(142,220,229,.55);filter:brightness(1.08)}
+#home .connect-home-feed-link{display:flex;align-items:center;gap:15px;width:100%;min-height:106px;margin-top:14px;padding:10px;text-align:left;border:1px solid rgba(142,220,229,.25);border-radius:5px;background:linear-gradient(100deg,#1b3a4b,#142635);color:#fff;box-shadow:none}
+#home .connect-home-feed-image{align-self:stretch;flex:0 0 132px;min-height:82px;background:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=500&q=82') center/cover}
+#home .connect-home-feed-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+#home .connect-home-feed-copy small{color:#9fe6eb;font-size:8px;font-weight:850;letter-spacing:1.5px}
+#home .connect-home-feed-copy strong{font-size:17px}
+#home .connect-home-feed-copy em{max-width:650px;color:#c0cdd3;font-size:10px;line-height:1.45;font-style:normal}
+#home .connect-home-feed-link>b{padding:0 12px;color:#a4e7ed;font-size:10px;white-space:nowrap}
+#home .connect-home-extras{margin-top:30px}
+#home .connect-home-extra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#home .connect-home-extra-grid button{display:grid;grid-template-columns:34px 1fr 16px;grid-template-rows:auto auto;align-items:center;column-gap:10px;min-height:72px;padding:12px;text-align:left;border:1px solid rgba(185,207,218,.18);border-radius:4px;background:linear-gradient(110deg,#1b2e3c,#142432);color:#fff}
+#home .connect-home-extra-grid button span{grid-row:1/3;color:#a4e5e9;font-size:22px}
+#home .connect-home-extra-grid button strong{font-size:12px}
+#home .connect-home-extra-grid button small{color:#9fadb5;font-size:9px}
+#home .connect-home-extra-grid button b{grid-column:3;grid-row:1/3;color:#a4e5e9;font-size:18px}
+#home .connect-home-intro{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:24px;padding:24px;border:1px solid rgba(185,207,218,.2);border-radius:5px;background:linear-gradient(110deg,#1b3544,#132431)}
+#home .connect-home-intro h2{margin:7px 0 4px;color:#fff;font-size:23px}
+#home .connect-home-intro p{max-width:650px;margin:0;color:#c3d0d5;font-size:11px;line-height:1.6}
+#home .connect-home-intro button{flex:0 0 auto}
+#home .connect-home-intro button span{padding-left:9px;font-size:17px}
+#home .connect-home-footer{display:flex;align-items:center;justify-content:center;gap:15px;padding:28px 8px 10px;color:#8ea2ac;font-size:9px;letter-spacing:1.4px}
+#home .connect-home-footer strong{color:#eaf4f5;letter-spacing:2px}
+#home .connect-home-footer small{color:#9bdfe5}
+@media(max-width:850px){
+ #home .connect-home-hero{grid-template-columns:1fr}
+ #home .connect-home-hero-copy{padding:30px}
+ #home .connect-home-visual,#home .connect-home-main-photo{min-height:290px;height:290px}
+ #home .connect-home-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #home .connect-home-feature{min-height:175px}
+}
+@media(max-width:600px){
+ header{min-height:56px;padding:7px 10px;gap:6px}
+ .brand{font-size:13px;letter-spacing:1px;gap:7px}
+ .brand-mark.brand-logo{width:33px;height:33px}
+ .header-actions{gap:4px}
+ header #accountButton{padding:8px 9px;font-size:10px}
+ header .menu-toggle{width:34px;height:34px;min-width:34px}
+ main{width:calc(100% - 22px);padding-top:14px}
+ #home.connect-home-shell{padding:0 0 12px}
+ #home .connect-home-hero{border-radius:5px}
+ #home .connect-home-hero-copy{padding:24px 19px}
+ #home .connect-home-hero h1{font-size:clamp(33px,9vw,45px);letter-spacing:-1.2px}
+ #home .connect-home-hero-copy>p{font-size:12px;line-height:1.65}
+ #home .connect-home-visual,#home .connect-home-main-photo{height:245px;min-height:245px}
+ #home .connect-home-photo-caption{left:18px;bottom:28px}
+ #home .connect-home-section-head{align-items:flex-start;flex-direction:column;margin:26px 2px 12px}
+ #home .connect-home-section-head>p{display:none}
+ #home .connect-home-feature-grid{gap:8px}
+ #home .connect-home-feature{min-height:158px;padding:12px}
+ #home .connect-home-feature strong{font-size:15px}
+ #home .connect-home-feature small{font-size:9px}
+ #home .connect-home-feed-link{gap:10px;min-height:94px;padding:8px}
+ #home .connect-home-feed-image{flex-basis:82px;min-height:76px}
+ #home .connect-home-feed-copy strong{font-size:13px}
+ #home .connect-home-feed-copy em{font-size:9px}
+ #home .connect-home-feed-link>b{padding:0 3px;font-size:8px}
+ #home .connect-home-extra-grid{grid-template-columns:1fr}
+ #home .connect-home-extra-grid button{min-height:62px}
+ #home .connect-home-intro{align-items:flex-start;flex-direction:column;padding:18px}
+ #home .connect-home-intro h2{font-size:20px}
+ #home .connect-home-intro button{width:100%}
+ #home .connect-home-footer{gap:8px;flex-wrap:wrap;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){#home .connect-home-feature,header .quick-menu button{transition:none}}
+</style>
 </head>
 
 <body>
@@ -6234,52 +6367,65 @@ header .quick-menu.open{
 
 <main>
 
-<section id="home" class="page active connect-discover-home connect-app-v2">
-  <div class="connect-v2-hero">
-    <div class="connect-v2-hero-copy">
-      <div class="connect-v2-eyebrow">CONNECT · ECHTE BEGEGNUNGEN</div>
-      <h1>Vielleicht beginnt<br><em>hier etwas Schönes.</em></h1>
-      <p>Entdecke Menschen, lerne neue Persönlichkeiten kennen und zeig mit deinem eigenen Vorstellungsvideo, wer du bist.</p>
-      <div class="connect-v2-hero-actions">
-        <button type="button" onclick="showPage(currentUser?'members':'register')">Menschen kennenlernen <span>›</span></button>
-        <button type="button" class="connect-v2-ghost" onclick="showPage('ai')">Mit Connect KI sprechen</button>
+<section id="home" class="page active connect-home-shell">
+  <div class="connect-home-hero">
+    <div class="connect-home-hero-copy">
+      <div class="connect-home-kicker"><span></span> CONNECT · KENNENLERNEN</div>
+      <h1>Menschen treffen.<br><em>Gemeinsam mehr erleben.</em></h1>
+      <p>Connect ist der Ort, an dem echte Begegnungen beginnen. Entdecke interessante Menschen, finde Gemeinsamkeiten und zeig mit deinem Profil und deinem Vorstellungsvideo, wer du bist.</p>
+      <div class="connect-home-actions">
+        <button type="button" onclick="showPage(currentUser?'members':'register')">Menschen kennenlernen <b>›</b></button>
+        <button type="button" class="connect-home-secondary" onclick="showPage('ai')">Connect KI entdecken</button>
       </div>
+      <div class="connect-home-proof"><span>01</span> Dein Profil · Deine Interessen · Deine Begegnung</div>
     </div>
-    <div class="connect-v2-hero-photo" aria-label="Connect – Menschen kennenlernen">
-      <div class="connect-v2-photo-slide is-active" data-v2-slide="0"><div class="connect-v2-photo-caption"><small>01 · KENNENLERNEN</small><strong>Neue Menschen.<br>Neue Möglichkeiten.</strong></div></div>
-      <div class="connect-v2-photo-slide" data-v2-slide="1"><div class="connect-v2-photo-caption"><small>02 · CONNECT KI</small><strong>Entdecke neue<br>Gesprächspartner.</strong></div></div>
-      <div class="connect-v2-photo-slide" data-v2-slide="2"><div class="connect-v2-photo-caption"><small>03 · DEIN AUFTRITT</small><strong>Zeig der Welt,<br>wer du bist.</strong></div></div>
-      <div class="connect-v2-photo-dots"><i class="active"></i><i></i><i></i></div>
+    <div class="connect-home-visual" aria-label="Menschen begegnen sich bei Connect">
+      <img class="connect-home-main-photo" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=88" alt="Freunde verbringen gemeinsam Zeit" fetchpriority="high">
+      <div class="connect-home-photo-shade"></div>
+      <div class="connect-home-photo-caption"><small>ECHTE MOMENTE</small><strong>Deine Geschichte<br>beginnt mit einem Hallo.</strong></div>
+      <div class="connect-home-photo-index">CONNECT <span>01 / 03</span></div>
     </div>
   </div>
 
-  <div class="connect-v2-heading"><div><small>ENTDECKE CONNECT</small><h2>Was möchtest du heute machen?</h2></div></div>
-  <div class="connect-v2-app-grid">
-    <button type="button" class="connect-v2-app connect-v2-partner" onclick="showPage(currentUser?'members':'register')"><span class="connect-v2-app-label">DEIN MATCH</span><strong>Partner finden</strong><small>Menschen entdecken</small></button>
-    <button type="button" class="connect-v2-app connect-v2-search" onclick="showPage('members')"><span class="connect-v2-app-label">ENTDECKEN</span><strong>Profile suchen</strong><small>Interessen verbinden</small></button>
-    <button type="button" class="connect-v2-app connect-v2-ai" onclick="showPage('ai')"><span class="connect-v2-app-label">KI-PERSÖNLICHKEITEN</span><strong>KI kennenlernen</strong><small>Chat & verfügbare Gespräche</small></button>
-    <button type="button" class="connect-v2-app connect-v2-video" onclick="currentUser?openFeedComposer():showPage('register')"><span class="connect-v2-app-label">DEIN AUFTRITT</span><strong>Mich vorstellen</strong><small>Video & Profil</small></button>
+  <div class="connect-home-section-head">
+    <div><small>DEIN CONNECT</small><h2>Was möchtest du heute entdecken?</h2></div>
+    <p>Ein guter Kontakt beginnt mit einem ersten Schritt.</p>
+  </div>
+  <div class="connect-home-feature-grid">
+    <button type="button" class="connect-home-feature connect-home-feature-match" onclick="showPage(currentUser?'members':'register')">
+      <span class="connect-home-feature-no">01 / BEGEGNEN</span><strong>Partner finden</strong><small>Menschen entdecken, die zu dir passen.</small><b>›</b>
+    </button>
+    <button type="button" class="connect-home-feature connect-home-feature-search" onclick="showPage('members')">
+      <span class="connect-home-feature-no">02 / ENTDECKEN</span><strong>Profile ansehen</strong><small>Interessen teilen und Gemeinsamkeiten finden.</small><b>›</b>
+    </button>
+    <button type="button" class="connect-home-feature connect-home-feature-ai" onclick="showPage('ai')">
+      <span class="connect-home-feature-no">03 / AUSTAUSCH</span><strong>KI kennenlernen</strong><small>Mit unterschiedlichen KI-Persönlichkeiten sprechen.</small><b>›</b>
+    </button>
+    <button type="button" class="connect-home-feature connect-home-feature-video" onclick="currentUser?openFeedComposer():showPage('register')">
+      <span class="connect-home-feature-no">04 / VORSTELLEN</span><strong>Mich vorstellen</strong><small>Zeig mit Foto und Video, wer du bist.</small><b>›</b>
+    </button>
   </div>
 
-  <button type="button" class="connect-v2-feed" onclick="showPage('feed')">
-    <span class="connect-v2-feed-photo" aria-hidden="true"></span>
-    <span class="connect-v2-feed-copy"><small>CONNECT COMMUNITY</small><strong>Social Feed</strong><em>Videos · Beiträge · Einblicke aus dem Alltag</em></span><b>›</b>
+  <button type="button" class="connect-home-feed-link" onclick="showPage('feed')">
+    <span class="connect-home-feed-image"></span>
+    <span class="connect-home-feed-copy"><small>DEIN ALLTAG · DEINE INTERESSEN</small><strong>Einblicke aus der Connect Community</strong><em>Der Social Feed ergänzt das Kennenlernen – mit Videos, Beiträgen und persönlichen Momenten.</em></span>
+    <b>FEED&nbsp; ›</b>
   </button>
 
-  <div class="connect-v2-discover">
-    <div class="connect-v2-heading"><div><small>NOCH MEHR ENTDECKEN</small><h2>Kleine Extras für zwischendurch</h2></div></div>
-    <div class="connect-v2-extra-grid">
-      <button type="button" onclick="showPage('horoscope')"><span>☾</span><strong>Tickhoroskop</strong><small>Dein Sternenmoment</small></button>
-      <button type="button" onclick="showPage('tarot')"><span>✦</span><strong>Tarot</strong><small>Neue Perspektiven</small></button>
-      <button type="button" onclick="showPage('connectBrain')"><span>◈</span><strong>Connect Brain</strong><small>Spiel & Denkfitness</small></button>
+  <div class="connect-home-extras">
+    <div class="connect-home-section-head"><div><small>WEITERE CONNECT-BEREICHE</small><h2>Auch das gehört dazu.</h2></div></div>
+    <div class="connect-home-extra-grid">
+      <button type="button" onclick="showPage('horoscope')"><span>✧</span><strong>Horoskop</strong><small>Dein Sternenmoment</small><b>›</b></button>
+      <button type="button" onclick="showPage('tarot')"><span>◇</span><strong>Tarot</strong><small>Neue Perspektiven</small><b>›</b></button>
+      <button type="button" onclick="showPage('connectBrain')"><span>⌁</span><strong>Connect Brain</strong><small>Spiel und Denkfitness</small><b>›</b></button>
     </div>
   </div>
 
-  <section class="connect-v2-intro">
-    <div><small>DEIN ERSTER EINDRUCK</small><h2>Zeig, wer du bist.</h2><p>Erzähl in einem kurzen Vorstellungsvideo von deinen Interessen, deinem Alltag und davon, wen du gerne kennenlernen möchtest.</p></div>
-    <button type="button" onclick="currentUser?openFeedComposer():showPage('register')">Vorstellungsvideo erstellen ›</button>
-  </section>
-  <div class="discover-footer-line"><span>CONNECT</span><i></i> Meet. Connect. Discover. <i></i> by AKPROMEDIA</div>
+  <div class="connect-home-intro">
+    <div><small>DEIN ERSTER EINDRUCK</small><h2>Zeig, wer du bist.</h2><p>Erzähl von deinen Interessen, deinem Alltag und davon, wen du gerne kennenlernen möchtest.</p></div>
+    <button type="button" onclick="currentUser?openFeedComposer():showPage('register')">Vorstellungsvideo erstellen <span>›</span></button>
+  </div>
+  <div class="connect-home-footer"><strong>CONNECT</strong><span>Meet. Connect. Discover.</span><small>by AKPROMEDIA</small></div>
 </section>
 
 <section id="connectBrain" class="page connect-brain-page">
@@ -13199,272 +13345,6 @@ body:has(#quickMenu.open) header #quickMenu #memberLogoutButton:not([hidden]){
 }
 </style>
 
-
-<style id="connect-app-v2-home-repair">
-#home.connect-app-v2{width:min(100%,1120px)!important;margin:0 auto!important;padding:14px clamp(10px,2.4vw,25px) 28px!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;color:#f6fbff!important}
-#home .connect-v2-hero{display:grid!important;grid-template-columns:.86fr 1.14fr!important;gap:14px!important;min-height:310px!important;padding:15px!important;border-radius:20px!important;background:linear-gradient(135deg,#20364a,#17283d 56%,#25364a)!important;border:1px solid rgba(202,230,242,.24)!important;box-shadow:0 15px 34px rgba(0,0,0,.24)!important}
-#home .connect-v2-hero-copy{align-self:center!important;padding:clamp(8px,2vw,22px)!important}
-#home .connect-v2-eyebrow,#home .connect-v2-heading small{font-size:9px!important;letter-spacing:1.6px!important;font-weight:850!important;color:#8ee7f1!important}
-#home .connect-v2-hero h1{font-size:clamp(27px,4vw,43px)!important;line-height:1.05!important;letter-spacing:-1.3px!important;margin:11px 0!important;color:#fff!important}
-#home .connect-v2-hero h1 em{font-style:normal!important;color:#a6edf4!important}
-#home .connect-v2-hero-copy p{font-size:12px!important;line-height:1.55!important;color:#e0eaf0!important;margin:0 0 15px!important}
-#home .connect-v2-hero-actions{display:flex!important;gap:8px!important;flex-wrap:wrap!important}
-#home .connect-v2-hero-actions button{min-height:37px!important;padding:8px 12px!important;border-radius:9px!important;font-size:10px!important;background:linear-gradient(110deg,#8fe5ef,#c8e9ec)!important;color:#102537!important}
-#home .connect-v2-hero-actions .connect-v2-ghost{background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.3)!important;color:#f4fbff!important}
-#home .connect-v2-hero-photo{position:relative!important;min-height:280px!important;border-radius:15px!important;overflow:hidden!important;background:linear-gradient(0deg,rgba(5,15,28,.76),rgba(5,15,28,.02) 70%),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=88') center 40%/cover!important}
-#home .connect-v2-photo-caption{position:absolute!important;left:20px!important;bottom:28px!important;display:flex!important;flex-direction:column!important;gap:7px!important;text-shadow:0 2px 12px rgba(0,0,0,.7)!important}
-#home .connect-v2-photo-caption small{font-size:8px!important;letter-spacing:1.5px!important;color:#a9eff5!important;font-weight:850!important}
-#home .connect-v2-photo-caption strong{font-size:clamp(19px,2.7vw,29px)!important;line-height:1.1!important;color:#fff!important}
-#home .connect-v2-photo-dots{position:absolute!important;bottom:12px!important;left:20px!important;display:flex!important;gap:5px!important}
-#home .connect-v2-photo-dots i{width:18px!important;height:3px!important;border-radius:3px!important;background:rgba(255,255,255,.5)!important}
-#home .connect-v2-photo-dots i:first-child{width:30px!important;background:#9cebf3!important}
-#home .connect-v2-heading{display:flex!important;align-items:end!important;justify-content:space-between!important;margin:20px 2px 10px!important}
-#home .connect-v2-heading h2{font-size:clamp(17px,2.5vw,22px)!important;margin:4px 0 0!important;color:#f8fcff!important}
-#home .connect-v2-app-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
-#home .connect-v2-app{position:relative!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;text-align:left!important;min-width:0!important;min-height:158px!important;padding:13px!important;border-radius:14px!important;border:1px solid rgba(255,255,255,.35)!important;overflow:hidden!important;background-size:cover!important;background-position:center!important;box-shadow:0 8px 20px rgba(0,0,0,.22)!important;color:#fff!important}
-#home .connect-v2-app:before{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(0deg,rgba(5,12,24,.92),rgba(5,12,24,.04) 85%)!important}
-#home .connect-v2-app>*{position:relative!important;z-index:1!important}
-#home .connect-v2-app-label{font-size:7px!important;letter-spacing:1.1px!important;color:#b9f4f7!important;font-weight:850!important;margin-bottom:5px!important}
-#home .connect-v2-app strong{font-size:14px!important;line-height:1.2!important;color:#fff!important}
-#home .connect-v2-app small{font-size:9px!important;color:#e5edf3!important;margin-top:4px!important}
-#home .connect-v2-partner{background-image:url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=85')!important}
-#home .connect-v2-search{background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=85')!important}
-#home .connect-v2-ai{background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85')!important}
-#home .connect-v2-video{background-image:url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=700&q=85')!important}
-#home .connect-v2-feed{display:flex!important;align-items:center!important;gap:13px!important;width:100%!important;min-height:84px!important;margin-top:12px!important;padding:9px!important;text-align:left!important;border-radius:14px!important;border:1px solid rgba(128,220,235,.4)!important;background:linear-gradient(100deg,#16465a,#1a3048)!important;color:#fff!important}
-#home .connect-v2-feed-photo{width:96px!important;align-self:stretch!important;min-height:64px!important;border-radius:9px!important;background:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=400&q=82') center/cover!important}
-#home .connect-v2-feed-copy{display:flex!important;flex-direction:column!important;gap:3px!important;flex:1!important}
-#home .connect-v2-feed-copy small,#home .connect-v2-intro small{font-size:8px!important;letter-spacing:1.2px!important;color:#9beaf2!important;font-weight:850!important}
-#home .connect-v2-feed-copy strong{font-size:15px!important;color:#fff!important}
-#home .connect-v2-feed-copy em{font-style:normal!important;font-size:9px!important;color:#d4e4eb!important}
-#home .connect-v2-feed>b{font-size:24px!important;color:#b6f2f6!important}
-#home .connect-v2-extra-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
-#home .connect-v2-extra-grid button{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;min-height:85px!important;padding:11px!important;border:1px solid rgba(210,228,238,.22)!important;border-radius:12px!important;background:linear-gradient(145deg,#28394f,#192a40)!important;color:#fff!important;text-align:left!important}
-#home .connect-v2-extra-grid button span{font-size:18px!important;color:#a9eaf1!important}
-#home .connect-v2-extra-grid button strong{font-size:11px!important}
-#home .connect-v2-extra-grid button small{font-size:8px!important;color:#c1d0da!important}
-#home .connect-v2-intro{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin-top:13px!important;padding:15px!important;border:1px solid rgba(199,226,239,.22)!important;border-radius:14px!important;background:linear-gradient(110deg,#26394f,#1a2c42)!important}
-#home .connect-v2-intro>div{min-width:0!important}
-#home .connect-v2-intro h2{font-size:16px!important;margin:4px 0!important;color:#fff!important}
-#home .connect-v2-intro p{font-size:10px!important;line-height:1.5!important;color:#d0dce5!important;margin:0!important}
-#home .connect-v2-intro button{flex:0 0 auto!important;padding:10px 12px!important;font-size:9px!important;border-radius:9px!important}
-#home .discover-footer-line{margin:15px 0 4px!important}
-@media(max-width:720px){
- #home.connect-app-v2{padding:9px 9px 20px!important}
- #home .connect-v2-hero{grid-template-columns:1fr!important;gap:9px!important;padding:11px!important;min-height:0!important}
- #home .connect-v2-hero-copy{padding:8px 6px!important}
- #home .connect-v2-hero h1{font-size:30px!important}
- #home .connect-v2-hero-photo{min-height:190px!important;height:190px!important}
- #home .connect-v2-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
- #home .connect-v2-app{min-height:132px!important;padding:10px!important}
- #home .connect-v2-app strong{font-size:13px!important}
- #home .connect-v2-intro{align-items:flex-start!important;flex-direction:column!important}
-}
-@media(max-width:370px){#home .connect-v2-app{min-height:116px!important;padding:8px!important}#home .connect-v2-app small{font-size:8px!important}}
-</style>
-
-
-<style id="connect-v2-carousel-style">
-#home .connect-v2-photo-slide{position:absolute!important;inset:0!important;display:block!important;opacity:0!important;visibility:hidden!important;transition:opacity .55s ease!important;background-position:center!important;background-size:cover!important}
-#home .connect-v2-photo-slide.is-active{opacity:1!important;visibility:visible!important}
-#home .connect-v2-photo-slide:nth-child(1){background-image:linear-gradient(0deg,rgba(5,15,28,.76),rgba(5,15,28,.02) 70%),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=88')!important}
-#home .connect-v2-photo-slide:nth-child(2){background-image:linear-gradient(0deg,rgba(5,15,28,.76),rgba(5,15,28,.02) 70%),url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=88')!important}
-#home .connect-v2-photo-slide:nth-child(3){background-image:linear-gradient(0deg,rgba(5,15,28,.76),rgba(5,15,28,.02) 70%),url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1400&q=88')!important}
-#home .connect-v2-photo-slide .connect-v2-photo-caption{position:absolute!important;left:20px!important;bottom:28px!important}
-#home .connect-v2-photo-dots i.active{width:30px!important;background:#9cebf3!important}
-</style>
-<script id="connect-v2-home-carousel">
-(function(){function init(){const root=document.querySelector('#home .connect-v2-hero-photo');if(!root||root.dataset.v2Ready)return;const slides=[...root.querySelectorAll('.connect-v2-photo-slide')],dots=[...root.querySelectorAll('.connect-v2-photo-dots i')];if(!slides.length)return;let n=0;function show(i){n=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('is-active',j===n));dots.forEach((d,j)=>d.classList.toggle('active',j===n))}root.dataset.v2Ready='1';show(0);window.setInterval(()=>{if(document.getElementById('home')?.classList.contains('active'))show(n+1)},5200)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();
-</script>
-
-
-<style id="connect-home-premium-redesign-2026-12-23">
-
-/* CONNECT — HIGH-TECH EDITORIAL REDESIGN
-   Nur Darstellung: bestehende HTML-Struktur, Navigation und Funktionen bleiben erhalten. */
-:root{
- --connect-steel:#aebdc8;--connect-cyan:#8fe5ee;--connect-red:#ff626d;
- --connect-ink:#08131f;--connect-panel:#132435;--connect-line:rgba(193,218,231,.22);
-}
-#home.page.active{
- width:100%!important;max-width:none!important;margin:0!important;
- padding:clamp(10px,2.4vw,30px)!important;overflow-x:hidden!important;
- background:linear-gradient(145deg,#091521 0%,#102334 52%,#09131f 100%)!important;
- color:#f5f8fa!important;
-}
-#home .connect-v2-hero{
- display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
- gap:0!important;min-height:clamp(440px,54vw,620px)!important;padding:0!important;
- overflow:hidden!important;border:1px solid var(--connect-line)!important;border-radius:8px!important;
- background:#102131!important;box-shadow:0 24px 60px rgba(0,0,0,.38)!important;
-}
-#home .connect-v2-hero-copy{
- align-self:center!important;padding:clamp(24px,5vw,68px)!important;order:1!important;
- background:linear-gradient(135deg,#172c3e,#0d1c2a)!important;
-}
-#home .connect-v2-eyebrow,#home .connect-v2-heading small{
- color:var(--connect-cyan)!important;font-size:9px!important;letter-spacing:2.2px!important;font-weight:850!important;
-}
-#home .connect-v2-hero h1{
- margin:18px 0!important;font-size:clamp(36px,5.2vw,66px)!important;
- line-height:1.01!important;letter-spacing:-2px!important;color:#fff!important;
-}
-#home .connect-v2-hero h1 em{font-style:normal!important;color:#9cebf0!important}
-#home .connect-v2-hero-copy p{
- max-width:490px!important;color:#d1dee6!important;font-size:14px!important;line-height:1.75!important;
-}
-#home .connect-v2-hero-actions{display:flex!important;gap:9px!important;flex-wrap:wrap!important}
-#home .connect-v2-hero-actions button{
- min-height:44px!important;padding:0 17px!important;border-radius:5px!important;
- background:linear-gradient(110deg,#a5edf0,#d8e8eb)!important;color:#0c1d29!important;
- font-size:12px!important;box-shadow:none!important;
-}
-#home .connect-v2-hero-actions .connect-v2-ghost{
- background:transparent!important;color:#eaf5f7!important;border:1px solid rgba(204,231,238,.5)!important;
-}
-#home .connect-v2-hero-photo{
- position:relative!important;order:2!important;min-height:100%!important;height:100%!important;
- border-radius:0!important;overflow:hidden!important;background:#172b3b!important;
-}
-#home .connect-v2-photo-slide{background-position:center 38%!important;background-size:cover!important}
-#home .connect-v2-photo-slide:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,rgba(4,12,20,.78),transparent 58%),linear-gradient(90deg,rgba(4,12,20,.16),transparent 60%);
-}
-#home .connect-v2-photo-caption{left:25px!important;right:20px!important;bottom:30px!important;z-index:2!important}
-#home .connect-v2-photo-caption small{font-size:9px!important;letter-spacing:2px!important;color:#a6edf1!important}
-#home .connect-v2-photo-caption strong{font-size:clamp(22px,3vw,34px)!important;line-height:1.12!important;color:#fff!important}
-#home .connect-v2-photo-dots{left:25px!important;bottom:15px!important;z-index:3!important}
-#home .connect-v2-photo-dots i{height:3px!important;border-radius:0!important}
-#home .connect-v2-heading{margin:38px 2px 15px!important}
-#home .connect-v2-heading h2{margin:5px 0 0!important;font-size:clamp(21px,3vw,29px)!important;color:#f5f9fb!important}
-#home .connect-v2-app-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
-#home .connect-v2-app{
- min-height:clamp(170px,22vw,245px)!important;padding:17px!important;
- border-radius:6px!important;border:1px solid rgba(215,237,243,.25)!important;
- box-shadow:0 14px 30px rgba(0,0,0,.27)!important;
-}
-#home .connect-v2-app:before{background:linear-gradient(0deg,rgba(3,10,18,.94),rgba(3,10,18,.05) 82%)!important}
-#home .connect-v2-app-label{font-size:8px!important;letter-spacing:1.5px!important;color:#a9edf1!important}
-#home .connect-v2-app strong{font-size:clamp(16px,2vw,22px)!important;color:#fff!important}
-#home .connect-v2-app small{font-size:10px!important;color:#e1eaf0!important}
-#home .connect-v2-feed{
- min-height:112px!important;margin-top:14px!important;padding:12px!important;
- border-radius:6px!important;border:1px solid rgba(151,221,231,.35)!important;
- background:linear-gradient(100deg,#193c50,#10283a)!important;box-shadow:none!important;
-}
-#home .connect-v2-feed-photo{border-radius:3px!important}
-#home .connect-v2-feed-copy strong{font-size:22px!important}
-#home .connect-v2-feed-copy em{font-size:11px!important}
-#home .connect-v2-discover{margin-top:32px!important}
-#home .connect-v2-extra-grid{gap:10px!important}
-#home .connect-v2-extra-grid button{
- min-height:88px!important;padding:13px!important;border-radius:5px!important;
- border:1px solid rgba(185,215,228,.22)!important;
- background:linear-gradient(120deg,#1b3448,#102333)!important;text-align:left!important;
-}
-#home .connect-v2-extra-grid button span{font-size:17px!important;color:#9cebf0!important}
-#home .connect-v2-extra-grid button strong{font-size:12px!important}
-#home .connect-v2-intro{
- margin-top:22px!important;padding:clamp(20px,3vw,32px)!important;
- border-radius:6px!important;border:1px solid rgba(185,215,228,.24)!important;
- background:linear-gradient(110deg,#1b3548,#102333)!important;
-}
-#home .connect-v2-intro h2{font-size:clamp(22px,3vw,30px)!important;color:#fff!important}
-#home .connect-v2-intro p{color:#d0dce4!important}
-#home .connect-v2-intro button{
- min-height:44px!important;padding:0 17px!important;border-radius:5px!important;
- background:linear-gradient(110deg,#a5edf0,#d8e8eb)!important;color:#0c1d29!important;
-}
-#home .discover-footer-line{padding:28px 8px 14px!important;color:#9eb4c2!important;letter-spacing:2px!important}
-#home .discover-footer-line span{color:#eafcff!important}
-
-/* Schlankes Drei-Punkte-Menü mit klaren Funktionsgruppen und Farbcodierung. */
-header .menu-toggle{
- width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;
- border-radius:6px!important;border:1px solid rgba(174,222,233,.38)!important;
- background:linear-gradient(145deg,#20394b,#102232)!important;
- color:#dffaff!important;font-size:23px!important;box-shadow:none!important;
-}
-header .quick-menu{
- width:min(300px,calc(100vw - 22px))!important;padding:9px!important;gap:4px!important;
- border-radius:8px!important;border:1px solid rgba(168,216,229,.32)!important;
- background:rgba(8,19,31,.985)!important;box-shadow:0 20px 50px rgba(0,0,0,.55)!important;
-}
-header .quick-menu button{
- display:flex!important;align-items:center!important;width:100%!important;min-height:38px!important;
- margin:0!important;padding:8px 11px!important;border-radius:5px!important;
- text-align:left!important;font-size:12px!important;font-weight:700!important;
- color:#edf5f8!important;background:rgba(155,183,199,.09)!important;
- border:1px solid rgba(190,218,230,.12)!important;box-shadow:none!important;
-}
-header .quick-menu button[onclick*="menuGo('feed')"],
-header .quick-menu button[onclick*="openFeedComposer"]{
- background:linear-gradient(100deg,rgba(25,112,130,.42),rgba(18,57,76,.58))!important;
- border-color:rgba(101,215,230,.32)!important;
-}
-header .quick-menu button[onclick*="menuGo('login')"],
-header .quick-menu button[onclick*="menuGo('register')"]{
- background:linear-gradient(100deg,rgba(37,112,83,.42),rgba(19,67,61,.58))!important;
- border-color:rgba(104,222,174,.3)!important;
-}
-header .quick-menu button[onclick*="menuGo('connectBrain')"],
-header .quick-menu button[onclick*="menuGo('horoscope')"],
-header .quick-menu button[onclick*="menuGo('tarot')"]{
- background:linear-gradient(100deg,rgba(93,70,139,.42),rgba(47,39,86,.58))!important;
- border-color:rgba(180,151,244,.28)!important;
-}
-header .quick-menu button[onclick*="openConnectSpotlight"]{
- background:linear-gradient(100deg,rgba(133,99,39,.45),rgba(74,54,27,.6))!important;
- border-color:rgba(235,195,112,.3)!important;
-}
-header .quick-menu button[onclick*="menuGo('ai')"],
-header .quick-menu button[onclick*="menuGo('chat')"],
-header .quick-menu button[onclick*="menuGo('inbox')"]{
- background:linear-gradient(100deg,rgba(30,89,139,.44),rgba(20,49,82,.6))!important;
- border-color:rgba(117,184,239,.3)!important;
-}
-header .quick-menu button[onclick*="menuGo('dashboard')"],
-header .quick-menu button[onclick*="menuGo('wallet')"],
-header .quick-menu button[onclick*="menuGo('profile')"],
-header .quick-menu button[onclick*="menuGo('settings')"]{
- background:linear-gradient(100deg,rgba(75,91,105,.42),rgba(35,49,62,.62))!important;
- border-color:rgba(172,195,210,.25)!important;
-}
-header .quick-menu #memberLogoutButton{
- min-height:40px!important;margin-top:5px!important;
- background:linear-gradient(100deg,#a92f3d,#721e30)!important;
- border:1px solid rgba(255,132,142,.6)!important;color:#fff!important;
- box-shadow:0 5px 16px rgba(145,26,47,.22)!important;
-}
-header .quick-menu .menu-caption{padding:8px 10px 3px!important;color:#8da9bb!important;font-size:8px!important;letter-spacing:1.6px!important}
-header .quick-menu .menu-divider{height:1px!important;margin:4px 5px!important;background:rgba(180,211,225,.16)!important}
-header .quick-menu button:hover{filter:brightness(1.18)!important;transform:none!important}
-
-/* Dekorative Ballon-/Orb-Grafiken entfernen; echte Profilbilder und Statuspunkte bleiben erhalten. */
-.hero-visual,.hero-heart,.hero-person,.discover-orbit,.discover-wheel-track,
-.discover-silhouette,.discover-play,.coin-orb{display:none!important}
-.personal-mark{border-radius:5px!important}
-@media(max-width:720px){
- #home.page.active{padding:8px!important}
- #home .connect-v2-hero{grid-template-columns:1fr!important;min-height:0!important}
- #home .connect-v2-hero-photo{height:34vh!important;min-height:220px!important;order:1!important}
- #home .connect-v2-hero-copy{order:2!important;padding:25px 20px!important}
- #home .connect-v2-hero h1{font-size:clamp(35px,9vw,49px)!important}
- #home .connect-v2-hero-copy p{font-size:13px!important}
- #home .connect-v2-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
- #home .connect-v2-app{min-height:160px!important;padding:12px!important}
- #home .connect-v2-extra-grid{grid-template-columns:1fr!important}
- #home .connect-v2-extra-grid button{min-height:70px!important}
- #home .connect-v2-intro{align-items:flex-start!important;flex-direction:column!important}
- #home .connect-v2-intro button{width:100%!important}
- header .menu-toggle{width:34px!important;height:34px!important;min-width:34px!important}
-}
-@media(max-width:370px){
- #home .connect-v2-app{min-height:142px!important}
-}
-
-</style>
 
 </body>
 </html>
