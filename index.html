@@ -6891,6 +6891,8 @@ header .quick-menu.open{
     <div class="ai-profile-modal-backdrop" onclick="closeAIProfile()"></div>
     <section class="ai-profile-modal-card">
       <button type="button" class="ai-profile-modal-close" onclick="closeAIProfile()" aria-label="Profil schließen">×</button>
+      <button type="button" class="ai-profile-modal-nav ai-profile-modal-prev" onclick="navigateAIProfile(-1)" aria-label="Vorherige KI-Persönlichkeit">‹</button>
+      <button type="button" class="ai-profile-modal-nav ai-profile-modal-next" onclick="navigateAIProfile(1)" aria-label="Nächste KI-Persönlichkeit">›</button>
       <div class="ai-profile-modal-photo" id="aiModalPhoto"></div>
       <div class="ai-profile-modal-copy">
         <span class="ai-character-tag">VIRTUELLE KI-PERSÖNLICHKEIT</span>
@@ -7140,7 +7142,35 @@ function openAIProfile(name){
   if(tagline)tagline.textContent=details.tagline+". Dieses Profil gehört zu einer virtuellen KI-Persönlichkeit von Connect.";
   if(bookmark)bookmark.textContent=getAICharacterBookmarks().includes(name)?"♥ Vorgemerkt":"♡ Vormerken";
   const modal=document.getElementById("aiProfileModal");
-  if(modal){modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("ai-profile-open");}
+  if(modal){modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.classList.add("ai-profile-open");connectInitAIProfileSwipe();}
+}
+function navigateAIProfile(direction){
+  const cards=[...document.querySelectorAll("#aiDiscover .ai-character")];
+  if(!cards.length||!activeAIProfileName)return;
+  const index=cards.findIndex(card=>card.querySelector("h3")?.textContent.trim()===activeAIProfileName);
+  if(index<0)return;
+  const next=cards[(index+direction+cards.length)%cards.length];
+  const name=next?.querySelector("h3")?.textContent.trim();
+  if(name)openAIProfile(name);
+}
+function connectInitAIProfileSwipe(){
+  const card=document.querySelector("#aiProfileModal .ai-profile-modal-card");
+  if(!card||card.dataset.swipeReady==="true")return;
+  card.dataset.swipeReady="true";
+  let startX=0,startY=0;
+  card.addEventListener("touchstart",event=>{
+    if(!event.touches||event.touches.length!==1)return;
+    startX=event.touches[0].clientX;
+    startY=event.touches[0].clientY;
+  },{passive:true});
+  card.addEventListener("touchend",event=>{
+    if(!event.changedTouches||!event.changedTouches.length)return;
+    const dx=event.changedTouches[0].clientX-startX;
+    const dy=event.changedTouches[0].clientY-startY;
+    if(Math.abs(dx)>58&&Math.abs(dx)>Math.abs(dy)*1.25){
+      navigateAIProfile(dx<0?1:-1);
+    }
+  },{passive:true});
 }
 function closeAIProfile(){
   const modal=document.getElementById("aiProfileModal");
@@ -13165,6 +13195,27 @@ body:has(#quickMenu.open) header #quickMenu #memberLogoutButton:not([hidden]){
 }
 @media(max-width:380px){
   body:has(#quickMenu.open) header #quickMenu{width:min(270px,84vw)!important;max-width:270px!important}
+}
+</style>
+
+<style id="connect-ai-profile-swipe-2026-12">
+.ai-profile-modal-card{touch-action:pan-y!important}
+.ai-profile-modal-nav{
+ position:absolute!important;top:50%!important;z-index:5!important;
+ display:grid!important;place-items:center!important;
+ width:34px!important;height:46px!important;min-height:46px!important;
+ padding:0!important;border:1px solid rgba(220,235,245,.35)!important;
+ border-radius:9px!important;background:rgba(3,10,22,.72)!important;
+ color:#f4fbff!important;font-size:30px!important;line-height:1!important;
+ transform:translateY(-50%)!important;backdrop-filter:blur(8px)!important;
+}
+.ai-profile-modal-prev{left:7px!important}
+.ai-profile-modal-next{right:7px!important}
+.ai-profile-modal-nav:active{background:rgba(185,192,197,.32)!important}
+@media(max-width:700px){
+ .ai-profile-modal-nav{top:26%!important;width:30px!important;height:42px!important;min-height:42px!important}
+ .ai-profile-modal-prev{left:5px!important}
+ .ai-profile-modal-next{right:5px!important}
 }
 </style>
 
