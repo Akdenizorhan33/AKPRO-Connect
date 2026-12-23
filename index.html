@@ -11147,28 +11147,12 @@ body:has(#tarot.page.active) #tarot .tarot-ritual-status{
 }
 
 
-/* TAROT PORTAL — four unfolding glass panels */
-#tarot .tarot-unfold-stage{position:absolute!important;right:1%!important;top:50%!important;transform:translateY(-50%)!important;width:min(51%,590px)!important;height:clamp(290px,36vh,390px)!important;display:block!important;perspective:1100px;overflow:visible!important;z-index:4}
-#tarot .tarot-unfold-core{position:absolute;left:50%;top:50%;width:82px;height:82px;transform:translate(-50%,-50%) rotate(45deg);border:1px solid rgba(255,230,167,.9);background:linear-gradient(145deg,rgba(255,240,190,.96),rgba(189,128,63,.9) 42%,rgba(113,76,151,.9));box-shadow:0 0 25px rgba(255,208,112,.65),0 0 80px rgba(185, 192, 197,.25),inset 0 0 20px rgba(255,255,255,.45);z-index:2;animation:tarotPortalCore 12s linear infinite}
-#tarot .tarot-unfold-core span{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-45deg);font-size:30px;color:#fff9dc;text-shadow:0 0 16px #fff0ae}
-#tarot .tarot-unfold-panel{position:absolute;left:50%;top:50%;width:44%;height:34%;display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;padding:15px 18px!important;gap:4px!important;text-align:left!important;border:1px solid rgba(255,231,178,.66)!important;border-radius:17px 30px 17px 30px!important;color:#fff8e9!important;background:linear-gradient(125deg,rgba(255,231,183,.22),rgba(47,124,201,.31) 48%,rgba(36,48,90,.72))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 32px rgba(0,0,0,.24),0 0 24px rgba(255,204,120,.12)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transform-origin:50% 50%;opacity:0;overflow:hidden;animation:tarotPanelUnfold .85s cubic-bezier(.16,.78,.22,1) forwards;transition:filter .25s ease,box-shadow .25s ease,border-color .25s ease!important}
-#tarot .tarot-unfold-panel b{font-size:10px;letter-spacing:.18em;color:#ffe1a0}
-#tarot .tarot-unfold-panel strong{font-size:clamp(13px,1.35vw,19px);font-weight:800;letter-spacing:.015em}
-#tarot .tarot-unfold-panel small{font-size:11px;color:rgba(255,247,228,.78)}
-#tarot .tarot-unfold-panel i{position:absolute;right:14px;top:12px;font-style:normal;font-size:23px;color:#ffe6ae;text-shadow:0 0 16px #ffcf78}
-#tarot .tarot-unfold-panel:hover{filter:brightness(1.2)!important;border-color:#fff0bd!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 36px rgba(0,0,0,.3),0 0 34px rgba(255,208,112,.28)!important}
-#tarot .tarot-unfold-panel:active{transform:scale(.97)!important}
-#tarot .panel-day{--x:-52%;--y:-112%;--r:-5deg;animation-delay:.15s}
-#tarot .panel-love{--x:4%;--y:-112%;--r:5deg;animation-delay:.38s}
-#tarot .panel-partnership{--x:-52%;--y:12%;--r:5deg;animation-delay:.61s}
-#tarot .panel-decision{--x:4%;--y:12%;--r:-5deg;animation-delay:.84s}
-@keyframes tarotPanelUnfold{0%{opacity:0;transform:translate(-50%,-50%) rotateX(-82deg) rotateZ(var(--r)) scale(.38);filter:blur(7px)}65%{opacity:1;transform:translate(var(--x),var(--y)) rotateZ(var(--r)) scale(1.035);filter:blur(0)}100%{opacity:1;transform:translate(var(--x),var(--y)) rotateZ(0) scale(1)}}
-@keyframes tarotPortalCore{to{transform:translate(-50%,-50%) rotate(405deg)}}
+/* Veraltete Tarot-Schnellwahl-Animationen entfernt. */
 #tarot .tarot-immersive-hero{min-height:clamp(330px,42vh,455px)!important;background:radial-gradient(ellipse at 79% 45%,rgba(255,205,111,.24),transparent 30%),radial-gradient(ellipse at 88% 75%,rgba(245,184,72,.25),transparent 42%),radial-gradient(ellipse at 64% 12%,rgba(185, 192, 197,.26),transparent 43%),linear-gradient(120deg,rgba(15,10,37,.45),rgba(31,16,56,.18),rgba(13,32,58,.28))!important;border:1px solid rgba(255,220,154,.25)!important;border-radius:26px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 50px rgba(0,0,0,.24),0 0 45px rgba(255,198,105,.08)!important;padding:clamp(24px,4vw,48px)!important}
 #tarot .tarot-immersive-hero h2,#tarot .tarot-immersive-hero p,#tarot .tarot-immersive-hero>.eyebrow{max-width:44%!important;position:relative;z-index:5}
 #tarot .tarot-immersive-hero h2{font-size:clamp(2rem,4vw,3.8rem)!important}
-@media(max-width:700px){#tarot .tarot-immersive-hero{min-height:650px!important;display:flex!important;justify-content:flex-start!important;padding:24px 18px!important}#tarot .tarot-immersive-hero h2,#tarot .tarot-immersive-hero p,#tarot .tarot-immersive-hero>.eyebrow{max-width:100%!important}#tarot .tarot-unfold-stage{top:auto!important;bottom:18px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:94%!important;height:330px!important}#tarot .tarot-unfold-panel{width:46%;height:37%;padding:12px!important;border-radius:13px 22px 13px 22px!important}#tarot .tarot-unfold-panel small{font-size:10px}#tarot .panel-day{--x:-52%;--y:-108%}#tarot .panel-love{--x:6%;--y:-108%}#tarot .panel-partnership{--x:-52%;--y:8%}#tarot .panel-decision{--x:6%;--y:8%}}
-@media(prefers-reduced-motion:reduce){#tarot .tarot-unfold-panel{animation:none!important;opacity:1!important;transform:translate(var(--x),var(--y))!important}#tarot .tarot-unfold-core{animation:none!important}}
+@media(max-width:700px){#tarot .tarot-immersive-hero{min-height:650px!important;display:flex!important;justify-content:flex-start!important;padding:24px 18px!important}#tarot .tarot-immersive-hero h2,#tarot .tarot-immersive-hero p,#tarot .tarot-immersive-hero>.eyebrow{max-width:100%!important}}
+/* Keine Bewegungsregeln für entfernte Tarot-Schnellwahl vorhanden. */
 
 
 </style>
@@ -11813,30 +11797,7 @@ body:has(#quickMenu.open) header #quickMenu .menu-divider{
  #advertise .connect-ad-package.is-selected{padding:15px!important}
 }
 
-/* Tarot: vier klare, kantige Auswahlfelder; alte runde Orbit-Deko und Gold/Violett-Effekte entfernen. */
-#tarot .tarot-unfold-stage{
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:10px!important;width:min(100%,520px)!important;height:auto!important;
-  min-height:0!important;margin:18px auto 0!important;padding:0!important;
-  filter:none!important;
-}
-#tarot .tarot-unfold-panel{
-  position:relative!important;inset:auto!important;transform:none!important;
-  width:100%!important;height:auto!important;min-height:84px!important;
-  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
-  justify-content:center!important;gap:4px!important;padding:13px 15px!important;
-  border-radius:6px!important;border:1px solid rgba(190,205,216,.22)!important;
-  background:linear-gradient(145deg,#202630 0%,#11161e 62%,#090d13 100%)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 7px 17px rgba(0,0,0,.22)!important;
-  color:#e8edf2!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
-}
-#tarot .tarot-unfold-panel b,
-#tarot .tarot-unfold-panel i{color:#b9c0c5!important}
-#tarot .tarot-unfold-panel strong{font-size:13px!important;color:#f0f3f6!important}
-#tarot .tarot-unfold-panel small{font-size:10px!important;color:#aebbc6!important}
-#tarot .tarot-unfold-panel:focus-visible{outline:2px solid #b9c0c5!important;outline-offset:3px!important}
-#tarot .tarot-unfold-core{display:none!important}
-#tarot .tarot-unfold-core:before{display:none!important}
+/* Veraltete Tarot-Schnellwahl-Layoutregeln entfernt. */
 #tarot .tarot-immersive-hero{
   min-height:0!important;height:auto!important;padding:18px 0!important;
   background:linear-gradient(145deg,#0b1017,#141c25 58%,#090d13)!important;
@@ -11861,11 +11822,7 @@ body:has(#tarot.page.active) #tarot.page.active{
   color:#dce8ee!important;box-shadow:none!important;
 }
 #tarot select,#tarot input,#tarot textarea{border-radius:5px!important}
-@media(max-width:700px){
- #tarot .tarot-unfold-stage{width:100%!important;height:auto!important;min-height:0!important;gap:8px!important;margin-top:14px!important}
- #tarot .tarot-unfold-panel{min-height:78px!important;padding:11px!important}
- #tarot .tarot-unfold-panel strong{font-size:12px!important}
-}
+/* Mobile-Regeln für entfernte Tarot-Schnellwahl entfernt. */
 
 
 /* Tarot: Der frühere Schnellwahl-Block ist vollständig aus dem Markup entfernt. */
