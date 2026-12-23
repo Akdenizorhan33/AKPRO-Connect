@@ -6304,89 +6304,6 @@ main{width:min(100% - 34px,1220px);padding:24px 0 64px}
 }
 @media(prefers-reduced-motion:reduce){#home .connect-home-feature,header .quick-menu button{transition:none}}
 </style>
-<style id="connect-app-home-redesign-2026-12-23">
-/* Connect Startansicht: kompakte App-Oberfläche statt Landingpage; nur #home betroffen. */
-body:has(#home.page.active){background:#0b1420}
-body:has(#home.page.active) #connectLocationBar{display:none!important}
-body:has(#home.page.active) main{width:min(100% - 28px,920px);padding:16px 0 112px}
-#home.connect-app-home{max-width:920px;margin:0 auto;padding:0 0 12px;color:#f6fbff}
-#home .connect-app-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 1px 14px}
-#home .connect-app-heading small,#home .connect-app-section-title small{display:block;color:#78dce8;font-size:9px;font-weight:850;letter-spacing:1.8px}
-#home .connect-app-heading h1{margin:4px 0 0;color:#f5fbff;font-size:clamp(20px,4vw,27px);line-height:1.15;letter-spacing:-.5px}
-#home .connect-app-heading>button{display:flex;align-items:center;gap:7px;min-height:39px;padding:0 11px;background:#152838;border:1px solid rgba(120,220,232,.35);border-radius:5px;color:#dffaff}
-#home .connect-app-heading>button span{font-size:23px;line-height:1}
-#home .connect-app-heading>button small{color:#dffaff;font-size:10px;letter-spacing:0}
-#home .connect-app-hero{position:relative;display:block;width:100%;height:clamp(260px,43vw,390px);padding:0;overflow:hidden;text-align:left;border:1px solid rgba(110,220,232,.38);border-radius:7px;background:#172b3a;color:white;box-shadow:0 16px 38px rgba(0,0,0,.3)}
-#home .connect-app-hero-photos,#home .connect-app-hero-photos img{position:absolute;inset:0;width:100%;height:100%}
-#home .connect-app-hero-photos img{object-fit:cover;object-position:center 42%;opacity:0;animation:connectHeroSlide 18s infinite}
-#home .connect-app-hero-photos img:nth-child(2){animation-delay:6s}
-#home .connect-app-hero-photos img:nth-child(3){animation-delay:12s}
-@keyframes connectHeroSlide{0%,3%{opacity:0}8%,30%{opacity:1}36%,100%{opacity:0}}
-#home .connect-app-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,13,22,.82),rgba(5,13,22,.18) 82%),linear-gradient(0deg,rgba(5,13,22,.58),transparent 65%)}
-#home .connect-app-hero-copy{position:absolute;left:clamp(18px,4vw,38px);right:18px;bottom:clamp(22px,5vw,42px);display:flex;align-items:flex-start;flex-direction:column;gap:9px}
-#home .connect-app-hero-copy small{color:#8ce7ef;font-size:9px;font-weight:850;letter-spacing:2px}
-#home .connect-app-hero-copy strong{max-width:580px;color:#fff;font-size:clamp(27px,5vw,48px);line-height:1.02;letter-spacing:-1.3px}
-#home .connect-app-hero-copy em{color:#e1edf0;font-size:12px;font-style:normal}
-#home .connect-app-hero-copy b{margin-top:5px;padding:11px 15px;background:#9be7eb;color:#0b1c28;border-radius:3px;font-size:9px;letter-spacing:.7px}
-#home .connect-app-hero-count{position:absolute;right:15px;top:14px;color:#f5ffff;font-size:8px;letter-spacing:1.3px;text-shadow:0 1px 5px #000}
-#home .connect-app-section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 1px 11px}
-#home .connect-app-section-title h2{margin:4px 0 0;color:#f3f8fa;font-size:clamp(17px,3vw,22px);letter-spacing:-.4px}
-#home .connect-app-section-title>span{color:#91a9b5;font-size:9px}
-#home .connect-app-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-#home .connect-app-card{position:relative;display:flex;min-width:0;min-height:160px;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:5px;padding:13px;text-align:left;overflow:hidden;border:1px solid rgba(153,219,229,.25);border-radius:5px;background:#1a2c3b center/cover no-repeat;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.18)}
-#home .connect-app-card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,12,20,.96),rgba(4,12,20,.05) 95%)}
-#home .connect-app-card>*{position:relative;z-index:1}
-#home .connect-app-card>span{align-self:flex-start;margin-bottom:auto;color:#9be7eb;font-size:8px;font-weight:850;letter-spacing:1px}
-#home .connect-app-card strong{font-size:clamp(12px,1.5vw,16px);line-height:1.1}
-#home .connect-app-card small{color:#d2e0e5;font-size:9px;line-height:1.3}
-#home .connect-app-card>b{position:absolute;right:11px;bottom:10px;color:#9be7eb;font-size:18px}
-#home .connect-app-card-match{background-image:url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=85')}
-#home .connect-app-card-profile{background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=85')}
-#home .connect-app-card-ai{background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85')}
-#home .connect-app-card-video{background-image:url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=700&q=85')}
-#home .connect-app-feed{display:flex;align-items:stretch;gap:12px;width:100%;min-height:96px;margin-top:12px;padding:8px;text-align:left;border:1px solid rgba(119,222,234,.35);border-radius:5px;background:linear-gradient(100deg,#173b4a,#142635);color:#fff}
-#home .connect-app-feed-photo{flex:0 0 112px;min-height:78px;background:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=500&q=82') center/cover}
-#home .connect-app-feed-copy{display:flex;min-width:0;flex:1;flex-direction:column;justify-content:center;gap:4px}
-#home .connect-app-feed-copy small{color:#8fe8ef;font-size:8px;font-weight:850;letter-spacing:1px}
-#home .connect-app-feed-copy strong{font-size:14px}
-#home .connect-app-feed-copy em{color:#c3d2d8;font-size:9px;line-height:1.4;font-style:normal}
-#home .connect-app-feed>b{align-self:center;color:#a0e8ed;font-size:9px;white-space:nowrap}
-#home .connect-app-explore{margin:0 0 14px}
-#home .connect-app-explore-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#home .connect-app-explore-links button{display:flex;align-items:center;gap:8px;min-height:52px;padding:9px;text-align:left;border:1px solid rgba(157,192,208,.2);border-radius:4px;background:#142536;color:#edf8fb}
-#home .connect-app-explore-links button span{color:#8ee4ed;font-size:18px}
-#home .connect-app-explore-links button strong{flex:1;font-size:10px}
-#home .connect-app-explore-links button b{color:#8ee4ed}
-#home .connect-app-bottom-nav{position:fixed;z-index:29;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;justify-content:space-around;gap:4px;width:min(calc(100vw - 20px),520px);min-height:62px;padding:6px 8px;border:1px solid rgba(133,215,229,.3);border-radius:8px;background:rgba(9,20,32,.97);box-shadow:0 10px 32px rgba(0,0,0,.5);backdrop-filter:blur(16px)}
-#home .connect-app-bottom-nav button{display:flex;min-width:0;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;background:transparent;border:0;border-radius:4px;color:#9bb0bb}
-#home .connect-app-bottom-nav button>span{font-size:20px;line-height:1.1}
-#home .connect-app-bottom-nav button>small{font-size:8px;color:inherit}
-#home .connect-app-bottom-nav button.is-active{color:#9be7eb}
-#home .connect-app-bottom-nav button.connect-app-plus{flex:0 0 48px;min-height:44px;background:linear-gradient(140deg,#9be7eb,#ff6d79);color:#0b1b27;border-radius:5px}
-#home .connect-app-bottom-nav button.connect-app-plus>span{font-size:29px;font-weight:500}
-#home .connect-app-bottom-nav button.connect-app-plus>small{display:none}
-#home .connect-app-home .orb,#home .connect-app-home .bubble,#home .connect-app-home .balloon,#home .connect-app-home .floating-card,#home .connect-app-home .magic-orbit,#home .connect-app-home .discover-orbit{display:none!important}
-@media(max-width:680px){
- body:has(#home.page.active) main{width:calc(100% - 18px);padding-top:10px;padding-bottom:102px}
- #home .connect-app-heading{margin-bottom:10px}
- #home .connect-app-heading h1{font-size:19px}
- #home .connect-app-hero{height:275px}
- #home .connect-app-hero-copy strong{font-size:31px}
- #home .connect-app-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
- #home .connect-app-card{min-height:145px;padding:11px}
- #home .connect-app-card strong{font-size:14px}
- #home .connect-app-section-title{margin-top:21px}
- #home .connect-app-section-title>span{display:none}
- #home .connect-app-feed{gap:8px;min-height:88px}
- #home .connect-app-feed-photo{flex-basis:78px;min-height:70px}
- #home .connect-app-feed-copy strong{font-size:12px}
- #home .connect-app-feed-copy em{font-size:8px}
- #home .connect-app-feed>b{font-size:8px}
- #home .connect-app-explore-links button{gap:5px;padding:7px}
- #home .connect-app-explore-links button strong{font-size:9px}
-}
-@media(prefers-reduced-motion:reduce){#home .connect-app-hero-photos img{animation:none!important}#home .connect-app-hero-photos img:first-child{opacity:1}}
-</style>
 </head>
 
 <body>
@@ -6450,53 +6367,65 @@ body:has(#home.page.active) main{width:min(100% - 28px,920px);padding:16px 0 112
 
 <main>
 
-<section id="home" class="page active connect-home-shell connect-app-home">
-  <div class="connect-app-heading">
-    <div><small>WILLKOMMEN BEI CONNECT</small><h1>Menschen. Momente. Begegnungen.</h1></div>
-    <button type="button" aria-label="Menschen suchen" onclick="showPage(currentUser?'members':'register')"><span>⌕</span><small>Entdecken</small></button>
-  </div>
-
-  <button type="button" class="connect-app-hero" onclick="showPage(currentUser?'members':'register')" aria-label="Menschen kennenlernen">
-    <div class="connect-app-hero-photos" aria-hidden="true">
-      <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=88" alt="">
-      <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1600&q=88" alt="">
-      <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1600&q=88" alt="">
+<section id="home" class="page active connect-home-shell">
+  <div class="connect-home-hero">
+    <div class="connect-home-hero-copy">
+      <div class="connect-home-kicker"><span></span> CONNECT · KENNENLERNEN</div>
+      <h1>Menschen treffen.<br><em>Gemeinsam mehr erleben.</em></h1>
+      <p>Connect ist der Ort, an dem echte Begegnungen beginnen. Entdecke interessante Menschen, finde Gemeinsamkeiten und zeig mit deinem Profil und deinem Vorstellungsvideo, wer du bist.</p>
+      <div class="connect-home-actions">
+        <button type="button" onclick="showPage(currentUser?'members':'register')">Menschen kennenlernen <b>›</b></button>
+        <button type="button" class="connect-home-secondary" onclick="showPage('ai')">Connect KI entdecken</button>
+      </div>
+      <div class="connect-home-proof"><span>01</span> Dein Profil · Deine Interessen · Deine Begegnung</div>
     </div>
-    <span class="connect-app-hero-shade"></span>
-    <span class="connect-app-hero-copy"><small>CONNECT · KENNENLERNEN</small><strong>Deine nächste Begegnung beginnt hier.</strong><em>Entdecke Menschen, die zu dir passen.</em><b>JETZT ENTDECKEN&nbsp; ›</b></span>
-    <span class="connect-app-hero-count">CONNECT&nbsp; · &nbsp;01 / 03</span>
-  </button>
-
-  <div class="connect-app-section-title"><div><small>DEIN CONNECT</small><h2>Was möchtest du machen?</h2></div><span>Alles an einem Ort.</span></div>
-  <div class="connect-app-cards">
-    <button type="button" class="connect-app-card connect-app-card-match" onclick="showPage(currentUser?'members':'register')"><span>01</span><strong>Menschen kennenlernen</strong><small>Finde neue Kontakte</small><b>›</b></button>
-    <button type="button" class="connect-app-card connect-app-card-profile" onclick="showPage(currentUser?'members':'register')"><span>02</span><strong>Profile entdecken</strong><small>Sieh, wer zu dir passt</small><b>›</b></button>
-    <button type="button" class="connect-app-card connect-app-card-ai" onclick="showPage('ai')"><span>03</span><strong>KI kennenlernen</strong><small>Entdecke Persönlichkeiten</small><b>›</b></button>
-    <button type="button" class="connect-app-card connect-app-card-video" onclick="currentUser?openFeedComposer():showPage('register')"><span>04</span><strong>Mich vorstellen</strong><small>Zeig deinen Alltag</small><b>›</b></button>
+    <div class="connect-home-visual" aria-label="Menschen begegnen sich bei Connect">
+      <img class="connect-home-main-photo" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=88" alt="Freunde verbringen gemeinsam Zeit" fetchpriority="high">
+      <div class="connect-home-photo-shade"></div>
+      <div class="connect-home-photo-caption"><small>ECHTE MOMENTE</small><strong>Deine Geschichte<br>beginnt mit einem Hallo.</strong></div>
+      <div class="connect-home-photo-index">CONNECT <span>01 / 03</span></div>
+    </div>
   </div>
 
-  <button type="button" class="connect-app-feed" onclick="showPage('feed')">
-    <span class="connect-app-feed-photo"></span>
-    <span class="connect-app-feed-copy"><small>DEIN ALLTAG · DEINE INTERESSEN</small><strong>Connect Community</strong><em>Teile besondere Momente und lerne Menschen über ihre Beiträge kennen.</em></span>
+  <div class="connect-home-section-head">
+    <div><small>DEIN CONNECT</small><h2>Was möchtest du heute entdecken?</h2></div>
+    <p>Ein guter Kontakt beginnt mit einem ersten Schritt.</p>
+  </div>
+  <div class="connect-home-feature-grid">
+    <button type="button" class="connect-home-feature connect-home-feature-match" onclick="showPage(currentUser?'members':'register')">
+      <span class="connect-home-feature-no">01 / BEGEGNEN</span><strong>Partner finden</strong><small>Menschen entdecken, die zu dir passen.</small><b>›</b>
+    </button>
+    <button type="button" class="connect-home-feature connect-home-feature-search" onclick="showPage('members')">
+      <span class="connect-home-feature-no">02 / ENTDECKEN</span><strong>Profile ansehen</strong><small>Interessen teilen und Gemeinsamkeiten finden.</small><b>›</b>
+    </button>
+    <button type="button" class="connect-home-feature connect-home-feature-ai" onclick="showPage('ai')">
+      <span class="connect-home-feature-no">03 / AUSTAUSCH</span><strong>KI kennenlernen</strong><small>Mit unterschiedlichen KI-Persönlichkeiten sprechen.</small><b>›</b>
+    </button>
+    <button type="button" class="connect-home-feature connect-home-feature-video" onclick="currentUser?openFeedComposer():showPage('register')">
+      <span class="connect-home-feature-no">04 / VORSTELLEN</span><strong>Mich vorstellen</strong><small>Zeig mit Foto und Video, wer du bist.</small><b>›</b>
+    </button>
+  </div>
+
+  <button type="button" class="connect-home-feed-link" onclick="showPage('feed')">
+    <span class="connect-home-feed-image"></span>
+    <span class="connect-home-feed-copy"><small>DEIN ALLTAG · DEINE INTERESSEN</small><strong>Einblicke aus der Connect Community</strong><em>Der Social Feed ergänzt das Kennenlernen – mit Videos, Beiträgen und persönlichen Momenten.</em></span>
     <b>FEED&nbsp; ›</b>
   </button>
 
-  <div class="connect-app-explore">
-    <div class="connect-app-section-title"><div><small>NOCH MEHR ENTDECKEN</small><h2>Weitere Connect-Bereiche</h2></div></div>
-    <div class="connect-app-explore-links">
-      <button type="button" onclick="showPage('horoscope')"><span>✧</span><strong>Horoskop</strong><b>›</b></button>
-      <button type="button" onclick="showPage('tarot')"><span>◇</span><strong>Tarot</strong><b>›</b></button>
-      <button type="button" onclick="showPage('connectBrain')"><span>⌁</span><strong>Connect Brain</strong><b>›</b></button>
+  <div class="connect-home-extras">
+    <div class="connect-home-section-head"><div><small>WEITERE CONNECT-BEREICHE</small><h2>Auch das gehört dazu.</h2></div></div>
+    <div class="connect-home-extra-grid">
+      <button type="button" onclick="showPage('horoscope')"><span>✧</span><strong>Horoskop</strong><small>Dein Sternenmoment</small><b>›</b></button>
+      <button type="button" onclick="showPage('tarot')"><span>◇</span><strong>Tarot</strong><small>Neue Perspektiven</small><b>›</b></button>
+      <button type="button" onclick="showPage('connectBrain')"><span>⌁</span><strong>Connect Brain</strong><small>Spiel und Denkfitness</small><b>›</b></button>
     </div>
   </div>
 
-  <nav class="connect-app-bottom-nav" aria-label="Connect App Navigation">
-    <button type="button" class="is-active" onclick="showPage('home')"><span>⌂</span><small>Home</small></button>
-    <button type="button" onclick="showPage(currentUser?'members':'register')"><span>♡</span><small>Kennenlernen</small></button>
-    <button type="button" class="connect-app-plus" onclick="currentUser?openFeedComposer():showPage('register')" aria-label="Beitrag erstellen"><span>＋</span></button>
-    <button type="button" onclick="showPage('feed')"><span>▣</span><small>Feed</small></button>
-    <button type="button" onclick="showPage(currentUser?'inbox':'login')"><span>✉</span><small>Inbox</small></button>
-  </nav>
+  <div class="connect-home-intro">
+    <div><small>DEIN ERSTER EINDRUCK</small><h2>Zeig, wer du bist.</h2><p>Erzähl von deinen Interessen, deinem Alltag und davon, wen du gerne kennenlernen möchtest.</p></div>
+    <button type="button" onclick="currentUser?openFeedComposer():showPage('register')">Vorstellungsvideo erstellen <span>›</span></button>
+  </div>
+  <div class="connect-home-footer"><strong>CONNECT</strong><span>Meet. Connect. Discover.</span><small>by AKPROMEDIA</small></div>
 </section>
 
 <section id="connectBrain" class="page connect-brain-page">
