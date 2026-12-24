@@ -829,6 +829,91 @@ body.welcome-gate-active #welcomeGate{justify-content:flex-start}
 .presence-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#858087;box-shadow:0 0 0 2px rgba(133,128,135,.13)}
 .presence-line.is-online{color:#8ce8b0}
 .presence-line.is-online .presence-dot{background:#31d879;box-shadow:0 0 0 3px rgba(49,216,121,.15),0 0 10px rgba(49,216,121,.65)}
+
+/* CONNECT HOMEPAGE STRUCTURE RESTORE · clean header and balanced page rhythm; preserve all existing tiles */
+header{
+  min-height:68px;
+  padding:10px clamp(14px,3.2vw,38px)!important;
+  gap:12px!important;
+  align-items:center!important;
+}
+header>.brand{flex:0 0 auto;white-space:nowrap}
+header>#mainNav{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:4px;
+  flex-wrap:nowrap;
+  min-width:0;
+}
+header>#mainNav>button{
+  padding:8px 9px;
+  white-space:nowrap;
+  font-size:11px;
+}
+header .header-language-control{flex:0 0 auto}
+main{margin-top:clamp(22px,3vw,34px)!important;margin-bottom:clamp(58px,7vw,88px)!important}
+#home{padding-bottom:clamp(34px,5vw,64px)!important}
+#home>.hero{margin-bottom:0}
+#home>.home-start{margin-top:0!important;margin-bottom:0!important}
+#home .social-feed-promo{margin-bottom:clamp(30px,5vw,54px)!important}
+footer{padding:20px 14px calc(24px + env(safe-area-inset-bottom));margin-top:12px}
+@media(max-width:1100px) and (min-width:801px){
+  header{gap:7px!important;padding-left:14px!important;padding-right:14px!important}
+  header>#mainNav{gap:2px}
+  header>#mainNav>button{padding:7px 6px;font-size:10px}
+  .brand{gap:7px;font-size:12px}
+  .brand-mark{width:33px;height:33px}
+  .header-language-control .connect-language-select{min-width:66px;width:66px;padding:6px 4px;font-size:10px}
+}
+@media(max-width:800px){
+  header{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:wrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:6px 8px!important;
+    padding:7px 12px 5px!important;
+  }
+  header>.brand{order:1}
+  header>.header-language-control{order:2;margin-left:auto!important}
+  header>#mainNav{
+    order:3;
+    width:100%;
+    max-width:100%;
+    min-height:34px;
+    justify-content:flex-start;
+    flex-wrap:nowrap!important;
+    gap:4px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:1px 0 3px;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-x;
+  }
+  header>#mainNav::-webkit-scrollbar{display:none}
+  header>#mainNav>button{
+    flex:0 0 auto;
+    min-height:30px;
+    padding:6px 9px;
+    font-size:10px;
+  }
+  header>#mainNav .menu-wrap{position:sticky;right:0;flex:0 0 34px;margin-left:auto}
+  header>#mainNav .more-menu-btn{width:31px;height:30px}
+  main{margin-top:18px!important;margin-bottom:calc(76px + env(safe-area-inset-bottom) + 34px)!important}
+  #home{padding:0 0 38px!important}
+  #home>.hero{margin-bottom:0}
+  #home>.home-start{margin-top:0!important}
+  #home .social-feed-promo{margin-bottom:34px!important}
+  footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+  header{padding-left:9px!important;padding-right:9px!important}
+  header>#mainNav>button{padding-left:8px;padding-right:8px}
+}
+
 </style>
 </head>
 <body class="welcome-gate-active">
