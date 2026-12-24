@@ -333,13 +333,24 @@ function setupFeedSwipe(){
   box.addEventListener("scroll",index,{passive:true});index();
  }
 }
-async function toggleLike(id){if(!currentUser){go("login");return;}const existing=await db.from("feed_likes").select("id").eq("post_id",id).eq("user_id",currentUser.id).maybeSingle();if(existing.error){alert(existing.error.message);return;}const result=existing.data?await db.from("feed_likes").delete().eq("post_id",id).eq("user_id",currentUser.id):await db.from("feed_likes").insert({id:newFeedId(),post_id:id,user_id:currentUser.id});if(result.error)alert(result.error.message);else loadFeed();}
+async function toggleLike(id){
+ if(!currentUser){go("login");return;}
+ const existing=await db.from("feed_likes").select("id").eq("post_id",id).eq("user_id",currentUser.id).maybeSingle();
+ if(existing.error){alert(existing.error.message);return;}
+ const result=existing.data
+  ?await db.from("feed_likes").delete().eq("post_id",id).eq("user_id",currentUser.id)
+  :await db.from("feed_likes").insert({id:newFeedId(),post_id:id,user_id:currentUser.id});
+ if(result.error){alert(result.error.message);return;}
+ const button=document.querySelector('.post[data-post-id="'+id+'"] .like-button');
+ if(button){
+  const match=button.textContent.match(/·\s*(\d+)/);
+  const count=Math.max(0,(match?Number(match[1]):0)+(existing.data?-1:1));
+  button.textContent=(existing.data?"♡":"♥")+" Gefällt mir · "+count;
+ }
+}
 async function addComment(event){
  event.preventDefault();if(!currentUser){go("login");return;}
  const input=$("commentInput"),text=input.value.trim(),id=activeCommentPostId;if(!text||!id)return;
- const feedBox=$("feedList"),feedScrollTop=feedBox?feedBox.scrollTop:0;
- const playingVideo=feedBox?.querySelector('.post[data-post-id="'+id+'"] video.post-media')||null;
- const videoWasPlaying=!!playingVideo&&!playingVideo.paused,videoTime=playingVideo?playingVideo.currentTime:0;
  const button=$("commentSendBtn");button.disabled=true;button.textContent="…";
  try{
   const {data:profile}=await db.from("profiles").select("username").eq("id",currentUser.id).maybeSingle();
@@ -355,14 +366,7 @@ async function addComment(event){
   renderCommentSheet();
   const countButton=document.querySelector('.post[data-post-id="'+id+'"] .post-actions button:nth-child(2)');
   if(countButton)countButton.textContent="Kommentare "+feedComments.filter(c=>String(c.post_id)===String(id)).length;
-  const restoreFeedPosition=()=>{
-   if(feedBox)feedBox.scrollTop=feedScrollTop;
-   if(playingVideo&&playingVideo.isConnected){
-    try{playingVideo.currentTime=videoTime;}catch(_){}
-    if(videoWasPlaying)playFeedVideo(playingVideo);
-   }
-  };
-  requestAnimationFrame(()=>{restoreFeedPosition();requestAnimationFrame(restoreFeedPosition);});
+
  }catch(error){alert(error.message||"Kommentar konnte nicht gesendet werden.");}
  finally{button.disabled=false;button.textContent="Senden";}
 }
