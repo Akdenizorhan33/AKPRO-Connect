@@ -293,7 +293,7 @@ body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-i
 "use strict";
 const SUPABASE_URL="https://fhcwqnhhspejylolovty.supabase.co";
 const SUPABASE_KEY="sb_publishable_gE1wJssno6h7g62EdpB3AA_KcmUTmmJ";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:true}});
 let currentUser=null, activeChatUser=null, activeChatChannel=null, inboxRealtimeChannel=null, meetProfiles=[], feedPosts=[], feedComments=[], feedCommentLikes=[], activeCommentPostId=null, replyToCommentId=null;
 let recorderStream=null, mediaRecorder=null, recordedChunks=[], discardRecording=false;
 let activeAICharacter=null, aiConversations={}, aiPaidConsent=false, aiSending=false;
