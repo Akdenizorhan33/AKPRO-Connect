@@ -99,9 +99,58 @@ body.comment-sheet-open{overflow:hidden}
  #feed.active #feedList .comment-list,#feed.active #feedList .comment-form{display:none!important}
 }
  .ai-avatar-photo{overflow:hidden;padding:0;background:#21151c}.ai-avatar-photo img{width:100%;height:100%;display:block;object-fit:cover}.service-preview{margin:0 0 18px;background:linear-gradient(130deg,rgba(49,30,38,.96),rgba(17,13,17,.98))}.service-features{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}.service-features span{padding:8px 11px;border:1px solid rgba(216,181,107,.28);color:var(--gold2);font-size:11px}.service-note{font-size:11px;margin:12px 0 0}.adult-preview{margin-top:16px;border:1px solid rgba(255,54,88,.35);background:linear-gradient(135deg,rgba(255,54,88,.08),rgba(216,181,107,.06))}.adult-preview h3{margin:8px 0}.adult-preview .service-note{margin-bottom:0}.settings-grid .field select{width:100%;min-height:46px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#171116;color:var(--text)}.settings-grid .field label{display:block;margin-bottom:7px;color:var(--gold2);font-size:13px;font-weight:700}.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(216,181,107,.15)}.setting-row strong{display:block;color:var(--gold2);font-size:12px}.setting-row small{display:block;color:var(--muted);font-size:10px;line-height:1.45;margin-top:4px}.setting-state{flex:0 0 auto;padding:5px 8px;border:1px solid rgba(216,181,107,.3);color:var(--gold2);font-size:9px;white-space:nowrap}@media(max-width:800px){.settings-grid{grid-template-columns:1fr}.ai-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Connect welcome gate: first visit */
+body.welcome-gate-active{padding-top:0!important;overflow-x:hidden}
+body.welcome-gate-active>header,body.welcome-gate-active>main,body.welcome-gate-active>footer{display:none!important}
+#welcomeGate{display:none;min-height:100vh;min-height:100svh;padding:clamp(18px,4vw,42px) 16px 28px;background:radial-gradient(ellipse at 50% 0%,rgba(145,91,74,.28),transparent 48%),linear-gradient(145deg,#100b10,#09080b 72%);color:var(--text)}
+body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-items:center}
+.welcome-shell{width:min(100%,720px);margin:auto;display:flex;flex-direction:column;align-items:center;gap:15px}
+.welcome-brand{font-weight:800;letter-spacing:4px;color:#f8f3ed;text-align:center;font-size:23px}
+.welcome-brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:3px;margin-top:4px}
+.welcome-intro{text-align:center;margin:3px 0 0}
+.welcome-intro h1{font-size:clamp(30px,6vw,48px);margin:8px 0 7px;color:#fff7eb}
+.welcome-intro p{margin:0 auto;max-width:510px;font-size:14px}
+.welcome-gender-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,510px);margin:5px auto}
+.welcome-gender{min-height:58px;padding:13px 10px;border:1px solid rgba(216,181,107,.7);background:linear-gradient(145deg,rgba(74,39,49,.92),rgba(25,18,25,.98));color:#fff3e5;font-weight:800;font-size:14px;box-shadow:0 10px 28px rgba(0,0,0,.24)}
+.welcome-gender:hover,.welcome-gender:focus-visible{border-color:var(--red2);outline:none;box-shadow:0 0 0 2px rgba(255,54,88,.18)}
+.welcome-match{width:min(100%,510px);padding:13px;border:1px solid rgba(216,181,107,.58);background:linear-gradient(145deg,rgba(34,23,31,.96),rgba(15,12,16,.98));box-shadow:var(--shadow);text-align:center}
+.welcome-match h2{font-size:clamp(23px,4vw,30px);margin:4px 0 11px;color:var(--gold2)}
+.welcome-match-photo{display:block;width:100%;height:clamp(190px,42vw,285px);object-fit:cover;object-position:center 38%;border:1px solid rgba(240,217,156,.45)}
+.welcome-match-title{font:600 clamp(21px,4vw,28px) 'Playfair Display',Georgia,serif;color:#fff;margin:12px 0 5px}
+.welcome-match-note{font-size:11px;line-height:1.5;margin:0 auto 13px;max-width:430px}
+.welcome-register{width:100%;min-height:52px;font-size:14px;letter-spacing:.5px}
+.welcome-login{font-size:12px;color:#c7b9bf;text-align:center;margin:0}
+.welcome-login button{padding:0;border:0;background:none;color:var(--gold2);text-decoration:underline;font-weight:700}
+.welcome-expect{width:min(100%,510px);text-align:center;padding:11px 8px 0;border-top:1px solid rgba(216,181,107,.2)}
+.welcome-expect strong{display:block;color:var(--gold2);font-size:11px;letter-spacing:1.3px;margin-bottom:8px}
+.welcome-expect span{display:inline-block;margin:3px 4px;padding:6px 9px;border:1px solid rgba(216,181,107,.25);background:rgba(255,255,255,.035);color:#e7dce0;font-size:10px}
+@media(max-width:480px){#welcomeGate{padding:15px 13px 22px}.welcome-shell{gap:12px}.welcome-intro h1{font-size:32px}.welcome-gender{font-size:13px;min-height:54px}.welcome-match{padding:10px}.welcome-match-photo{height:205px}}
+
 </style>
 </head>
-<body>
+<body class="welcome-gate-active">
+
+<section id="welcomeGate" aria-label="Connect willkommen">
+ <div class="welcome-shell">
+  <div class="welcome-brand">CONNECT<small>BY AKPROMEDIA</small></div>
+  <div class="welcome-intro"><div class="eyebrow">Echte Begegnungen beginnen hier</div><h1>Wer könnte zu dir passen?</h1><p>Wähle kurz aus – wir zeigen dir ein Beispiel, wie dein Kennenlernen bei Connect beginnen könnte.</p></div>
+  <div class="welcome-gender-options" aria-label="Geschlecht auswählen">
+   <button class="welcome-gender" type="button" onclick="selectWelcomeGender('woman')">Ich bin eine Frau</button>
+   <button class="welcome-gender" type="button" onclick="selectWelcomeGender('man')">Ich bin ein Mann</button>
+  </div>
+  <div id="welcomeMatch" class="welcome-match hidden" aria-live="polite">
+   <div class="eyebrow">Dein mögliches Match</div>
+   <img id="welcomeMatchPhoto" class="welcome-match-photo" src="" alt="Beispielprofil für dein mögliches Match">
+   <h2 id="welcomeMatchTitle" class="welcome-match-title">Das könnte dein neuer Partner sein!</h2>
+   <p class="welcome-match-note">Das ist ein Beispielprofil – dein persönliches Kennenlernen und echte Mitglieder entdeckst du nach deiner Registrierung.</p>
+   <button class="btn red welcome-register" type="button" onclick="openWelcomeRegistration()">Jetzt registrieren und dein Match entdecken</button>
+  </div>
+  <div class="welcome-expect"><strong>DAS ERWARTET DICH BEI CONNECT</strong><span>Neue Menschen</span><span>Persönliche Chats</span><span>Fotos &amp; Momente</span></div>
+  <p class="welcome-login">Du bist schon Mitglied? <button type="button" onclick="openWelcomeLogin()">Anmelden</button></p>
+ </div>
+</section>
+
 <header>
  <a class="brand" href="#" onclick="go('home');return false"><span class="brand-mark">C</span><span>CONNECT<small>BY AKPROMEDIA</small></span></a>
  <nav id="mainNav">
@@ -216,7 +265,27 @@ window.addEventListener("popstate",()=>{
  if(connectBackAt&&now-connectBackAt<2000){connectBackAt=0;return;}
  connectBackAt=now;connectBackNotice();history.pushState({connectGuard:true},"",location.href);
 });
-function saveCompanionPrefs(){const prefs={type:$("companionType")?.value||"girlfriend",style:$("companionStyle")?.value||"romantic",voice:$("companionVoice")?.value||"female-warm"};try{localStorage.setItem("connectCompanionPrefs",JSON.stringify(prefs));setStatus("companionPrefsStatus","Deine Auswahl ist auf diesem Gerät vorgemerkt. Die KI-Stimme wird erst nach Anbieteranschluss aktiv.");}catch(e){setStatus("companionPrefsStatus","Speichern auf diesem Gerät war nicht möglich.");}}function loadCompanionPrefs(){try{const p=JSON.parse(localStorage.getItem("connectCompanionPrefs")||"null");if(!p)return;if($("companionType"))$("companionType").value=p.type||"girlfriend";if($("companionStyle"))$("companionStyle").value=p.style||"romantic";if($("companionVoice"))$("companionVoice").value=p.voice||"female-warm";}catch(e){console.warn("KI-Einstellungen konnten nicht geladen werden.");}}function go(id){if(id!=="chat")closeChatChannel();document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="meet")loadMeet();if(id==="profile")loadProfile();if(id==="inbox")loadInbox();if(id==="feed")loadFeed();if(id==="wallet")loadWallet();if(id==="settings")loadCompanionPrefs();window.scrollTo({top:0,behavior:"smooth"});}
+function saveCompanionPrefs(){const prefs={type:$("companionType")?.value||"girlfriend",style:$("companionStyle")?.value||"romantic",voice:$("companionVoice")?.value||"female-warm"};try{localStorage.setItem("connectCompanionPrefs",JSON.stringify(prefs));setStatus("companionPrefsStatus","Deine Auswahl ist auf diesem Gerät vorgemerkt. Die KI-Stimme wird erst nach Anbieteranschluss aktiv.");}catch(e){setStatus("companionPrefsStatus","Speichern auf diesem Gerät war nicht möglich.");}}function loadCompanionPrefs(){try{const p=JSON.parse(localStorage.getItem("connectCompanionPrefs")||"null");if(!p)return;if($("companionType"))$("companionType").value=p.type||"girlfriend";if($("companionStyle"))$("companionStyle").value=p.style||"romantic";if($("companionVoice"))$("companionVoice").value=p.voice||"female-warm";}catch(e){console.warn("KI-Einstellungen konnten nicht geladen werden.");}}
+function showWelcomeGate(){document.body.classList.add("welcome-gate-active");$("welcomeGate")?.classList.remove("hidden");}
+function hideWelcomeGate(){document.body.classList.remove("welcome-gate-active");$("welcomeGate")?.classList.add("hidden");}
+function selectWelcomeGender(gender){
+ const photo=$("welcomeMatchPhoto"),title=$("welcomeMatchTitle");
+ if(!photo||!title)return;
+ if(gender==="woman"){
+  photo.src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=88";
+  photo.alt="Beispielporträt eines Mannes";
+  title.textContent="Das könnte dein neuer Partner sein!";
+ }else{
+  photo.src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=88";
+  photo.alt="Beispielporträt einer Frau";
+  title.textContent="Das könnte deine neue Partnerin sein!";
+ }
+ $("welcomeMatch")?.classList.remove("hidden");
+}
+function openWelcomeRegistration(){hideWelcomeGate();go("register");}
+function openWelcomeLogin(){hideWelcomeGate();go("login");}
+
+function go(id){if(id!=="chat")closeChatChannel();document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="meet")loadMeet();if(id==="profile")loadProfile();if(id==="inbox")loadInbox();if(id==="feed")loadFeed();if(id==="wallet")loadWallet();if(id==="settings")loadCompanionPrefs();window.scrollTo({top:0,behavior:"smooth"});}
 function guard(id){if(!currentUser){go("login");return;}if(id==="composer"){go("feed");openUploadWelcome();return;}go(id);}
 function openUploadWelcome(){$("feedBrowse").classList.add("hidden");$("uploadStudio").classList.add("hidden");$("uploadWelcome").classList.remove("hidden");}
 function openUploadStudio(){ $("uploadWelcome").classList.add("hidden");$("uploadStudio").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
@@ -229,7 +298,7 @@ function goFromMenu(id){$("moreMenu")?.classList.add("hidden");$("moreMenuBtn")?
 async function ensureProfile(username){if(!currentUser)return;const {error}=await db.from("profiles").upsert({id:currentUser.id,username:username||currentUser.user_metadata?.username||currentUser.email?.split("@")[0]||"Connect Mitglied"},{onConflict:"id"});if(error)console.warn("Profil:",error.message);}
 async function register(){const username=$("regName").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value;if(!username||!email||password.length<8){setStatus("registerStatus","Bitte Name, E-Mail und ein Passwort mit mindestens 8 Zeichen eingeben.");return;}setStatus("registerStatus","Konto wird erstellt …");const {data,error}=await db.auth.signUp({email,password,options:{data:{username}}});if(error){setStatus("registerStatus",error.message);return;}currentUser=data.session?.user||null;updateAccountNav();if(currentUser){await ensureProfile(username);go("profile");setStatus("profileStatus","Willkommen bei Connect!");}else{setStatus("registerStatus","Bitte bestätige deine E-Mail. Danach kannst du dich anmelden.");}}
 async function login(){const email=$("loginEmail").value.trim(),password=$("loginPassword").value;setStatus("loginStatus","Anmeldung läuft …");const {data,error}=await db.auth.signInWithPassword({email,password});if(error){setStatus("loginStatus",error.message);return;}currentUser=data.user;await ensureProfile();updateAccountNav();go("meet");}
-async function logout(){await db.auth.signOut();currentUser=null;activeChatUser=null;updateAccountNav();go("home");}
+async function logout(){await db.auth.signOut();currentUser=null;activeChatUser=null;updateAccountNav();showWelcomeGate();}
 async function loadProfile(){if(!currentUser)return;const {data,error}=await db.from("profiles").select("id,username,about,interests,avatar_url").eq("id",currentUser.id).maybeSingle();if(error){setStatus("profileStatus",error.message);return;}const p=data||{};$("profileName").textContent=p.username||"Dein Profil";$("profileEmail").textContent=currentUser.email||"";$("profileUsername").value=p.username||"";$("profileAbout").value=p.about||"";$("profileInterests").value=p.interests||"";if(p.avatar_url)$("profileAvatar").src=p.avatar_url;}
 async function saveProfile(){if(!currentUser)return;setStatus("profileStatus","Speichere …");let avatar_url;const file=$("profileImage").files[0];if(file){if(!file.type.startsWith("image/")||file.size>8*1024*1024){setStatus("profileStatus","Bitte ein Bild bis maximal 8 MB wählen.");return;}const path=currentUser.id+"/"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const up=await db.storage.from("profile-images").upload(path,file,{upsert:false,contentType:file.type});if(up.error){setStatus("profileStatus",up.error.message);return;}avatar_url=db.storage.from("profile-images").getPublicUrl(path).data.publicUrl;}
 const patch={id:currentUser.id,username:$("profileUsername").value.trim(),about:$("profileAbout").value.trim(),interests:$("profileInterests").value.trim()};if(avatar_url)patch.avatar_url=avatar_url;const {error}=await db.from("profiles").upsert(patch,{onConflict:"id"});if(error){setStatus("profileStatus",error.message);return;}setStatus("profileStatus","Profil gespeichert.");loadProfile();}
@@ -499,7 +568,7 @@ async function publishPost(){
   if(button){button.disabled=false;button.textContent="Veröffentlichen";}
  }
 }
-async function restore(){const {data}=await db.auth.getSession();currentUser=data.session?.user||null;updateAccountNav();if(currentUser){await ensureProfile();}go("home");}
+async function restore(){const {data}=await db.auth.getSession();currentUser=data.session?.user||null;updateAccountNav();if(currentUser){hideWelcomeGate();await ensureProfile();go("home");}else{showWelcomeGate();}}
 db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAccountNav();});
 restore();
 </script>
