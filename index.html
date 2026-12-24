@@ -123,8 +123,9 @@ body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-i
 .welcome-match-title{font:600 clamp(21px,4vw,28px) 'Playfair Display',Georgia,serif;color:#fff;margin:12px 0 5px}
 .welcome-match-note{font-size:11px;line-height:1.5;margin:0 auto 13px;max-width:430px}
 .welcome-register{width:100%;min-height:52px;font-size:14px;letter-spacing:.5px}
-.welcome-login{font-size:12px;color:#c7b9bf;text-align:center;margin:0}
-.welcome-login button{padding:0;border:0;background:none;color:var(--gold2);text-decoration:underline;font-weight:700}
+.welcome-login{font-size:12px;color:#e4d7dc;text-align:center;margin:0}
+.welcome-login button{padding:0;border:0;background:none;color:var(--gold2);text-decoration:underline;font-weight:800}
+.welcome-login-top{width:min(100%,680px);text-align:right;margin:-5px 0 0}
 .welcome-feed-preview{width:min(100%,680px);margin:2px auto 0;padding:13px;border:1px solid rgba(216,181,107,.42);background:linear-gradient(145deg,rgba(34,23,31,.88),rgba(15,12,16,.94));box-shadow:0 12px 30px rgba(0,0,0,.2)}
 .welcome-feed-preview-head{text-align:center;margin-bottom:10px}.welcome-feed-preview-head strong{display:block;color:var(--gold2);font:600 19px 'Playfair Display',Georgia,serif}.welcome-feed-preview-head p{margin:4px 0 0;font-size:11px}
 .welcome-feed-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
@@ -179,6 +180,7 @@ body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-i
 <section id="welcomeGate" aria-label="Connect willkommen">
  <div class="welcome-shell">
   <div class="welcome-brand">CONNECT<small>BY AKPROMEDIA</small></div>
+  <p class="welcome-login welcome-login-top">Schon bei Connect? <button type="button" onclick="openWelcomeLogin()">Jetzt anmelden</button></p>
   <div class="welcome-choice">
    <div class="welcome-intro"><div class="eyebrow">Echte Begegnungen beginnen hier</div><h1>Bist du eine Frau oder ein Mann?</h1><p>Wähle aus – Connect zeigt dir direkt ein Beispiel für dein mögliches Match.</p></div>
    <div class="welcome-gender-options" aria-label="Geschlecht auswählen">
@@ -194,7 +196,6 @@ body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-i
    <button class="btn red welcome-register" type="button" onclick="openWelcomeRegistration()">Jetzt registrieren und dein Match entdecken</button>
   </div>
   <div class="welcome-expect"><strong>DAS ERWARTET DICH BEI CONNECT</strong><span>Neue Menschen</span><span>Persönliche Chats</span><span>Fotos &amp; Momente</span></div>
-  <p class="welcome-login">Du bist schon Mitglied? <button type="button" onclick="openWelcomeLogin()">Anmelden</button></p>
  </div>
 </section>
 
