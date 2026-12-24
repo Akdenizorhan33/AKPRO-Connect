@@ -914,6 +914,37 @@ footer{padding:20px 14px calc(24px + env(safe-area-inset-bottom));margin-top:12p
   header>#mainNav>button{padding-left:8px;padding-right:8px}
 }
 
+
+/* CONNECT WELCOME POLISH · full-width top corners and subtle photo atmosphere; preserve all content and tiles */
+body.welcome-gate-active #welcomeGate{
+  background:
+    linear-gradient(180deg,rgba(8,10,17,.72),rgba(8,10,17,.84)),
+    url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=2000&q=88') center 42%/cover fixed no-repeat!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-topline{
+  position:relative!important;
+  width:calc(100vw - clamp(28px,8vw,88px))!important;
+  max-width:1440px!important;
+  margin-left:50%!important;
+  margin-right:0!important;
+  transform:translateX(-50%);
+}
+body.welcome-gate-active #welcomeGate .welcome-brand{
+  flex:0 0 auto;
+}
+body.welcome-gate-active #welcomeGate .welcome-topline .welcome-language-control{
+  margin-left:auto!important;
+  flex:0 0 auto;
+}
+@media(max-width:480px){
+  body.welcome-gate-active #welcomeGate{
+    background-attachment:scroll!important;
+  }
+  body.welcome-gate-active #welcomeGate .welcome-topline{
+    width:calc(100vw - 24px)!important;
+  }
+}
+
 </style>
 </head>
 <body class="welcome-gate-active">
