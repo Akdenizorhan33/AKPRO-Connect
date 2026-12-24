@@ -915,6 +915,38 @@ footer{padding:20px 14px calc(24px + env(safe-area-inset-bottom));margin-top:12p
 }
 
 
+/* CONNECT STABILITY GUARD · prevent horizontal drift and image-driven layout shifts */
+html,body{max-width:100%;overflow-x:clip}
+body.welcome-gate-active #welcomeGate{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+  background-attachment:scroll!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-shell{
+  width:min(100%,720px);
+  min-width:0;
+}
+body.welcome-gate-active #welcomeGate .welcome-topline{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:nowrap;
+  min-width:0;
+}
+body.welcome-gate-active #welcomeGate .welcome-brand,
+body.welcome-gate-active #welcomeGate .welcome-language-control{
+  flex:0 0 auto;
+}
+body.welcome-gate-active #welcomeGate .welcome-expect-tiles{
+  width:100%;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+body.welcome-gate-active #welcomeGate .welcome-expect-tile{
+  aspect-ratio:1/1;
+  min-width:0;
+}
+
 /* CONNECT WELCOME POLISH · full-width top corners and subtle photo atmosphere; preserve all content and tiles */
 body.welcome-gate-active #welcomeGate{
   background:
