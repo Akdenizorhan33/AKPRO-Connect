@@ -1035,8 +1035,8 @@ function selectWelcomeGender(gender){
  document.querySelector(".welcome-expect")?.classList.add("hidden");
  $("welcomeMatch")?.classList.remove("hidden");
 }
-function openWelcomeRegistration(){hideWelcomeGate();go("register");}
-function openWelcomeLogin(){hideWelcomeGate();go("login");}
+function openWelcomeRegistration(){hideWelcomeGate();go("register");$("regName")?.focus({preventScroll:true});}
+function openWelcomeLogin(){hideWelcomeGate();go("login");$("loginEmail")?.focus({preventScroll:true});}
 
 function go(id){if(!currentUser&&!["login","register","resetPassword"].includes(id)){showWelcomeGate();return;}if(id!=="chat")closeChatChannel();document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="meet")loadMeet();if(id==="profile")loadProfile();if(id==="inbox")loadInbox();if(id==="feed")loadFeed();if(id==="wallet")loadWallet();if(id==="settings")loadCompanionPrefs();if(id==="register")loadRegistrationFeedPreview();window.scrollTo({top:0,behavior:"smooth"});}
 function guard(id){if(!currentUser){go("login");return;}if(id==="composer"){go("feed");openUploadWelcome();return;}go(id);}
@@ -1360,7 +1360,7 @@ async function publishPost(){
   if(button){button.disabled=false;button.textContent="Veröffentlichen";}
  }
 }
-async function restore(){const {data}=await db.auth.getSession();currentUser=data.session?.user||null;updateAccountNav();if(currentUser){startConnectPresence();hideWelcomeGate();await ensureProfile();if(!$("resetPassword")?.classList.contains("active"))go("home");}else{await stopConnectPresence();showWelcomeGate();}}
+async function restore(){const {data}=await db.auth.getSession();currentUser=data.session?.user||null;updateAccountNav();if(currentUser){startConnectPresence();hideWelcomeGate();await ensureProfile();if(!$("resetPassword")?.classList.contains("active"))go("home");}else{await stopConnectPresence();const authPageOpen=["login","register","resetPassword"].some(id=>$(id)?.classList.contains("active"));if(!authPageOpen)showWelcomeGate();}}
 db.auth.onAuthStateChange((event,session)=>{const nextUser=session?.user||null;currentUser=nextUser;if(!nextUser){stopConnectPresence();}else if(connectPresenceStartedFor!==nextUser.id){startConnectPresence();}updateAccountNav();if(event==="PASSWORD_RECOVERY"){go("resetPassword");setStatus("resetPasswordStatus","Bitte gib jetzt dein neues Passwort ein.");}});
 restore();
 </script>
