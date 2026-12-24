@@ -1020,51 +1020,6 @@ body{padding-top:104px!important}
   body{padding-top:92px!important}
 }
 
-
-/* CONNECT WELCOME HEADER FINAL · CONNECT links oben, Sprache rechts oben */
-body.welcome-gate-active #welcomeGate{
-  padding-top:58px!important;
-}
-body.welcome-gate-active #welcomeGate .welcome-shell{
-  padding-top:0!important;
-}
-body.welcome-gate-active #welcomeGate .welcome-topline{
-  position:fixed!important;
-  top:0!important;
-  left:0!important;
-  right:0!important;
-  width:100%!important;
-  max-width:none!important;
-  min-height:48px!important;
-  margin:0!important;
-  padding:8px clamp(12px,3vw,34px)!important;
-  display:flex!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  gap:12px!important;
-  transform:none!important;
-  background:rgba(9,8,11,.96)!important;
-  border-bottom:1px solid rgba(216,181,107,.28)!important;
-  z-index:2000!important;
-}
-body.welcome-gate-active #welcomeGate .welcome-brand{
-  margin:0!important;
-  text-align:left!important;
-  flex:0 0 auto!important;
-}
-body.welcome-gate-active #welcomeGate .welcome-topline .welcome-language-control{
-  margin:0 0 0 auto!important;
-  flex:0 0 auto!important;
-}
-@media(max-width:480px){
-  body.welcome-gate-active #welcomeGate{padding-top:52px!important}
-  body.welcome-gate-active #welcomeGate .welcome-topline{
-    min-height:44px!important;
-    padding:7px 12px!important;
-  }
-}
-
 /* CONNECT WELCOME TOP CORNERS · pin the two controls to the actual viewport edges */
 body.welcome-gate-active #welcomeGate{
   position:relative!important;
@@ -1107,56 +1062,6 @@ body.welcome-gate-active #welcomeGate .welcome-topline .welcome-language-control
   }
 }
 
-
-
-/* CONNECT WELCOME PHOTO STRIP · feste Fläche, wechselnde Bilder ohne Layoutsprung */
-body.welcome-gate-active #welcomeGate .welcome-photo-carousel{
-  position:relative!important;
-  isolation:isolate!important;
-  display:block!important;
-  width:100vw!important;
-  max-width:100vw!important;
-  height:clamp(190px,42vw,360px)!important;
-  min-height:190px!important;
-  margin:16px 0 0 calc(50% - 50vw)!important;
-  padding:0!important;
-  overflow:hidden!important;
-  background:#120d12!important;
-  border-top:1px solid rgba(216,181,107,.55)!important;
-  border-bottom:1px solid rgba(216,181,107,.55)!important;
-}
-body.welcome-gate-active #welcomeGate .welcome-photo-carousel img{
-  position:absolute!important;
-  inset:0!important;
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  max-width:none!important;
-  object-fit:cover!important;
-  object-position:center 45%!important;
-  opacity:0!important;
-  animation:connectWelcomePhotoCycle 20s linear infinite!important;
-}
-body.welcome-gate-active #welcomeGate .welcome-photo-carousel img:nth-child(1){animation-delay:0s!important}
-body.welcome-gate-active #welcomeGate .welcome-photo-carousel img:nth-child(2){animation-delay:5s!important}
-body.welcome-gate-active #welcomeGate .welcome-photo-carousel img:nth-child(3){animation-delay:10s!important}
-body.welcome-gate-active #welcomeGate .welcome-photo-carousel img:nth-child(4){animation-delay:15s!important}
-@keyframes connectWelcomePhotoCycle{
-  0%,20%{opacity:1}
-  25%,95%{opacity:0}
-  100%{opacity:1}
-}
-@media(prefers-reduced-motion:reduce){
-  body.welcome-gate-active #welcomeGate .welcome-photo-carousel img{animation:none!important;opacity:0!important}
-  body.welcome-gate-active #welcomeGate .welcome-photo-carousel img:first-child{opacity:1!important}
-}
-@media(max-width:480px){
-  body.welcome-gate-active #welcomeGate .welcome-photo-carousel{
-    height:clamp(190px,58vw,260px)!important;
-    min-height:190px!important;
-    margin-top:12px!important;
-  }
-}
 </style>
 </head>
 <body class="welcome-gate-active">
@@ -1187,12 +1092,6 @@ body.welcome-gate-active #welcomeGate .welcome-photo-carousel img:nth-child(4){a
     <div class="welcome-expect-tile"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=85" alt="Romantischer gemeinsamer Augenblick"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=85" alt="Paar verbringt Zeit miteinander"><span>Persönliche Chats</span></div>
     <div class="welcome-expect-tile"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=85" alt="Porträt eines Connect Mitglieds"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=85" alt="Porträt eines Connect Mitglieds"><span>Fotos &amp; Momente</span></div>
     <div class="welcome-expect-tile"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=85" alt="Gemeinsame Erlebnisse unterwegs"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=85" alt="Schöne Reise- und Naturmomente"><span>Gemeinsame Interessen</span></div>
-   </div>
-   <div class="welcome-photo-carousel" aria-label="Connect-Momente">
-    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1800&q=90" alt="Gemeinsame schöne Momente" fetchpriority="high">
-    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1800&q=90" alt="Ein romantischer Augenblick" loading="lazy">
-    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1800&q=90" alt="Ein Porträt aus der Connect-Community" loading="lazy">
-    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=90" alt="Gemeinsame Erlebnisse" loading="lazy">
    </div>
   </div>
  </div>
