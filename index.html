@@ -109,6 +109,12 @@ footer{text-align:center;color:#81777c;font-size:10px;letter-spacing:1px;padding
 <section id="uploadStudio" class="upload-studio panel hidden" aria-label="Connect Studio">
 <div class="spread"><div><div class="eyebrow">CONNECT STUDIO · SCHRITT 2</div><h2>Deinen Moment gestalten</h2><p>Wähle ein Foto oder Video und gib deinem Beitrag eine persönliche Überschrift.</p></div><button class="btn ghost small" onclick="closeUploadFlow()">Schließen</button></div>
 <div class="field"><label>Foto oder Video auswählen</label><input id="postFile" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" onchange="previewPostFile()"><div id="postPreview" class="upload-preview hidden"></div></div>
+ <div class="field">
+  <label>Oder direkt ein Video aufnehmen</label>
+  <div class="row"><button id="recordStartBtn" type="button" class="btn ghost" onclick="startVideoRecording()">● Video aufnehmen</button><button id="recordStopBtn" type="button" class="btn red hidden" onclick="stopVideoRecording()">Aufnahme beenden</button></div>
+  <video id="recordingPreview" class="upload-preview hidden" autoplay muted playsinline style="width:100%;max-height:300px;object-fit:contain;background:#050505"></video>
+  <div id="recordStatus" class="status">Kamera-Aufnahme direkt im Browser. Bitte Kamerazugriff erlauben.</div>
+ </div>
 <div class="field"><label>Überschrift oder Beschreibung</label><textarea id="postText" maxlength="500" placeholder="Was möchtest du mit der Connect-Community teilen?"></textarea></div>
 <label class="row" style="font-size:12px;margin:8px 0 14px"><input id="postPublic" type="checkbox" checked style="width:auto"> Öffentlich im Feed zeigen</label>
 <div class="row"><button id="postPublishBtn" class="btn red" onclick="publishPost()">Beitrag veröffentlichen</button><button class="btn ghost" onclick="closeUploadFlow()">Abbrechen</button></div><div id="postStatus" class="status"></div>
@@ -123,6 +129,7 @@ const SUPABASE_URL="https://fhcwqnhhspejylolovty.supabase.co";
 const SUPABASE_KEY="sb_publishable_gE1wJssno6h7g62EdpB3AA_KcmUTmmJ";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null, activeChatUser=null, activeChatChannel=null, inboxRealtimeChannel=null, meetProfiles=[], feedPosts=[];
+let recorderStream=null, mediaRecorder=null, recordedChunks=[], discardRecording=false;
 let activeAICharacter=null, aiConversations={}, aiPaidConsent=false, aiSending=false;
 const $=id=>document.getElementById(id);
 function syncFixedHeader(){const h=document.querySelector("header");if(h)document.documentElement.style.setProperty("--header-height",h.offsetHeight+"px");}
@@ -134,7 +141,7 @@ function go(id){if(id!=="chat")closeChatChannel();document.querySelectorAll(".pa
 function guard(id){if(!currentUser){go("login");return;}if(id==="composer"){go("feed");openUploadWelcome();return;}go(id);}
 function openUploadWelcome(){$("feedBrowse").classList.add("hidden");$("uploadStudio").classList.add("hidden");$("uploadWelcome").classList.remove("hidden");}
 function openUploadStudio(){ $("uploadWelcome").classList.add("hidden");$("uploadStudio").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
-function closeUploadFlow(){ $("uploadWelcome").classList.add("hidden");$("uploadStudio").classList.add("hidden");$("feedBrowse").classList.remove("hidden");$("postStatus").textContent="";window.scrollTo({top:0,behavior:"smooth"});}
+function closeUploadFlow(){ stopVideoRecording(true); $("uploadWelcome").classList.add("hidden");$("uploadStudio").classList.add("hidden");$("feedBrowse").classList.remove("hidden");$("postStatus").textContent="";window.scrollTo({top:0,behavior:"smooth");}
 function setStatus(id,msg){if($(id))$(id).textContent=msg||"";}
 function newFeedId(){const bucket=window.crypto?.getRandomValues?window.crypto.getRandomValues(new Uint16Array(1))[0]%1000:Math.floor(Math.random()*1000);return Date.now()*1000+bucket;}
 function updateAccountNav(){const b=$("accountNav"),menu=$("moreMenu"),trigger=$("moreMenuBtn");if(b){b.textContent=currentUser?"Konto":"Anmelden";b.onclick=()=>go(currentUser?"profile":"login");}if(menu)menu.classList.toggle("hidden",!currentUser);if(trigger)trigger.setAttribute("aria-expanded","false");if(currentUser)loadInbox();else{if(inboxRealtimeChannel){db.removeChannel(inboxRealtimeChannel);inboxRealtimeChannel=null;}updateUnreadBadge(0);}}
@@ -256,6 +263,48 @@ function setupFeedSwipe(){
 }
 async function toggleLike(id){if(!currentUser){go("login");return;}const existing=await db.from("feed_likes").select("id").eq("post_id",id).eq("user_id",currentUser.id).maybeSingle();if(existing.error){alert(existing.error.message);return;}const result=existing.data?await db.from("feed_likes").delete().eq("post_id",id).eq("user_id",currentUser.id):await db.from("feed_likes").insert({id:newFeedId(),post_id:id,user_id:currentUser.id});if(result.error)alert(result.error.message);else loadFeed();}
 async function addComment(event,id){event.preventDefault();if(!currentUser){go("login");return;}const form=event.currentTarget,input=form.querySelector("input"),text=input.value.trim();if(!text)return;const button=form.querySelector("button");if(button){button.disabled=true;button.textContent="…";}try{const {data:profile}=await db.from("profiles").select("username").eq("id",currentUser.id).maybeSingle();const {error}=await db.from("feed_comments").insert({id:newFeedId(),post_id:id,user_id:currentUser.id,username:profile?.username||"Mitglied",text});if(error)throw error;await loadFeed();}catch(error){alert(error.message||"Kommentar konnte nicht gesendet werden.");if(button){button.disabled=false;button.textContent="Senden";}}}
+async function startVideoRecording(){
+ const status=$("recordStatus"),start=$("recordStartBtn"),stop=$("recordStopBtn"),preview=$("recordingPreview");
+ if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==="undefined"){setStatus("recordStatus","Videoaufnahme wird von diesem Browser nicht unterstützt. Bitte die Kamera-Berechtigung prüfen oder eine Videodatei auswählen.");return;}
+ if(!window.isSecureContext){setStatus("recordStatus","Die Kamera benötigt eine sichere HTTPS-Verbindung. Bitte Connect über die GitHub-Pages-Adresse öffnen.");return;}
+ try{
+  start.disabled=true;setStatus("recordStatus","Kamera wird gestartet …");
+  recorderStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:true});
+  preview.srcObject=recorderStream;preview.classList.remove("hidden");await preview.play();
+  const types=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4"];
+  const mimeType=types.find(type=>MediaRecorder.isTypeSupported(type));
+  mediaRecorder=mimeType?new MediaRecorder(recorderStream,{mimeType}):new MediaRecorder(recorderStream);
+  recordedChunks=[];discardRecording=false;
+  mediaRecorder.ondataavailable=event=>{if(event.data&&event.data.size)recordedChunks.push(event.data);};
+  mediaRecorder.onerror=()=>{setStatus("recordStatus","Die Aufnahme ist fehlgeschlagen. Bitte erneut versuchen.");stopVideoRecording(true);};
+  mediaRecorder.onstop=()=>{
+   const stream=recorderStream;recorderStream=null;if(stream)stream.getTracks().forEach(track=>track.stop());
+   preview.srcObject=null;preview.classList.add("hidden");stop.classList.add("hidden");start.disabled=false;
+   if(discardRecording){discardRecording=false;return;}
+   const type=mediaRecorder?.mimeType||recordedChunks[0]?.type||"video/webm";
+   const blob=new Blob(recordedChunks,{type});recordedChunks=[];
+   if(!blob.size){setStatus("recordStatus","Es wurde kein Video aufgenommen.");return;}
+   if(blob.size>50*1024*1024){setStatus("recordStatus","Die Aufnahme ist größer als 50 MB. Bitte kürzer aufnehmen.");return;}
+   const ext=type.includes("mp4")?"mp4":"webm";
+   const file=new File([blob],"connect-video-"+Date.now()+"."+ext,{type});
+   const transfer=new DataTransfer();transfer.items.add(file);$("postFile").files=transfer.files;previewPostFile();
+   setStatus("recordStatus","Aufnahme fertig. Du kannst sie jetzt ansehen und veröffentlichen.");
+  };
+  mediaRecorder.start(1000);start.classList.add("hidden");stop.classList.remove("hidden");setStatus("recordStatus","Aufnahme läuft … Sprich oder zeig deinen Moment. Zum Beenden auf „Aufnahme beenden“ tippen.");
+ }catch(error){
+  if(recorderStream)recorderStream.getTracks().forEach(track=>track.stop());recorderStream=null;preview.srcObject=null;preview.classList.add("hidden");start.disabled=false;
+  setStatus("recordStatus",error?.name==="NotAllowedError"?"Kamerazugriff wurde blockiert. Bitte in den Browser-Einstellungen Kamera und Mikrofon für Connect erlauben.":error?.message||"Kamera konnte nicht gestartet werden.");
+ }
+}
+function stopVideoRecording(discard=false){
+ const start=$("recordStartBtn"),stop=$("recordStopBtn"),preview=$("recordingPreview");
+ if(discard)discardRecording=true;
+ if(mediaRecorder&&mediaRecorder.state!=="inactive"){mediaRecorder.stop();return;}
+ if(recorderStream){recorderStream.getTracks().forEach(track=>track.stop());recorderStream=null;}
+ if(preview){preview.srcObject=null;preview.classList.add("hidden");}
+ if(stop)stop.classList.add("hidden");if(start){start.classList.remove("hidden");start.disabled=false;}
+ if(discard){recordedChunks=[];discardRecording=false;}
+}
 function previewPostFile(){
  const box=$("postPreview"),file=$("postFile").files[0];
  if(!file){box.classList.add("hidden");box.innerHTML="";return;}
