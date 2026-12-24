@@ -694,6 +694,16 @@ img,video,canvas,svg{border-radius:0!important}
  #welcomeGate .welcome-choice{background-position:55% center!important}
 }
 
+
+/* CONNECT INTERNATIONAL LANGUAGE SYSTEM · selector styling */
+.welcome-shell{position:relative}
+.welcome-language-control{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 16px;color:#f0d99c;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.connect-language-select{appearance:auto;min-width:132px;padding:10px 12px;border:1px solid #d8b56b;background:#171116;color:#fff4df;font-weight:800;font-size:12px}
+.header-language-control{display:inline-flex;align-items:center;margin-left:4px}
+.header-language-control .connect-language-select{min-width:82px;padding:8px 7px;font-size:11px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:800px){header{flex-wrap:wrap}.header-language-control{order:2;margin-left:auto}nav{order:3;width:100%;justify-content:flex-start}.header-language-control .connect-language-select{min-width:76px}}
+
 </style>
 </head>
 <body class="welcome-gate-active">
@@ -701,6 +711,7 @@ img,video,canvas,svg{border-radius:0!important}
 <section id="welcomeGate" aria-label="Connect willkommen">
  <div class="welcome-shell">
   <div class="welcome-brand">CONNECT<small>BY AKPROMEDIA</small></div>
+  <label class="welcome-language-control"><span data-lang-label>Sprache wählen</span><select class="connect-language-select" aria-label="Sprache wählen" onchange="connectSetLanguage(this.value)"><option value="de">🇩🇪 Deutsch</option><option value="en">🇬🇧 English</option><option value="tr">🇹🇷 Türkçe</option></select></label>
   <p class="welcome-login welcome-login-top">Schon bei Connect? <button type="button" onclick="openWelcomeLogin()">Jetzt anmelden</button> <span aria-hidden="true">·</span> <button type="button" onclick="openWelcomeRegistration()">Jetzt registrieren</button></p>
   <div class="welcome-choice">
    <div class="welcome-intro"><div class="eyebrow">Echte Begegnungen beginnen hier</div><h1>Bist du eine Frau oder ein Mann?</h1><p>Wähle aus – Connect zeigt dir direkt ein Beispiel für dein mögliches Match.</p></div>
@@ -720,6 +731,7 @@ img,video,canvas,svg{border-radius:0!important}
 
 <header>
  <a class="brand" href="#" onclick="go('home');return false"><span class="brand-mark">C</span><span>CONNECT<small>BY AKPROMEDIA</small></span></a>
+ <label class="header-language-control"><span class="sr-only">Language</span><select class="connect-language-select" aria-label="Sprache wählen" onchange="connectSetLanguage(this.value)"><option value="de">🇩🇪 DE</option><option value="en">🇬🇧 EN</option><option value="tr">🇹🇷 TR</option></select></label>
  <nav id="mainNav">
   <button class="active" data-page="home" onclick="go('home')">Start</button>
   <button data-page="meet" onclick="guard('meet')">Kennenlernen</button>
@@ -1210,5 +1222,75 @@ async function restore(){const {data}=await db.auth.getSession();currentUser=dat
 db.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;updateAccountNav();if(event==="PASSWORD_RECOVERY"){go("resetPassword");setStatus("resetPasswordStatus","Bitte gib jetzt dein neues Passwort ein.");}});
 restore();
 </script>
+
+<script>
+/* CONNECT INTERNATIONAL LANGUAGE SYSTEM
+   UI translation layer; original app actions/data stay unchanged. */
+(function(){
+ const translations={
+ en:{
+ "Sprache wählen":"Choose language","Echte Begegnungen beginnen hier":"Real connections start here","Bist du eine Frau oder ein Mann?":"Are you a woman or a man?","Wähle aus – Connect zeigt dir direkt ein Beispiel für dein mögliches Match.":"Choose one – Connect will show you an example of a possible match.","Ich bin eine Frau":"I am a woman","Ich bin ein Mann":"I am a man","Schon bei Connect?":"Already on Connect?","Jetzt anmelden":"Log in","Jetzt registrieren":"Sign up","Das könnte dein Match sein.":"This could be your match.","Jetzt registrieren und dein Match entdecken":"Sign up and discover your match","DAS ERWARTET DICH BEI CONNECT":"WHAT TO EXPECT AT CONNECT","Neue Menschen":"New people","Persönliche Chats":"Personal chats","Fotos & Momente":"Photos & moments",
+ "Start":"Home","Kennenlernen":"Meet people","Momente":"Moments","KI-Chat":"AI chat","Real Chat":"Real chat","Wallet":"Wallet","Profil":"Profile","Anmelden":"Log in","Weitere Optionen":"More options","Einstellungen":"Settings","KI-Service & Pakete":"AI service & packages","Abmelden":"Log out",
+ "Echte Begegnungen. Echte Geschichten.":"Real connections. Real stories.","Deine nächste":"Your next","Begegnung beginnt hier.":"connection starts here.","Finde Menschen, die zu dir passen. Zeig, wer du bist, teile deine Momente und entdecke echte Verbindungen – persönlich, stilvoll und ganz in deinem Tempo.":"Find people who match you. Show who you are, share your moments and discover real connections – personal, stylish and at your own pace.","Jetzt kostenlos registrieren":"Sign up for free","Menschen kennenlernen":"Meet people","Dein neuer Anfang":"Your new beginning","Dann beginnt es hier.":"It starts here.","Ein Profil. Ein erster Moment. Vielleicht eine besondere Begegnung.":"One profile. One first moment. Maybe a special connection.","Entdecke Menschen und neue Verbindungen.":"Discover people and new connections.","Video-Feed":"Video feed","Sieh echte Momente aus der Connect-Community.":"See real moments from the Connect community.","Kostenlos registrieren":"Sign up for free","Erstelle dein Profil und werde Teil von Connect.":"Create your profile and become part of Connect.","Ein Ort für neue Verbindungen":"A place for new connections","Entdecken · Schreiben · Teilen":"Discover · Chat · Share","Profile ansehen":"View profiles","Persönlich schreiben":"Chat personally","Lerne dich in privaten Nachrichten besser kennen.":"Get to know each other through private messages.","Nachrichten öffnen":"Open messages","Dein Leben zeigen":"Show your life","Teile Fotos und Videos aus deinem Alltag mit der Connect-Community.":"Share photos and videos from your everyday life with the Connect community.","Feed entdecken":"Explore the feed","Aus Begegnungen wird mehr":"Connections can become more","Finde Menschen, mit denen aus einem ersten Gespräch etwas Besonderes werden kann.":"Meet people who could turn a first conversation into something special.","Dein Kennenlernen starten":"Start meeting people","Deine Momente. Deine Community.":"Your moments. Your community.","Entdecke Fotos und Videos aus dem Alltag anderer Menschen – und zeige der Community, was dich besonders macht.":"Discover photos and videos from other people's lives – and show the community what makes you special.","Jetzt Momente entdecken":"Discover moments now",
+ "Willkommen zurück":"Welcome back","Passwort":"Password","Konto erstellen":"Create account","Passwort vergessen?":"Forgot password?","Neues Passwort festlegen":"Set a new password","Vergib ein neues Passwort für dein Connect-Konto.":"Choose a new password for your Connect account.","Neues Passwort (mindestens 8 Zeichen)":"New password (at least 8 characters)","Neues Passwort wiederholen":"Repeat new password","Passwort wiederholen":"Repeat password","Passwort speichern":"Save password","Connect beitreten":"Join Connect","Dein Name":"Your name","Wie sollen dich andere nennen?":"What should others call you?","Was suchst du bei Connect?":"What are you looking for on Connect?","Woher kennst du Connect?":"How did you hear about Connect?","Bitte auswählen (freiwillig)":"Please select (optional)","Promotionscode (optional)":"Promo code (optional)","Wenn du einen Code hast":"If you have a code","Ich bestätige, dass ich mindestens 18 Jahre alt bin.":"I confirm that I am at least 18 years old.","Ich akzeptiere die Allgemeinen Geschäftsbedingungen (AGB).":"I accept the Terms and Conditions.","Ich habe die Datenschutzerklärung zur Kenntnis genommen.":"I acknowledge the Privacy Policy.","Ich habe schon ein Konto":"I already have an account","Bitte verwende echte Angaben und respektiere die Privatsphäre anderer Mitglieder. Connect ist ausschließlich für Erwachsene ab 18 Jahren.":"Please use accurate information and respect other members' privacy. Connect is for adults aged 18 and over only.","Willkommensgeschenk sichern":"Claim your welcome gift","Sieh dir eine kurze Werbung an und erhalte danach ein Geschenk für Connect. Die genaue Geschenkgröße legen wir noch fest.":"Watch a short ad and receive a Connect gift. The exact gift size will be announced later.","Werbe-Belohnung folgt nach Freischaltung":"Ad reward coming soon","Neue Begegnungen":"New connections","Menschen kennenlernen und Gemeinsamkeiten entdecken.":"Meet people and discover shared interests.","Dein nächster Match":"Your next match","Vielleicht beginnt hier eine schöne Freundschaft.":"A beautiful friendship might start here."
+ },
+ tr:{
+ "Sprache wählen":"Dilini seç","Echte Begegnungen beginnen hier":"Gerçek tanışmalar burada başlar","Bist du eine Frau oder ein Mann?":"Kadın mısın, erkek mi?","Wähle aus – Connect zeigt dir direkt ein Beispiel für dein mögliches Match.":"Seçimini yap – Connect sana olası eşleşmenden bir örnek göstersin.","Ich bin eine Frau":"Ben kadınım","Ich bin ein Mann":"Ben erkeğim","Schon bei Connect?":"Zaten Connect'te misin?","Jetzt anmelden":"Giriş yap","Jetzt registrieren":"Şimdi kaydol","Das könnte dein Match sein.":"Bu kişi eşleşmen olabilir.","Jetzt registrieren und dein Match entdecken":"Kaydol ve eşleşmeni keşfet","DAS ERWARTET DICH BEI CONNECT":"CONNECT'TE SENİ NELER BEKLİYOR","Neue Menschen":"Yeni insanlar","Persönliche Chats":"Özel sohbetler","Fotos & Momente":"Fotoğraflar ve anlar",
+ "Start":"Ana sayfa","Kennenlernen":"Tanış","Momente":"Anlar","KI-Chat":"Yapay zekâ sohbeti","Real Chat":"Gerçek sohbet","Wallet":"Cüzdan","Profil":"Profil","Anmelden":"Giriş yap","Weitere Optionen":"Diğer seçenekler","Einstellungen":"Ayarlar","KI-Service & Pakete":"Yapay zekâ hizmeti ve paketler","Abmelden":"Çıkış yap",
+ "Echte Begegnungen. Echte Geschichten.":"Gerçek tanışmalar. Gerçek hikâyeler.","Deine nächste":"Bir sonraki","Begegnung beginnt hier.":"tanışman burada başlıyor.","Finde Menschen, die zu dir passen. Zeig, wer du bist, teile deine Momente und entdecke echte Verbindungen – persönlich, stilvoll und ganz in deinem Tempo.":"Sana uygun insanları bul. Kendini tanıt, anlarını paylaş ve gerçek bağlar keşfet – samimi, şık ve kendi hızında.","Jetzt kostenlos registrieren":"Ücretsiz kaydol","Menschen kennenlernen":"İnsanlarla tanış","Dein neuer Anfang":"Yeni başlangıcın","Dann beginnt es hier.":"Her şey burada başlıyor.","Ein Profil. Ein erster Moment. Vielleicht eine besondere Begegnung.":"Bir profil. İlk an. Belki de özel bir tanışma.","Entdecke Menschen und neue Verbindungen.":"Yeni insanları ve bağlantıları keşfet.","Video-Feed":"Video akışı","Sieh echte Momente aus der Connect-Community.":"Connect topluluğundan gerçek anları gör.","Kostenlos registrieren":"Ücretsiz kaydol","Erstelle dein Profil und werde Teil von Connect.":"Profilini oluştur ve Connect ailesine katıl.","Ein Ort für neue Verbindungen":"Yeni bağlantılar için bir yer","Entdecken · Schreiben · Teilen":"Keşfet · Yazış · Paylaş","Profile ansehen":"Profilleri gör","Persönlich schreiben":"Özel olarak yazış","Lerne dich in privaten Nachrichten besser kennen.":"Özel mesajlarla birbirinizi daha iyi tanıyın.","Nachrichten öffnen":"Mesajları aç","Dein Leben zeigen":"Hayatını paylaş","Teile Fotos und Videos aus deinem Alltag mit der Connect-Community.":"Günlük hayatından fotoğraf ve videoları Connect topluluğuyla paylaş.","Feed entdecken":"Akışı keşfet","Aus Begegnungen wird mehr":"Tanışmalar daha fazlasına dönüşebilir","Finde Menschen, mit denen aus einem ersten Gespräch etwas Besonderes werden kann.":"İlk sohbetin özel bir şeye dönüşebileceği insanları bul.","Dein Kennenlernen starten":"Tanışmaya başla","Deine Momente. Deine Community.":"Anların. Topluluğun.","Entdecke Fotos und Videos aus dem Alltag anderer Menschen – und zeige der Community, was dich besonders macht.":"Başkalarının günlük hayatından fotoğraf ve videolar keşfet; seni özel kılan şeyleri toplulukla paylaş.","Jetzt Momente entdecken":"Anları keşfet",
+ "Willkommen zurück":"Tekrar hoş geldin","Passwort":"Şifre","Konto erstellen":"Hesap oluştur","Passwort vergessen?":"Şifreni mi unuttun?","Neues Passwort festlegen":"Yeni şifre belirle","Vergib ein neues Passwort für dein Connect-Konto.":"Connect hesabın için yeni bir şifre belirle.","Neues Passwort (mindestens 8 Zeichen)":"Yeni şifre (en az 8 karakter)","Neues Passwort wiederholen":"Yeni şifreyi tekrar gir","Passwort wiederholen":"Şifreyi tekrar gir","Passwort speichern":"Şifreyi kaydet","Connect beitreten":"Connect'e katıl","Dein Name":"Adın","Wie sollen dich andere nennen?":"Diğerleri sana nasıl hitap etsin?","Was suchst du bei Connect?":"Connect'te ne arıyorsun?","Woher kennst du Connect?":"Connect'i nereden duydun?","Bitte auswählen (freiwillig)":"Lütfen seç (isteğe bağlı)","Promotionscode (optional)":"Promosyon kodu (isteğe bağlı)","Wenn du einen Code hast":"Kodun varsa","Ich bestätige, dass ich mindestens 18 Jahre alt bin.":"En az 18 yaşında olduğumu onaylıyorum.","Ich akzeptiere die Allgemeinen Geschäftsbedingungen (AGB).":"Kullanım koşullarını kabul ediyorum.","Ich habe die Datenschutzerklärung zur Kenntnis genommen.":"Gizlilik politikasını okudum.","Ich habe schon ein Konto":"Zaten hesabım var","Bitte verwende echte Angaben und respektiere die Privatsphäre anderer Mitglieder. Connect ist ausschließlich für Erwachsene ab 18 Jahren.":"Lütfen doğru bilgiler kullan ve diğer üyelerin gizliliğine saygı göster. Connect yalnızca 18 yaş ve üzeri yetişkinler içindir.","Willkommensgeschenk sichern":"Hoş geldin hediyeni al","Sieh dir eine kurze Werbung an und erhalte danach ein Geschenk für Connect. Die genaue Geschenkgröße legen wir noch fest.":"Kısa bir reklam izle, ardından Connect hediyeni al. Hediye miktarı daha sonra açıklanacak.","Werbe-Belohnung folgt nach Freischaltung":"Reklam ödülü yakında","Neue Begegnungen":"Yeni tanışmalar","Menschen kennenlernen und Gemeinsamkeiten entdecken.":"İnsanlarla tanış ve ortak yönlerinizi keşfet.","Dein nächster Match":"Bir sonraki eşleşmen","Vielleicht beginnt hier eine schöne Freundschaft.":"Belki güzel bir arkadaşlık burada başlar."
+ }};
+ const originalNodes=new WeakMap(), originalAttrs=new WeakMap();
+ let current="de", observer=null;
+ function translateNode(node){
+   if(!node || node.nodeType!==3) return;
+   const parent=node.parentElement;
+   if(!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|OPTION)$/i.test(parent.tagName)) return;
+   const raw=originalNodes.get(node) ?? node.nodeValue;
+   if(!originalNodes.has(node)) originalNodes.set(node,raw);
+   const key=raw.trim();
+   if(!key) return;
+   const value=current==="de"?raw:(translations[current]&&translations[current][key]);
+   if(value!==undefined){
+     const lead=raw.match(/^\s*/)?.[0]||"", trail=raw.match(/\s*$/)?.[0]||"";
+     node.nodeValue=lead+value+trail;
+   } else if(current==="de") node.nodeValue=raw;
+ }
+ function translateAttrs(el){
+   ["placeholder","aria-label","title"].forEach(attr=>{
+     if(!el.hasAttribute(attr)) return;
+     let map=originalAttrs.get(el); if(!map){map={};originalAttrs.set(el,map);}
+     if(!(attr in map)) map[attr]=el.getAttribute(attr);
+     const raw=map[attr], value=current==="de"?raw:(translations[current]&&translations[current][raw]);
+     if(value!==undefined) el.setAttribute(attr,value);
+   });
+ }
+ function walk(root){
+   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+   let n;while((n=w.nextNode()))translateNode(n);
+   if(root.nodeType===1){translateAttrs(root);root.querySelectorAll("*").forEach(translateAttrs);}
+ }
+ window.connectSetLanguage=function(lang){
+   if(!["de","en","tr"].includes(lang)) return;
+   current=lang;
+   try{localStorage.setItem("connect-language",lang)}catch(e){}
+   document.documentElement.lang=lang;
+   if(observer) observer.disconnect();
+   walk(document.body);
+   document.querySelectorAll(".connect-language-select").forEach(x=>x.value=lang);
+   document.querySelectorAll("[data-lang-label]").forEach(x=>x.textContent=lang==="de"?"Sprache wählen":lang==="en"?"Choose language":"Dilini seç");
+   observer=new MutationObserver(records=>records.forEach(r=>{
+     r.addedNodes.forEach(n=>{if(n.nodeType===1)walk(n);else translateNode(n)});
+     if(r.type==="characterData") translateNode(r.target);
+   }));
+   observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+ };
+ document.addEventListener("DOMContentLoaded",()=>{
+   let saved="de";try{saved=localStorage.getItem("connect-language")||"de"}catch(e){}
+   window.connectSetLanguage(saved);
+ });
+})();
+</script>
+
 </body>
 </html>
