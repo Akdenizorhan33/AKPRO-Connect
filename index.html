@@ -702,7 +702,18 @@ img,video,canvas,svg{border-radius:0!important}
 .header-language-control{display:inline-flex;align-items:center;margin-left:4px}
 .header-language-control .connect-language-select{min-width:82px;padding:8px 7px;font-size:11px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:800px){header{flex-wrap:wrap}.header-language-control{order:2;margin-left:auto}nav{order:3;width:100%;justify-content:flex-start}.header-language-control .connect-language-select{min-width:76px}}
+@media(max-width:800px){
+ header{align-items:center;flex-direction:row;flex-wrap:wrap;gap:5px 8px;padding:5px 10px 4px}
+ .brand{gap:7px;letter-spacing:1.2px;font-size:13px;line-height:1}
+ .brand-mark{width:30px;height:30px;font-size:17px}
+ .brand small{font-size:7px;letter-spacing:1.5px;margin-top:1px}
+ .header-language-control{order:2;margin-left:auto}
+ .header-language-control .connect-language-select{min-width:68px;width:68px;padding:5px 4px;font-size:10px}
+ header>nav{order:3;width:100%;gap:3px;min-height:30px;justify-content:flex-start}
+ header>nav button{padding:5px 8px;font-size:10px;line-height:1.1}
+ header>nav .menu-wrap{flex-basis:32px}
+ header>nav .more-menu-btn{width:30px;height:29px;font-size:19px!important}
+}
 
 
 /* CONNECT TAROT ENTRY — a separate experience linked from the Connect home */
@@ -715,13 +726,32 @@ img,video,canvas,svg{border-radius:0!important}
 #connectBottomNav{display:none}
 @media(max-width:800px){
  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
- #connectBottomNav{position:fixed;left:0;right:0;bottom:0;z-index:1400;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;align-items:center;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(13,9,15,.97);border-top:1px solid rgba(216,181,107,.42);box-shadow:0 -8px 28px rgba(0,0,0,.4);backdrop-filter:blur(16px)}
- #connectBottomNav button{min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 4px;border:1px solid rgba(216,181,107,.24);border-radius:8px;background:rgba(255,255,255,.035);color:#f4e8d6;font-weight:800}
- #connectBottomNav button span{font-size:19px;line-height:1;color:#f0d99c}
- #connectBottomNav button small{font-size:10px;line-height:1.2;white-space:nowrap}
- #connectBottomNav .bottom-upload{border-color:rgba(255,54,88,.78);background:linear-gradient(120deg,rgba(255,54,88,.25),rgba(216,181,107,.12));color:#fff}
- #connectBottomNav .bottom-upload span{font-size:25px;color:#ff8294}
- #feed.active #feedList{bottom:calc(76px + env(safe-area-inset-bottom))}
+ #connectBottomNav{position:fixed;left:0;right:0;bottom:0;z-index:1400;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:6px;align-items:center;padding:5px 10px calc(5px + env(safe-area-inset-bottom));background:rgba(13,9,15,.97);border-top:1px solid rgba(216,181,107,.35);box-shadow:0 -5px 18px rgba(0,0,0,.3);backdrop-filter:blur(14px)}
+ #connectBottomNav button{min-width:0;min-height:38px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;padding:4px 5px;border:1px solid rgba(216,181,107,.2);border-radius:7px;background:rgba(255,255,255,.025);color:#f4e8d6;font-weight:700}
+ #connectBottomNav button span{font-size:15px;line-height:1;color:#f0d99c}
+ #connectBottomNav button small{font-size:9px;line-height:1.1;white-space:nowrap}
+ #connectBottomNav .bottom-upload{border-color:rgba(255,54,88,.7);background:linear-gradient(120deg,rgba(255,54,88,.2),rgba(216,181,107,.08));color:#fff}
+ #connectBottomNav .bottom-upload span{font-size:18px;color:#ff8294}
+ #feed.active #feedList{bottom:calc(54px + env(safe-area-inset-bottom))}
+}
+
+
+/* Connect Chat: ruhiges WhatsApp-artiges Layout ohne springende Nachrichtenliste */
+@media(max-width:800px){
+ body{padding-bottom:calc(54px + env(safe-area-inset-bottom))}
+ #chat.active{display:flex;flex-direction:column;height:calc(100dvh - var(--header-height,92px) - 54px - env(safe-area-inset-bottom) - 14px);min-height:260px;overflow:hidden}
+ #chat.active>.section-head{flex:0 0 auto;align-items:center;flex-direction:row;gap:8px;margin:0 0 8px;padding:0 0 7px}
+ #chat.active>.section-head h2{font-size:21px;margin:2px 0}
+ #chat.active>.section-head .eyebrow{font-size:9px}
+ #chat.active>.section-head .btn{padding:7px 10px;font-size:10px}
+ #chat.active .chat-window{flex:1 1 auto;min-height:0;height:auto;max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:12px 10px;margin:0 0 8px;border:1px solid rgba(216,181,107,.16);border-radius:14px;background:#111014;scroll-behavior:auto}
+ #chat.active .bubble{max-width:86%;padding:9px 12px;margin:6px 0;border:0;border-radius:16px 16px 16px 5px;background:#242128;line-height:1.45;overflow-wrap:anywhere}
+ #chat.active .bubble.mine{margin-left:auto;background:#254b45;border-radius:16px 16px 5px 16px}
+ #chat.active .bubble small{font-size:9px;color:#b9b3b7}
+ #chat.active>.comment-form{flex:0 0 auto;display:flex;gap:7px;margin:0;padding:5px 0 0;background:transparent}
+ #chat.active>.comment-form input{min-width:0;min-height:42px;padding:10px 13px;border:1px solid rgba(216,181,107,.18);border-radius:22px;background:#201d23}
+ #chat.active>.comment-form .btn{min-height:42px;padding:0 15px;border-radius:22px}
+ #chat.active>#chatStatus{flex:0 0 auto;min-height:12px;margin:3px 4px 0;font-size:10px}
 }
 
 </style>
@@ -973,7 +1003,7 @@ function updateUnreadBadge(count){const badge=$("inboxUnreadBadge");if(!badge)re
 async function markChatRead(){if(!currentUser||!activeChatUser)return;const {error}=await db.from("messages").update({read_at:new Date().toISOString()}).eq("sender_id",activeChatUser.id).eq("recipient_id",currentUser.id).is("read_at",null);if(error){setStatus("chatStatus","Lesestatus konnte nicht aktualisiert werden.");return;}await loadInbox();}
 function ensureInboxRealtime(){if(!currentUser||inboxRealtimeChannel)return;const uid=currentUser.id;inboxRealtimeChannel=db.channel("inbox-"+uid).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"recipient_id=eq."+uid},()=>{loadInbox();if(activeChatUser&&$("chat").classList.contains("active")){markChatRead().then(loadChat);}}).subscribe();}
 async function openChat(id){if(!currentUser)return;closeChatChannel();const {data:profile}=await db.from("profiles").select("username").eq("id",id).maybeSingle();const name=profile?.username||"Connect Mitglied";activeChatUser={id,name};$("chatTitle").textContent=name;$("chatWindow").innerHTML="Lade Nachrichten …";go("chat");activeChatChannel=db.channel("chat-"+currentUser.id+"-"+id).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},payload=>{const m=payload.new;if(activeChatUser&&m&&m.sender_id===activeChatUser.id&&m.recipient_id===currentUser.id&&$("chat").classList.contains("active")){markChatRead().then(loadChat);}}).subscribe(status=>{if(status==="CHANNEL_ERROR"||status==="TIMED_OUT")setStatus("chatStatus","Live-Verbindung gerade nicht verfügbar. Bitte aktualisieren.");});await markChatRead();await loadChat();}
-async function loadChat(){if(!activeChatUser)return;const {data,error}=await db.from("messages").select("id,sender_id,recipient_id,content,created_at").or("and(sender_id.eq."+currentUser.id+",recipient_id.eq."+activeChatUser.id+"),and(sender_id.eq."+activeChatUser.id+",recipient_id.eq."+currentUser.id+")").order("created_at",{ascending:true}).limit(200);if(error){$("chatWindow").textContent=error.message;return;}const rows=data||[];$("chatWindow").innerHTML=rows.map(m=>'<div class="bubble '+(m.sender_id===currentUser.id?"mine":"")+'">'+esc(m.content)+'<small>'+new Date(m.created_at).toLocaleString("de-DE")+'</small></div>').join("")||"<p>Noch keine Nachrichten. Sag Hallo!</p>";$("chatWindow").scrollTop=$("chatWindow").scrollHeight;}
+async function loadChat(){if(!activeChatUser)return;const w=$("chatWindow");const firstLoad=!w.dataset.loaded;const nearBottom=firstLoad||(w.scrollHeight-w.scrollTop-w.clientHeight<100);const {data,error}=await db.from("messages").select("id,sender_id,recipient_id,content,created_at").or("and(sender_id.eq."+currentUser.id+",recipient_id.eq."+activeChatUser.id+"),and(sender_id.eq."+activeChatUser.id+",recipient_id.eq."+currentUser.id+")").order("created_at",{ascending:true}).limit(200);if(error){w.textContent=error.message;return;}const rows=data||[];w.innerHTML=rows.map(m=>'<div class="bubble '+(m.sender_id===currentUser.id?"mine":"")+'">'+esc(m.content)+'<small>'+new Date(m.created_at).toLocaleString("de-DE")+'</small></div>').join("")||"<p>Noch keine Nachrichten. Sag Hallo!</p>";w.dataset.loaded="1";if(nearBottom)w.scrollTop=w.scrollHeight;}
 async function sendChat(){const content=$("chatInput").value.trim();if(!content||!activeChatUser)return;const {error}=await db.from("messages").insert({sender_id:currentUser.id,recipient_id:activeChatUser.id,content});if(error){setStatus("chatStatus",error.message);return;}$("chatInput").value="";setStatus("chatStatus","Gesendet.");await loadChat();}
 async function loadInbox(){
  if(!currentUser)return;
