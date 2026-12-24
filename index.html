@@ -972,7 +972,7 @@ body.welcome-gate-active #welcomeGate{justify-content:flex-start}
 "use strict";
 const SUPABASE_URL="https://fhcwqnhhspejylolovty.supabase.co";
 const SUPABASE_KEY="sb_publishable_gE1wJssno6h7g62EdpB3AA_KcmUTmmJ";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:true}});
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let currentUser=null, activeChatUser=null, activeChatChannel=null, inboxRealtimeChannel=null, meetProfiles=[], feedPosts=[], feedComments=[], feedCommentLikes=[], activeCommentPostId=null, replyToCommentId=null;
 let connectPresenceChannel=null, connectOnlineUsers=new Set(), connectPresenceStartedFor=null;
 let recorderStream=null, mediaRecorder=null, recordedChunks=[], discardRecording=false;
@@ -1053,7 +1053,7 @@ function selectWelcomeGender(gender){
 function openWelcomeRegistration(){hideWelcomeGate();go("register");}
 function openWelcomeLogin(){hideWelcomeGate();go("login");}
 
-function go(id){if(!currentUser&&!["login","register","resetPassword"].includes(id)){showWelcomeGate();return;}if(id!=="chat")closeChatChannel();document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="meet")loadMeet();if(id==="profile")loadProfile();if(id==="inbox")loadInbox();if(id==="feed")loadFeed();if(id==="wallet")loadWallet();if(id==="settings")loadCompanionPrefs();if(id==="register")loadRegistrationFeedPreview();window.scrollTo({top:0,behavior:"smooth"});}
+function go(id){if(!currentUser&&!["login","register","resetPassword"].includes(id)){showWelcomeGate();return;}if(currentUser&&!["login","register","resetPassword"].includes(id)&&$(id)?.classList.contains("page")){try{localStorage.setItem("connect-last-page",id);}catch(e){}}if(id!=="chat")closeChatChannel();document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="meet")loadMeet();if(id==="profile")loadProfile();if(id==="inbox")loadInbox();if(id==="feed")loadFeed();if(id==="wallet")loadWallet();if(id==="settings")loadCompanionPrefs();if(id==="register")loadRegistrationFeedPreview();window.scrollTo({top:0,behavior:"smooth"});}
 function guard(id){if(!currentUser){go("login");return;}if(id==="composer"){go("feed");openUploadWelcome();return;}go(id);}
 function openUploadWelcome(){$("feedBrowse").classList.add("hidden");$("uploadStudio").classList.add("hidden");$("uploadWelcome").classList.remove("hidden");}
 function openUploadStudio(){ $("uploadWelcome").classList.add("hidden");$("uploadStudio").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
@@ -1376,7 +1376,7 @@ async function publishPost(){
   if(button){button.disabled=false;button.textContent="Veröffentlichen";}
  }
 }
-async function restore(){const {data}=await db.auth.getSession();currentUser=data.session?.user||null;updateAccountNav();if(currentUser){startConnectPresence();hideWelcomeGate();await ensureProfile();if(!$("resetPassword")?.classList.contains("active"))go("home");}else{await stopConnectPresence();showWelcomeGate();}}
+async function restore(){const {data,error}=await db.auth.getSession();if(error)console.warn("Connect-Sitzung konnte nicht geladen werden:",error.message);currentUser=data?.session?.user||null;updateAccountNav();if(currentUser){startConnectPresence();hideWelcomeGate();await ensureProfile();let lastPage="home";try{const saved=localStorage.getItem("connect-last-page");if(saved&&$(saved)?.classList.contains("page")&&!["login","register","resetPassword"].includes(saved))lastPage=saved;}catch(e){}if(!$("resetPassword")?.classList.contains("active"))go(lastPage);}else{await stopConnectPresence();showWelcomeGate();}}
 db.auth.onAuthStateChange((event,session)=>{const nextUser=session?.user||null;currentUser=nextUser;if(!nextUser){stopConnectPresence();}else if(connectPresenceStartedFor!==nextUser.id){startConnectPresence();}updateAccountNav();if(event==="PASSWORD_RECOVERY"){go("resetPassword");setStatus("resetPasswordStatus","Bitte gib jetzt dein neues Passwort ein.");}});
 restore();
 </script>
