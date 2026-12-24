@@ -1020,6 +1020,51 @@ body{padding-top:104px!important}
   body{padding-top:92px!important}
 }
 
+
+/* CONNECT WELCOME HEADER FINAL · CONNECT links oben, Sprache rechts oben */
+body.welcome-gate-active #welcomeGate{
+  padding-top:58px!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-shell{
+  padding-top:0!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-topline{
+  position:fixed!important;
+  top:0!important;
+  left:0!important;
+  right:0!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:48px!important;
+  margin:0!important;
+  padding:8px clamp(12px,3vw,34px)!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  transform:none!important;
+  background:rgba(9,8,11,.96)!important;
+  border-bottom:1px solid rgba(216,181,107,.28)!important;
+  z-index:2000!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-brand{
+  margin:0!important;
+  text-align:left!important;
+  flex:0 0 auto!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-topline .welcome-language-control{
+  margin:0 0 0 auto!important;
+  flex:0 0 auto!important;
+}
+@media(max-width:480px){
+  body.welcome-gate-active #welcomeGate{padding-top:52px!important}
+  body.welcome-gate-active #welcomeGate .welcome-topline{
+    min-height:44px!important;
+    padding:7px 12px!important;
+  }
+}
+
 /* CONNECT WELCOME TOP CORNERS · pin the two controls to the actual viewport edges */
 body.welcome-gate-active #welcomeGate{
   position:relative!important;
