@@ -32,7 +32,7 @@ main{width:min(1160px,calc(100% - 30px));margin:28px auto 80px}.page{display:non
 .chat-window{height:min(52vh,500px);overflow:auto;padding:14px;background:#0b090c;border:1px solid var(--line);margin-bottom:12px}.bubble{max-width:82%;padding:10px 13px;margin:8px 0;border:1px solid rgba(216,181,107,.2);background:#21191e;border-radius:9px 9px 9px 2px;font-size:13px}.bubble.mine{margin-left:auto;background:#35202a;border-color:rgba(255,54,88,.28);border-radius:9px 9px 2px 9px}.bubble small{display:block;color:#a89ba0;font-size:9px;margin-top:5px}
 .ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ai-persona{display:flex;align-items:center;gap:14px;padding:17px;text-align:left;background:linear-gradient(145deg,#21171d,#110e12);border:1px solid var(--line);color:var(--text);min-width:0}.ai-persona:hover{border-color:var(--gold2);box-shadow:0 0 22px rgba(216,181,107,.12)}.ai-avatar{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;background:radial-gradient(circle at 35% 25%,#61402f,#21151c 70%);color:var(--gold2);font:600 25px Georgia,serif}.ai-persona strong{display:block;color:var(--gold2);font-family:Georgia,serif;font-size:19px}.ai-persona small{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:4px}.ai-chat-messages{height:min(48vh,460px);min-height:240px;overflow:auto;padding:14px;background:#0b090c;border:1px solid var(--line);margin:14px 0}.ai-message{max-width:84%;padding:11px 14px;margin:9px 0;border:1px solid rgba(216,181,107,.22);background:#21191e;border-radius:10px 10px 10px 2px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.ai-message.mine{margin-left:auto;background:#35202a;border-color:rgba(255,54,88,.32);border-radius:10px 10px 2px 10px}.ai-consent{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:11px;line-height:1.5;margin:12px 0}.ai-consent input{width:auto;margin:2px 0 0;accent-color:var(--gold)}.ai-compose{display:flex;gap:8px}.ai-compose input{min-width:0;flex:1}.ai-usage{color:var(--gold2);font-size:11px;margin:7px 0}.balance{font-family:'Playfair Display',serif;font-size:48px;color:var(--gold2);margin:8px 0}.ledger{border-top:1px solid var(--line);margin-top:18px}.ledger-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(216,181,107,.13);font-size:12px}.coin-packages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.coin-package{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:15px;background:#110d11;border:1px solid var(--line)}.coin-package-price{font:600 27px Georgia,serif;color:var(--gold2)}.coin-package small{color:var(--muted);font-size:10px}.coin-package button{margin-top:5px}@media(max-width:800px){.feed-list{grid-template-columns:1fr}.coin-packages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{text-align:center;color:#81777c;font-size:10px;letter-spacing:1px;padding:28px 15px;border-top:1px solid var(--line)}
-@media(max-width:800px){header{align-items:flex-start;flex-direction:column;position:fixed;top:0;left:0;right:0;z-index:1000;transform:none!important}nav{position:relative;z-index:1001;width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;touch-action:pan-x;flex-wrap:nowrap}nav button{white-space:nowrap}.hero{grid-template-columns:1fr}.hero-photo{min-height:300px;order:-1}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.feed-list{width:100%;height:auto;min-height:0;max-height:none;touch-action:pan-y;padding:0}.post-media-frame{width:100%;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;background:#050505;max-height:none}.post-media{width:100%;height:100%;max-height:none;display:block;object-fit:contain;background:#050505}.post-body{height:auto;max-height:none;overflow:visible;padding:15px}}
+@media(max-width:800px){header{align-items:flex-start;flex-direction:column;position:fixed;top:0;left:0;right:0;z-index:1000;transform:none!important}nav{position:relative;z-index:1001;width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;touch-action:pan-x;flex-wrap:nowrap}nav button{white-space:nowrap}.hero{grid-template-columns:1fr}.hero-photo{min-height:300px;order:-1}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.feed-list{grid-template-columns:1fr}}
 @media(max-width:520px){main{width:calc(100% - 22px);margin-top:15px}.hero-photo{min-height:245px}.hero-copy{padding:25px 20px}.cards{grid-template-columns:1fr 1fr;gap:9px}.person-photo{height:190px}.card-body{padding:11px}.card-body h3{font-size:18px}.form-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.profile-top{align-items:flex-start}.balance{font-size:40px}}
 @media(prefers-reduced-motion:reduce){#feedList{scroll-behavior:auto;scroll-snap-type:none}}
 
@@ -174,81 +174,25 @@ async function loadInbox(){
 }
 function showPackageInfo(euro){setStatus("packageStatus","Das "+euro+"-€-Paket ist ausgewählt. Der echte Kauf wird erst aktiviert, sobald Connects Zahlungsanbieter verbunden ist. Es wurde nichts abgebucht.");}
 async function loadWallet(){if(!currentUser)return;const {data,error}=await db.from("coin_wallets").select("balance").eq("user_id",currentUser.id).maybeSingle();$("coinBalance").textContent=error?"Nicht verfügbar":(data?.balance??0)+" CC";const ledger=$("coinLedger");const tx=await db.from("coin_transactions").select("transaction_no,created_at,amount,type,description").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(30);if(tx.error){ledger.textContent=tx.error.message;return;}ledger.innerHTML=(tx.data||[]).length?tx.data.map(t=>'<div class="ledger-row"><span>'+esc(t.description||t.type||"Connect Coins")+'<br><small>'+new Date(t.created_at).toLocaleString("de-DE")+'</small></span><strong style="color:'+(t.amount>=0?"#f0d99c":"#ff7186")+'">'+(t.amount>0?"+":"")+t.amount+' CC</strong></div>').join(""):"<p>Noch keine Coin-Bewegungen vorhanden.</p>";}
-let feedVideoObserver=null;
-let feedCycleHeight=0;
-let feedLoopAdjusting=false;
-async function loadFeed(){
- const box=$("feedList");if(!box)return;box.innerHTML="<p>Feed wird geladen …</p>";
- const {data,error}=await db.from("feed_posts").select("id,created_at,user_id,username,text,media_url,media_type,likes_count,is_public").eq("is_public",true).order("created_at",{ascending:false}).limit(1000);
- if(error){box.textContent=error.message;return;}
- feedPosts=data||[];const ids=feedPosts.map(p=>p.id);let likes=[],comments=[];
- if(ids.length){const [l,c]=await Promise.all([db.from("feed_likes").select("post_id,user_id").in("post_id",ids),db.from("feed_comments").select("post_id,username,text,created_at").in("post_id",ids).order("created_at",{ascending:true})]);likes=l.data||[];comments=c.data||[];}
- const {data:profiles}=await db.from("profiles").select("id,username,avatar_url");const profileById=new Map((profiles||[]).map(p=>[p.id,p]));
- const renderCard=(p,copy,index)=>{
-  const profile=profileById.get(p.user_id)||{},liked=likes.some(l=>l.post_id===p.id&&l.user_id===currentUser?.id),pc=comments.filter(c=>c.post_id===p.id);
-  const media=p.media_url?'<div class="post-media-frame">'+(p.media_type==="video"?'<video class="post-media" controls playsinline loop preload="metadata" src="'+esc(p.media_url)+'"></video>':'<img class="post-media" loading="lazy" src="'+esc(p.media_url)+'" alt="Connect Beitrag">')+'</div>':"";
-  return '<article class="post" data-post-id="'+p.id+'" data-copy="'+copy+'" data-index="'+index+'">'+media+'<div class="post-body"><div class="spread"><strong>'+esc(profile.username||p.username||"Connect Mitglied")+'</strong><small class="muted">'+new Date(p.created_at).toLocaleDateString("de-DE")+'</small></div><p>'+esc(p.text||"")+'</p><div class="post-actions"><button class="like-button" aria-label="Beitrag liken" onclick="toggleLike('+p.id+')">'+(liked?"♥":"♡")+' Gefällt mir · '+likes.filter(l=>l.post_id===p.id).length+'</button><button type="button" onclick="focusPostComments('+p.id+',this)">Kommentare '+pc.length+'</button></div><div class="comment-list">'+pc.map(c=>'<p><b>'+esc(c.username||"Mitglied")+':</b> '+esc(c.text)+'</p>').join("")+'</div><form class="comment-form" onsubmit="addComment(event,'+p.id+')"><input maxlength="500" placeholder="Kommentar schreiben …" aria-label="Kommentar schreiben"><button class="btn small">Senden</button></form></div></article>';
- };
- const cards=feedPosts.length? [0,1,2].map(copy=>feedPosts.map((p,index)=>renderCard(p,copy,index)).join("")).join(""):"<p>Noch keine Beiträge. Teile den ersten Moment!</p>";
- box.innerHTML=cards;
- setupFeedSwipe();
+async function loadFeed(){const box=$("feedList");box.innerHTML="<p>Feed wird geladen …</p>";const {data,error}=await db.from("feed_posts").select("id,created_at,user_id,username,text,media_url,media_type,likes_count,is_public").eq("is_public",true).order("created_at",{ascending:false}).limit(50);if(error){box.textContent=error.message;return;}feedPosts=data||[];const ids=feedPosts.map(p=>p.id);let likes=[],comments=[];if(ids.length){const [l,c]=await Promise.all([db.from("feed_likes").select("post_id,user_id").in("post_id",ids),db.from("feed_comments").select("post_id,username,text,created_at").in("post_id",ids).order("created_at",{ascending:true})]);likes=l.data||[];comments=c.data||[];}const {data:profiles}=await db.from("profiles").select("id,username,avatar_url");const profileById=new Map((profiles||[]).map(p=>[p.id,p]));box.innerHTML=feedPosts.length?feedPosts.map(p=>{const profile=profileById.get(p.user_id)||{},liked=likes.some(l=>l.post_id===p.id&&l.user_id===currentUser?.id),pc=comments.filter(c=>c.post_id===p.id);const media=p.media_url?'<div class="post-media-frame">'+(p.media_type==="video"?'<video class="post-media" controls playsinline preload="metadata" src="'+esc(p.media_url)+'"></video>':'<img class="post-media" loading="lazy" src="'+esc(p.media_url)+'" alt="Connect Beitrag">')+'</div>':"";return '<article class="post">'+media+'<div class="post-body"><div class="spread"><strong>'+esc(profile.username||p.username||"Connect Mitglied")+'</strong><small class="muted">'+new Date(p.created_at).toLocaleDateString("de-DE")+'</small></div><p>'+esc(p.text||"")+'</p><div class="post-actions"><button onclick="toggleLike('+p.id+')">'+(liked?"♥":"♡")+' '+likes.filter(l=>l.post_id===p.id).length+'</button><button onclick="document.getElementById(\'comment-'+p.id+'\').focus()">Kommentare '+pc.length+'</button></div><div class="comment-list">'+pc.map(c=>'<p><b>'+esc(c.username||"Mitglied")+':</b> '+esc(c.text)+'</p>').join("")+'</div><form class="comment-form" onsubmit="addComment(event,'+p.id+')"><input id="comment-'+p.id+'" maxlength="500" placeholder="Kommentar schreiben …"><button class="btn small">Senden</button></form></div></article>';}).join(""):"<p>Noch keine Beiträge. Teile den ersten Moment!</p>";}
+async function toggleLike(id){if(!currentUser){go("login");return;}const existing=await db.from("feed_likes").select("id").eq("post_id",id).eq("user_id",currentUser.id).maybeSingle();if(existing.error){alert(existing.error.message);return;}const result=existing.data?await db.from("feed_likes").delete().eq("post_id",id).eq("user_id",currentUser.id):await db.from("feed_likes").insert({id:newFeedId(),post_id:id,user_id:currentUser.id});if(result.error)alert(result.error.message);else loadFeed();}
+async function addComment(event,id){event.preventDefault();if(!currentUser){go("login");return;}const input=$("comment-"+id),text=input.value.trim();if(!text)return;const {data:profile}=await db.from("profiles").select("username").eq("id",currentUser.id).maybeSingle();const {error}=await db.from("feed_comments").insert({id:newFeedId(),post_id:id,user_id:currentUser.id,username:profile?.username||"Mitglied",text});if(error){alert(error.message);return;}loadFeed();}
+function previewPostFile(){
+ const box=$("postPreview"),file=$("postFile").files[0];
+ if(!file){box.classList.add("hidden");box.innerHTML="";return;}
+ const allowed=["image/jpeg","image/png","image/webp","video/mp4","video/webm"];
+ if(!allowed.includes(file.type)){box.classList.remove("hidden");box.textContent="Dateiformat nicht unterstützt. Bitte JPG, PNG, WebP, MP4 oder WebM wählen.";return;}
+ if(file.size>50*1024*1024){box.classList.remove("hidden");box.textContent="Die Datei ist größer als 50 MB.";return;}
+ const url=URL.createObjectURL(file);
+ const media=file.type.startsWith("video/")?'<video controls playsinline src="'+url+'"></video>':'<img alt="Vorschau" src="'+url+'">';
+ box.classList.remove("hidden");
+ box.innerHTML=media+"<small>Vorschau · "+esc(file.name)+" · "+(file.size/1024/1024).toFixed(1)+" MB</small>";
 }
-function focusPostComments(id,button){const post=button?.closest(".post"),form=post?.querySelector(".comment-form"),input=form?.querySelector("input");if(!form||!input)return;form.scrollIntoView({behavior:"smooth",block:"nearest"});window.setTimeout(()=>input.focus({preventScroll:true}),220);}
-function playFeedVideo(video){
- if(!video||!video.isConnected)return;
- document.querySelectorAll("#feedList video.post-media").forEach(other=>{if(other!==video)other.pause();});
- const attempt=video.play();
- if(attempt&&typeof attempt.catch==="function")attempt.catch(()=>{video.muted=true;video.play().catch(()=>{});});
-}
-function activateFeedCard(card){
- if(!card)return;
- const video=card.querySelector("video.post-media");
- document.querySelectorAll("#feedList video.post-media").forEach(other=>{if(other!==video)other.pause();});
- if(video)playFeedVideo(video);
-}
-function setupFeedSwipe(){
- const box=$("feedList");if(!box)return;
- if(feedVideoObserver){feedVideoObserver.disconnect();feedVideoObserver=null;}
- if(!box.dataset.feedControls){
-  box.dataset.feedControls="1";
-  box.addEventListener("play",event=>{const current=event.target;if(!(current instanceof HTMLVideoElement))return;box.querySelectorAll("video.post-media").forEach(video=>{if(video!==current)video.pause();});},true);
-  let feedTouchStartY=0,feedTouchHandled=false;
-  box.addEventListener("touchstart",event=>{if(event.touches.length!==1)return;feedTouchStartY=event.touches[0].clientY;feedTouchHandled=false;},{passive:true});
-  box.addEventListener("touchmove",event=>{if(event.touches.length===1&&Math.abs(event.touches[0].clientY-feedTouchStartY)>8)event.preventDefault();},{passive:false});
-  box.addEventListener("touchend",event=>{if(feedTouchHandled||!feedTouchStartY||!feedPosts.length)return;const endY=event.changedTouches[0]?.clientY??feedTouchStartY;const delta=feedTouchStartY-endY;feedTouchStartY=0;if(Math.abs(delta)<35)return;feedTouchHandled=true;const cardHeight=box.clientHeight;const current=Math.round(box.scrollTop/cardHeight);const target=Math.max(0,Math.min(box.querySelectorAll(".post").length-1,current+(delta>0?1:-1)));box.scrollTo({top:target*cardHeight,behavior:"smooth"});},{passive:true});
-  box.addEventListener("scroll",()=>{
-   if(feedLoopAdjusting||!feedPosts.length)return;
-   const cycle=feedCycleHeight;
-   if(cycle>0){
-    const y=box.scrollTop;
-    if(y<cycle*.45||y>cycle*1.55){
-     feedLoopAdjusting=true;
-     box.scrollTop=y<cycle*.45?y+cycle:y-cycle;
-     requestAnimationFrame(()=>{feedLoopAdjusting=false;});
-    }
-   }
-  },{passive:true});
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)box.querySelectorAll("video.post-media").forEach(v=>v.pause());});
- }
- if(!feedPosts.length)return;
- const cycle=box.scrollHeight/3;
- feedCycleHeight=cycle;
- requestAnimationFrame(()=>{
-  if(!box.isConnected)return;
-  box.scrollTop=cycle;
-  const cards=Array.from(box.querySelectorAll(".post"));
-  if("IntersectionObserver" in window){
-   feedVideoObserver=new IntersectionObserver(entries=>{
-    const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-    if(visible&&visible.intersectionRatio>=.65)activateFeedCard(visible.target);
-   },{root:box,threshold:[.25,.5,.65,.8,1]});
-   cards.forEach(card=>feedVideoObserver.observe(card));
-  }else{
-   const index=()=>{const card=cards.reduce((best,c)=>Math.abs(c.getBoundingClientRect().top-box.getBoundingClientRect().top)<Math.abs(best.getBoundingClientRect().top-box.getBoundingClientRect().top)?c:best,cards[0]);activateFeedCard(card);};
-   box.addEventListener("scroll",index,{passive:true});index();
-  }
- });
-}
+async function publishPost(){if(!currentUser)return;const text=$("postText").value.trim(),file=$("postFile").files[0];if(!text&&!file){setStatus("postStatus","Bitte Text oder eine Datei hinzufügen.");return;}const allowed=["image/jpeg","image/png","image/webp","video/mp4","video/webm"];if(file&&!allowed.includes(file.type)){setStatus("postStatus","Dateiformat nicht unterstützt. Bitte JPG, PNG, WebP, MP4 oder WebM wählen.");return;}if(file&&file.size>50*1024*1024){setStatus("postStatus","Die Datei darf maximal 50 MB groß sein.");return;}setStatus("postStatus","Beitrag wird veröffentlicht …");let media_url=null,media_type=null;if(file){const path=currentUser.id+"/"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const up=await db.storage.from("feed-media").upload(path,file,{upsert:false,contentType:file.type});if(up.error){setStatus("postStatus",up.error.message);return;}media_url=db.storage.from("feed-media").getPublicUrl(path).data.publicUrl;media_type=file.type.startsWith("video/")?"video":"image";}const {data:profile}=await db.from("profiles").select("username").eq("id",currentUser.id).maybeSingle();const {error}=await db.from("feed_posts").insert({id:newFeedId(),user_id:currentUser.id,username:profile?.username||"Connect Mitglied",text,media_url,media_type,is_public:$("postPublic").checked});if(error){setStatus("postStatus",error.message);return;}$("postText").value="";$("postFile").value="";$("feedComposer").classList.add("hidden");setStatus("postStatus","Beitrag veröffentlicht.");await loadFeed();}
+async function restore(){const {data}=await db.auth.getSession();currentUser=data.session?.user||null;updateAccountNav();if(currentUser){await ensureProfile();}go("home");}
+db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAccountNav();});
+restore();
+
 async function toggleLike(id){if(!currentUser){go("login");return;}const existing=await db.from("feed_likes").select("id").eq("post_id",id).eq("user_id",currentUser.id).maybeSingle();if(existing.error){alert(existing.error.message);return;}const result=existing.data?await db.from("feed_likes").delete().eq("post_id",id).eq("user_id",currentUser.id):await db.from("feed_likes").insert({id:newFeedId(),post_id:id,user_id:currentUser.id});if(result.error)alert(result.error.message);else loadFeed();}
 async function addComment(event,id){event.preventDefault();if(!currentUser){go("login");return;}const form=event.currentTarget,input=form.querySelector("input"),text=input.value.trim();if(!text)return;const button=form.querySelector("button");if(button){button.disabled=true;button.textContent="…";}try{const {data:profile}=await db.from("profiles").select("username").eq("id",currentUser.id).maybeSingle();const {error}=await db.from("feed_comments").insert({id:newFeedId(),post_id:id,user_id:currentUser.id,username:profile?.username||"Mitglied",text});if(error)throw error;await loadFeed();}catch(error){alert(error.message||"Kommentar konnte nicht gesendet werden.");if(button){button.disabled=false;button.textContent="Senden";}}}
 function previewPostFile(){
