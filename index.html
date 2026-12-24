@@ -707,6 +707,30 @@ function setupFeedSwipe(){
  if(!box.dataset.feedControls){
   box.dataset.feedControls="1";
   box.addEventListener("play",event=>{const current=event.target;if(!(current instanceof HTMLVideoElement))return;box.querySelectorAll("video.post-media").forEach(video=>{if(video!==current)video.pause();});},true);
+  /* A fast vertical flick advances only one post instead of skipping several. */
+  let swipeStartY=0,swipeStartX=0,swipeTracking=false;
+  box.addEventListener("touchstart",event=>{
+   if(event.touches.length!==1||event.target.closest("button,input,textarea,select")){swipeTracking=false;return;}
+   swipeStartY=event.touches[0].clientY;swipeStartX=event.touches[0].clientX;swipeTracking=true;
+  },{passive:true});
+  box.addEventListener("touchmove",event=>{
+   if(!swipeTracking||event.touches.length!==1)return;
+   const dy=event.touches[0].clientY-swipeStartY,dx=event.touches[0].clientX-swipeStartX;
+   if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)*1.15)event.preventDefault();
+  },{passive:false});
+  box.addEventListener("touchend",event=>{
+   if(!swipeTracking)return;swipeTracking=false;
+   const touch=event.changedTouches[0],dy=touch.clientY-swipeStartY,dx=touch.clientX-swipeStartX;
+   if(Math.abs(dy)<45||Math.abs(dy)<Math.abs(dx)*1.15)return;
+   const current=cards.reduce((best,card,index)=>{
+    const distance=Math.abs(card.getBoundingClientRect().top-box.getBoundingClientRect().top);
+    return distance<best.distance?{index,distance}:best;
+   },{index:0,distance:Infinity}).index;
+   const next=Math.max(0,Math.min(cards.length-1,current+(dy<0?1:-1)));
+   const targetTop=box.scrollTop+cards[next].getBoundingClientRect().top-box.getBoundingClientRect().top;
+   box.scrollTo({top:targetTop,behavior:"smooth"});
+  },{passive:true});
+  box.addEventListener("touchcancel",()=>{swipeTracking=false;},{passive:true});
   document.addEventListener("visibilitychange",()=>{if(document.hidden)box.querySelectorAll("video.post-media").forEach(v=>v.pause());});
  }
  if(!feedPosts.length)return;
