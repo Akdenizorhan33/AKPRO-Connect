@@ -710,6 +710,20 @@ img,video,canvas,svg{border-radius:0!important}
 .home-start-link-tarot{position:relative;overflow:hidden;background:radial-gradient(circle at 75% 22%,rgba(168,91,178,.32),transparent 40%),linear-gradient(145deg,rgba(63,28,66,.94),rgba(17,11,22,.98))!important;border-color:rgba(240,217,156,.82)!important}
 .home-start-link-tarot:after{content:"✧  ☾  ✧";position:absolute;right:13px;top:10px;color:rgba(240,217,156,.42);font:20px Georgia;letter-spacing:5px;pointer-events:none}
 @media(max-width:800px){.home-start-links{grid-template-columns:1fr}}
+ 
+/* Mobile Hauptnavigation: Video-Feed und Upload immer unten erreichbar */
+#connectBottomNav{display:none}
+@media(max-width:800px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ #connectBottomNav{position:fixed;left:0;right:0;bottom:0;z-index:1400;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;align-items:center;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(13,9,15,.97);border-top:1px solid rgba(216,181,107,.42);box-shadow:0 -8px 28px rgba(0,0,0,.4);backdrop-filter:blur(16px)}
+ #connectBottomNav button{min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 4px;border:1px solid rgba(216,181,107,.24);border-radius:8px;background:rgba(255,255,255,.035);color:#f4e8d6;font-weight:800}
+ #connectBottomNav button span{font-size:19px;line-height:1;color:#f0d99c}
+ #connectBottomNav button small{font-size:10px;line-height:1.2;white-space:nowrap}
+ #connectBottomNav .bottom-upload{border-color:rgba(255,54,88,.78);background:linear-gradient(120deg,rgba(255,54,88,.25),rgba(216,181,107,.12));color:#fff}
+ #connectBottomNav .bottom-upload span{font-size:25px;color:#ff8294}
+ #feed.active #feedList{bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+
 </style>
 </head>
 <body class="welcome-gate-active">
@@ -752,6 +766,11 @@ img,video,canvas,svg{border-radius:0!important}
   <div class="menu-wrap"><button id="moreMenuBtn" class="more-menu-btn" aria-label="Weitere Optionen" aria-expanded="false" onclick="toggleMoreMenu()">⋮</button><div id="moreMenu" class="more-menu hidden"><button onclick="goFromMenu('settings')">Einstellungen</button><button onclick="goFromMenu('ai')">KI-Service &amp; Pakete</button><button onclick="goFromMenu('inbox')">Real Chat</button><button onclick="logout()">Abmelden</button></div></div>
  </nav>
 </header>
+<nav id="connectBottomNav" aria-label="Connect Hauptnavigation">
+ <button type="button" onclick="guard('meet')"><span aria-hidden="true">♡</span><small>Kennenlernen</small></button>
+ <button type="button" class="bottom-feed" onclick="go('feed')"><span aria-hidden="true">▶</span><small>Video-Feed</small></button>
+ <button type="button" class="bottom-upload" onclick="guard('composer')"><span aria-hidden="true">＋</span><small>Video hochladen</small></button>
+</nav>
 <main>
 <section id="home" class="page active">
  <div class="hero">
