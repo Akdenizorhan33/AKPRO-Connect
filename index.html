@@ -661,7 +661,7 @@ async function publishPost(){
   if(button){button.disabled=false;button.textContent="Veröffentlichen";}
  }
 }
-async function restore(){const {data}=await db.auth.getSession();currentUser=data.session?.user||null;updateAccountNav();if(currentUser){hideWelcomeGate();await ensureProfile();go("home");}else{showWelcomeGate();}}
+async function restore(){const {data}=await db.auth.getSession();currentUser=data.session?.user||null;updateAccountNav();if(currentUser){hideWelcomeGate();await ensureProfile();if(!$("resetPassword")?.classList.contains("active"))go("home");}else{showWelcomeGate();}}
 db.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;updateAccountNav();if(event==="PASSWORD_RECOVERY"){go("resetPassword");setStatus("resetPasswordStatus","Bitte gib jetzt dein neues Passwort ein.");}});
 restore();
 </script>
