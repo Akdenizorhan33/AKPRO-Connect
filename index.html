@@ -311,6 +311,9 @@ async function toggleLike(id){if(!currentUser){go("login");return;}const existin
 async function addComment(event){
  event.preventDefault();if(!currentUser){go("login");return;}
  const input=$("commentInput"),text=input.value.trim(),id=activeCommentPostId;if(!text||!id)return;
+ const feedBox=$("feedList"),feedScrollTop=feedBox?feedBox.scrollTop:0;
+ const playingVideo=feedBox?.querySelector('.post[data-post-id="'+id+'"] video.post-media')||null;
+ const videoWasPlaying=!!playingVideo&&!playingVideo.paused,videoTime=playingVideo?playingVideo.currentTime:0;
  const button=$("commentSendBtn");button.disabled=true;button.textContent="…";
  try{
   const {data:profile}=await db.from("profiles").select("username").eq("id",currentUser.id).maybeSingle();
@@ -323,6 +326,14 @@ async function addComment(event){
   renderCommentSheet();
   const countButton=document.querySelector('.post[data-post-id="'+id+'"] .post-actions button:nth-child(2)');
   if(countButton)countButton.textContent="Kommentare "+feedComments.filter(c=>String(c.post_id)===String(id)).length;
+  const restoreFeedPosition=()=>{
+   if(feedBox)feedBox.scrollTop=feedScrollTop;
+   if(playingVideo&&playingVideo.isConnected){
+    try{playingVideo.currentTime=videoTime;}catch(_){}
+    if(videoWasPlaying)playFeedVideo(playingVideo);
+   }
+  };
+  requestAnimationFrame(()=>{restoreFeedPosition();requestAnimationFrame(restoreFeedPosition);});
  }catch(error){alert(error.message||"Kommentar konnte nicht gesendet werden.");}
  finally{button.disabled=false;button.textContent="Senden";}
 }
