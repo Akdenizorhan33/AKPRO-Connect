@@ -710,6 +710,131 @@ img,video,canvas,svg{border-radius:0!important}
 .home-start-link-tarot{position:relative;overflow:hidden;background:radial-gradient(circle at 75% 22%,rgba(168,91,178,.32),transparent 40%),linear-gradient(145deg,rgba(63,28,66,.94),rgba(17,11,22,.98))!important;border-color:rgba(240,217,156,.82)!important}
 .home-start-link-tarot:after{content:"✧  ☾  ✧";position:absolute;right:13px;top:10px;color:rgba(240,217,156,.42);font:20px Georgia;letter-spacing:5px;pointer-events:none}
 @media(max-width:800px){.home-start-links{grid-template-columns:1fr}}
+
+/* CONNECT WELCOME FULL PHOTO · CSS-only, all existing controls remain intact */
+body.welcome-gate-active #welcomeGate{
+  position:relative!important;
+  isolation:isolate!important;
+  display:flex!important;
+  width:100%!important;
+  min-height:100vh!important;
+  min-height:100svh!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#09080b!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+}
+body.welcome-gate-active #welcomeGate::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background-image:url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1800&q=90');
+  background-size:cover;
+  background-position:center 42%;
+  background-repeat:no-repeat;
+  transform:scale(1.005);
+}
+body.welcome-gate-active #welcomeGate::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,4,7,.68) 0%,rgba(5,4,7,.28) 34%,rgba(5,4,7,.48) 66%,rgba(5,4,7,.82) 100%);
+}
+body.welcome-gate-active #welcomeGate .welcome-shell{
+  position:relative!important;
+  z-index:2!important;
+  width:100%!important;
+  max-width:1100px!important;
+  min-height:100vh!important;
+  min-height:100svh!important;
+  margin:0 auto!important;
+  padding:86px clamp(18px,4vw,48px) 28px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:14px!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-brand{
+  position:absolute!important;
+  top:24px!important;
+  left:clamp(18px,4vw,48px)!important;
+  margin:0!important;
+  text-align:left!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.8)!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-language-control{
+  position:absolute!important;
+  top:20px!important;
+  right:clamp(18px,4vw,48px)!important;
+  margin:0!important;
+  z-index:3!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-login-top{
+  align-self:flex-end!important;
+  margin:0 0 2px!important;
+  color:#fff!important;
+  text-shadow:0 2px 10px #000!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-choice{
+  width:100%!important;
+  max-width:none!important;
+  min-height:clamp(320px,55svh,620px)!important;
+  padding:clamp(18px,4vw,38px)!important;
+  border:1px solid rgba(240,217,156,.65)!important;
+  background:linear-gradient(180deg,rgba(8,6,10,.12),rgba(8,6,10,.18))!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.18)!important;
+  justify-content:center!important;
+  align-items:center!important;
+  text-align:center!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-choice .welcome-intro h1,
+body.welcome-gate-active #welcomeGate .welcome-choice .welcome-intro p{
+  text-shadow:0 2px 14px rgba(0,0,0,.95)!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-gender-options{
+  width:min(100%,560px)!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-match{
+  width:min(100%,620px)!important;
+  background:rgba(12,8,12,.78)!important;
+  backdrop-filter:blur(12px)!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-expect{
+  width:100%!important;
+  max-width:760px!important;
+  border-top-color:rgba(240,217,156,.42)!important;
+  text-shadow:0 2px 10px #000!important;
+}
+@media(max-width:600px){
+  body.welcome-gate-active #welcomeGate .welcome-shell{
+    padding:76px 13px 20px!important;
+    gap:11px!important;
+  }
+  body.welcome-gate-active #welcomeGate .welcome-brand{
+    top:18px!important;
+    left:13px!important;
+    font-size:20px!important;
+  }
+  body.welcome-gate-active #welcomeGate .welcome-language-control{
+    top:15px!important;
+    right:13px!important;
+  }
+  body.welcome-gate-active #welcomeGate .welcome-choice{
+    min-height:clamp(300px,54svh,520px)!important;
+    padding:18px 12px!important;
+  }
+  body.welcome-gate-active #welcomeGate .welcome-login-top{
+    align-self:center!important;
+    text-align:center!important;
+    font-size:12px!important;
+  }
+}
+
 </style>
 </head>
 <body class="welcome-gate-active">
