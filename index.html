@@ -193,6 +193,21 @@ window.addEventListener("resize",syncFixedHeader,{passive:true});
 if("ResizeObserver" in window){const headerObserver=new ResizeObserver(syncFixedHeader);const headerElement=document.querySelector("header");if(headerElement)headerObserver.observe(headerElement);}
 requestAnimationFrame(syncFixedHeader);
 const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+let connectBackAt=0;
+function connectBackNotice(){
+ let n=document.getElementById("connectBackNotice");
+ if(!n){n=document.createElement("div");n.id="connectBackNotice";n.textContent="Zum Verlassen bitte erneut Zurück drücken.";n.style.cssText="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:99999;background:#171116;color:#f5dfad;border:1px solid #c9a45b;border-radius:12px;padding:12px 18px;max-width:90vw;text-align:center;box-shadow:0 8px 28px #0009;font-size:14px";document.body.appendChild(n);}
+ n.style.display="block";clearTimeout(window.connectBackNoticeTimer);window.connectBackNoticeTimer=setTimeout(()=>{n.style.display="none";},1900);
+}
+history.pushState({connectGuard:true},"",location.href);
+window.addEventListener("popstate",()=>{
+ const active=document.querySelector(".page.active");
+ const isHome=active?.id==="home";
+ const now=Date.now();
+ if(!isHome){go("home");connectBackAt=now;history.pushState({connectGuard:true},"",location.href);return;}
+ if(connectBackAt&&now-connectBackAt<2000){connectBackAt=0;return;}
+ connectBackAt=now;connectBackNotice();history.pushState({connectGuard:true},"",location.href);
+});
 function go(id){if(id!=="chat")closeChatChannel();document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="meet")loadMeet();if(id==="profile")loadProfile();if(id==="inbox")loadInbox();if(id==="feed")loadFeed();if(id==="wallet")loadWallet();window.scrollTo({top:0,behavior:"smooth"});}
 function guard(id){if(!currentUser){go("login");return;}if(id==="composer"){go("feed");openUploadWelcome();return;}go(id);}
 function openUploadWelcome(){$("feedBrowse").classList.add("hidden");$("uploadStudio").classList.add("hidden");$("uploadWelcome").classList.remove("hidden");}
