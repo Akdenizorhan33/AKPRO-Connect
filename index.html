@@ -50,7 +50,7 @@ footer{text-align:center;color:#81777c;font-size:10px;letter-spacing:1px;padding
 .comment-sheet-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 0}
 .sheet-comment{padding:10px 0;border-bottom:1px solid rgba(216,181,107,.12)}
 .sheet-comment strong{font-size:12px;color:var(--gold2)}.sheet-comment p{margin:4px 0;color:var(--text);font-size:13px;line-height:1.45;overflow-wrap:anywhere}
-.sheet-comment small{color:var(--muted);font-size:10px}.sheet-empty{padding:22px 4px;text-align:center;font-size:12px}
+.sheet-comment small{color:var(--muted);font-size:10px}.sheet-empty{padding:22px 4px;text-align:center;font-size:12px}.comment-actions{display:flex;gap:14px;align-items:center;margin-top:6px}.comment-actions button{border:0;background:transparent;color:var(--gold2);padding:3px 0;font-size:11px}.sheet-reply{margin:10px 0 0 18px;padding-left:12px;border-left:2px solid rgba(216,181,107,.3)}.sheet-reply p{margin:4px 0;color:var(--text);font-size:12px;line-height:1.4}
 .comment-sheet-form{display:flex;gap:8px;padding:10px 0 4px;border-top:1px solid var(--line);background:#171116}
 .comment-sheet-form input{min-width:0;flex:1;padding:11px 12px;border-radius:22px}.comment-sheet-form button{border-radius:20px;padding:9px 16px}
 body.comment-sheet-open{overflow:hidden}
@@ -165,7 +165,7 @@ body.comment-sheet-open{overflow:hidden}
 const SUPABASE_URL="https://fhcwqnhhspejylolovty.supabase.co";
 const SUPABASE_KEY="sb_publishable_gE1wJssno6h7g62EdpB3AA_KcmUTmmJ";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null, activeChatUser=null, activeChatChannel=null, inboxRealtimeChannel=null, meetProfiles=[], feedPosts=[], feedComments=[], activeCommentPostId=null;
+let currentUser=null, activeChatUser=null, activeChatChannel=null, inboxRealtimeChannel=null, meetProfiles=[], feedPosts=[], feedComments=[], feedCommentLikes=[], activeCommentPostId=null, replyToCommentId=null;
 let recorderStream=null, mediaRecorder=null, recordedChunks=[], discardRecording=false;
 let activeAICharacter=null, aiConversations={}, aiPaidConsent=false, aiSending=false;
 const $=id=>document.getElementById(id);
@@ -233,8 +233,10 @@ async function loadFeed(){
  const {data,error}=await db.from("feed_posts").select("id,created_at,user_id,username,text,media_url,media_type,likes_count,is_public").eq("is_public",true).order("created_at",{ascending:false}).limit(1000);
  if(error){box.textContent=error.message;return;}
  feedPosts=data||[];const ids=feedPosts.map(p=>p.id);let likes=[],comments=[];
- if(ids.length){const [l,c]=await Promise.all([db.from("feed_likes").select("post_id,user_id").in("post_id",ids),db.from("feed_comments").select("post_id,username,text,created_at").in("post_id",ids).order("created_at",{ascending:true})]);likes=l.data||[];comments=c.data||[];}
- feedComments=comments;const {data:profiles}=await db.from("profiles").select("id,username,avatar_url");const profileById=new Map((profiles||[]).map(p=>[p.id,p]));
+ if(ids.length){const [l,c]=await Promise.all([db.from("feed_likes").select("post_id,user_id").in("post_id",ids),db.from("feed_comments").select("id,post_id,parent_comment_id,user_id,username,text,created_at").in("post_id",ids).order("created_at",{ascending:true})]);likes=l.data||[];comments=c.data||[];}
+ feedComments=comments;
+ const commentIds=comments.map(c=>c.id);
+ if(commentIds.length){const {data:cl,error:clError}=await db.from("feed_comment_likes").select("comment_id,user_id").in("comment_id",commentIds);if(clError){console.error(clError);feedCommentLikes=[];}else feedCommentLikes=cl||[];}else feedCommentLikes=[];const {data:profiles}=await db.from("profiles").select("id,username,avatar_url");const profileById=new Map((profiles||[]).map(p=>[p.id,p]));
  const renderCard=(p,index)=>{
   const profile=profileById.get(p.user_id)||{},liked=likes.some(l=>l.post_id===p.id&&l.user_id===currentUser?.id),pc=comments.filter(c=>c.post_id===p.id);
   const media=p.media_url?'<div class="post-media-frame">'+(p.media_type==="video"?'<video class="post-media" controls playsinline loop preload="metadata" src="'+esc(p.media_url)+'"></video>':'<img class="post-media" loading="lazy" src="'+esc(p.media_url)+'" alt="Connect Beitrag">')+'</div>':"";
@@ -256,17 +258,41 @@ function openCommentSheet(id){
  if(!currentUser){go("login");return;}
  activeCommentPostId=id;renderCommentSheet();
  $("commentBackdrop").classList.remove("hidden");$("commentSheet").classList.remove("hidden");$("commentSheet").classList.remove("expanded");
- document.body.classList.add("comment-sheet-open");$("commentInput").value="";
+ document.body.classList.add("comment-sheet-open");$("commentInput").value="";replyToCommentId=null;$("commentInput").placeholder="Kommentar hinzufügen …";
 }
 function closeCommentSheet(){
  $("commentSheet").classList.add("hidden");$("commentBackdrop").classList.add("hidden");
- document.body.classList.remove("comment-sheet-open");activeCommentPostId=null;
+ document.body.classList.remove("comment-sheet-open");activeCommentPostId=null;replyToCommentId=null;
 }
 function renderCommentSheet(){
  const rows=feedComments.filter(c=>String(c.post_id)===String(activeCommentPostId));
+ const roots=rows.filter(c=>!c.parent_comment_id);
  $("commentSheetCount").textContent=rows.length+" Kommentare";
- $("commentSheetList").innerHTML=rows.length?rows.map(c=>'<div class="sheet-comment"><strong>'+esc(c.username||"Mitglied")+'</strong><p>'+esc(c.text)+'</p><small>'+new Date(c.created_at).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"})+'</small></div>').join(""):'<p class="sheet-empty">Noch keine Kommentare. Schreib den ersten Kommentar.</p>';
+ $("commentSheetList").innerHTML=roots.length?roots.map(c=>{
+  const replies=rows.filter(r=>String(r.parent_comment_id)===String(c.id));
+  const liked=feedCommentLikes.some(l=>String(l.comment_id)===String(c.id)&&l.user_id===currentUser?.id);
+  const likeCount=feedCommentLikes.filter(l=>String(l.comment_id)===String(c.id)).length;
+  const item='<div class="sheet-comment"><strong>'+esc(c.username||"Mitglied")+'</strong><p>'+esc(c.text)+'</p><small>'+new Date(c.created_at).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"})+'</small><div class="comment-actions"><button type="button" onclick="toggleCommentLike('+c.id+')">'+(liked?"♥":"♡")+' '+likeCount+'</button><button type="button" onclick="setCommentReply('+c.id+')">↩ Antworten</button></div>'+replies.map(r=>{const rl=feedCommentLikes.some(l=>String(l.comment_id)===String(r.id)&&l.user_id===currentUser?.id),rc=feedCommentLikes.filter(l=>String(l.comment_id)===String(r.id)).length;return '<div class="sheet-reply"><strong>'+esc(r.username||"Mitglied")+'</strong><p>'+esc(r.text)+'</p><small>'+new Date(r.created_at).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"})+'</small><div class="comment-actions"><button type="button" onclick="toggleCommentLike('+r.id+')">'+(rl?"♥":"♡")+' '+rc+'</button><button type="button" onclick="setCommentReply('+c.id+')">↩ Antworten</button></div></div>';}).join("")+'</div>';
+  return item;
+ }).join(""):'<p class="sheet-empty">Noch keine Kommentare. Schreib den ersten Kommentar.</p>';
  $("commentSheetList").scrollTop=$("commentSheetList").scrollHeight;
+}
+function setCommentReply(id){
+ replyToCommentId=id;
+ const target=feedComments.find(c=>String(c.id)===String(id));
+ $("commentInput").placeholder="Antwort an "+(target?.username||"Mitglied")+" …";
+ $("commentInput").focus();
+}
+async function toggleCommentLike(id){
+ if(!currentUser){go("login");return;}
+ const existing=feedCommentLikes.find(l=>String(l.comment_id)===String(id)&&l.user_id===currentUser.id);
+ const result=existing
+  ?await db.from("feed_comment_likes").delete().eq("comment_id",id).eq("user_id",currentUser.id)
+  :await db.from("feed_comment_likes").insert({comment_id:id,user_id:currentUser.id});
+ if(result.error){alert(result.error.message);return;}
+ if(existing)feedCommentLikes=feedCommentLikes.filter(l=>!(String(l.comment_id)===String(id)&&l.user_id===currentUser.id));
+ else feedCommentLikes.push({comment_id:id,user_id:currentUser.id});
+ renderCommentSheet();
 }
 function handleCommentDragStart(event){if(event.currentTarget.setPointerCapture)event.currentTarget.setPointerCapture(event.pointerId);$("commentSheet").dataset.dragY=String(event.clientY);}
 function handleCommentDragEnd(event){
@@ -317,12 +343,15 @@ async function addComment(event){
  const button=$("commentSendBtn");button.disabled=true;button.textContent="…";
  try{
   const {data:profile}=await db.from("profiles").select("username").eq("id",currentUser.id).maybeSingle();
-  const {error}=await db.from("feed_comments").insert({id:newFeedId(),post_id:id,user_id:currentUser.id,username:profile?.username||"Mitglied",text});
+  const parentId=replyToCommentId;
+  const {error}=await db.from("feed_comments").insert({id:newFeedId(),post_id:id,user_id:currentUser.id,username:profile?.username||"Mitglied",text,parent_comment_id:parentId});
   if(error)throw error;
-  input.value="";
-  const {data,error:readError}=await db.from("feed_comments").select("post_id,username,text,created_at").eq("post_id",id).order("created_at",{ascending:true});
+  input.value="";replyToCommentId=null;input.placeholder="Kommentar hinzufügen …";
+  const {data,error:readError}=await db.from("feed_comments").select("id,post_id,parent_comment_id,user_id,username,text,created_at").eq("post_id",id).order("created_at",{ascending:true});
   if(readError)throw readError;
   feedComments=feedComments.filter(c=>String(c.post_id)!==String(id)).concat(data||[]);
+  const newIds=(data||[]).map(c=>c.id);
+  if(newIds.length){const {data:cl}=await db.from("feed_comment_likes").select("comment_id,user_id").in("comment_id",newIds);feedCommentLikes=feedCommentLikes.filter(l=>!newIds.includes(l.comment_id)).concat(cl||[]);}
   renderCommentSheet();
   const countButton=document.querySelector('.post[data-post-id="'+id+'"] .post-actions button:nth-child(2)');
   if(countButton)countButton.textContent="Kommentare "+feedComments.filter(c=>String(c.post_id)===String(id)).length;
