@@ -133,7 +133,7 @@ body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-i
 .welcome-feed-card img,.welcome-feed-card video{display:block;width:100%;height:118px;object-fit:cover;background:#080608}
 .welcome-feed-card div{padding:8px}.welcome-feed-card strong{display:block;color:#fff3e5;font-size:11px}.welcome-feed-card small{display:block;margin-top:3px;color:#c7b9bf;font-size:9px;line-height:1.35}
 .welcome-feed-cta{text-align:center;color:#ff8294;font-size:11px;font-weight:800;margin:10px 0 0}
-@media(max-width:480px){.welcome-feed-preview{padding:9px}.welcome-feed-cards{gap:6px}.welcome-feed-card img{height:92px}.welcome-feed-card div{padding:6px}.welcome-feed-card strong{font-size:10px}.welcome-feed-card small{font-size:8px}}
+@media(max-width:480px){.welcome-feed-preview{padding:9px}.welcome-feed-cards{gap:6px}.welcome-feed-card img,.welcome-feed-card video{height:92px}.welcome-feed-card div{padding:6px}.welcome-feed-card strong{font-size:10px}.welcome-feed-card small{font-size:8px}}
 .welcome-expect{width:min(100%,510px);text-align:center;padding:11px 8px 0;border-top:1px solid rgba(216,181,107,.2)}
 .welcome-expect strong{display:block;color:var(--gold2);font-size:11px;letter-spacing:1.3px;margin-bottom:8px}
 .welcome-expect span{display:inline-block;margin:3px 4px;padding:6px 9px;border:1px solid rgba(216,181,107,.25);background:rgba(255,255,255,.035);color:#e7dce0;font-size:10px}
@@ -324,13 +324,18 @@ function saveCompanionPrefs(){const prefs={type:$("companionType")?.value||"girl
 async function loadRegistrationFeedPreview(){
  const box=document.querySelector("#register .welcome-feed-preview");
  if(!box||box.dataset.loaded==="1")return;
- box.dataset.loaded="1";
- const {data,error}=await db.from("feed_posts").select("id,created_at,username,text,media_url,media_type").eq("is_public",true).order("created_at",{ascending:false}).limit(3);
- if(error||!data?.length)return;
  const list=box.querySelector(".welcome-feed-cards");
  if(!list)return;
+ // Only public posts with media belong in this compact photo/video preview.
+ const {data,error}=await db.from("feed_posts").select("id,created_at,username,text,media_url,media_type").eq("is_public",true).not("media_url","is",null).order("created_at",{ascending:false}).limit(3);
+ // Keep the curated preview visible if anonymous access is blocked or the Feed is empty.
+ if(error){console.warn("Connect Feed-Vorschau konnte nicht geladen werden:",error.message);return;}
+ box.dataset.loaded="1";
+ if(!data?.length)return;
  list.innerHTML=data.map(post=>{
-  const media=post.media_url?(post.media_type==="video"?'<video src="'+esc(post.media_url)+'" muted autoplay loop playsinline controls preload="metadata"></video>':'<img src="'+esc(post.media_url)+'" alt="Connect Feed Beitrag">'):'';
+  const media=post.media_type==="video"
+   ?'<video src="'+esc(post.media_url)+'" muted autoplay loop playsinline controls preload="metadata"></video>'
+   :'<img loading="lazy" src="'+esc(post.media_url)+'" alt="Connect Feed Beitrag">';
   return '<article class="welcome-feed-card">'+media+'<div><strong>'+esc(post.username||"Connect Mitglied")+'</strong><small>'+esc(post.text||"Ein Moment aus dem Connect Feed")+'</small></div></article>';
  }).join("");
 }
