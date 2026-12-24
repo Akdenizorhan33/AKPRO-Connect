@@ -667,6 +667,33 @@ img,video,canvas,svg{border-radius:0!important}
  background-position:center 50%!important;
 }
 
+
+/* CONNECT WELCOME BRIGHT GARDEN COVER · replace the dark welcome background only */
+#welcomeGate .welcome-choice{
+ background-image:
+  linear-gradient(90deg,rgba(8,18,10,.34),rgba(8,18,10,.05) 76%),
+  linear-gradient(0deg,rgba(8,18,10,.43),rgba(8,18,10,.02) 68%),
+  url('https://cdn.tourdesk.io/activity-gallery/57e9fc6ad60f42bdbd1bd59d7dd4b3d3_main_slider.jpg')!important;
+ background-position:center center!important;
+ background-size:cover!important;
+ background-repeat:no-repeat!important;
+}
+#welcomeGate .welcome-choice:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ background:rgba(255,255,255,.035);
+}
+#welcomeGate .welcome-intro,
+#welcomeGate .welcome-gender-options{
+ position:relative;
+ z-index:1;
+}
+@media(max-width:800px){
+ #welcomeGate .welcome-choice{background-position:55% center!important}
+}
+
 </style>
 </head>
 <body class="welcome-gate-active">
