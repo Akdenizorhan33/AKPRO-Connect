@@ -191,8 +191,6 @@ async function loadInbox(){
 function showPackageInfo(euro){setStatus("packageStatus","Das "+euro+"-€-Paket ist ausgewählt. Der echte Kauf wird erst aktiviert, sobald Connects Zahlungsanbieter verbunden ist. Es wurde nichts abgebucht.");}
 async function loadWallet(){if(!currentUser)return;const {data,error}=await db.from("coin_wallets").select("balance").eq("user_id",currentUser.id).maybeSingle();$("coinBalance").textContent=error?"Nicht verfügbar":(data?.balance??0)+" CC";const ledger=$("coinLedger");const tx=await db.from("coin_transactions").select("transaction_no,created_at,amount,type,description").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(30);if(tx.error){ledger.textContent=tx.error.message;return;}ledger.innerHTML=(tx.data||[]).length?tx.data.map(t=>'<div class="ledger-row"><span>'+esc(t.description||t.type||"Connect Coins")+'<br><small>'+new Date(t.created_at).toLocaleString("de-DE")+'</small></span><strong style="color:'+(t.amount>=0?"#f0d99c":"#ff7186")+'">'+(t.amount>0?"+":"")+t.amount+' CC</strong></div>').join(""):"<p>Noch keine Coin-Bewegungen vorhanden.</p>";}
 let feedVideoObserver=null;
-let feedCycleHeight=0;
-let feedLoopAdjusting=false;
 async function loadFeed(){
  const box=$("feedList");if(!box)return;box.innerHTML="<p>Feed wird geladen …</p>";
  const {data,error}=await db.from("feed_posts").select("id,created_at,user_id,username,text,media_url,media_type,likes_count,is_public").eq("is_public",true).order("created_at",{ascending:false}).limit(1000);
@@ -200,13 +198,12 @@ async function loadFeed(){
  feedPosts=data||[];const ids=feedPosts.map(p=>p.id);let likes=[],comments=[];
  if(ids.length){const [l,c]=await Promise.all([db.from("feed_likes").select("post_id,user_id").in("post_id",ids),db.from("feed_comments").select("post_id,username,text,created_at").in("post_id",ids).order("created_at",{ascending:true})]);likes=l.data||[];comments=c.data||[];}
  const {data:profiles}=await db.from("profiles").select("id,username,avatar_url");const profileById=new Map((profiles||[]).map(p=>[p.id,p]));
- const renderCard=(p,copy,index)=>{
+ const renderCard=(p,index)=>{
   const profile=profileById.get(p.user_id)||{},liked=likes.some(l=>l.post_id===p.id&&l.user_id===currentUser?.id),pc=comments.filter(c=>c.post_id===p.id);
   const media=p.media_url?'<div class="post-media-frame">'+(p.media_type==="video"?'<video class="post-media" controls playsinline loop preload="metadata" src="'+esc(p.media_url)+'"></video>':'<img class="post-media" loading="lazy" src="'+esc(p.media_url)+'" alt="Connect Beitrag">')+'</div>':"";
-  return '<article class="post" data-post-id="'+p.id+'" data-copy="'+copy+'" data-index="'+index+'">'+media+'<div class="post-body"><div class="spread"><strong>'+esc(profile.username||p.username||"Connect Mitglied")+'</strong><small class="muted">'+new Date(p.created_at).toLocaleDateString("de-DE")+'</small></div><p>'+esc(p.text||"")+'</p><div class="post-actions"><button class="like-button" aria-label="Beitrag liken" onclick="toggleLike('+p.id+')">'+(liked?"♥":"♡")+' Gefällt mir · '+likes.filter(l=>l.post_id===p.id).length+'</button><button type="button" onclick="focusPostComments('+p.id+',this)">Kommentare '+pc.length+'</button></div><div class="comment-list">'+pc.map(c=>'<p><b>'+esc(c.username||"Mitglied")+':</b> '+esc(c.text)+'</p>').join("")+'</div><form class="comment-form" onsubmit="addComment(event,'+p.id+')"><input maxlength="500" placeholder="Kommentar schreiben …" aria-label="Kommentar schreiben"><button class="btn small">Senden</button></form></div></article>';
+  return '<article class="post" data-post-id="'+p.id+'" data-index="'+index+'">'+media+'<div class="post-body"><div class="spread"><strong>'+esc(profile.username||p.username||"Connect Mitglied")+'</strong><small class="muted">'+new Date(p.created_at).toLocaleDateString("de-DE")+'</small></div><p>'+esc(p.text||"")+'</p><div class="post-actions"><button class="like-button" aria-label="Beitrag liken" onclick="toggleLike('+p.id+')">'+(liked?"♥":"♡")+' Gefällt mir · '+likes.filter(l=>l.post_id===p.id).length+'</button><button type="button" onclick="focusPostComments('+p.id+',this)">Kommentare '+pc.length+'</button></div><div class="comment-list">'+pc.map(c=>'<p><b>'+esc(c.username||"Mitglied")+':</b> '+esc(c.text)+'</p>').join("")+'</div><form class="comment-form" onsubmit="addComment(event,'+p.id+')"><input maxlength="500" placeholder="Kommentar schreiben …" aria-label="Kommentar schreiben"><button class="btn small">Senden</button></form></div></article>';
  };
- const cards=feedPosts.length? [0,1,2].map(copy=>feedPosts.map((p,index)=>renderCard(p,copy,index)).join("")).join(""):"<p>Noch keine Beiträge. Teile den ersten Moment!</p>";
- box.innerHTML=cards;
+ box.innerHTML=feedPosts.length?feedPosts.map(renderCard).join(""):"<p>Noch keine Beiträge. Teile den ersten Moment!</p>";
  setupFeedSwipe();
 }
 function focusPostComments(id,button){const post=button?.closest(".post"),form=post?.querySelector(".comment-form"),input=form?.querySelector("input");if(!form||!input)return;form.scrollIntoView({behavior:"smooth",block:"nearest"});window.setTimeout(()=>input.focus({preventScroll:true}),220);}
@@ -214,13 +211,13 @@ function playFeedVideo(video){
  if(!video||!video.isConnected)return;
  document.querySelectorAll("#feedList video.post-media").forEach(other=>{if(other!==video)other.pause();});
  const attempt=video.play();
- if(attempt&&typeof attempt.catch==="function")attempt.catch(()=>{video.muted=true;video.play().catch(()=>{});});
+ if(attempt&&typeof attempt.catch==="function")attempt.catch(()=>{});
 }
 function activateFeedCard(card){
  if(!card)return;
  const video=card.querySelector("video.post-media");
  document.querySelectorAll("#feedList video.post-media").forEach(other=>{if(other!==video)other.pause();});
- if(video)playFeedVideo(video);
+ if(video&&video.paused)playFeedVideo(video);
 }
 function setupFeedSwipe(){
  const box=$("feedList");if(!box)return;
@@ -228,38 +225,20 @@ function setupFeedSwipe(){
  if(!box.dataset.feedControls){
   box.dataset.feedControls="1";
   box.addEventListener("play",event=>{const current=event.target;if(!(current instanceof HTMLVideoElement))return;box.querySelectorAll("video.post-media").forEach(video=>{if(video!==current)video.pause();});},true);
-  box.addEventListener("scroll",()=>{
-   if(feedLoopAdjusting||!feedPosts.length)return;
-   const cycle=feedCycleHeight;
-   if(cycle>0){
-    const y=box.scrollTop;
-    if(y<cycle*.45||y>cycle*1.55){
-     feedLoopAdjusting=true;
-     box.scrollTop=y<cycle*.45?y+cycle:y-cycle;
-     requestAnimationFrame(()=>{feedLoopAdjusting=false;});
-    }
-   }
-  },{passive:true});
   document.addEventListener("visibilitychange",()=>{if(document.hidden)box.querySelectorAll("video.post-media").forEach(v=>v.pause());});
  }
  if(!feedPosts.length)return;
- const cycle=box.scrollHeight/3;
- feedCycleHeight=cycle;
- requestAnimationFrame(()=>{
-  if(!box.isConnected)return;
-  box.scrollTop=cycle;
-  const cards=Array.from(box.querySelectorAll(".post"));
-  if("IntersectionObserver" in window){
-   feedVideoObserver=new IntersectionObserver(entries=>{
-    const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-    if(visible&&visible.intersectionRatio>=.65)activateFeedCard(visible.target);
-   },{root:box,threshold:[.25,.5,.65,.8,1]});
-   cards.forEach(card=>feedVideoObserver.observe(card));
-  }else{
-   const index=()=>{const card=cards.reduce((best,c)=>Math.abs(c.getBoundingClientRect().top-box.getBoundingClientRect().top)<Math.abs(best.getBoundingClientRect().top-box.getBoundingClientRect().top)?c:best,cards[0]);activateFeedCard(card);};
-   box.addEventListener("scroll",index,{passive:true});index();
-  }
- });
+ const cards=Array.from(box.querySelectorAll(".post"));
+ if("IntersectionObserver" in window){
+  feedVideoObserver=new IntersectionObserver(entries=>{
+   const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+   if(visible&&visible.intersectionRatio>=.65)activateFeedCard(visible.target);
+  },{root:box,threshold:[.25,.5,.65,.8,1]});
+  cards.forEach(card=>feedVideoObserver.observe(card));
+ }else{
+  const index=()=>{const card=cards.reduce((best,c)=>Math.abs(c.getBoundingClientRect().top-box.getBoundingClientRect().top)<Math.abs(best.getBoundingClientRect().top-box.getBoundingClientRect().top)?c:best,cards[0]);activateFeedCard(card);};
+  box.addEventListener("scroll",index,{passive:true});index();
+ }
 }
 async function toggleLike(id){if(!currentUser){go("login");return;}const existing=await db.from("feed_likes").select("id").eq("post_id",id).eq("user_id",currentUser.id).maybeSingle();if(existing.error){alert(existing.error.message);return;}const result=existing.data?await db.from("feed_likes").delete().eq("post_id",id).eq("user_id",currentUser.id):await db.from("feed_likes").insert({id:newFeedId(),post_id:id,user_id:currentUser.id});if(result.error)alert(result.error.message);else loadFeed();}
 async function addComment(event,id){event.preventDefault();if(!currentUser){go("login");return;}const form=event.currentTarget,input=form.querySelector("input"),text=input.value.trim();if(!text)return;const button=form.querySelector("button");if(button){button.disabled=true;button.textContent="…";}try{const {data:profile}=await db.from("profiles").select("username").eq("id",currentUser.id).maybeSingle();const {error}=await db.from("feed_comments").insert({id:newFeedId(),post_id:id,user_id:currentUser.id,username:profile?.username||"Mitglied",text});if(error)throw error;await loadFeed();}catch(error){alert(error.message||"Kommentar konnte nicht gesendet werden.");if(button){button.disabled=false;button.textContent="Senden";}}}
