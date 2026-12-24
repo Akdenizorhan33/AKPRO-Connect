@@ -796,10 +796,10 @@ body.welcome-gate-active #welcomeGate{justify-content:flex-start}
 /* 24.12.2026 · Kompakte Kopfzeile und wechselnde Fotokacheln im Welcome-Bereich */
 #welcomeGate .welcome-shell{width:min(100%,680px)!important;gap:8px!important;margin:0 auto!important}
 #welcomeGate .welcome-topline{position:relative!important;inset:auto!important;width:100%!important;min-height:32px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0!important;padding:0 2px!important}
-#welcomeGate .welcome-brand{position:static!important;inset:auto!important;display:block!important;margin:0!important;padding:0!important;text-align:left!important;font-size:15px!important;line-height:1!important;letter-spacing:1.8px!important}
-#welcomeGate .welcome-brand small{display:block!important;margin-top:2px!important;font-size:6px!important;letter-spacing:1.3px!important}
+#welcomeGate .welcome-brand{position:static!important;inset:auto!important;display:block!important;margin:0!important;padding:0!important;text-align:left!important;font-size:19px!important;line-height:1!important;letter-spacing:2.2px!important}
+#welcomeGate .welcome-brand small{display:block!important;margin-top:3px!important;font-size:7px!important;letter-spacing:1.5px!important}
 #welcomeGate .welcome-topline .welcome-language-control{position:static!important;display:flex!important;align-items:center!important;margin:0 0 0 auto!important;padding:0!important}
-#welcomeGate .welcome-topline .connect-language-select{width:68px!important;min-width:68px!important;height:29px!important;padding:3px 4px!important;font-size:10px!important}
+#welcomeGate .welcome-topline .connect-language-select{width:76px!important;min-width:76px!important;height:31px!important;padding:4px 5px!important;font-size:11px!important}
 #welcomeGate .welcome-choice{width:100%;min-height:270px!important}
 #welcomeGate .welcome-login-top{position:static!important;inset:auto!important;width:100%!important;margin:0!important;padding:3px 0!important;text-align:center!important}
 #welcomeGate .welcome-expect{width:100%!important;display:block!important;padding:9px 0 0!important;margin:0!important;border-top:1px solid rgba(216,181,107,.28)!important}
@@ -821,8 +821,10 @@ body.welcome-gate-active #welcomeGate{justify-content:flex-start}
  #welcomeGate{padding:7px 10px 16px!important}
  #welcomeGate .welcome-shell{gap:6px!important}
  #welcomeGate .welcome-topline{min-height:29px!important}
- #welcomeGate .welcome-brand{font-size:14px!important;letter-spacing:1.6px!important}
- #welcomeGate .welcome-topline .connect-language-select{width:65px!important;min-width:65px!important;height:27px!important}
+ #welcomeGate .welcome-brand{font-size:17px!important;letter-spacing:1.9px!important}
+ #welcomeGate .welcome-brand small{font-size:7px!important}
+ #welcomeGate .welcome-topline .language-visible-label{font-size:9px!important}
+ #welcomeGate .welcome-topline .connect-language-select{width:72px!important;min-width:72px!important;height:29px!important}
  #welcomeGate .welcome-choice{min-height:250px!important;padding:14px 12px!important}
  .welcome-expect-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
  .welcome-expect-tile{border-radius:3px}
@@ -839,7 +841,7 @@ body.welcome-gate-active #welcomeGate{justify-content:flex-start}
  <div class="welcome-shell">
   <div class="welcome-topline">
    <div class="welcome-brand">CONNECT<small>BY AKPROMEDIA</small></div>
-   <label class="welcome-language-control"><span class="sr-only">Sprache wählen</span><select class="connect-language-select" aria-label="Sprache wählen" onchange="connectSetLanguage(this.value)"><option value="de">🇩🇪 DE</option><option value="en">🇬🇧 EN</option><option value="tr">🇹🇷 TR</option></select></label>
+   <label class="welcome-language-control"><span class="language-visible-label">Wähle deine Sprache</span><select class="connect-language-select" aria-label="Sprache wählen" onchange="connectSetLanguage(this.value)"><option value="de">🇩🇪 DE</option><option value="en">🇬🇧 EN</option><option value="tr">🇹🇷 TR</option></select></label>
   </div>
   <div class="welcome-choice">
    <div class="welcome-intro"><div class="eyebrow">Echte Begegnungen beginnen hier</div><h1>Bist du eine Frau oder ein Mann?</h1><p>Wähle aus – Connect zeigt dir direkt ein Beispiel für dein mögliches Match.</p></div>
