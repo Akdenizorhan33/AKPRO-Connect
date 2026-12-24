@@ -216,10 +216,19 @@ async function loadFeed(){
  const renderCard=(p,index)=>{
   const profile=profileById.get(p.user_id)||{},liked=likes.some(l=>l.post_id===p.id&&l.user_id===currentUser?.id),pc=comments.filter(c=>c.post_id===p.id);
   const media=p.media_url?'<div class="post-media-frame">'+(p.media_type==="video"?'<video class="post-media" controls playsinline loop preload="metadata" src="'+esc(p.media_url)+'"></video>':'<img class="post-media" loading="lazy" src="'+esc(p.media_url)+'" alt="Connect Beitrag">')+'</div>':"";
-  return '<article class="post" data-post-id="'+p.id+'" data-index="'+index+'">'+media+'<div class="post-body"><div class="spread"><strong>'+esc(profile.username||p.username||"Connect Mitglied")+'</strong><small class="muted">'+new Date(p.created_at).toLocaleDateString("de-DE")+'</small></div><p>'+esc(p.text||"")+'</p><div class="post-actions"><button class="like-button" aria-label="Beitrag liken" onclick="toggleLike('+p.id+')">'+(liked?"♥":"♡")+' Gefällt mir · '+likes.filter(l=>l.post_id===p.id).length+'</button><button type="button" onclick="focusPostComments('+p.id+',this)">Kommentare '+pc.length+'</button></div><div class="comment-list">'+pc.map(c=>'<p><b>'+esc(c.username||"Mitglied")+':</b> '+esc(c.text)+'</p>').join("")+'</div><form class="comment-form" onsubmit="addComment(event,'+p.id+')"><input maxlength="500" placeholder="Kommentar schreiben …" aria-label="Kommentar schreiben"><button class="btn small">Senden</button></form></div></article>';
+  return '<article class="post" data-post-id="'+p.id+'" data-index="'+index+'">'+media+'<div class="post-body"><div class="spread"><strong>'+esc(profile.username||p.username||"Connect Mitglied")+'</strong><small class="muted">'+new Date(p.created_at).toLocaleDateString("de-DE")+'</small></div><p>'+esc(p.text||"")+'</p><div class="post-actions"><button class="like-button" aria-label="Beitrag liken" onclick="toggleLike('+p.id+')">'+(liked?"♥":"♡")+' Gefällt mir · '+likes.filter(l=>l.post_id===p.id).length+'</button><button type="button" onclick="focusPostComments('+p.id+',this)">Kommentare '+pc.length+'</button><button type="button" aria-label="Video teilen" onclick="sharePost('+p.id+')">↗ Teilen</button></div><div class="comment-list">'+pc.map(c=>'<p><b>'+esc(c.username||"Mitglied")+':</b> '+esc(c.text)+'</p>').join("")+'</div><form class="comment-form" onsubmit="addComment(event,'+p.id+')"><input maxlength="500" placeholder="Kommentar schreiben …" aria-label="Kommentar schreiben"><button class="btn small">Senden</button></form></div></article>';
  };
  box.innerHTML=feedPosts.length?feedPosts.map(renderCard).join(""):"<p>Noch keine Beiträge. Teile den ersten Moment!</p>";
  setupFeedSwipe();
+}
+async function sharePost(id){
+ const url=window.location.origin+window.location.pathname+"#feed";
+ const shareData={title:"Connect",text:"Schau dir diesen Moment auf Connect an.",url};
+ try{
+  if(navigator.share){await navigator.share(shareData);return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);alert("Connect-Link wurde kopiert. Du kannst ihn jetzt teilen.");return;}
+  window.prompt("Diesen Connect-Link kannst du teilen:",url);
+ }catch(error){if(error&&error.name!=="AbortError")alert("Teilen war gerade nicht möglich.");}
 }
 function focusPostComments(id,button){const post=button?.closest(".post"),form=post?.querySelector(".comment-form"),input=form?.querySelector("input");if(!form||!input)return;form.scrollIntoView({behavior:"smooth",block:"nearest"});window.setTimeout(()=>input.focus({preventScroll:true}),220);}
 function playFeedVideo(video){
