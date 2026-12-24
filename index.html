@@ -697,7 +697,7 @@ img,video,canvas,svg{border-radius:0!important}
 
 /* CONNECT INTERNATIONAL LANGUAGE SYSTEM · selector styling */
 .welcome-shell{position:relative}
-.welcome-language-control{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 16px;color:#f0d99c;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.welcome-language-control{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px auto 16px;color:#f0d99c;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.language-visible-label{display:inline-block;color:#fff0c8;font-size:10px;letter-spacing:.5px;white-space:nowrap}
 .connect-language-select{appearance:auto;min-width:132px;padding:10px 12px;border:1px solid #d8b56b;background:#171116;color:#fff4df;font-weight:800;font-size:12px}
 .header-language-control{display:inline-flex;align-items:center;margin-left:4px}
 .header-language-control .connect-language-select{min-width:82px;padding:8px 7px;font-size:11px}
@@ -799,13 +799,13 @@ body.welcome-gate-active #welcomeGate{justify-content:flex-start}
 #welcomeGate .welcome-brand{position:static!important;inset:auto!important;display:block!important;margin:0!important;padding:0!important;text-align:left!important;font-size:15px!important;line-height:1!important;letter-spacing:1.8px!important}
 #welcomeGate .welcome-brand small{display:block!important;margin-top:2px!important;font-size:6px!important;letter-spacing:1.3px!important}
 #welcomeGate .welcome-topline .welcome-language-control{position:static!important;display:flex!important;align-items:center!important;margin:0 0 0 auto!important;padding:0!important}
-#welcomeGate .welcome-topline .connect-language-select{width:68px!important;min-width:68px!important;height:29px!important;padding:3px 4px!important;font-size:10px!important}
+#welcomeGate .welcome-topline .connect-language-select{width:68px!important;min-width:68px!important;height:29px!important;padding:3px 4px!important;font-size:10px!important}#welcomeGate .welcome-topline .language-visible-label{font-size:9px!important}
 #welcomeGate .welcome-choice{width:100%;min-height:270px!important}
 #welcomeGate .welcome-login-top{position:static!important;inset:auto!important;width:100%!important;margin:0!important;padding:3px 0!important;text-align:center!important}
 #welcomeGate .welcome-expect{width:100%!important;display:block!important;padding:9px 0 0!important;margin:0!important;border-top:1px solid rgba(216,181,107,.28)!important}
 #welcomeGate .welcome-expect>strong{display:block;margin:0 0 9px!important;text-align:center!important;font-size:10px!important;letter-spacing:1.2px!important}
 .welcome-expect-tiles{display:block;width:100%}
-.welcome-expect-strip{position:relative;isolation:isolate;overflow:hidden;width:100%;height:16px;border:1px solid rgba(240,217,156,.65);border-radius:4px;background:#1a1018;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.welcome-expect-strip{position:relative;isolation:isolate;overflow:hidden;width:100%;height:38px;border:1px solid rgba(240,217,156,.65);border-radius:4px;background:#1a1018;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .welcome-expect-strip img,.welcome-expect-strip span{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:welcomeStripFade 20s linear infinite}
 .welcome-expect-strip img{object-fit:cover;filter:saturate(.9)}
 .welcome-expect-strip span{z-index:2;display:flex;align-items:center;justify-content:center;color:#fff8ee;font-size:8px;font-weight:800;text-shadow:0 1px 3px #000;background:linear-gradient(90deg,rgba(8,5,9,.18),rgba(8,5,9,.55),rgba(8,5,9,.18))}
@@ -821,12 +821,12 @@ body.welcome-gate-active #welcomeGate{justify-content:flex-start}
  #welcomeGate .welcome-brand{font-size:14px!important;letter-spacing:1.6px!important}
  #welcomeGate .welcome-topline .connect-language-select{width:65px!important;min-width:65px!important;height:27px!important}
  #welcomeGate .welcome-choice{min-height:250px!important;padding:14px 12px!important}
- .welcome-expect-strip{height:16px}
+ .welcome-expect-strip{height:38px}
  .welcome-expect-strip{border-radius:3px}
  .welcome-expect-strip span{font-size:8px}
  #welcomeGate .welcome-expect>strong{font-size:9px!important;margin-bottom:7px!important}
 }
-@media(max-width:360px){.welcome-expect-strip{height:16px}.welcome-expect-strip span{font-size:7px}}
+@media(max-width:360px){.welcome-expect-strip{height:38px}.welcome-expect-strip span{font-size:10px}}
 
 </style>
 </head>
@@ -836,7 +836,7 @@ body.welcome-gate-active #welcomeGate{justify-content:flex-start}
  <div class="welcome-shell">
   <div class="welcome-topline">
    <div class="welcome-brand">CONNECT<small>BY AKPROMEDIA</small></div>
-   <label class="welcome-language-control"><span class="sr-only">Sprache wählen</span><select class="connect-language-select" aria-label="Sprache wählen" onchange="connectSetLanguage(this.value)"><option value="de">🇩🇪 DE</option><option value="en">🇬🇧 EN</option><option value="tr">🇹🇷 TR</option></select></label>
+   <label class="welcome-language-control"><span class="language-visible-label" data-lang-label>Sprache wählen</span><select class="connect-language-select" aria-label="Sprache wählen" onchange="connectSetLanguage(this.value)"><option value="de">🇩🇪 DE</option><option value="en">🇬🇧 EN</option><option value="tr">🇹🇷 TR</option></select></label>
   </div>
   <div class="welcome-choice">
    <div class="welcome-intro"><div class="eyebrow">Echte Begegnungen beginnen hier</div><h1>Bist du eine Frau oder ein Mann?</h1><p>Wähle aus – Connect zeigt dir direkt ein Beispiel für dein mögliches Match.</p></div>
