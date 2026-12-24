@@ -238,7 +238,7 @@ async function loadFeed(){
  const renderCard=(p,index)=>{
   const profile=profileById.get(p.user_id)||{},liked=likes.some(l=>l.post_id===p.id&&l.user_id===currentUser?.id),pc=comments.filter(c=>c.post_id===p.id);
   const media=p.media_url?'<div class="post-media-frame">'+(p.media_type==="video"?'<video class="post-media" controls playsinline loop preload="metadata" src="'+esc(p.media_url)+'"></video>':'<img class="post-media" loading="lazy" src="'+esc(p.media_url)+'" alt="Connect Beitrag">')+'</div>':"";
-  return '<article class="post" data-post-id="'+p.id+'" data-index="'+index+'">'+media+'<div class="post-body"><div class="spread"><strong>'+esc(profile.username||p.username||"Connect Mitglied")+'</strong><small class="muted">'+new Date(p.created_at).toLocaleDateString("de-DE")+'</small></div><p>'+esc(p.text||"")+'</p><div class="post-actions"><button class="like-button" aria-label="Beitrag liken" onclick="toggleLike('+p.id+')">'+(liked?"♥":"♡")+' Gefällt mir · '+likes.filter(l=>l.post_id===p.id).length+'</button><button type="button" onclick="openCommentSheet('+p.id+')"<button type="button" aria-label="Video teilen" onclick="sharePost('+p.id+')">↗ Teilen</button></div></div></article>';
+  return '<article class="post" data-post-id="'+p.id+'" data-index="'+index+'">'+media+'<div class="post-body"><div class="spread"><strong>'+esc(profile.username||p.username||"Connect Mitglied")+'</strong><small class="muted">'+new Date(p.created_at).toLocaleDateString("de-DE")+'</small></div><p>'+esc(p.text||"")+'</p><div class="post-actions"><button class="like-button" aria-label="Beitrag liken" onclick="toggleLike('+p.id+')">'+(liked?"♥":"♡")+' Gefällt mir · '+likes.filter(l=>l.post_id===p.id).length+'</button><button type="button" onclick="openCommentSheet('+p.id+')">Kommentare '+pc.length+'</button><button type="button" aria-label="Video teilen" onclick="sharePost('+p.id+')">↗ Teilen</button></div></div></article>';
  };
  box.innerHTML=feedPosts.length?feedPosts.map(renderCard).join(""):"<p>Noch keine Beiträge. Teile den ersten Moment!</p>";
  setupFeedSwipe();
@@ -268,7 +268,7 @@ function renderCommentSheet(){
  $("commentSheetList").innerHTML=rows.length?rows.map(c=>'<div class="sheet-comment"><strong>'+esc(c.username||"Mitglied")+'</strong><p>'+esc(c.text)+'</p><small>'+new Date(c.created_at).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"})+'</small></div>').join(""):'<p class="sheet-empty">Noch keine Kommentare. Schreib den ersten Kommentar.</p>';
  $("commentSheetList").scrollTop=$("commentSheetList").scrollHeight;
 }
-function handleCommentDragStart(event){$("commentSheet").dataset.dragY=String(event.clientY);}
+function handleCommentDragStart(event){if(event.currentTarget.setPointerCapture)event.currentTarget.setPointerCapture(event.pointerId);$("commentSheet").dataset.dragY=String(event.clientY);}
 function handleCommentDragEnd(event){
  const start=Number($("commentSheet").dataset.dragY||event.clientY),delta=event.clientY-start;
  if(delta < -55)$("commentSheet").classList.add("expanded");
