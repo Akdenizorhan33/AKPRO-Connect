@@ -754,15 +754,35 @@ img,video,canvas,svg{border-radius:0!important}
  #chat.active>#chatStatus{flex:0 0 auto;min-height:12px;margin:3px 4px 0;font-size:10px}
 }
 
+
+/* 24.12.2026 · Kompakter Welcome-Kopf und Login unter dem Titelbild */
+.welcome-shell{gap:9px}
+.welcome-topline{width:min(100%,680px);display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 auto 2px}
+.welcome-brand{font-size:18px;letter-spacing:2.4px;text-align:left;line-height:1}
+.welcome-brand small{font-size:7px;letter-spacing:1.8px;margin-top:3px}
+.welcome-topline .welcome-language-control{margin:0;gap:0}
+.welcome-topline .connect-language-select{min-width:76px;width:76px;padding:6px 5px;font-size:10px}
+.welcome-choice{min-height:300px}
+.welcome-login-top{width:min(100%,680px);text-align:center;margin:0 auto 2px;padding:5px 0}
+@media(max-width:480px){
+ #welcomeGate{padding:9px 12px 20px}
+ .welcome-shell{gap:7px}
+ .welcome-brand{font-size:17px;letter-spacing:2px}
+ .welcome-brand small{font-size:7px;letter-spacing:1.5px}
+ .welcome-choice{min-height:285px;padding:18px 15px;gap:13px}
+ .welcome-login-top{font-size:11px}
+}
+
 </style>
 </head>
 <body class="welcome-gate-active">
 
 <section id="welcomeGate" aria-label="Connect willkommen">
  <div class="welcome-shell">
-  <div class="welcome-brand">CONNECT<small>BY AKPROMEDIA</small></div>
-  <label class="welcome-language-control"><span data-lang-label>Sprache wählen</span><select class="connect-language-select" aria-label="Sprache wählen" onchange="connectSetLanguage(this.value)"><option value="de">🇩🇪 Deutsch</option><option value="en">🇬🇧 English</option><option value="tr">🇹🇷 Türkçe</option></select></label>
-  <p class="welcome-login welcome-login-top">Schon bei Connect? <button type="button" onclick="openWelcomeLogin()">Jetzt anmelden</button> <span aria-hidden="true">·</span> <button type="button" onclick="openWelcomeRegistration()">Jetzt registrieren</button></p>
+  <div class="welcome-topline">
+   <div class="welcome-brand">CONNECT<small>BY AKPROMEDIA</small></div>
+   <label class="welcome-language-control"><span class="sr-only">Sprache wählen</span><select class="connect-language-select" aria-label="Sprache wählen" onchange="connectSetLanguage(this.value)"><option value="de">🇩🇪 DE</option><option value="en">🇬🇧 EN</option><option value="tr">🇹🇷 TR</option></select></label>
+  </div>
   <div class="welcome-choice">
    <div class="welcome-intro"><div class="eyebrow">Echte Begegnungen beginnen hier</div><h1>Bist du eine Frau oder ein Mann?</h1><p>Wähle aus – Connect zeigt dir direkt ein Beispiel für dein mögliches Match.</p></div>
    <div class="welcome-gender-options" aria-label="Geschlecht auswählen">
@@ -770,6 +790,7 @@ img,video,canvas,svg{border-radius:0!important}
     <button class="welcome-gender" type="button" onclick="selectWelcomeGender('man')">Ich bin ein Mann</button>
    </div>
   </div>
+  <p class="welcome-login welcome-login-top">Schon bei Connect? <button type="button" onclick="openWelcomeLogin()">Jetzt anmelden</button> <span aria-hidden="true">·</span> <button type="button" onclick="openWelcomeRegistration()">Jetzt registrieren</button></p>
   <div id="welcomeMatch" class="welcome-match hidden" aria-live="polite">
    <img id="welcomeMatchPhoto" class="welcome-match-photo" src="" alt="Beispielporträt für dein mögliches Match">
    <h2 id="welcomeMatchTitle" class="welcome-match-title">Das könnte dein Match sein.</h2>
