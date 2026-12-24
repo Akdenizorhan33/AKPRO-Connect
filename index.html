@@ -111,8 +111,11 @@ body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-i
 .welcome-intro{text-align:center;margin:3px 0 0}
 .welcome-intro h1{font-size:clamp(30px,6vw,48px);margin:8px 0 7px;color:#fff7eb}
 .welcome-intro p{margin:0 auto;max-width:510px;font-size:14px}
+.welcome-choice{width:min(100%,680px);min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:clamp(20px,4vw,34px);border:1px solid rgba(240,217,156,.7);background:linear-gradient(0deg,rgba(8,6,10,.88),rgba(8,6,10,.2) 78%),url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1400&q=90') center 42%/cover no-repeat;box-shadow:0 20px 55px rgba(0,0,0,.4)}
+.welcome-choice .welcome-intro h1{font-size:clamp(28px,5vw,43px);text-shadow:0 2px 12px #000}
+.welcome-choice .welcome-intro p{color:#fff7ed;text-shadow:0 2px 8px #000}
 .welcome-gender-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,510px);margin:5px auto}
-.welcome-gender{min-height:58px;padding:13px 10px;border:1px solid rgba(216,181,107,.7);background:linear-gradient(145deg,rgba(74,39,49,.92),rgba(25,18,25,.98));color:#fff3e5;font-weight:800;font-size:14px;box-shadow:0 10px 28px rgba(0,0,0,.24)}
+.welcome-gender{min-height:58px;padding:13px 10px;border:1px solid rgba(240,217,156,.9);background:linear-gradient(145deg,rgba(113,28,49,.94),rgba(18,12,17,.94));color:#fff3e5;font-weight:800;font-size:14px;box-shadow:0 10px 28px rgba(0,0,0,.4)}
 .welcome-gender:hover,.welcome-gender:focus-visible{border-color:var(--red2);outline:none;box-shadow:0 0 0 2px rgba(255,54,88,.18)}
 .welcome-match{width:min(100%,510px);padding:13px;border:1px solid rgba(216,181,107,.58);background:linear-gradient(145deg,rgba(34,23,31,.96),rgba(15,12,16,.98));box-shadow:var(--shadow);text-align:center}
 .welcome-match h2{font-size:clamp(23px,4vw,30px);margin:4px 0 11px;color:var(--gold2)}
@@ -126,14 +129,14 @@ body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-i
 .welcome-feed-preview-head{text-align:center;margin-bottom:10px}.welcome-feed-preview-head strong{display:block;color:var(--gold2);font:600 19px 'Playfair Display',Georgia,serif}.welcome-feed-preview-head p{margin:4px 0 0;font-size:11px}
 .welcome-feed-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .welcome-feed-card{min-width:0;overflow:hidden;border:1px solid rgba(216,181,107,.3);background:rgba(255,255,255,.035)}
-.welcome-feed-card img{display:block;width:100%;height:118px;object-fit:cover}
+.welcome-feed-card img,.welcome-feed-card video{display:block;width:100%;height:118px;object-fit:cover;background:#080608}
 .welcome-feed-card div{padding:8px}.welcome-feed-card strong{display:block;color:#fff3e5;font-size:11px}.welcome-feed-card small{display:block;margin-top:3px;color:#c7b9bf;font-size:9px;line-height:1.35}
 .welcome-feed-cta{text-align:center;color:#ff8294;font-size:11px;font-weight:800;margin:10px 0 0}
 @media(max-width:480px){.welcome-feed-preview{padding:9px}.welcome-feed-cards{gap:6px}.welcome-feed-card img{height:92px}.welcome-feed-card div{padding:6px}.welcome-feed-card strong{font-size:10px}.welcome-feed-card small{font-size:8px}}
 .welcome-expect{width:min(100%,510px);text-align:center;padding:11px 8px 0;border-top:1px solid rgba(216,181,107,.2)}
 .welcome-expect strong{display:block;color:var(--gold2);font-size:11px;letter-spacing:1.3px;margin-bottom:8px}
 .welcome-expect span{display:inline-block;margin:3px 4px;padding:6px 9px;border:1px solid rgba(216,181,107,.25);background:rgba(255,255,255,.035);color:#e7dce0;font-size:10px}
-@media(max-width:480px){#welcomeGate{padding:15px 13px 22px}.welcome-shell{gap:12px}.welcome-intro h1{font-size:32px}.welcome-gender{font-size:13px;min-height:54px}.welcome-match{padding:10px}.welcome-match-photo{height:205px}}
+@media(max-width:480px){#welcomeGate{padding:15px 13px 22px}.welcome-shell{gap:12px}.welcome-intro h1{font-size:32px}.welcome-gender{font-size:13px;min-height:54px}.welcome-match{padding:10px}.welcome-match-photo{height:205px}.welcome-choice{min-height:310px;padding:18px 13px}}
 
 
 /* Glossy photo tiles for the three main homepage choices */
@@ -176,10 +179,12 @@ body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-i
 <section id="welcomeGate" aria-label="Connect willkommen">
  <div class="welcome-shell">
   <div class="welcome-brand">CONNECT<small>BY AKPROMEDIA</small></div>
-  <div class="welcome-intro"><div class="eyebrow">Echte Begegnungen beginnen hier</div><h1>Wer könnte zu dir passen?</h1><p>Wähle kurz aus – wir zeigen dir ein Beispiel, wie dein Kennenlernen bei Connect beginnen könnte.</p></div>
-  <div class="welcome-gender-options" aria-label="Geschlecht auswählen">
-   <button class="welcome-gender" type="button" onclick="selectWelcomeGender('woman')">Ich bin eine Frau</button>
-   <button class="welcome-gender" type="button" onclick="selectWelcomeGender('man')">Ich bin ein Mann</button>
+  <div class="welcome-choice">
+   <div class="welcome-intro"><div class="eyebrow">Echte Begegnungen beginnen hier</div><h1>Bist du eine Frau oder ein Mann?</h1><p>Wähle aus – Connect zeigt dir direkt ein Beispiel für dein mögliches Match.</p></div>
+   <div class="welcome-gender-options" aria-label="Geschlecht auswählen">
+    <button class="welcome-gender" type="button" onclick="selectWelcomeGender('woman')">Ich bin eine Frau</button>
+    <button class="welcome-gender" type="button" onclick="selectWelcomeGender('man')">Ich bin ein Mann</button>
+   </div>
   </div>
   <div id="welcomeMatch" class="welcome-match hidden" aria-live="polite">
    <div class="eyebrow">Dein mögliches Match</div>
@@ -188,15 +193,6 @@ body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-i
    <p class="welcome-match-note">Das ist ein Beispielprofil – dein persönliches Kennenlernen und echte Mitglieder entdeckst du nach deiner Registrierung.</p>
    <button class="btn red welcome-register" type="button" onclick="openWelcomeRegistration()">Jetzt registrieren und dein Match entdecken</button>
   </div>
-  <section class="welcome-feed-preview" aria-label="Connect Feed Vorschau">
-   <div class="welcome-feed-preview-head"><strong>Vielleicht wartet hier dein neuer Freund.</strong><p>Ein kleiner Einblick in die Connect-Momente – echte Mitglieder-Inhalte siehst du nach der Registrierung.</p></div>
-   <div class="welcome-feed-cards">
-    <article class="welcome-feed-card"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Beispielbild einer Person"><div><strong>Neue Begegnungen</strong><small>Menschen kennenlernen und Gemeinsamkeiten entdecken.</small></div></article>
-    <article class="welcome-feed-card"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Beispielbild einer Person"><div><strong>Dein nächster Match</strong><small>Vielleicht beginnt hier eine schöne Freundschaft.</small></div></article>
-    <article class="welcome-feed-card"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Beispielbild von Freunden"><div><strong>Momente teilen</strong><small>Zeig, was dich und deinen Alltag besonders macht.</small></div></article>
-   </div>
-   <p class="welcome-feed-cta">Verpasse diese Chance nicht – entdecke Connect nach deiner Registrierung.</p>
-  </section>
   <div class="welcome-expect"><strong>DAS ERWARTET DICH BEI CONNECT</strong><span>Neue Menschen</span><span>Persönliche Chats</span><span>Fotos &amp; Momente</span></div>
   <p class="welcome-login">Du bist schon Mitglied? <button type="button" onclick="openWelcomeLogin()">Anmelden</button></p>
  </div>
@@ -244,6 +240,15 @@ body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-i
 </section>
 <section id="register" class="page">
  <div class="panel" style="max-width:600px;margin:30px auto"><div class="eyebrow">Dein neuer Anfang</div><h2>Connect beitreten</h2><div class="field"><label>Dein Name</label><input id="regName" maxlength="40" placeholder="Wie sollen dich andere nennen?"></div><div class="field"><label>E-Mail</label><input id="regEmail" type="email" autocomplete="email" placeholder="name@email.de"></div><div class="field"><label>Passwort (mindestens 8 Zeichen)</label><input id="regPassword" type="password" autocomplete="new-password" minlength="8"></div><button class="btn red" onclick="register()">Kostenlos registrieren</button><button class="btn ghost" onclick="go('login')">Ich habe schon ein Konto</button><div id="registerStatus" class="status"></div><p style="font-size:10px">Bitte verwende echte Angaben und respektiere die Privatsphäre anderer Mitglieder.</p></div>
+  <section class="welcome-feed-preview" aria-label="Connect Feed Vorschau">
+   <div class="welcome-feed-preview-head"><strong>Vielleicht wartet hier dein neuer Freund.</strong><p>Ein kleiner Einblick in die Connect-Momente – echte Mitglieder-Inhalte siehst du nach der Registrierung.</p></div>
+   <div class="welcome-feed-cards">
+    <article class="welcome-feed-card"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Beispielbild einer Person"><div><strong>Neue Begegnungen</strong><small>Menschen kennenlernen und Gemeinsamkeiten entdecken.</small></div></article>
+    <article class="welcome-feed-card"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Beispielbild einer Person"><div><strong>Dein nächster Match</strong><small>Vielleicht beginnt hier eine schöne Freundschaft.</small></div></article>
+    <article class="welcome-feed-card"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Beispielbild von Freunden"><div><strong>Momente teilen</strong><small>Zeig, was dich und deinen Alltag besonders macht.</small></div></article>
+   </div>
+   <p class="welcome-feed-cta">Verpasse diese Chance nicht – entdecke Connect nach deiner Registrierung.</p>
+  </section>
 </section>
 <section id="meet" class="page"><div class="section-head"><div><div class="eyebrow">Connect · Meet</div><h2>Menschen kennenlernen</h2><p>Entdecke Mitglieder und beginne ein Gespräch.</p></div><button class="btn ghost" onclick="loadMeet()">Aktualisieren</button></div><div class="field"><input id="meetSearch" placeholder="Profile durchsuchen …" oninput="filterMeet()"></div><div id="meetGrid" class="cards"><p>Profile werden geladen …</p></div><div id="meetStatus" class="status"></div></section>
 <section id="ai" class="page"><div class="section-head"><div><div class="eyebrow">Connect · KI-Begleitung</div><h2>Deine virtuelle Begleitung</h2><p>Wähle eine virtuelle Persönlichkeit. Schreibe mit ihr und entdecke später – nach Aktivierung der Telefon- und Nachrichtenanbieter – auch Rückruf- und SMS-Angebote.</p></div><button class="btn ghost" onclick="guard('wallet')">Pakete ansehen</button></div><div class="service-preview panel"><div class="eyebrow">Mehr als Chat · Connect KI-Service</div><h3>Deine virtuelle Freundin oder dein virtueller Freund</h3><p>Die KI kann mit dir schreiben. Geplant sind außerdem SMS-Nachrichten und ein Rückruf, den du selbst anfordern kannst. Diese Funktionen werden erst nach Anschluss und Freigabe der jeweiligen Dienste verfügbar.</p><div class="service-features"><span>✉ Persönliche Nachrichten</span><span>☎ Rückruf auf Wunsch</span><span>♡ Virtuelle Begleitung</span></div><div class="row"><button class="btn red" onclick="guard('wallet')">Connect-Coins-Pakete ansehen</button><button class="btn ghost" onclick="go('settings')">Service-Einstellungen</button></div><p class="service-note">Telefonie und SMS sind vorbereitet, aber noch nicht verbunden. Es wird aktuell kein Anruf ausgelöst und keine SMS versendet.</p></div><div id="aiCharacterPicker" class="ai-grid"><button class="ai-persona" onclick="openAIChat('Mia')"><span class="ai-avatar ai-avatar-photo"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=240&amp;q=85" alt="Mia"></span><span><strong>Mia</strong><small>Lebensfroh · herzlich · humorvoll</small></span></button><button class="ai-persona" onclick="openAIChat('Sevda')"><span class="ai-avatar ai-avatar-photo"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&amp;fit=crop&amp;w=240&amp;q=85" alt="Sevda"></span><span><strong>Sevda</strong><small>Empathisch · aufmerksam · warm</small></span></button><button class="ai-persona" onclick="openAIChat('Lena')"><span class="ai-avatar ai-avatar-photo"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;w=240&amp;q=85" alt="Lena"></span><span><strong>Lena</strong><small>Ruhig · intelligent · direkt</small></span></button><button class="ai-persona" onclick="openAIChat('Aylin')"><span class="ai-avatar ai-avatar-photo"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&amp;fit=crop&amp;w=240&amp;q=85" alt="Aylin"></span><span><strong>Aylin</strong><small>Kreativ · neugierig · spontan</small></span></button><button class="ai-persona" onclick="openAIChat('Leon')"><span class="ai-avatar ai-avatar-photo"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=240&amp;q=85" alt="Leon"></span><span><strong>Leon</strong><small>Humorvoll · naturverbunden · offen</small></span></button><button class="ai-persona" onclick="openAIChat('Emir')"><span class="ai-avatar ai-avatar-photo"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&amp;fit=crop&amp;w=240&amp;q=85" alt="Emir"></span><span><strong>Emir</strong><small>Warmherzig · respektvoll · kulturell interessiert</small></span></button></div><div id="aiChatPanel" class="panel hidden" style="margin-top:18px"><div class="spread"><div><div class="eyebrow">Dein Connect KI-Gespräch</div><h3 id="aiChatTitle">Gespräch</h3><p id="aiChatSubtitle" style="margin:3px 0">Virtuelle Persönlichkeit · KI</p></div><button class="btn ghost small" onclick="backToAICharacters()">Persönlichkeit wechseln</button></div><div id="aiUsageStatus" class="ai-usage">3 kostenlose Antworten inklusive</div><div id="aiChatMessages" class="ai-chat-messages"></div><label class="ai-consent"><input id="aiPaidConsent" type="checkbox" onchange="setAIPaidConsent(this.checked)"><span>Ich stimme zu: Nach den 3 kostenlosen Antworten kostet jede weitere KI-Antwort 10 Connect Coins (0,10 €). Nach deiner einmaligen Zustimmung wird automatisch vom Wallet abgebucht. Du kannst die Zustimmung jederzeit ausschalten.</span></label><div class="ai-compose"><input id="aiChatInput" maxlength="2000" placeholder="Schreib deine Nachricht …" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAIChat()}"><button id="aiSendBtn" class="btn red" onclick="sendAIChat()">Senden</button></div><div id="aiChatStatus" class="status"></div></div></section>
@@ -315,6 +320,19 @@ window.addEventListener("popstate",()=>{
  connectBackAt=now;connectBackNotice();history.pushState({connectGuard:true},"",location.href);
 });
 function saveCompanionPrefs(){const prefs={type:$("companionType")?.value||"girlfriend",style:$("companionStyle")?.value||"romantic",voice:$("companionVoice")?.value||"female-warm"};try{localStorage.setItem("connectCompanionPrefs",JSON.stringify(prefs));setStatus("companionPrefsStatus","Deine Auswahl ist auf diesem Gerät vorgemerkt. Die KI-Stimme wird erst nach Anbieteranschluss aktiv.");}catch(e){setStatus("companionPrefsStatus","Speichern auf diesem Gerät war nicht möglich.");}}function loadCompanionPrefs(){try{const p=JSON.parse(localStorage.getItem("connectCompanionPrefs")||"null");if(!p)return;if($("companionType"))$("companionType").value=p.type||"girlfriend";if($("companionStyle"))$("companionStyle").value=p.style||"romantic";if($("companionVoice"))$("companionVoice").value=p.voice||"female-warm";}catch(e){console.warn("KI-Einstellungen konnten nicht geladen werden.");}}
+async function loadRegistrationFeedPreview(){
+ const box=document.querySelector("#register .welcome-feed-preview");
+ if(!box||box.dataset.loaded==="1")return;
+ box.dataset.loaded="1";
+ const {data,error}=await db.from("feed_posts").select("id,created_at,username,text,media_url,media_type").eq("is_public",true).order("created_at",{ascending:false}).limit(3);
+ if(error||!data?.length)return;
+ const list=box.querySelector(".welcome-feed-cards");
+ if(!list)return;
+ list.innerHTML=data.map(post=>{
+  const media=post.media_url?(post.media_type==="video"?'<video src="'+esc(post.media_url)+'" muted autoplay loop playsinline controls preload="metadata"></video>':'<img src="'+esc(post.media_url)+'" alt="Connect Feed Beitrag">'):'';
+  return '<article class="welcome-feed-card">'+media+'<div><strong>'+esc(post.username||"Connect Mitglied")+'</strong><small>'+esc(post.text||"Ein Moment aus dem Connect Feed")+'</small></div></article>';
+ }).join("");
+}
 function showWelcomeGate(){document.body.classList.add("welcome-gate-active");$("welcomeGate")?.classList.remove("hidden");}
 function hideWelcomeGate(){document.body.classList.remove("welcome-gate-active");$("welcomeGate")?.classList.add("hidden");}
 function selectWelcomeGender(gender){
@@ -334,7 +352,7 @@ function selectWelcomeGender(gender){
 function openWelcomeRegistration(){hideWelcomeGate();go("register");}
 function openWelcomeLogin(){hideWelcomeGate();go("login");}
 
-function go(id){if(!currentUser&&!["home","login","register"].includes(id)){hideWelcomeGate();id="login";}if(id!=="chat")closeChatChannel();document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="meet")loadMeet();if(id==="profile")loadProfile();if(id==="inbox")loadInbox();if(id==="feed")loadFeed();if(id==="wallet")loadWallet();if(id==="settings")loadCompanionPrefs();window.scrollTo({top:0,behavior:"smooth"});}
+function go(id){if(!currentUser&&!["home","login","register"].includes(id)){hideWelcomeGate();id="login";}if(id!=="chat")closeChatChannel();document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="meet")loadMeet();if(id==="profile")loadProfile();if(id==="inbox")loadInbox();if(id==="feed")loadFeed();if(id==="wallet")loadWallet();if(id==="settings")loadCompanionPrefs();if(id==="register")loadRegistrationFeedPreview();window.scrollTo({top:0,behavior:"smooth"});}
 function guard(id){if(!currentUser){go("login");return;}if(id==="composer"){go("feed");openUploadWelcome();return;}go(id);}
 function openUploadWelcome(){$("feedBrowse").classList.add("hidden");$("uploadStudio").classList.add("hidden");$("uploadWelcome").classList.remove("hidden");}
 function openUploadStudio(){ $("uploadWelcome").classList.add("hidden");$("uploadStudio").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
