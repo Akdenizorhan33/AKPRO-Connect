@@ -697,7 +697,7 @@ img,video,canvas,svg{border-radius:0!important}
 
 /* CONNECT INTERNATIONAL LANGUAGE SYSTEM · selector styling */
 .welcome-shell{position:relative}
-.welcome-language-control{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px auto 16px;color:#f0d99c;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.language-visible-label{display:inline-block;color:#fff0c8;font-size:10px;letter-spacing:.5px;white-space:nowrap}
+.welcome-language-control{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 16px;color:#f0d99c;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
 .connect-language-select{appearance:auto;min-width:132px;padding:10px 12px;border:1px solid #d8b56b;background:#171116;color:#fff4df;font-weight:800;font-size:12px}
 .header-language-control{display:inline-flex;align-items:center;margin-left:4px}
 .header-language-control .connect-language-select{min-width:82px;padding:8px 7px;font-size:11px}
@@ -794,39 +794,42 @@ body.welcome-gate-active #welcomeGate{justify-content:flex-start}
 
 
 /* 24.12.2026 · Kompakte Kopfzeile und wechselnde Fotokacheln im Welcome-Bereich */
-#welcomeGate{padding:2px 10px 12px!important}#welcomeGate .welcome-shell{width:min(100%,680px)!important;gap:4px!important;margin:0 auto!important;padding-top:0!important}
-#welcomeGate .welcome-topline{position:relative!important;inset:auto!important;width:100%!important;min-height:25px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0!important;padding:0 2px!important}
+#welcomeGate .welcome-shell{width:min(100%,680px)!important;gap:8px!important;margin:0 auto!important}
+#welcomeGate .welcome-topline{position:relative!important;inset:auto!important;width:100%!important;min-height:32px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0!important;padding:0 2px!important}
 #welcomeGate .welcome-brand{position:static!important;inset:auto!important;display:block!important;margin:0!important;padding:0!important;text-align:left!important;font-size:15px!important;line-height:1!important;letter-spacing:1.8px!important}
 #welcomeGate .welcome-brand small{display:block!important;margin-top:2px!important;font-size:6px!important;letter-spacing:1.3px!important}
 #welcomeGate .welcome-topline .welcome-language-control{position:static!important;display:flex!important;align-items:center!important;margin:0 0 0 auto!important;padding:0!important}
-#welcomeGate .welcome-topline .connect-language-select{width:68px!important;min-width:68px!important;height:29px!important;padding:3px 4px!important;font-size:10px!important}#welcomeGate .welcome-topline .language-visible-label{font-size:9px!important}
-#welcomeGate .welcome-choice{width:100%;min-height:240px!important}
+#welcomeGate .welcome-topline .connect-language-select{width:68px!important;min-width:68px!important;height:29px!important;padding:3px 4px!important;font-size:10px!important}
+#welcomeGate .welcome-choice{width:100%;min-height:270px!important}
 #welcomeGate .welcome-login-top{position:static!important;inset:auto!important;width:100%!important;margin:0!important;padding:3px 0!important;text-align:center!important}
 #welcomeGate .welcome-expect{width:100%!important;display:block!important;padding:9px 0 0!important;margin:0!important;border-top:1px solid rgba(216,181,107,.28)!important}
 #welcomeGate .welcome-expect>strong{display:block;margin:0 0 9px!important;text-align:center!important;font-size:10px!important;letter-spacing:1.2px!important}
-.welcome-expect-tiles{display:block;width:100%}
-.welcome-expect-strip{position:relative;isolation:isolate;overflow:hidden;width:100%;height:112px;border:1px solid rgba(240,217,156,.65);border-radius:4px;background:#1a1018;box-shadow:0 2px 6px rgba(0,0,0,.18)}
-.welcome-expect-strip img,.welcome-expect-strip span{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:welcomeStripFade 20s linear infinite}
-.welcome-expect-strip img{object-fit:cover;filter:saturate(.9)}
-.welcome-expect-strip span{z-index:2;display:flex;align-items:center;justify-content:center;color:#fff8ee;font-size:14px;font-weight:800;text-shadow:0 1px 3px #000;background:linear-gradient(90deg,rgba(8,5,9,.18),rgba(8,5,9,.55),rgba(8,5,9,.18))}
-.welcome-expect-strip img:nth-child(1),.welcome-expect-strip span:nth-of-type(1){animation-delay:0s}
-.welcome-expect-strip img:nth-child(2),.welcome-expect-strip span:nth-of-type(2){animation-delay:5s}
-.welcome-expect-strip img:nth-child(3),.welcome-expect-strip span:nth-of-type(3){animation-delay:10s}
-.welcome-expect-strip img:nth-child(4),.welcome-expect-strip span:nth-of-type(4){animation-delay:15s}
-@keyframes welcomeStripFade{0%,22%{opacity:1}27%,100%{opacity:0}}
+.welcome-expect-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.welcome-expect-tile{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1/1;min-width:0;border:1px solid rgba(240,217,156,.72);border-radius:5px;background:#1a1018;box-shadow:0 6px 18px rgba(0,0,0,.32)}
+.welcome-expect-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:welcomeTileFade 10s ease-in-out infinite;filter:saturate(.9)}
+.welcome-expect-tile img+img{opacity:0;animation-delay:5s}
+.welcome-expect-tile:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(8,5,9,.88))}
+.welcome-expect-tile span{position:absolute;z-index:2;left:5px;right:5px;bottom:7px;color:#fff8ee;text-align:center;font-size:clamp(8px,1.8vw,10px);font-weight:800;text-shadow:0 1px 5px #000;line-height:1.2}
+@keyframes welcomeTileFade{0%,44%{opacity:1}50%,94%{opacity:0}100%{opacity:1}}
+.welcome-expect-tile:nth-child(2) img{animation-delay:1.2s}
+.welcome-expect-tile:nth-child(2) img+img{animation-delay:6.2s}
+.welcome-expect-tile:nth-child(3) img{animation-delay:2.4s}
+.welcome-expect-tile:nth-child(3) img+img{animation-delay:7.4s}
+.welcome-expect-tile:nth-child(4) img{animation-delay:3.6s}
+.welcome-expect-tile:nth-child(4) img+img{animation-delay:8.6s}
 @media(max-width:480px){
- #welcomeGate{padding:2px 10px 12px!important}
- #welcomeGate .welcome-shell{gap:4px!important;padding-top:0!important}
- #welcomeGate .welcome-topline{min-height:24px!important}
+ #welcomeGate{padding:7px 10px 16px!important}
+ #welcomeGate .welcome-shell{gap:6px!important}
+ #welcomeGate .welcome-topline{min-height:29px!important}
  #welcomeGate .welcome-brand{font-size:14px!important;letter-spacing:1.6px!important}
  #welcomeGate .welcome-topline .connect-language-select{width:65px!important;min-width:65px!important;height:27px!important}
- #welcomeGate .welcome-choice{min-height:230px!important;padding:12px 12px!important}
- .welcome-expect-strip{height:112px}
- .welcome-expect-strip{border-radius:3px}
- .welcome-expect-strip span{font-size:13px}
+ #welcomeGate .welcome-choice{min-height:250px!important;padding:14px 12px!important}
+ .welcome-expect-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .welcome-expect-tile{border-radius:3px}
+ .welcome-expect-tile span{font-size:8px;bottom:5px}
  #welcomeGate .welcome-expect>strong{font-size:9px!important;margin-bottom:7px!important}
 }
-@media(max-width:360px){.welcome-expect-strip{height:112px}.welcome-expect-strip span{font-size:12px}}
+@media(max-width:360px){.welcome-expect-tiles{gap:4px}.welcome-expect-tile span{font-size:7px}}
 
 </style>
 </head>
@@ -836,7 +839,7 @@ body.welcome-gate-active #welcomeGate{justify-content:flex-start}
  <div class="welcome-shell">
   <div class="welcome-topline">
    <div class="welcome-brand">CONNECT<small>BY AKPROMEDIA</small></div>
-   <label class="welcome-language-control"><span class="language-visible-label" data-lang-label>Sprache wählen</span><select class="connect-language-select" aria-label="Sprache wählen" onchange="connectSetLanguage(this.value)"><option value="de">🇩🇪 DE</option><option value="en">🇬🇧 EN</option><option value="tr">🇹🇷 TR</option></select></label>
+   <label class="welcome-language-control"><span class="sr-only">Sprache wählen</span><select class="connect-language-select" aria-label="Sprache wählen" onchange="connectSetLanguage(this.value)"><option value="de">🇩🇪 DE</option><option value="en">🇬🇧 EN</option><option value="tr">🇹🇷 TR</option></select></label>
   </div>
   <div class="welcome-choice">
    <div class="welcome-intro"><div class="eyebrow">Echte Begegnungen beginnen hier</div><h1>Bist du eine Frau oder ein Mann?</h1><p>Wähle aus – Connect zeigt dir direkt ein Beispiel für dein mögliches Match.</p></div>
@@ -854,13 +857,10 @@ body.welcome-gate-active #welcomeGate{justify-content:flex-start}
   <div class="welcome-expect">
    <strong>DAS ERWARTET DICH BEI CONNECT</strong>
    <div class="welcome-expect-tiles">
-    <div class="welcome-expect-strip" aria-label="Connect Vorschau">
-     <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85" alt="">
-     <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=85" alt="">
-     <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1000&q=85" alt="">
-     <img src="https://images.unsplash.com/photo-1500530850842-f978cf4d019e?auto=format&fit=crop&w=1000&q=85" alt="">
-     <span>Neue Menschen</span><span>Persönliche Chats</span><span>Fotos &amp; Momente</span><span>Gemeinsame Interessen</span>
-    </div>
+    <div class="welcome-expect-tile"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=700&q=85" alt="Menschen verbringen schöne gemeinsame Momente"><img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=700&q=85" alt="Freunde lachen gemeinsam"><span>Neue Menschen</span></div>
+    <div class="welcome-expect-tile"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=85" alt="Romantischer gemeinsamer Augenblick"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=85" alt="Paar verbringt Zeit miteinander"><span>Persönliche Chats</span></div>
+    <div class="welcome-expect-tile"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=85" alt="Porträt eines Connect Mitglieds"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=85" alt="Porträt eines Connect Mitglieds"><span>Fotos &amp; Momente</span></div>
+    <div class="welcome-expect-tile"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=85" alt="Gemeinsame Erlebnisse unterwegs"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=85" alt="Schöne Reise- und Naturmomente"><span>Gemeinsame Interessen</span></div>
    </div>
   </div>
  </div>
