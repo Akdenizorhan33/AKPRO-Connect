@@ -122,6 +122,14 @@ body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-i
 .welcome-register{width:100%;min-height:52px;font-size:14px;letter-spacing:.5px}
 .welcome-login{font-size:12px;color:#c7b9bf;text-align:center;margin:0}
 .welcome-login button{padding:0;border:0;background:none;color:var(--gold2);text-decoration:underline;font-weight:700}
+.welcome-feed-preview{width:min(100%,680px);margin:2px auto 0;padding:13px;border:1px solid rgba(216,181,107,.42);background:linear-gradient(145deg,rgba(34,23,31,.88),rgba(15,12,16,.94));box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.welcome-feed-preview-head{text-align:center;margin-bottom:10px}.welcome-feed-preview-head strong{display:block;color:var(--gold2);font:600 19px 'Playfair Display',Georgia,serif}.welcome-feed-preview-head p{margin:4px 0 0;font-size:11px}
+.welcome-feed-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.welcome-feed-card{min-width:0;overflow:hidden;border:1px solid rgba(216,181,107,.3);background:rgba(255,255,255,.035)}
+.welcome-feed-card img{display:block;width:100%;height:118px;object-fit:cover}
+.welcome-feed-card div{padding:8px}.welcome-feed-card strong{display:block;color:#fff3e5;font-size:11px}.welcome-feed-card small{display:block;margin-top:3px;color:#c7b9bf;font-size:9px;line-height:1.35}
+.welcome-feed-cta{text-align:center;color:#ff8294;font-size:11px;font-weight:800;margin:10px 0 0}
+@media(max-width:480px){.welcome-feed-preview{padding:9px}.welcome-feed-cards{gap:6px}.welcome-feed-card img{height:92px}.welcome-feed-card div{padding:6px}.welcome-feed-card strong{font-size:10px}.welcome-feed-card small{font-size:8px}}
 .welcome-expect{width:min(100%,510px);text-align:center;padding:11px 8px 0;border-top:1px solid rgba(216,181,107,.2)}
 .welcome-expect strong{display:block;color:var(--gold2);font-size:11px;letter-spacing:1.3px;margin-bottom:8px}
 .welcome-expect span{display:inline-block;margin:3px 4px;padding:6px 9px;border:1px solid rgba(216,181,107,.25);background:rgba(255,255,255,.035);color:#e7dce0;font-size:10px}
@@ -180,6 +188,15 @@ body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-i
    <p class="welcome-match-note">Das ist ein Beispielprofil – dein persönliches Kennenlernen und echte Mitglieder entdeckst du nach deiner Registrierung.</p>
    <button class="btn red welcome-register" type="button" onclick="openWelcomeRegistration()">Jetzt registrieren und dein Match entdecken</button>
   </div>
+  <section class="welcome-feed-preview" aria-label="Connect Feed Vorschau">
+   <div class="welcome-feed-preview-head"><strong>Vielleicht wartet hier dein neuer Freund.</strong><p>Ein kleiner Einblick in die Connect-Momente – echte Mitglieder-Inhalte siehst du nach der Registrierung.</p></div>
+   <div class="welcome-feed-cards">
+    <article class="welcome-feed-card"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Beispielbild einer Person"><div><strong>Neue Begegnungen</strong><small>Menschen kennenlernen und Gemeinsamkeiten entdecken.</small></div></article>
+    <article class="welcome-feed-card"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Beispielbild einer Person"><div><strong>Dein nächster Match</strong><small>Vielleicht beginnt hier eine schöne Freundschaft.</small></div></article>
+    <article class="welcome-feed-card"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Beispielbild von Freunden"><div><strong>Momente teilen</strong><small>Zeig, was dich und deinen Alltag besonders macht.</small></div></article>
+   </div>
+   <p class="welcome-feed-cta">Verpasse diese Chance nicht – entdecke Connect nach deiner Registrierung.</p>
+  </section>
   <div class="welcome-expect"><strong>DAS ERWARTET DICH BEI CONNECT</strong><span>Neue Menschen</span><span>Persönliche Chats</span><span>Fotos &amp; Momente</span></div>
   <p class="welcome-login">Du bist schon Mitglied? <button type="button" onclick="openWelcomeLogin()">Anmelden</button></p>
  </div>
@@ -317,7 +334,7 @@ function selectWelcomeGender(gender){
 function openWelcomeRegistration(){hideWelcomeGate();go("register");}
 function openWelcomeLogin(){hideWelcomeGate();go("login");}
 
-function go(id){if(id!=="chat")closeChatChannel();document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="meet")loadMeet();if(id==="profile")loadProfile();if(id==="inbox")loadInbox();if(id==="feed")loadFeed();if(id==="wallet")loadWallet();if(id==="settings")loadCompanionPrefs();window.scrollTo({top:0,behavior:"smooth"});}
+function go(id){if(!currentUser&&!["home","login","register"].includes(id)){hideWelcomeGate();id="login";}if(id!=="chat")closeChatChannel();document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="meet")loadMeet();if(id==="profile")loadProfile();if(id==="inbox")loadInbox();if(id==="feed")loadFeed();if(id==="wallet")loadWallet();if(id==="settings")loadCompanionPrefs();window.scrollTo({top:0,behavior:"smooth"});}
 function guard(id){if(!currentUser){go("login");return;}if(id==="composer"){go("feed");openUploadWelcome();return;}go(id);}
 function openUploadWelcome(){$("feedBrowse").classList.add("hidden");$("uploadStudio").classList.add("hidden");$("uploadWelcome").classList.remove("hidden");}
 function openUploadStudio(){ $("uploadWelcome").classList.add("hidden");$("uploadStudio").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
