@@ -141,7 +141,7 @@ function go(id){if(id!=="chat")closeChatChannel();document.querySelectorAll(".pa
 function guard(id){if(!currentUser){go("login");return;}if(id==="composer"){go("feed");openUploadWelcome();return;}go(id);}
 function openUploadWelcome(){$("feedBrowse").classList.add("hidden");$("uploadStudio").classList.add("hidden");$("uploadWelcome").classList.remove("hidden");}
 function openUploadStudio(){ $("uploadWelcome").classList.add("hidden");$("uploadStudio").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
-function closeUploadFlow(){ stopVideoRecording(true); $("uploadWelcome").classList.add("hidden");$("uploadStudio").classList.add("hidden");$("feedBrowse").classList.remove("hidden");$("postStatus").textContent="";window.scrollTo({top:0,behavior:"smooth");}
+function closeUploadFlow(){ stopVideoRecording(true); $("uploadWelcome").classList.add("hidden");$("uploadStudio").classList.add("hidden");$("feedBrowse").classList.remove("hidden");$("postStatus").textContent="";window.scrollTo({top:0,behavior:"smooth"});}
 function setStatus(id,msg){if($(id))$(id).textContent=msg||"";}
 function newFeedId(){const bucket=window.crypto?.getRandomValues?window.crypto.getRandomValues(new Uint16Array(1))[0]%1000:Math.floor(Math.random()*1000);return Date.now()*1000+bucket;}
 function updateAccountNav(){const b=$("accountNav"),menu=$("moreMenu"),trigger=$("moreMenuBtn");if(b){b.textContent=currentUser?"Konto":"Anmelden";b.onclick=()=>go(currentUser?"profile":"login");}if(menu)menu.classList.toggle("hidden",!currentUser);if(trigger)trigger.setAttribute("aria-expanded","false");if(currentUser)loadInbox();else{if(inboxRealtimeChannel){db.removeChannel(inboxRealtimeChannel);inboxRealtimeChannel=null;}updateUnreadBadge(0);}}
@@ -279,7 +279,7 @@ async function startVideoRecording(){
   mediaRecorder.onerror=()=>{setStatus("recordStatus","Die Aufnahme ist fehlgeschlagen. Bitte erneut versuchen.");stopVideoRecording(true);};
   mediaRecorder.onstop=()=>{
    const stream=recorderStream;recorderStream=null;if(stream)stream.getTracks().forEach(track=>track.stop());
-   preview.srcObject=null;preview.classList.add("hidden");stop.classList.add("hidden");start.disabled=false;
+   preview.srcObject=null;preview.classList.add("hidden");stop.classList.add("hidden");start.classList.remove("hidden");start.disabled=false;
    if(discardRecording){discardRecording=false;return;}
    const type=mediaRecorder?.mimeType||recordedChunks[0]?.type||"video/webm";
    const blob=new Blob(recordedChunks,{type});recordedChunks=[];
