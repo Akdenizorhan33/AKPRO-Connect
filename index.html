@@ -256,7 +256,7 @@ function openCommentSheet(id){
  if(!currentUser){go("login");return;}
  activeCommentPostId=id;renderCommentSheet();
  $("commentBackdrop").classList.remove("hidden");$("commentSheet").classList.remove("hidden");$("commentSheet").classList.remove("expanded");
- document.body.classList.add("comment-sheet-open");$("commentInput").value="";$("commentInput").focus({preventScroll:true});
+ document.body.classList.add("comment-sheet-open");$("commentInput").value="";
 }
 function closeCommentSheet(){
  $("commentSheet").classList.add("hidden");$("commentBackdrop").classList.add("hidden");
