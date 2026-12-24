@@ -145,6 +145,22 @@ body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-i
 .home-start-link>b{position:absolute;right:17px;bottom:17px;color:#ffe0a0;font-size:27px;text-shadow:0 2px 8px #000}
 @media(max-width:800px){.home-start-links{grid-template-columns:1fr;gap:12px}.home-start-link{height:185px;min-height:185px;display:flex;flex-direction:column;align-items:flex-start;padding:16px}.home-start-link .home-start-number{top:15px;left:16px}.home-start-link .home-start-link-copy{margin-top:auto}.home-start-link strong{font-size:21px}.home-start-link small{max-width:85%}.home-start-link>b{right:15px;bottom:15px}}
 
+
+/* Connect: kompakter Startbereich mit einem gemeinsamen Hochglanz-Fotomotiv */
+.home-start.home-discovery-backdrop{position:relative;isolation:isolate;overflow:hidden;min-height:0;margin:24px 0 34px;padding:clamp(20px,3vw,30px);border:1px solid rgba(240,217,156,.82);background:linear-gradient(100deg,rgba(8,6,10,.78),rgba(8,6,10,.48) 52%,rgba(8,6,10,.7)),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1600&q=90') center 43%/cover no-repeat;box-shadow:0 18px 48px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.16)}
+.home-start.home-discovery-backdrop:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,rgba(10,7,12,.18),rgba(10,7,12,.34) 55%,rgba(10,7,12,.18));pointer-events:none}
+.home-start.home-discovery-backdrop .home-start-heading h2{color:#fff0c8;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.home-start.home-discovery-backdrop .home-start-heading p{color:#fff5ee;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+.home-start.home-discovery-backdrop .home-start-links{gap:9px}
+.home-start.home-discovery-backdrop .home-start-link,.home-start.home-discovery-backdrop .home-start-link-meet,.home-start.home-discovery-backdrop .home-start-link-feed,.home-start.home-discovery-backdrop .home-start-link-register{position:relative;isolation:isolate;width:100%;height:auto;min-height:76px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;padding:12px 14px;border:1px solid rgba(255,231,180,.82);border-radius:4px;background:linear-gradient(135deg,rgba(25,15,22,.72),rgba(12,9,13,.82))!important;backdrop-filter:blur(7px);box-shadow:0 8px 22px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .2s ease,border-color .2s ease}
+.home-start.home-discovery-backdrop .home-start-link:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(255,255,255,.13),transparent 42%,rgba(216,181,107,.08));pointer-events:none}
+.home-start.home-discovery-backdrop .home-start-link:hover{transform:translateY(-2px);border-color:#fff1c8;box-shadow:0 12px 26px rgba(0,0,0,.4),0 0 16px rgba(216,181,107,.18)}
+.home-start.home-discovery-backdrop .home-start-link .home-start-number{position:absolute;top:8px;left:11px;color:#ffe4a8;font-size:9px}
+.home-start.home-discovery-backdrop .home-start-link .home-start-link-copy{margin-top:9px;width:100%;text-shadow:0 2px 8px #000}
+.home-start.home-discovery-backdrop .home-start-link strong{font-size:clamp(13px,1.3vw,16px);color:#fff4d9;line-height:1.2}
+.home-start.home-discovery-backdrop .home-start-link small{margin-top:3px;color:#f5e8e5;font-size:10px;line-height:1.35}
+.home-start.home-discovery-backdrop .home-start-link>b{position:absolute;right:11px;bottom:10px;color:#ffe0a0;font-size:20px}
+@media(max-width:800px){.home-start.home-discovery-backdrop{grid-template-columns:1fr;gap:12px;margin:20px 0 28px;padding:18px 14px;background-position:54% center}.home-start.home-discovery-backdrop .home-start-links{grid-template-columns:1fr;gap:8px}.home-start.home-discovery-backdrop .home-start-link,.home-start.home-discovery-backdrop .home-start-link-meet,.home-start.home-discovery-backdrop .home-start-link-feed,.home-start.home-discovery-backdrop .home-start-link-register{min-height:64px;height:auto;padding:10px 13px}.home-start.home-discovery-backdrop .home-start-link .home-start-link-copy{margin-top:8px}.home-start.home-discovery-backdrop .home-start-link strong{font-size:15px}.home-start.home-discovery-backdrop .home-start-link small{font-size:10px;max-width:90%}}
 </style>
 </head>
 <body class="welcome-gate-active">
@@ -189,8 +205,7 @@ body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-i
   <div class="hero-copy"><div class="eyebrow">Echte Begegnungen. Echte Geschichten.</div><h1>Deine nächste<br><span class="gold">Begegnung beginnt hier.</span></h1><p>Finde Menschen, die zu dir passen. Zeig, wer du bist, teile deine Momente und entdecke echte Verbindungen – persönlich, stilvoll und ganz in deinem Tempo.</p><div class="hero-actions"><button class="btn red" onclick="go('register')">Jetzt kostenlos registrieren</button><button class="btn ghost" onclick="guard('meet')">Menschen kennenlernen</button></div><p class="eyebrow" style="margin-top:26px">CONNECT · MEET · SHARE</p></div>
   <div class="hero-photo" role="img" aria-label="Ein Paar genießt ein warmes, romantisches Treffen bei Kaffee"></div>
  </div>
- <div class="home-discovery-backdrop">
- <section class="home-start" aria-label="Connect entdecken">
+ <section class="home-start home-discovery-backdrop" aria-label="Connect entdecken">
   <div class="home-start-heading"><div class="eyebrow">Dein neuer Anfang</div><h2>Dann beginnt es hier.</h2><p>Ein Profil. Ein erster Moment. Vielleicht eine besondere Begegnung.</p></div>
   <div class="home-start-links">
    <button class="home-start-link home-start-link-meet" onclick="guard('meet')"><span class="home-start-number">01</span><span class="home-start-link-copy"><strong>Kennenlernen</strong><small>Entdecke Menschen und neue Verbindungen.</small></span><b>›</b></button>
@@ -204,7 +219,6 @@ body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-i
   <article class="card"><div class="person-photo" style="background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=85')"></div><div class="card-body"><div class="eyebrow">02 · Austausch</div><h3>Persönlich schreiben</h3><p>Lerne dich in privaten Nachrichten besser kennen.</p><button class="btn small" onclick="guard('inbox')">Nachrichten öffnen</button></div></article>
   <article class="card"><div class="person-photo" style="background-image:url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=85')"></div><div class="card-body"><div class="eyebrow">03 · Momente</div><h3>Dein Leben zeigen</h3><p>Teile Fotos und Videos aus deinem Alltag mit der Connect-Community.</p><button class="btn small" onclick="go('feed')">Feed entdecken</button></div></article>
   <article class="card"><div class="person-photo" style="background-image:url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=85')"></div><div class="card-body"><div class="eyebrow">04 · Nähe entdecken</div><h3>Aus Begegnungen wird mehr</h3><p>Finde Menschen, mit denen aus einem ersten Gespräch etwas Besonderes werden kann.</p><button class="btn small" onclick="guard('meet')">Dein Kennenlernen starten</button></div></article>
- </div>
  </div>
  <section class="social-feed-promo" aria-label="Connect Social Feed"><div><div class="eyebrow">Connect · Social Feed</div><h2>Deine Momente. Deine Community.</h2><p>Entdecke Fotos und Videos aus dem Alltag anderer Menschen – und zeige der Community, was dich besonders macht.</p></div><button class="btn" onclick="go('feed')">Jetzt Momente entdecken&nbsp; ›</button></section>
 </section>
