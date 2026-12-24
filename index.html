@@ -977,7 +977,7 @@ async function loadWallet(){if(!currentUser)return;const {data,error}=await db.f
 let feedVideoObserver=null;
 async function loadFeed(){
  const box=$("feedList");if(!box)return;box.innerHTML="<p>Feed wird geladen …</p>";
- const {data,error}=await db.from("feed_posts").select("id,created_at,user_id,username,text,media_url,media_type,likes_count,is_public").eq("is_public",true).order("created_at",{ascending:false}).limit(1000);
+ const {data,error}=await db.from("feed_posts").select("id,created_at,user_id,username,text,media_url,media_type,likes_count,is_public").eq("is_public",true).order("created_at",{ascending:false}).limit(100);
  if(error){box.textContent=error.message;return;}
  feedPosts=data||[];const ids=feedPosts.map(p=>p.id);let likes=[],comments=[];
  if(ids.length){const [l,c]=await Promise.all([db.from("feed_likes").select("post_id,user_id").in("post_id",ids),db.from("feed_comments").select("id,post_id,parent_comment_id,user_id,username,text,created_at").in("post_id",ids).order("created_at",{ascending:true})]);likes=l.data||[];comments=c.data||[];}
@@ -986,7 +986,7 @@ async function loadFeed(){
  if(commentIds.length){const {data:cl,error:clError}=await db.from("feed_comment_likes").select("comment_id,user_id").in("comment_id",commentIds);if(clError){console.error(clError);feedCommentLikes=[];}else feedCommentLikes=cl||[];}else feedCommentLikes=[];const {data:profiles}=await db.from("profiles").select("id,username,avatar_url");const profileById=new Map((profiles||[]).map(p=>[p.id,p]));
  const renderCard=(p,index)=>{
   const profile=profileById.get(p.user_id)||{},liked=likes.some(l=>l.post_id===p.id&&l.user_id===currentUser?.id),pc=comments.filter(c=>c.post_id===p.id);
-  const media=p.media_url?'<div class="post-media-frame">'+(p.media_type==="video"?'<video class="post-media" controls playsinline loop preload="metadata" src="'+esc(p.media_url)+'"></video>':'<img class="post-media" loading="lazy" src="'+esc(p.media_url)+'" alt="Connect Beitrag">')+'</div>':"";
+  const media=p.media_url?'<div class="post-media-frame">'+(p.media_type==="video"?'<video class="post-media" controls playsinline loop preload="none" src="'+esc(p.media_url)+'"></video>':'<img class="post-media" loading="lazy" src="'+esc(p.media_url)+'" alt="Connect Beitrag">')+'</div>':"";
   return '<article class="post" data-post-id="'+p.id+'" data-index="'+index+'">'+media+'<div class="post-body"><div class="spread"><strong>'+esc(profile.username||p.username||"Connect Mitglied")+'</strong><small class="muted">'+new Date(p.created_at).toLocaleDateString("de-DE")+'</small></div><p>'+esc(p.text||"")+'</p><div class="post-actions"><button class="like-button" aria-label="Beitrag liken" onclick="toggleLike('+p.id+')">'+(liked?"♥":"♡")+' Gefällt mir · '+likes.filter(l=>l.post_id===p.id).length+'</button><button type="button" onclick="openCommentSheet('+p.id+')">Kommentare '+pc.length+'</button><button type="button" aria-label="Video teilen" onclick="sharePost('+p.id+')">↗ Teilen</button></div></div></article>';
  };
  box.innerHTML=feedPosts.length?feedPosts.map(renderCard).join(""):"<p>Noch keine Beiträge. Teile den ersten Moment!</p>";
@@ -1050,8 +1050,10 @@ function handleCommentDragEnd(event){
 function playFeedVideo(video){
  if(!video||!video.isConnected)return;
  document.querySelectorAll("#feedList video.post-media").forEach(other=>{if(other!==video)other.pause();});
+ video.preload="auto";
+ if(video.readyState===0)video.load();
  const attempt=video.play();
- if(attempt&&typeof attempt.catch==="function")attempt.catch(()=>{});
+ if(attempt&&typeof attempt.catch==="function")attempt.catch(error=>{console.warn("Connect Video-Wiedergabe:",error);});
 }
 function activateFeedCard(card){
  if(!card)return;
