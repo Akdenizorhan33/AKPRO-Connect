@@ -1020,6 +1020,48 @@ body{padding-top:104px!important}
   body{padding-top:92px!important}
 }
 
+/* CONNECT WELCOME TOP CORNERS · pin the two controls to the actual viewport edges */
+body.welcome-gate-active #welcomeGate{
+  position:relative!important;
+  overflow-x:clip!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-shell{
+  padding-top:42px!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-topline{
+  position:absolute!important;
+  top:12px!important;
+  left:clamp(12px,3vw,34px)!important;
+  right:clamp(12px,3vw,34px)!important;
+  width:auto!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:nowrap!important;
+  z-index:30!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-brand{
+  margin:0!important;
+  text-align:left!important;
+  flex:0 0 auto!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-topline .welcome-language-control{
+  margin:0!important;
+  flex:0 0 auto!important;
+}
+@media(max-width:480px){
+  body.welcome-gate-active #welcomeGate .welcome-shell{padding-top:38px!important}
+  body.welcome-gate-active #welcomeGate .welcome-topline{
+    top:8px!important;
+    left:12px!important;
+    right:12px!important;
+  }
+}
+
 </style>
 </head>
 <body class="welcome-gate-active">
