@@ -1083,10 +1083,17 @@ function setupFeedSwipe(){
     const distance=Math.abs(card.getBoundingClientRect().top-box.getBoundingClientRect().top);
     return distance<best.distance?{index,distance}:best;
    },{index:0,distance:Infinity}).index;
-   const next=Math.max(0,Math.min(cards.length-1,current+(dy<0?1:-1)));
-   const targetTop=box.scrollTop+cards[next].getBoundingClientRect().top-box.getBoundingClientRect().top;
+   const next=dy<0&&current===cards.length-1?0:Math.max(0,Math.min(cards.length-1,current+(dy<0?1:-1)));
+   const targetTop=next===0?0:box.scrollTop+cards[next].getBoundingClientRect().top-box.getBoundingClientRect().top;
    box.scrollTo({top:targetTop,behavior:"smooth"});
   },{passive:true});
+  /* Desktop mouse wheels and trackpads also wrap from the final post to the first. */
+  box.addEventListener("wheel",event=>{
+   if(event.deltaY>0&&box.scrollTop+box.clientHeight>=box.scrollHeight-3){
+    event.preventDefault();
+    box.scrollTo({top:0,behavior:"smooth"});
+   }
+  },{passive:false});
   box.addEventListener("touchcancel",()=>{swipeTracking=false;},{passive:true});
   document.addEventListener("visibilitychange",()=>{if(document.hidden)box.querySelectorAll("video.post-media").forEach(v=>v.pause());});
  }
