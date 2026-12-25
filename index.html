@@ -552,7 +552,7 @@ footer{border-color:rgba(108,225,255,.3);color:#aabbd4}
 "use strict";
 const SUPABASE_URL="https://fhcwqnhhspejylolovty.supabase.co";
 const SUPABASE_KEY="sb_publishable_gE1wJssno6h7g62EdpB3AA_KcmUTmmJ";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:true}});
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let currentUser=null, activeChatUser=null, activeChatChannel=null, inboxRealtimeChannel=null, meetProfiles=[], feedPosts=[], feedComments=[], feedCommentLikes=[], activeCommentPostId=null, replyToCommentId=null;
 let recorderStream=null, mediaRecorder=null, recordedChunks=[], discardRecording=false;
 let activeAICharacter=null, aiConversations={}, aiPaidConsent=false, aiSending=false;
@@ -635,7 +635,9 @@ function openWelcomeLogin(){hideWelcomeGate();go("login");}
 function stopAllMediaPlayback(){document.querySelectorAll("video,audio").forEach(media=>{try{media.pause();}catch(e){}});}
 window.addEventListener("pagehide",stopAllMediaPlayback);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopAllMediaPlayback();});
-function go(id){if(!currentUser&&!["login","register","resetPassword"].includes(id)){showWelcomeGate();return;}const activePage=document.querySelector(".page.active");if(activePage&&activePage.id!==id)stopAllMediaPlayback();if(id!=="chat")closeChatChannel();document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="meet")loadMeet();if(id==="profile")loadProfile();if(id==="inbox")loadInbox();if(id==="feed")loadFeed();if(id==="wallet")loadWallet();if(id==="settings")loadCompanionPrefs();if(id==="register")loadRegistrationFeedPreview();window.scrollTo({top:0,behavior:"smooth"});}
+function saveLastPage(id){try{if(id&&document.getElementById(id)?.classList.contains("page"))localStorage.setItem("connectLastPage",id);}catch(e){}}
+function getLastPage(){try{const id=localStorage.getItem("connectLastPage");return id&&document.getElementById(id)?.classList.contains("page")?id:"home";}catch(e){return "home";}}
+function go(id){if(!currentUser&&!["login","register","resetPassword"].includes(id)){showWelcomeGate();return;}saveLastPage(id);const activePage=document.querySelector(".page.active");if(activePage&&activePage.id!==id)stopAllMediaPlayback();if(id!=="chat")closeChatChannel();document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="meet")loadMeet();if(id==="profile")loadProfile();if(id==="inbox")loadInbox();if(id==="feed")loadFeed();if(id==="wallet")loadWallet();if(id==="settings")loadCompanionPrefs();if(id==="register")loadRegistrationFeedPreview();window.scrollTo({top:0,behavior:"smooth"});}
 function guard(id){if(!currentUser){go("login");return;}if(id==="composer"){go("feed");openUploadWelcome();return;}go(id);}
 function openUploadWelcome(){$("feedBrowse").classList.add("hidden");$("uploadStudio").classList.add("hidden");$("uploadWelcome").classList.remove("hidden");}
 function openUploadStudio(){ $("uploadWelcome").classList.add("hidden");$("uploadStudio").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
@@ -650,7 +652,7 @@ async function register(){const username=$("regName").value.trim(),email=$("regE
 async function login(){const email=$("loginEmail").value.trim(),password=$("loginPassword").value;setStatus("loginStatus","Anmeldung läuft …");const {data,error}=await db.auth.signInWithPassword({email,password});if(error){setStatus("loginStatus",error.message);return;}currentUser=data.user;await ensureProfile();updateAccountNav();go("meet");}
  async function sendPasswordReset(){const email=$("loginEmail").value.trim();if(!email){setStatus("loginStatus","Bitte gib zuerst deine Konto-E-Mail-Adresse ein.");$("loginEmail").focus();return;}setStatus("loginStatus","Wiederherstellungs-E-Mail wird angefordert …");const redirectTo=window.location.origin+window.location.pathname;const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo});if(error){setStatus("loginStatus","E-Mail konnte nicht versendet werden: "+error.message);return;}setStatus("loginStatus","Wenn ein Konto zu dieser E-Mail-Adresse gehört, erhältst du eine Nachricht mit dem Link zum Zurücksetzen des Passworts. Bitte prüfe auch deinen Spam-Ordner.");}
  async function saveNewPassword(){const password=$("newPassword").value,confirm=$("newPasswordConfirm").value;if(password.length<8){setStatus("resetPasswordStatus","Das Passwort muss mindestens 8 Zeichen lang sein.");return;}if(password!==confirm){setStatus("resetPasswordStatus","Die beiden Passwörter stimmen nicht überein.");return;}setStatus("resetPasswordStatus","Passwort wird gespeichert …");const {error}=await db.auth.updateUser({password});if(error){setStatus("resetPasswordStatus","Passwort konnte nicht geändert werden: "+error.message);return;}await db.auth.signOut();currentUser=null;updateAccountNav();$("newPassword").value="";$("newPasswordConfirm").value="";go("login");setStatus("loginStatus","Dein Passwort wurde erfolgreich geändert. Du kannst dich jetzt mit dem neuen Passwort anmelden.");}
-async function logout(){stopAllMediaPlayback();await db.auth.signOut();currentUser=null;activeChatUser=null;updateAccountNav();showWelcomeGate();}
+async function logout(){stopAllMediaPlayback();await db.auth.signOut();currentUser=null;activeChatUser=null;try{localStorage.removeItem("connectLastPage");}catch(e){}updateAccountNav();showWelcomeGate();}
 function toggleProfileTag(button){button.classList.toggle("selected");}
 function setProfileTagSelection(group,values){const selected=new Set(Array.isArray(values)?values:[]);document.querySelectorAll('[data-profile-tag-group="'+group+'"] .profile-tag').forEach(button=>button.classList.toggle("selected",selected.has(button.dataset.tag)));}
 function getProfileTags(group){return Array.from(document.querySelectorAll('[data-profile-tag-group="'+group+'"] .profile-tag.selected')).map(button=>button.dataset.tag);}
@@ -954,7 +956,7 @@ async function publishPost(){
   if(button){button.disabled=false;button.textContent="Veröffentlichen";}
  }
 }
-async function restore(){const {data}=await db.auth.getSession();currentUser=data.session?.user||null;updateAccountNav();if(currentUser){hideWelcomeGate();await ensureProfile();if(!$("resetPassword")?.classList.contains("active"))go("home");}else{showWelcomeGate();}}
+async function restore(){const {data}=await db.auth.getSession();currentUser=data.session?.user||null;updateAccountNav();if(currentUser){hideWelcomeGate();await ensureProfile();if(!$("resetPassword")?.classList.contains("active"))go(getLastPage());}else{showWelcomeGate();}}
 db.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;updateAccountNav();if(event==="PASSWORD_RECOVERY"){go("resetPassword");setStatus("resetPasswordStatus","Bitte gib jetzt dein neues Passwort ein.");}});
 restore();
 </script>
