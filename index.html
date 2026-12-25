@@ -884,6 +884,15 @@ body.welcome-gate-active #welcomeGate .welcome-expect{
 #welcomeGate .welcome-intro .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 #welcomeGate .welcome-heartline{margin-top:24px!important;padding-left:14px;border-left:2px solid #ff3658;color:#f0d99c!important;font:500 18px/1.5 'Playfair Display',Georgia,serif!important}
 @media(max-width:600px){#welcomeGate .welcome-choice{min-height:88svh;padding:130px 20px 34px;background-position:55% center!important}#welcomeGate .welcome-intro h1{font-size:clamp(42px,12vw,62px)}#welcomeGate .welcome-intro p{font-size:13px}#welcomeGate .welcome-heartline{font-size:16px!important}}
+
+/* Connect weekly romance feature */
+.connect-weekly-love{display:grid;grid-template-columns:minmax(180px,.72fr) minmax(0,1.28fr);gap:clamp(18px,4vw,42px);align-items:center;margin:26px 0 42px;padding:clamp(16px,3vw,30px);border:1px solid rgba(229,194,123,.55);border-radius:18px;background:linear-gradient(135deg,rgba(49,27,39,.96),rgba(17,15,24,.98));box-shadow:0 16px 42px rgba(0,0,0,.24)}
+.connect-weekly-love img{display:block;width:100%;aspect-ratio:2/3;max-height:430px;object-fit:cover;object-position:center;border-radius:12px;border:1px solid rgba(229,194,123,.45)}
+.connect-weekly-copy .eyebrow{color:#e5c27b}.connect-weekly-copy h2{margin:10px 0 12px;color:#fff4e8}.connect-weekly-copy p{max-width:520px;color:#eadfe2;font-size:14px;line-height:1.75}.connect-weekly-copy .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin-top:8px}
+.connect-weekly-credit{display:block;margin-top:12px;color:#c9b8bd;font-size:10px;line-height:1.5}
+@media(max-width:700px){.connect-weekly-love{grid-template-columns:minmax(112px,.78fr) minmax(0,1.22fr);gap:14px;padding:14px;margin:18px 0 28px}.connect-weekly-love img{max-height:310px}.connect-weekly-copy h2{font-size:25px}.connect-weekly-copy p{font-size:12px;line-height:1.6}.connect-weekly-copy .btn{padding:10px 12px;font-size:10px}}
+@media(max-width:390px){.connect-weekly-love{grid-template-columns:1fr}.connect-weekly-love img{width:min(100%,230px);margin:0 auto;max-height:300px}.connect-weekly-copy{text-align:center}}
+
 </style>
 <style id="connect-romantic-green-photo-refresh">
 /* Green romantic photo balance across Connect pages */
@@ -985,6 +994,16 @@ body.welcome-gate-active #welcomeGate .welcome-expect{
   </div>
   <div class="hero-photo" role="img" aria-label="Ein verliebtes Paar umarmt sich innig in einem blühenden grünen Garten"></div>
  </div>
+ <section class="connect-weekly-love" aria-label="Romantisches Bild der Woche">
+  <img src="https://images.pexels.com/photos/30871558/pexels-photo-30871558/free-photo-of-romantic-couple-embracing-nature-sunset.jpeg?auto=compress&dpr=1&h=1200&w=800" alt="Ein Paar hält sich bei Sonnenuntergang in einer grünen Landschaft an den Händen">
+  <div class="connect-weekly-copy">
+   <div class="eyebrow">CONNECT · EIN MOMENT FÜRS HERZ</div>
+   <h2>Ein Bild für dein Herz.</h2>
+   <p>Manchmal sagt ein einziger Augenblick mehr als tausend Worte. Lass dich inspirieren, träume ein wenig und entdecke, was Nähe und gemeinsame Momente so besonders macht.</p>
+   <a class="btn red" href="https://www.pexels.com/photo/romantic-couple-embracing-nature-sunset-30871558/" target="_blank" rel="noopener noreferrer">Foto ansehen &amp; herunterladen</a>
+   <small class="connect-weekly-credit">Foto: Alexander Mass · Pexels. Der Download erfolgt auf der Fotografen-Seite.</small>
+  </div>
+ </section>
 </section>
 <section id="login" class="page">
   <div class="panel" style="max-width:560px;margin:30px auto"><div class="eyebrow">Willkommen zurück</div><h2>Anmelden</h2><div class="field"><label>E-Mail</label><input id="loginEmail" type="email" autocomplete="email" placeholder="name@email.de"></div><div class="field"><label>Passwort</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Passwort"></div><button class="btn red" onclick="login()">Anmelden</button> <button class="btn ghost" onclick="go('register')">Konto erstellen</button><p style="margin:14px 0 0"><button class="btn ghost small" type="button" onclick="sendPasswordReset()">Passwort vergessen?</button></p><div id="loginStatus" class="status" aria-live="polite"></div></div>
