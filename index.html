@@ -1024,34 +1024,92 @@ body.welcome-gate-active #welcomeGate #welcomeMatch .btn{position:relative;z-ind
 
 
 <style id="connect-welcome-first-screen-fixed">
-/* Nur der erste Willkommensbildschirm: Paarfoto im Hintergrund, Text fest im Viewport. */
-body.welcome-gate-active{overflow:hidden!important}
+/* Erster Connect-Begrüßungsbildschirm: nur das Paarfoto, Text direkt darauf und fest im Viewport. */
+html:has(body.welcome-gate-active),
+body.welcome-gate-active{
+ width:100%;height:100%;min-height:100%;
+ margin:0!important;overflow:hidden!important;
+ overscroll-behavior:none!important;
+}
 body.welcome-gate-active #welcomeGate{
  position:fixed!important;inset:0!important;
- width:100vw!important;height:100svh!important;min-height:100svh!important;
- overflow:hidden!important;
+ display:block!important;width:100vw!important;height:100vh!important;height:100svh!important;
+ min-height:0!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;background:transparent!important;
 }
 body.welcome-gate-active #welcomeGate::before{
+ content:""!important;display:block!important;position:fixed!important;inset:0!important;
+ width:100vw!important;height:100vh!important;height:100svh!important;
  background-image:url('https://images.pexels.com/photos/30871558/pexels-photo-30871558/free-photo-of-romantic-couple-embracing-nature-sunset.jpeg?auto=compress&dpr=1&h=1200&w=1600')!important;
- background-size:cover!important;background-position:center 43%!important;
+ background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
+ filter:none!important;opacity:1!important;z-index:0!important;pointer-events:none!important;
 }
+body.welcome-gate-active #welcomeGate::after{display:none!important;content:none!important}
 body.welcome-gate-active #welcomeGate .welcome-shell{
- height:100svh!important;min-height:100svh!important;
- overflow:hidden!important;justify-content:space-between!important;
+ position:fixed!important;inset:0!important;z-index:2!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:0!important;
+ width:100vw!important;height:100vh!important;height:100svh!important;
+ min-height:0!important;max-width:none!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;background:transparent!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-brand{
+ position:fixed!important;top:22px!important;left:20px!important;z-index:4!important;
+ margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-language-control{
+ position:fixed!important;top:18px!important;right:18px!important;z-index:5!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-login-top{
+ position:fixed!important;top:68px!important;right:20px!important;z-index:4!important;
+ width:auto!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
 }
 body.welcome-gate-active #welcomeGate .welcome-choice{
- flex:1 1 auto!important;height:auto!important;min-height:0!important;
- overflow:hidden!important;justify-content:center!important;
- padding:clamp(96px,15vh,150px) clamp(18px,7vw,100px) 24px!important;
+ position:absolute!important;inset:0!important;z-index:2!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;height:100%!important;min-height:0!important;max-width:none!important;
+ margin:0!important;padding:100px 22px 24px!important;gap:0!important;
+ background:transparent!important;background-image:none!important;
+ border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
+ overflow:hidden!important;text-align:center!important;
 }
-body.welcome-gate-active #welcomeGate .welcome-intro{position:relative!important;transform:none!important}
+body.welcome-gate-active #welcomeGate .welcome-intro{
+ position:relative!important;z-index:3!important;transform:none!important;
+ width:min(100%,760px)!important;max-width:760px!important;margin:0 auto!important;padding:0!important;
+ background:transparent!important;background-image:none!important;
+ border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-intro .eyebrow,
+body.welcome-gate-active #welcomeGate .welcome-intro h1,
+body.welcome-gate-active #welcomeGate .welcome-intro p,
+body.welcome-gate-active #welcomeGate .welcome-heartline{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-intro h1{
+ font-size:clamp(38px,8vw,76px)!important;line-height:1.04!important;
+ text-shadow:0 2px 12px rgba(0,0,0,.8)!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-intro p{
+ max-width:620px!important;margin:12px auto 0!important;font-size:14px!important;line-height:1.6!important;
+ color:#fff!important;text-shadow:0 2px 8px rgba(0,0,0,.9)!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-heartline{
+ margin:18px auto 0!important;padding:0!important;border:0!important;
+ color:#fff!important;font-size:16px!important;text-shadow:0 2px 8px rgba(0,0,0,.9)!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-intro .hero-actions{
+ display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:10px!important;margin-top:22px!important;
+}
 @media(max-width:600px){
- body.welcome-gate-active #welcomeGate .welcome-shell{padding:70px 12px 12px!important}
- body.welcome-gate-active #welcomeGate .welcome-choice{padding:12px 10px 14px!important}
- body.welcome-gate-active #welcomeGate .welcome-choice .welcome-intro h1{font-size:clamp(34px,9vw,48px)!important;line-height:1.02!important}
- body.welcome-gate-active #welcomeGate .welcome-choice .welcome-intro p{font-size:12px!important;line-height:1.45!important;margin-top:8px!important}
- body.welcome-gate-active #welcomeGate .welcome-heartline{margin-top:12px!important;font-size:14px!important;line-height:1.35!important}
- body.welcome-gate-active #welcomeGate .welcome-intro .hero-actions{margin-top:14px!important}
+ body.welcome-gate-active #welcomeGate .welcome-brand{top:15px!important;left:14px!important}
+ body.welcome-gate-active #welcomeGate .welcome-language-control{top:12px!important;right:12px!important}
+ body.welcome-gate-active #welcomeGate .welcome-login-top{top:56px!important;right:14px!important}
+ body.welcome-gate-active #welcomeGate .welcome-choice{padding:90px 16px 18px!important}
+ body.welcome-gate-active #welcomeGate .welcome-intro h1{font-size:clamp(34px,9vw,48px)!important;line-height:1.05!important}
+ body.welcome-gate-active #welcomeGate .welcome-intro p{font-size:12px!important;line-height:1.45!important;margin-top:9px!important}
+ body.welcome-gate-active #welcomeGate .welcome-heartline{font-size:14px!important;line-height:1.4!important;margin-top:12px!important}
+ body.welcome-gate-active #welcomeGate .welcome-intro .hero-actions{margin-top:16px!important}
 }
 </style>
 
