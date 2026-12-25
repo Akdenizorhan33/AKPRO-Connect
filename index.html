@@ -498,7 +498,7 @@ footer{border-color:rgba(108,225,255,.3);color:#aabbd4}
    <label class="profile-consent"><input id="profileLifestyleVisible" type="checkbox"><span>Diese freiwilligen Lebensstil-Angaben in meinem öffentlichen Connect-Profil anzeigen.</span></label>
   </div>
   <div class="profile-section"><div class="profile-section-title"><span>05</span><div><h3>Dein Intro-Video</h3><p>Ein kurzer persönlicher Gruß kann den ersten Kontakt leichter machen.</p></div></div>
-   <div class="field"><label>Video auswählen (MP4 oder WebM, maximal 50 MB)</label><input id="profileIntroVideo" type="file" accept="video/mp4,video/webm"></div>
+   <div class="field"><label>Video auswählen (MP4 oder WebM, maximal 50 MB)</label><input id="profileIntroVideo" type="file" accept="video/mp4,video/webm" onchange="previewProfileIntroVideo()"></div>
    <video id="profileIntroPreview" class="profile-intro-preview hidden" controls playsinline preload="metadata"></video>
    <label class="profile-consent"><input id="profileIntroVisible" type="checkbox"><span>Mein Intro-Video im Connect-Profil für andere Mitglieder anzeigen.</span></label>
    <p class="profile-private-note">Das Intro-Video wird in deinem Connect-Profil gezeigt. Bitte lade nur ein Video hoch, das du mit anderen Mitgliedern teilen möchtest.</p>
