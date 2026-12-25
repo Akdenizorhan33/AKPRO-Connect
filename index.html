@@ -475,7 +475,7 @@ footer{border-color:rgba(108,225,255,.3);color:#aabbd4}
    </div>
    <div class="field"><label>Über mich</label><textarea id="profileAbout" maxlength="700" placeholder="Was macht dich aus? Was ist dir im Leben wichtig?"></textarea></div>
    <div class="field"><label>Interessen</label><input id="profileInterests" maxlength="250" placeholder="Musik, Reisen, Sport …"></div>
-   <div class="field"><label>Profilfoto</label><div class="row"><input id="profileImage" type="file" accept="image/*" onchange="previewProfilePhoto(this)" style="flex:1;min-width:180px"><button type="button" class="btn ghost small" onclick="$(\'profileCamera\').click()">Mit Kamera aufnehmen</button></div><input id="profileCamera" type="file" accept="image/*" capture="user" hidden onchange="captureProfilePhoto(this)"><small class="muted">Wähle ein vorhandenes Foto oder nimm direkt ein neues mit der Frontkamera auf.</small></div>
+   <div class="field"><label>Profilfoto</label><div class="row"><input id="profileImage" type="file" accept="image/*" onchange="previewProfilePhoto(this)" style="flex:1;min-width:180px"><button type="button" class="btn ghost small" onclick="document.getElementById('profileCamera').click()">Mit Kamera aufnehmen</button></div><input id="profileCamera" type="file" accept="image/*" capture="user" hidden onchange="captureProfilePhoto(this)"><small class="muted">Wähle ein vorhandenes Foto oder nimm direkt ein neues mit der Frontkamera auf.</small></div>
   </div>
   <div class="profile-section"><div class="profile-section-title"><span>02</span><div><h3>Deine Persönlichkeit</h3><p>Tippe auf alles, was zu dir passt. Mehrfachauswahl ist möglich.</p></div></div>
    <div class="profile-tag-list" data-profile-tag-group="personality">
