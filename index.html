@@ -912,10 +912,6 @@ body.welcome-gate-active #welcomeGate .welcome-expect{
 }
 #home>.hero .hero-photo{background-image:url('https://images.pexels.com/photos/30372704/pexels-photo-30372704/free-photo-of-romantic-couple-embracing-in-lush-garden.jpeg?auto=compress&dpr=1&h=750&w=1260')!important;background-position:center 34%!important;background-size:cover!important;background-repeat:no-repeat!important;}
 </style>
-<style id="connect-hide-gender-followup-photo">
-/* Keep the Mann/Frau follow-up choice, but remove its sample portrait only. */
-#welcomeMatchPhoto{display:none!important}
-</style>
 </head>
 <body class="welcome-gate-active">
 
@@ -1084,29 +1080,9 @@ function hideWelcomeGate(){document.body.classList.remove("welcome-gate-active")
 function selectWelcomeGender(gender){
  const photo=$("welcomeMatchPhoto"),title=$("welcomeMatchTitle");
  if(!photo||!title)return;
- const portraits={
-  woman:[
-   "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1000&q=88",
-   "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1000&q=88",
-   "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=88",
-   "https://images.unsplash.com/photo-1529139574466-a303027c1d8?auto=format&fit=crop&w=1000&q=88"
-  ],
-  man:[
-   "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=88",
-   "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1000&q=88",
-   "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1000&q=88",
-   "https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=1000&q=88"
-  ]
- };
- const choices=portraits[gender==="woman"?"man":"woman"];
- const key="connectLastWelcomePortrait_"+gender;
- let last="";
- try{last=sessionStorage.getItem(key)||"";}catch(e){}
- const available=choices.filter(url=>url!==last);
- const selected=available[Math.floor(Math.random()*available.length)]||choices[0];
- try{sessionStorage.setItem(key,selected);}catch(e){}
- photo.src=selected;
- photo.alt=gender==="woman"?"Natürliches Beispielporträt eines Mannes":"Natürliches Beispielporträt einer Frau";
+ photo.src="https://images.pexels.com/photos/2495629/pexels-photo-2495629.jpeg?auto=compress&cs=tinysrgb&w=1200";
+ photo.alt="Ein erwachsenes Paar sitzt eng umschlungen auf dem Schoß des Mannes.";
+ photo.style.display="block";
  title.textContent="Das könnte dein Match sein.";
  document.querySelector(".welcome-choice")?.classList.add("hidden");
  document.querySelector(".welcome-expect")?.classList.add("hidden");
