@@ -963,6 +963,63 @@ body.welcome-gate-active #welcomeGate .welcome-choice{
  #welcomeGate .welcome-match-frame{width:min(58vw,190px)!important;aspect-ratio:3/4!important;}
 }
 </style>
+
+<style id="connect-welcome-photo-refresh">
+/* Nur Bildwelt und Foto-Komposition des Willkommensablaufs. */
+body.welcome-gate-active #welcomeGate::before{
+ background-image:url('https://images.pexels.com/photos/30871558/pexels-photo-30871558/free-photo-of-romantic-couple-embracing-nature-sunset.jpeg?auto=compress&dpr=1&h=1200&w=1600')!important;
+ background-size:cover!important;background-position:center 43%!important;
+ filter:brightness(.76) saturate(1.12)!important;
+}
+body.welcome-gate-active #welcomeGate::after{
+ background:linear-gradient(90deg,rgba(8,7,10,.56),rgba(8,7,10,.12) 76%),linear-gradient(0deg,rgba(8,7,10,.72),rgba(8,7,10,.08) 72%)!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-choice{
+ background:transparent!important;backdrop-filter:none!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-intro{
+ max-width:700px!important;padding:clamp(18px,3vw,30px)!important;
+ background:linear-gradient(90deg,rgba(8,7,10,.56),rgba(8,7,10,.18))!important;
+ border:0!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-intro h1,
+body.welcome-gate-active #welcomeGate .welcome-intro p,
+body.welcome-gate-active #welcomeGate .welcome-heartline{
+ color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.92)!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-intro p{font-weight:600!important;line-height:1.7!important}
+body.welcome-gate-active #welcomeGate .welcome-match{
+ position:relative!important;isolation:isolate!important;
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ justify-content:center!important;gap:12px!important;
+ width:100%!important;max-width:none!important;min-height:calc(100svh - 110px)!important;
+ margin:0!important;padding:clamp(90px,14vh,150px) clamp(18px,7vw,100px) 36px!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+body.welcome-gate-active #welcomeGate #welcomeMatch::after{
+ content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(90deg,rgba(5,5,8,.60),rgba(5,5,8,.12) 82%),linear-gradient(0deg,rgba(5,5,8,.68),rgba(5,5,8,.04) 76%);
+}
+body.welcome-gate-active #welcomeGate #welcomeMatch>*:not(.welcome-match-frame){position:relative;z-index:2;max-width:min(680px,100%);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.95)}
+body.welcome-gate-active #welcomeGate #welcomeMatch h2{color:#fff;font-size:clamp(32px,5vw,58px);margin:0 0 8px}
+body.welcome-gate-active #welcomeGate #welcomeMatch .welcome-match-title,
+body.welcome-gate-active #welcomeGate #welcomeMatch .welcome-match-note{color:#fff;font-weight:600}
+body.welcome-gate-active #welcomeGate #welcomeMatch .welcome-match-frame{
+ position:fixed!important;inset:0!important;z-index:0!important;
+ width:100vw!important;height:100svh!important;max-width:none!important;
+ aspect-ratio:auto!important;margin:0!important;border-radius:0!important;overflow:hidden!important;
+}
+body.welcome-gate-active #welcomeGate #welcomeMatch .welcome-match-photo{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center 32%!important;
+}
+body.welcome-gate-active #welcomeGate #welcomeMatch .btn{position:relative;z-index:3;text-shadow:none}
+@media(max-width:600px){
+ body.welcome-gate-active #welcomeGate .welcome-intro{padding:16px!important;background:rgba(8,7,10,.40)!important}
+ body.welcome-gate-active #welcomeGate #welcomeMatch{padding:100px 18px 26px!important;min-height:calc(100svh - 90px)!important}
+ body.welcome-gate-active #welcomeGate #welcomeMatch .welcome-match-photo{object-position:center 28%!important}
+}
+</style>
 </head>
 <body class="welcome-gate-active">
 
@@ -1159,15 +1216,31 @@ function hideWelcomeGate(){document.body.classList.remove("welcome-gate-active")
 function selectWelcomeGender(gender){
  const photo=$("welcomeMatchPhoto"),title=$("welcomeMatchTitle");
  if(!photo||!title)return;
- if(gender==="man"){
-  photo.src="https://images.pexels.com/photos/13840570/pexels-photo-13840570.jpeg?auto=compress&cs=tinysrgb&w=1800";
-  photo.alt="Erwachsene Frau in einem eleganten roten Outfit in einer grünen Naturkulisse.";
-  title.textContent="Das könnte deine Partnerin sein.";
- }else{
-  photo.src="https://images.pexels.com/photos/25329320/pexels-photo-25329320.jpeg?auto=compress&cs=tinysrgb&w=1800";
-  photo.alt="Erwachsener Mann in einem ausdrucksstarken Porträt.";
-  title.textContent="Das könnte dein Partner sein.";
- }
+ const portraits={
+  woman:[
+   ["35330977","Eine erwachsene Frau in natürlichem Licht."],
+   ["34030495","Eine erwachsene Frau in einem grünen Garten."],
+   ["29975967","Eine erwachsene Frau an einem Baum in der Natur."],
+   ["33503099","Eine erwachsene Frau in einem sonnigen Garten."]
+  ],
+  man:[
+   ["39998098","Ein erwachsener Mann im natürlichen Außenlicht."],
+   ["32819570","Ein erwachsener Mann in einer grünen Naturkulisse."],
+   ["5088236","Ein erwachsener Mann in einem sonnigen Park."],
+   ["35529891","Ein erwachsener Mann inmitten von Grün."]
+  ]
+ };
+ const group=gender==="man"?"woman":"man";
+ const list=portraits[group];
+ const key="connect-welcome-last-"+group;
+ let last=-1;try{last=Number(sessionStorage.getItem(key)??-1)}catch(e){}
+ let index=Math.floor(Math.random()*list.length);
+ if(list.length>1&&index===last)index=(index+1+Math.floor(Math.random()*(list.length-1)))%list.length;
+ try{sessionStorage.setItem(key,String(index))}catch(e){}
+ const [id,description]=list[index];
+ photo.src="https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+".jpeg?auto=compress&cs=tinysrgb&w=1800";
+ photo.alt=description;
+ title.textContent=gender==="man"?"Das könnte deine Partnerin sein.":"Das könnte dein Partner sein.";
  $("welcomeGenderStep")?.classList.add("hidden");
  $("welcomeMatch")?.classList.remove("hidden");
 }
