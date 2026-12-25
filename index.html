@@ -1021,23 +1021,7 @@ body.welcome-gate-active #welcomeGate #welcomeMatch .btn{position:relative;z-ind
 }
 </style>
 
-<style id="connect-welcome-visibility-final">
-/* Finaler Sichtbarkeits-Fix: versteckte Welcome-Schritte dürfen nie mitgerendert werden. */
-body.welcome-gate-active #welcomeGate #welcomeGenderStep.hidden,
-body.welcome-gate-active #welcomeGate #welcomeMatch.hidden{
- display:none!important;
-}
-body.welcome-gate-active #welcomeGate #welcomeGenderStep:not(.hidden),
-body.welcome-gate-active #welcomeGate #welcomeMatch:not(.hidden){
- display:flex!important;
-}
-body.welcome-gate-active #welcomeGate .welcome-choice.hidden{
- display:none!important;
-}
-body.welcome-gate-active #welcomeGate .welcome-choice:not(.hidden){
- display:flex!important;
-}
-</style>
+
 </head>
 <body class="welcome-gate-active">
 
