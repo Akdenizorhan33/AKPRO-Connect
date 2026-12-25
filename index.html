@@ -1218,31 +1218,15 @@ function hideWelcomeGate(){document.body.classList.remove("welcome-gate-active")
 function selectWelcomeGender(gender){
  const photo=$("welcomeMatchPhoto"),title=$("welcomeMatchTitle");
  if(!photo||!title)return;
- const portraits={
-  woman:[
-   ["35330977","Eine erwachsene Frau in natürlichem Licht."],
-   ["34030495","Eine erwachsene Frau in einem grünen Garten."],
-   ["29975967","Eine erwachsene Frau an einem Baum in der Natur."],
-   ["33503099","Eine erwachsene Frau in einem sonnigen Garten."]
-  ],
-  man:[
-   ["39998098","Ein erwachsener Mann im natürlichen Außenlicht."],
-   ["32819570","Ein erwachsener Mann in einer grünen Naturkulisse."],
-   ["5088236","Ein erwachsener Mann in einem sonnigen Park."],
-   ["35529891","Ein erwachsener Mann inmitten von Grün."]
-  ]
- };
- const group=gender==="man"?"woman":"man";
- const list=portraits[group];
- const key="connect-welcome-last-"+group;
- let last=-1;try{last=Number(sessionStorage.getItem(key)??-1)}catch(e){}
- let index=Math.floor(Math.random()*list.length);
- if(list.length>1&&index===last)index=(index+1+Math.floor(Math.random()*(list.length-1)))%list.length;
- try{sessionStorage.setItem(key,String(index))}catch(e){}
- const [id,description]=list[index];
- photo.src="https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+".jpeg?auto=compress&cs=tinysrgb&w=1800";
- photo.alt=description;
- title.textContent=gender==="man"?"Das könnte deine Partnerin sein.":"Das könnte dein Partner sein.";
+ if(gender==="man"){
+  photo.src="https://images.pexels.com/photos/13840570/pexels-photo-13840570.jpeg?auto=compress&cs=tinysrgb&w=1800";
+  photo.alt="Erwachsene Frau in einem eleganten roten Outfit in einer grünen Naturkulisse.";
+  title.textContent="Das könnte deine Partnerin sein.";
+ }else{
+  photo.src="https://images.pexels.com/photos/25329320/pexels-photo-25329320.jpeg?auto=compress&cs=tinysrgb&w=1800";
+  photo.alt="Erwachsener Mann in einem ausdrucksstarken Porträt.";
+  title.textContent="Das könnte dein Partner sein.";
+ }
  $("welcomeGenderStep")?.classList.add("hidden");
  $("welcomeMatch")?.classList.remove("hidden");
 }
