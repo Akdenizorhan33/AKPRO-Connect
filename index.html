@@ -119,7 +119,7 @@ body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-i
 .welcome-gender:hover,.welcome-gender:focus-visible{border-color:var(--red2);outline:none;box-shadow:0 0 0 2px rgba(255,54,88,.18)}
 .welcome-match{width:min(100%,510px);padding:13px;border:1px solid rgba(216,181,107,.58);background:linear-gradient(145deg,rgba(34,23,31,.96),rgba(15,12,16,.98));box-shadow:var(--shadow);text-align:center}
 .welcome-match h2{font-size:clamp(23px,4vw,30px);margin:4px 0 11px;color:var(--gold2)}
-.welcome-match-photo{display:block;width:100%;height:clamp(190px,42vw,285px);object-fit:cover;object-position:center 38%;border:1px solid rgba(240,217,156,.45)}
+.welcome-match-photo{display:block;width:auto;max-width:100%;height:auto;max-height:62vh;object-fit:contain;object-position:center;background:#08080b;border:1px solid rgba(240,217,156,.45);margin:0 auto}
 .welcome-match-title{font:600 clamp(21px,4vw,28px) 'Playfair Display',Georgia,serif;color:#fff;margin:12px 0 5px}
 .welcome-match-note{font-size:11px;line-height:1.5;margin:0 auto 13px;max-width:430px}
 .welcome-register{width:100%;min-height:52px;font-size:14px;letter-spacing:.5px}
@@ -927,11 +927,28 @@ body.welcome-gate-active #welcomeGate .welcome-expect{
     <p>Schön, dass du da bist. Manchmal beginnt etwas Besonderes mit einem einzigen Hallo. Connect bringt erwachsene Menschen zusammen, die neue Nähe, gemeinsame Interessen und echte Gespräche suchen.</p>
     <p>Zeig dich mit deinen Fotos, erzähle deine Geschichte und entdecke Menschen in deinem eigenen Tempo – offen, respektvoll und ohne Druck. Die Registrierung ist kostenlos. Du entscheidest selbst, was du teilst und wen du kennenlernst.</p>
     <div class="hero-actions">
-     <button class="btn red" type="button" onclick="openWelcomeRegistration()">Kostenlos registrieren</button>
+     <button class="btn red" type="button" onclick="showWelcomeGenderStep()">Kostenlos registrieren</button>
      <button class="btn ghost" type="button" onclick="openWelcomeLogin()">Ich habe schon ein Konto</button>
     </div>
     <p class="welcome-heartline">Vielleicht wartet hier ein Mensch, mit dem aus einem ersten Gespräch etwas Wunderschönes wird.</p>
    </div>
+  </div>
+  <div id="welcomeGenderStep" class="welcome-match hidden">
+   <h2>Mann oder Frau?</h2>
+   <p class="welcome-match-note">Wie möchtest du dich bei Connect zeigen?</p>
+   <div class="welcome-gender-options">
+    <button class="welcome-gender" type="button" onclick="selectWelcomeGender('woman')">Ich bin eine Frau</button>
+    <button class="welcome-gender" type="button" onclick="selectWelcomeGender('man')">Ich bin ein Mann</button>
+   </div>
+   <button class="btn ghost" type="button" onclick="showWelcomeGate()">Zurück</button>
+  </div>
+  <div id="welcomeMatch" class="welcome-match hidden">
+   <h2>Ein Gefühl von Nähe.</h2>
+   <img id="welcomeMatchPhoto" class="welcome-match-photo" src="https://images.pexels.com/photos/8158395/pexels-photo-8158395.jpeg?auto=compress&cs=tinysrgb&w=1800&dpr=2" alt="Erwachsenes Paar in inniger Umarmung; die Frau sitzt auf dem Schoß des Mannes.">
+   <p id="welcomeMatchTitle" class="welcome-match-title">Vielleicht beginnt hier eure Geschichte.</p>
+   <p class="welcome-match-note">Lerne Menschen kennen, die Nähe, Vertrauen und echte Begegnungen suchen.</p>
+   <button class="btn red welcome-register" type="button" onclick="openWelcomeRegistration()">Jetzt kostenlos registrieren</button>
+   <button class="btn ghost" type="button" onclick="showWelcomeGenderStep()">Zurück</button>
   </div>
  </div>
 </section>
@@ -1075,17 +1092,16 @@ async function loadRegistrationFeedPreview(){
   return '<article class="welcome-feed-card">'+media+'<div><strong>'+esc(post.username||"Connect Mitglied")+'</strong><small>'+esc(post.text||"Ein Moment aus dem Connect Feed")+'</small></div></article>';
  }).join("");
 }
-function showWelcomeGate(){document.querySelector(".welcome-choice")?.classList.remove("hidden");$("welcomeMatch")?.classList.add("hidden");document.querySelector(".welcome-expect")?.classList.remove("hidden");document.body.classList.add("welcome-gate-active");$("welcomeGate")?.classList.remove("hidden");}
+function showWelcomeGate(){document.querySelector(".welcome-choice")?.classList.remove("hidden");$("welcomeGenderStep")?.classList.add("hidden");$("welcomeMatch")?.classList.add("hidden");document.body.classList.add("welcome-gate-active");$("welcomeGate")?.classList.remove("hidden");}
+function showWelcomeGenderStep(){document.querySelector(".welcome-choice")?.classList.add("hidden");$("welcomeMatch")?.classList.add("hidden");$("welcomeGenderStep")?.classList.remove("hidden");}
 function hideWelcomeGate(){document.body.classList.remove("welcome-gate-active");$("welcomeGate")?.classList.add("hidden");}
 function selectWelcomeGender(gender){
  const photo=$("welcomeMatchPhoto"),title=$("welcomeMatchTitle");
  if(!photo||!title)return;
- photo.src="https://images.pexels.com/photos/2495629/pexels-photo-2495629.jpeg?auto=compress&cs=tinysrgb&w=1200";
- photo.alt="Ein erwachsenes Paar sitzt eng umschlungen auf dem Schoß des Mannes.";
- photo.style.display="block";
+ photo.src="https://images.pexels.com/photos/8158395/pexels-photo-8158395.jpeg?auto=compress&cs=tinysrgb&w=1800&dpr=2";
+ photo.alt="Erwachsenes Paar in inniger Umarmung; die Frau sitzt auf dem Schoß des Mannes.";
  title.textContent="Das könnte dein Match sein.";
- document.querySelector(".welcome-choice")?.classList.add("hidden");
- document.querySelector(".welcome-expect")?.classList.add("hidden");
+ $("welcomeGenderStep")?.classList.add("hidden");
  $("welcomeMatch")?.classList.remove("hidden");
 }
 function openWelcomeRegistration(){hideWelcomeGate();go("register");}
