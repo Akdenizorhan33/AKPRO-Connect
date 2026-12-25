@@ -743,7 +743,7 @@ body.welcome-gate-active #welcomeGate::before{
   width:100vw;
   height:100vh;
   height:100svh;
-  background-image:url('https://images.pexels.com/photos/32532553/pexels-photo-32532553.jpeg?auto=compress&cs=tinysrgb&w=1800');
+  background-image:url('https://images.pexels.com/photos/13840570/pexels-photo-13840570.jpeg?auto=compress&cs=tinysrgb&w=1800');
   background-size:cover;
   background-position:center 42%;
   background-repeat:no-repeat;
@@ -923,7 +923,7 @@ body.welcome-gate-active #welcomeGate .welcome-choice{
 <style id="connect-welcome-final-clean">
 /* One source of truth for the first welcome screen image. */
 body.welcome-gate-active #welcomeGate::before{
- background-image:url('https://images.pexels.com/photos/32532553/pexels-photo-32532553.jpeg?auto=compress&cs=tinysrgb&w=1800')!important;
+ background-image:url('https://images.pexels.com/photos/13840570/pexels-photo-13840570.jpeg?auto=compress&cs=tinysrgb&w=1800')!important;
  background-size:cover!important;background-position:center 42%!important;background-repeat:no-repeat!important;
  filter:brightness(1.08) saturate(1.08)!important;
 }
@@ -933,6 +933,35 @@ body.welcome-gate-active #welcomeGate::before{
 }
 #welcomeGate .welcome-match-frame{aspect-ratio:9/16;width:min(100%,360px);height:min(62svh,640px);}
 #welcomeGate .welcome-match-photo{width:100%;height:100%;object-fit:contain;object-position:center;}
+</style>
+
+<style id="connect-welcome-final-clean-v2">
+/* CONNECT welcome: one clear background source, no old image layers. */
+body.welcome-gate-active #welcomeGate::before{
+ background-image:url('https://images.pexels.com/photos/13840570/pexels-photo-13840570.jpeg?auto=compress&cs=tinysrgb&w=1800')!important;
+ background-size:cover!important;background-position:center 34%!important;background-repeat:no-repeat!important;
+ filter:brightness(.72) saturate(1.08)!important;
+}
+body.welcome-gate-active #welcomeGate::after{
+ background:linear-gradient(90deg,rgba(8,7,10,.48),rgba(8,7,10,.08) 78%),linear-gradient(0deg,rgba(8,7,10,.68),rgba(8,7,10,.08) 72%)!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-choice{
+ background:linear-gradient(90deg,rgba(8,7,10,.42),rgba(8,7,10,.05) 80%)!important;
+ background-color:transparent!important;
+}
+#welcomeGate .welcome-match{width:min(100%,520px)!important;margin:0 auto!important;padding:14px!important;}
+#welcomeGate .welcome-match-frame{
+ width:min(48vw,230px)!important;height:auto!important;aspect-ratio:3/4!important;
+ margin:10px auto!important;overflow:hidden!important;border-radius:12px!important;
+}
+#welcomeGate .welcome-match-photo{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center 28%!important;
+}
+@media(max-width:600px){
+ #welcomeGate .welcome-match{width:min(100%,420px)!important;padding:10px!important;}
+ #welcomeGate .welcome-match-frame{width:min(58vw,190px)!important;aspect-ratio:3/4!important;}
+}
 </style>
 </head>
 <body class="welcome-gate-active">
@@ -966,7 +995,7 @@ body.welcome-gate-active #welcomeGate::before{
   </div>
   <div id="welcomeMatch" class="welcome-match hidden">
    <h2>Ein Gefühl von Nähe.</h2>
-   <div class="welcome-match-frame"><img id="welcomeMatchPhoto" class="welcome-match-photo" src="https://images.pexels.com/photos/32532553/pexels-photo-32532553.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Erwachsenes erwachsenes Paar küsst sich innig in einem sonnenbeschienenen Feld."></div>
+   <div class="welcome-match-frame"><img id="welcomeMatchPhoto" class="welcome-match-photo" src="https://images.pexels.com/photos/13840570/pexels-photo-13840570.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Erwachsenes erwachsenes Paar küsst sich innig in einem sonnenbeschienenen Feld."></div>
    <p id="welcomeMatchTitle" class="welcome-match-title">Vielleicht beginnt hier eure Geschichte.</p>
    <p class="welcome-match-note">Lerne Menschen kennen, die Nähe, Vertrauen und echte Begegnungen suchen.</p>
    <button class="btn red welcome-register" type="button" onclick="openWelcomeRegistration()">Jetzt kostenlos registrieren</button>
@@ -1130,9 +1159,15 @@ function hideWelcomeGate(){document.body.classList.remove("welcome-gate-active")
 function selectWelcomeGender(gender){
  const photo=$("welcomeMatchPhoto"),title=$("welcomeMatchTitle");
  if(!photo||!title)return;
- photo.src="https://images.pexels.com/photos/32532553/pexels-photo-32532553.jpeg?auto=compress&cs=tinysrgb&w=1800";
- photo.alt="Erwachsenes erwachsenes Paar küsst sich innig in einem sonnenbeschienenen Feld.";
- title.textContent="Das könnte dein Partner sein.";
+ if(gender==="man"){
+  photo.src="https://images.pexels.com/photos/13840570/pexels-photo-13840570.jpeg?auto=compress&cs=tinysrgb&w=1800";
+  photo.alt="Erwachsene Frau in einem eleganten roten Outfit in einer grünen Naturkulisse.";
+  title.textContent="Das könnte deine Partnerin sein.";
+ }else{
+  photo.src="https://images.pexels.com/photos/25329320/pexels-photo-25329320.jpeg?auto=compress&cs=tinysrgb&w=1800";
+  photo.alt="Erwachsener Mann in einem ausdrucksstarken Porträt.";
+  title.textContent="Das könnte dein Partner sein.";
+ }
  $("welcomeGenderStep")?.classList.add("hidden");
  $("welcomeMatch")?.classList.remove("hidden");
 }
