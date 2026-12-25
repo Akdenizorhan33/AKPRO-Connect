@@ -743,7 +743,7 @@ body.welcome-gate-active #welcomeGate::before{
   width:100vw;
   height:100vh;
   height:100svh;
-  background-image:url('https://images.pexels.com/photos/13840570/pexels-photo-13840570.jpeg?auto=compress&cs=tinysrgb&w=1800');
+  background-image:url('https://images.pexels.com/photos/30871558/pexels-photo-30871558/free-photo-of-romantic-couple-embracing-nature-sunset.jpeg?auto=compress&dpr=1&h=1200&w=1600');
   background-size:cover;
   background-position:center 42%;
   background-repeat:no-repeat;
@@ -923,7 +923,7 @@ body.welcome-gate-active #welcomeGate .welcome-choice{
 <style id="connect-welcome-final-clean">
 /* One source of truth for the first welcome screen image. */
 body.welcome-gate-active #welcomeGate::before{
- background-image:url('https://images.pexels.com/photos/13840570/pexels-photo-13840570.jpeg?auto=compress&cs=tinysrgb&w=1800')!important;
+ background-image:url('https://images.pexels.com/photos/30871558/pexels-photo-30871558/free-photo-of-romantic-couple-embracing-nature-sunset.jpeg?auto=compress&dpr=1&h=1200&w=1600')!important;
  background-size:cover!important;background-position:center 42%!important;background-repeat:no-repeat!important;
  filter:brightness(1.08) saturate(1.08)!important;
 }
@@ -938,7 +938,7 @@ body.welcome-gate-active #welcomeGate::before{
 <style id="connect-welcome-final-clean-v2">
 /* CONNECT welcome: one clear background source, no old image layers. */
 body.welcome-gate-active #welcomeGate::before{
- background-image:url('https://images.pexels.com/photos/13840570/pexels-photo-13840570.jpeg?auto=compress&cs=tinysrgb&w=1800')!important;
+ background-image:url('https://images.pexels.com/photos/30871558/pexels-photo-30871558/free-photo-of-romantic-couple-embracing-nature-sunset.jpeg?auto=compress&dpr=1&h=1200&w=1600')!important;
  background-size:cover!important;background-position:center 34%!important;background-repeat:no-repeat!important;
  filter:brightness(.72) saturate(1.08)!important;
 }
@@ -1021,6 +1021,39 @@ body.welcome-gate-active #welcomeGate #welcomeMatch .btn{position:relative;z-ind
 }
 </style>
 
+
+
+<style id="connect-welcome-first-screen-fixed">
+/* Nur der erste Willkommensbildschirm: Paarfoto im Hintergrund, Text fest im Viewport. */
+body.welcome-gate-active{overflow:hidden!important}
+body.welcome-gate-active #welcomeGate{
+ position:fixed!important;inset:0!important;
+ width:100vw!important;height:100svh!important;min-height:100svh!important;
+ overflow:hidden!important;
+}
+body.welcome-gate-active #welcomeGate::before{
+ background-image:url('https://images.pexels.com/photos/30871558/pexels-photo-30871558/free-photo-of-romantic-couple-embracing-nature-sunset.jpeg?auto=compress&dpr=1&h=1200&w=1600')!important;
+ background-size:cover!important;background-position:center 43%!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-shell{
+ height:100svh!important;min-height:100svh!important;
+ overflow:hidden!important;justify-content:space-between!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-choice{
+ flex:1 1 auto!important;height:auto!important;min-height:0!important;
+ overflow:hidden!important;justify-content:center!important;
+ padding:clamp(96px,15vh,150px) clamp(18px,7vw,100px) 24px!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-intro{position:relative!important;transform:none!important}
+@media(max-width:600px){
+ body.welcome-gate-active #welcomeGate .welcome-shell{padding:70px 12px 12px!important}
+ body.welcome-gate-active #welcomeGate .welcome-choice{padding:12px 10px 14px!important}
+ body.welcome-gate-active #welcomeGate .welcome-choice .welcome-intro h1{font-size:clamp(34px,9vw,48px)!important;line-height:1.02!important}
+ body.welcome-gate-active #welcomeGate .welcome-choice .welcome-intro p{font-size:12px!important;line-height:1.45!important;margin-top:8px!important}
+ body.welcome-gate-active #welcomeGate .welcome-heartline{margin-top:12px!important;font-size:14px!important;line-height:1.35!important}
+ body.welcome-gate-active #welcomeGate .welcome-intro .hero-actions{margin-top:14px!important}
+}
+</style>
 
 </head>
 <body class="welcome-gate-active">
