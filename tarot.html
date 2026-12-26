@@ -43,6 +43,26 @@ h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif}h1{font-size:clam
 .spread{max-width:980px;margin:55px auto 0;padding:28px 20px;border:1px solid #d8b46c77;background:linear-gradient(145deg,#291632aa,#120b19)}.spread-head{text-align:center}.spread-head h2{font-size:clamp(34px,5vw,48px);font-weight:500;color:var(--gold2);margin:10px 0}.spread-head p{color:var(--muted);line-height:1.7}.spread-results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.spread-result{border:1px solid #d8b46c66;background:#100817aa;padding:20px 16px;text-align:center;min-height:180px}.spread-result small{color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;font-size:10px}.spread-result h3{font-size:27px;color:var(--gold2);margin:10px 0}.spread-result p{font-size:13px;line-height:1.7;color:#e0d1df}.spread-results:empty{display:none}.spread .btn{margin-top:12px}@media(max-width:600px){.spread-results{grid-template-columns:1fr}.spread-result{min-height:unset}}
 .love-spread{max-width:980px;margin:24px auto 0;padding:28px 20px;border:1px solid #d8b46c77;background:linear-gradient(145deg,#32152dcc,#120b19)}.love-spread .spread-head h2{color:#f4c6df}.love-spread .spread-result{border-color:#b86d9a77}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:48px 0 0}.feature{border:1px solid #d8b46c77;background:linear-gradient(145deg,#291632cc,#120b19);padding:23px;min-height:145px}.feature .ico{font-size:28px;color:var(--gold2)}.feature h3{font-size:25px;color:var(--gold2);margin:9px 0 3px}.feature p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
 footer{border-top:1px solid #d8b46c44;margin-top:45px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;color:#bfaec2;font-size:11px}
+
+/* Premium Magazin-Bildwelten */
+.hero{overflow:visible}
+.hero:before{background:linear-gradient(90deg,#100817f2 0%,#100817c9 42%,#10081730 100%),url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;opacity:.95}
+.hero:after{content:"";position:absolute;inset:0 0 0 30%;z-index:0;pointer-events:none;background:linear-gradient(90deg,#100817 0%,transparent 55%),radial-gradient(ellipse at 70% 45%,transparent 10%,#10081755 100%)}
+.copy,.stage{z-index:1}
+.reading{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#160b20ed,#1c1025d9),url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1500&q=80') center/cover}
+.reading:before,.spread:before,.love-spread:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.spread,.love-spread{position:relative;isolation:isolate;overflow:hidden;background-size:cover;background-position:center}
+.spread{background-image:linear-gradient(90deg,#160b20eF,#1b1024d9),url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1600&q=85')}
+.love-spread{background-image:linear-gradient(90deg,#1b0c1beF,#241020d9),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1600&q=85')}
+.spread-head,.spread-results{position:relative;z-index:1}
+.feature{position:relative;isolation:isolate;overflow:hidden;background-position:center;background-size:cover}
+.feature:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(145deg,#1a0d22eF,#100817d9)}
+.feature:nth-child(1){background-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=80')}
+.feature:nth-child(2){background-image:url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80')}
+.feature:nth-child(3){background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80')}
+.lead{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:760px){.hero:before{inset:0;background-position:58% center}.hero:after{inset:0;background:linear-gradient(180deg,#100817b8,#100817ee 62%,#100817f5)}.copy{padding:10px 4px}.lead{max-width:560px;font-size:15px;line-height:1.9}.stage{z-index:1}}
+
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:8px;padding-top:38px}.hero:before{inset:0}.copy{text-align:center}.lead{margin:auto}.goldline{margin:20px auto}.stage{min-height:330px}.tarot-card{width:29vw;min-width:95px}.pick-hint{bottom:-2px}.features{grid-template-columns:1fr}.feature{min-height:unset}.reading{padding:22px 16px}.email-row{flex-direction:column}.top{align-items:flex-start}.top-actions{flex-wrap:wrap;justify-content:flex-end}.top a,.top select{padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
