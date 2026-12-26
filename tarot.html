@@ -65,6 +65,31 @@ footer{border-top:1px solid #d8b46c44;margin-top:45px;padding-top:18px;display:f
 
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:8px;padding-top:38px}.hero:before{inset:0}.copy{text-align:center}.lead{margin:auto}.goldline{margin:20px auto}.stage{min-height:330px}.tarot-card{width:29vw;min-width:95px}.pick-hint{bottom:-2px}.features{grid-template-columns:1fr}.feature{min-height:unset}.reading{padding:22px 16px}.email-row{flex-direction:column}.top{align-items:flex-start}.top-actions{flex-wrap:wrap;justify-content:flex-end}.top a,.top select{padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Interaktive Drei-Karten-Zeremonie */
+.spread-ritual{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px auto 8px;max-width:760px}
+.ritual-slot{min-width:0;text-align:center}
+.ritual-card{position:relative;width:min(100%,190px);aspect-ratio:2/3.15;margin:0 auto 13px;perspective:1100px;cursor:pointer;filter:drop-shadow(0 15px 20px #000b)}
+.ritual-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.18,.78,.2,1)}
+.ritual-card.is-open .ritual-inner{transform:rotateY(180deg) scale(1.025)}
+.ritual-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid #e8c879;padding:9px;background:#1a1025;overflow:hidden}
+.ritual-face:before{content:"";position:absolute;inset:7px;border:1px solid #f0d99c99;pointer-events:none;z-index:2}
+.ritual-back{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#75466e 0%,#2c1738 48%,#100817 100%)}
+.ritual-back:after{content:"";position:absolute;width:66%;aspect-ratio:1;border:1px solid #f0d99c;transform:rotate(45deg);box-shadow:0 0 0 8px #d8b46c20,0 0 35px #e6bd6b44}
+.ritual-back svg{width:65%;height:65%;z-index:1;filter:drop-shadow(0 0 10px #f4d48b99)}
+.ritual-front{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;color:#fff0c8;background-position:center;background-size:cover}
+.ritual-front:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#10081750,#100817d9 72%,#100817f5);z-index:0}
+.ritual-front>*{position:relative;z-index:1}
+.ritual-art{font-size:clamp(43px,6vw,65px);text-shadow:0 0 24px #f7d98b;flex:1;display:grid;place-items:center;width:100%}
+.ritual-front strong{font:600 clamp(17px,2vw,22px) 'Cormorant Garamond';letter-spacing:1px;text-shadow:0 2px 8px #000}
+.ritual-front small{font-size:9px;letter-spacing:2px;color:#f5dca6}
+.ritual-tap{font:italic 16px 'Cormorant Garamond';color:#e8c879;min-height:22px}
+.ritual-meaning{max-width:760px;margin:18px auto 0;text-align:left}
+.ritual-meaning .spread-result{animation:rise .65s ease both}
+.ritual-card:focus-visible{outline:2px solid #ffe6a5;outline-offset:5px}
+@media(max-width:600px){.spread-ritual{gap:8px}.ritual-card{width:100%;max-width:125px}.ritual-face{padding:7px}.ritual-art{font-size:39px}.ritual-front strong{font-size:14px}.ritual-front small{font-size:7px;letter-spacing:1px}.ritual-tap{font-size:13px}.ritual-meaning{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){.ritual-inner{transition:none}}
+
 </style>
 </head>
 <body>
@@ -151,7 +176,47 @@ function showPickedCard(card,index){document.querySelectorAll(".tarot-card").for
 function reveal(index){if(chosen)return;const saved=localStorage.getItem(todayKey());if(saved){const data=JSON.parse(saved);chosen=Array.isArray(data)?data:data.card;const savedIndex=Array.isArray(data)?1:(Number.isInteger(data.index)?data.index:1);showPickedCard(chosen,savedIndex);renderReading(chosen);return}chosen=deck[Math.floor(Math.random()*deck.length)];localStorage.setItem(todayKey(),JSON.stringify({card:chosen,index}));showPickedCard(chosen,index);renderReading(chosen);$("reading").scrollIntoView({behavior:"smooth",block:"center"})}
 document.querySelectorAll(".tarot-card").forEach(el=>{el.addEventListener("click",()=>reveal(Number(el.dataset.card)));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();reveal(Number(el.dataset.card))}})});
 $("draw").addEventListener("click",()=>{const saved=localStorage.getItem(todayKey());if(saved){chosen=JSON.parse(saved);renderReading(chosen);$("emailStatus").textContent=i18n[lang].saved;return}reveal(1)});
-$("spreadDraw").addEventListener("click",()=>{const order=[...deck].sort(()=>Math.random()-.5).slice(0,3);const positions=[i18n[lang].spreadPast,i18n[lang].spreadNow,i18n[lang].spreadNext];$("spreadResults").innerHTML=order.map((card,i)=>'<article class="spread-result"><small>'+positions[i]+'</small><h3>'+card[0]+'</h3><p><strong>'+card[1]+'</strong><br>'+card[2]+'</p></article>').join('');$("spreadResults").scrollIntoView({behavior:"smooth",block:"nearest"})});
+const spreadArtwork=[
+"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=85",
+"https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=700&q=85",
+"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=85"
+];
+$("spreadDraw").addEventListener("click",()=>{
+ const order=[...deck].sort(()=>Math.random()-.5).slice(0,3);
+ const positions=[i18n[lang].spreadPast,i18n[lang].spreadNow,i18n[lang].spreadNext];
+ const tapText={de:"Zum Umdrehen berühren",en:"Tap to reveal",tr:"Açmak için dokun",fr:"Toucher pour révéler"}[lang]||"Zum Umdrehen berühren";
+ const ritual=$("spreadResults");
+ ritual.innerHTML='<div class="ritual-intro" style="grid-column:1/-1;text-align:center;color:#f0d9a8;font:italic 19px Cormorant Garamond;margin-bottom:4px">'+({de:"Deine drei Karten warten auf dich. Öffne sie nacheinander – ganz in deinem Tempo.",en:"Your three cards are waiting. Reveal them one by one, at your own pace.",tr:"Üç kartın seni bekliyor. Onları kendi ritminde, teker teker aç.",fr:"Tes trois cartes t’attendent. Révèle-les une à une, à ton rythme."}[lang])+'</div><div class="spread-ritual">'+order.map((card,i)=>'<div class="ritual-slot"><div class="ritual-card" role="button" tabindex="0" data-ritual="'+i+'" aria-label="'+tapText+'"><div class="ritual-inner"><div class="ritual-face ritual-back"><svg viewBox="0 0 100 150" fill="none" stroke="#f0d99c" stroke-width="1.4"><path d="M50 8 91 75 50 142 9 75Z"/><circle cx="50" cy="75" r="27"/><circle cx="50" cy="75" r="8" fill="#d8b46c"/><path d="M50 20v110M20 75h60M29 38l42 74M71 38 29 112"/></svg></div><div class="ritual-face ritual-front" style="background-image:url('+spreadArtwork[i]+')"><small>AKPROMEDIA TAROT</small><div class="ritual-art">'+card[3]+'</div><strong>'+card[0]+'</strong><small>✦ '+(i+1)+' / 3 ✦</small></div></div></div><div class="ritual-tap">'+tapText+'</div></div>').join("")+'</div><div class="ritual-meaning" id="ritualMeaning" style="grid-column:1/-1;width:100%"></div>';
+ const revealSlot=(slot)=>{
+  const card=order[slot];
+  const el=ritual.querySelector('[data-ritual="'+slot+'"]');
+  if(!el||el.classList.contains("is-open"))return;
+  el.classList.add("is-open");
+  el.setAttribute("aria-label",card[0]);
+  el.parentElement.querySelector(".ritual-tap").textContent=card[0];
+  const shown=localizedCard(card);
+  const meaning=document.createElement("article");
+  meaning.className="spread-result";
+  meaning.innerHTML='<small>'+positions[slot]+'</small><h3></h3><p><strong></strong><br><span></span></p>';
+  meaning.querySelector("h3").textContent=shown[0];
+  meaning.querySelector("p strong").textContent=shown[1];
+  meaning.querySelector("p span").textContent=shown[2];
+  $("ritualMeaning").appendChild(meaning);
+  if(ritual.querySelectorAll(".ritual-card.is-open").length===3){
+   const done=document.createElement("p");
+   done.className="gift";
+   done.style.textAlign="center";
+   done.textContent={de:"Alle drei Karten sind geöffnet – deine Legung ist vollständig.",en:"All three cards are revealed – your reading is complete.",tr:"Üç kart da açıldı – açılımın tamamlandı.",fr:"Les trois cartes sont révélées – ton tirage est complet."}[lang];
+   $("ritualMeaning").appendChild(done);
+  }
+ };
+ ritual.querySelectorAll(".ritual-card").forEach(el=>{
+  const open=()=>revealSlot(Number(el.dataset.ritual));
+  el.addEventListener("click",open);
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+ });
+ ritual.scrollIntoView({behavior:"smooth",block:"center"});
+});
 $("loveDraw").addEventListener("click",()=>{const picked=[...deck.keys()].sort(()=>Math.random()-.5).slice(0,3);const labels=[i18n[lang].loveYou,i18n[lang].loveOther,i18n[lang].loveBond];const prompts={de:["Was brauchst du gerade, um dich emotional sicher und ehrlich zu fühlen?","Welche Perspektive oder welches Verhalten der anderen Person solltest du achtsam wahrnehmen?","Welche Art von Verbindung kann wachsen, wenn Offenheit und gegenseitiger Respekt da sind?"],en:["What do you need right now to feel emotionally safe and honest?","What perspective or behavior from the other person might you observe with care?","What kind of connection could grow through openness and mutual respect?"],tr:["Duygusal olarak güvende ve dürüst hissetmek için şu anda neye ihtiyacın var?","Diğer kişinin hangi bakış açısını veya davranışını dikkatle gözlemleyebilirsin?","Açıklık ve karşılıklı saygıyla nasıl bir bağ gelişebilir?"],fr:["De quoi as-tu besoin pour te sentir en sécurité affective et en accord avec toi-même ?","Quel point de vue ou comportement de l’autre personne peux-tu observer avec attention ?","Quel lien pourrait grandir grâce à l’ouverture et au respect mutuel ?"]};const prompt=prompts[lang]||prompts.de;$("loveResults").innerHTML=picked.map((index,i)=>{const card=lang==="fr"?deckFr[index]:deck[index];return '<article class="spread-result"><small>'+labels[i]+'</small><h3>'+card[0]+'</h3><p><strong>'+card[1]+'</strong><br>'+card[2]+'<br><br><em>'+prompt[i]+'</em></p></article>'}).join("");$("loveResults").scrollIntoView({behavior:"smooth",block:"nearest"})});
 $("lang").addEventListener("change",e=>setLang(e.target.value));
 $("send").addEventListener("click",()=>{if(!chosen)return;const email=$("email").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("emailStatus").textContent=lang==="tr"?"Lütfen geçerli bir e-posta adresi gir.":lang==="en"?"Please enter a valid email address.":"Bitte gib eine gültige E-Mail-Adresse ein.";return}const subject=encodeURIComponent("Connect Tarot – "+chosen[0]);const body=encodeURIComponent(chosen[0]+"\n"+chosen[1]+"\n\n"+chosen[2]+"\n\nConnect Tarot – zur Inspiration und Selbstreflexion.");$("emailStatus").textContent=i18n[lang].sent;location.href="mailto:"+email+"?subject="+subject+"&body="+body});
