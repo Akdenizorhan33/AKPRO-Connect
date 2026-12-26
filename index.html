@@ -134,6 +134,11 @@ body.welcome-gate-active #welcomeGate{display:flex;flex-direction:column;align-i
 .welcome-shell{width:min(100%,720px);margin:auto;display:flex;flex-direction:column;align-items:center;gap:15px}
 .welcome-brand{font-weight:800;letter-spacing:4px;color:#f8f3ed;text-align:center;font-size:23px}
 .welcome-brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:3px;margin-top:4px}
+.welcome-language{display:flex;align-items:center;justify-content:center;gap:9px;width:min(100%,680px);margin:-3px 0 0;color:#f0d99c;font-size:12px;font-weight:700}
+.welcome-language select{width:auto;min-width:155px;padding:9px 12px;border:1px solid rgba(240,217,156,.55);border-radius:8px;background:rgba(22,16,22,.92);color:#fff7ed;font-weight:700}
+.welcome-language select:focus{outline:2px solid rgba(255,107,126,.5);outline-offset:2px}
+[dir="rtl"] .welcome-login-top{text-align:center}
+
 .welcome-intro{text-align:center;margin:3px 0 0}
 .welcome-intro h1{font-size:clamp(30px,6vw,48px);margin:8px 0 7px;color:#fff7eb}
 .welcome-intro p{margin:0 auto;max-width:510px;font-size:14px}
@@ -420,20 +425,21 @@ footer{border-color:rgba(108,225,255,.3);color:#aabbd4}
 <section id="welcomeGate" aria-label="Connect willkommen">
  <div class="welcome-shell">
   <div class="welcome-brand">CONNECT<small>BY AKPROMEDIA</small></div>
-  <p class="welcome-login welcome-login-top">Schon bei Connect? <button type="button" onclick="openWelcomeLogin()">Jetzt anmelden</button> <span aria-hidden="true">·</span> <button type="button" onclick="openWelcomeRegistration()">Jetzt registrieren</button></p>
+  <div class="welcome-language"><label for="welcomeLanguage" id="welcomeLanguageLabel">🌐 Sprache</label><select id="welcomeLanguage" aria-label="Sprache auswählen" onchange="setConnectLanguage(this.value)"><option value="de">🇩🇪 Deutsch</option><option value="en">🇬🇧 English</option><option value="tr">🇹🇷 Türkçe</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="ar">🇸🇦 العربية</option></select></div>
+  <p class="welcome-login welcome-login-top"><span id="welcomeAlready">Schon bei Connect?</span> <button id="welcomeLoginButton" type="button" onclick="openWelcomeLogin()">Jetzt anmelden</button> <span aria-hidden="true">·</span> <button id="welcomeRegisterTopButton" type="button" onclick="openWelcomeRegistration()">Jetzt registrieren</button></p>
   <div class="welcome-choice">
-   <div class="welcome-intro"><div class="eyebrow">Echte Begegnungen beginnen hier</div><h1>Bist du eine Frau oder ein Mann?</h1><p>Wähle aus – Connect zeigt dir direkt ein Beispiel für dein mögliches Match.</p></div>
+   <div class="welcome-intro"><div class="eyebrow" id="welcomeEyebrow">Echte Begegnungen beginnen hier</div><h1 id="welcomeQuestion">Bist du eine Frau oder ein Mann?</h1><p id="welcomeDescription">Wähle aus – Connect zeigt dir direkt ein Beispiel für dein mögliches Match.</p></div>
    <div class="welcome-gender-options" aria-label="Geschlecht auswählen">
-    <button class="welcome-gender" type="button" onclick="selectWelcomeGender('woman')">Ich bin eine Frau</button>
-    <button class="welcome-gender" type="button" onclick="selectWelcomeGender('man')">Ich bin ein Mann</button>
+    <button class="welcome-gender" id="welcomeWomanButton" type="button" onclick="selectWelcomeGender('woman')">Ich bin eine Frau</button>
+    <button class="welcome-gender" id="welcomeManButton" type="button" onclick="selectWelcomeGender('man')">Ich bin ein Mann</button>
    </div>
   </div>
   <div id="welcomeMatch" class="welcome-match hidden" aria-live="polite">
    <img id="welcomeMatchPhoto" class="welcome-match-photo" src="" alt="Beispielporträt für dein mögliches Match">
    <h2 id="welcomeMatchTitle" class="welcome-match-title">Das könnte dein Match sein.</h2>
-   <button class="btn red welcome-register" type="button" onclick="openWelcomeRegistration()">Jetzt registrieren und dein Match entdecken</button>
+   <button class="btn red welcome-register" id="welcomeMatchRegisterButton" type="button" onclick="openWelcomeRegistration()">Jetzt registrieren und dein Match entdecken</button>
   </div>
-  <div class="welcome-expect"><strong>DAS ERWARTET DICH BEI CONNECT</strong><span>Neue Menschen</span><span>Persönliche Chats</span><span>Fotos &amp; Momente</span></div>
+  <div class="welcome-expect"><strong id="welcomeExpectTitle">DAS ERWARTET DICH BEI CONNECT</strong><span id="welcomeExpectOne">Neue Menschen</span><span id="welcomeExpectTwo">Persönliche Chats</span><span id="welcomeExpectThree">Fotos &amp; Momente</span></div>
  </div>
 </section>
 
@@ -633,6 +639,34 @@ async function loadRegistrationFeedPreview(){
   return '<article class="welcome-feed-card">'+media+'<div><strong>'+esc(post.username||"Connect Mitglied")+'</strong><small>'+esc(post.text||"Ein Moment aus dem Connect Feed")+'</small></div></article>';
  }).join("");
 }
+const CONNECT_LANGUAGES={
+ de:{language:"Sprache",already:"Schon bei Connect?",login:"Jetzt anmelden",register:"Jetzt registrieren",eyebrow:"Echte Begegnungen beginnen hier",question:"Bist du eine Frau oder ein Mann?",description:"Wähle aus – Connect zeigt dir direkt ein Beispiel für dein mögliches Match.",woman:"Ich bin eine Frau",man:"Ich bin ein Mann",match:"Das könnte dein Match sein.",matchRegister:"Jetzt registrieren und dein Match entdecken",expect:"DAS ERWARTET DICH BEI CONNECT",expect1:"Neue Menschen",expect2:"Persönliche Chats",expect3:"Fotos & Momente",altMan:"Natürliches Beispielporträt eines Mannes",altWoman:"Natürliches Beispielporträt einer Frau"},
+ en:{language:"Language",already:"Already on Connect?",login:"Log in",register:"Sign up",eyebrow:"Real connections start here",question:"Are you a woman or a man?",description:"Choose one – Connect will show you an example of a possible match.",woman:"I am a woman",man:"I am a man",match:"This could be your match.",matchRegister:"Sign up and discover your match",expect:"WHAT TO EXPECT ON CONNECT",expect1:"Meet new people",expect2:"Private chats",expect3:"Photos & moments",altMan:"Example portrait of a man",altWoman:"Example portrait of a woman"},
+ tr:{language:"Dil",already:"Connect üyesi misin?",login:"Giriş yap",register:"Kayıt ol",eyebrow:"Gerçek karşılaşmalar burada başlar",question:"Kadın mısın, erkek mi?",description:"Seçimini yap – Connect sana olası bir eşleşme örneği göstersin.",woman:"Ben kadınım",man:"Ben erkeğim",match:"Belki de eşleşmen budur.",matchRegister:"Kayıt ol ve eşleşmeni keşfet",expect:"CONNECT'TE SENİ NELER BEKLİYOR?",expect1:"Yeni insanlar",expect2:"Özel sohbetler",expect3:"Fotoğraflar ve anlar",altMan:"Örnek erkek portresi",altWoman:"Örnek kadın portresi"},
+ fr:{language:"Langue",already:"Déjà sur Connect ?",login:"Se connecter",register:"S’inscrire",eyebrow:"Les belles rencontres commencent ici",question:"Êtes-vous une femme ou un homme ?",description:"Choisissez – Connect vous montrera un exemple de rencontre possible.",woman:"Je suis une femme",man:"Je suis un homme",match:"Cette personne pourrait vous correspondre.",matchRegister:"Inscrivez-vous et découvrez votre rencontre",expect:"CE QUI VOUS ATTEND SUR CONNECT",expect1:"De nouvelles personnes",expect2:"Des conversations privées",expect3:"Photos et moments",altMan:"Portrait exemple d’un homme",altWoman:"Portrait exemple d’une femme"},
+ es:{language:"Idioma",already:"¿Ya estás en Connect?",login:"Iniciar sesión",register:"Registrarse",eyebrow:"Los encuentros reales empiezan aquí",question:"¿Eres mujer u hombre?",description:"Elige una opción: Connect te mostrará un ejemplo de posible conexión.",woman:"Soy mujer",man:"Soy hombre",match:"Esta persona podría ser tu pareja ideal.",matchRegister:"Regístrate y descubre tu conexión",expect:"LO QUE TE ESPERA EN CONNECT",expect1:"Conoce gente nueva",expect2:"Chats privados",expect3:"Fotos y momentos",altMan:"Retrato de ejemplo de un hombre",altWoman:"Retrato de ejemplo de una mujer"},
+ ar:{language:"اللغة",already:"هل أنت عضو في Connect؟",login:"تسجيل الدخول",register:"إنشاء حساب",eyebrow:"تبدأ اللقاءات الحقيقية من هنا",question:"هل أنت امرأة أم رجل؟",description:"اختر، وسيعرض لك Connect مثالاً على تطابق محتمل.",woman:"أنا امرأة",man:"أنا رجل",match:"قد يكون هذا هو الشخص المناسب لك.",matchRegister:"سجّل واكتشف الشخص المناسب لك",expect:"ما الذي ينتظرك في CONNECT",expect1:"التعرّف على أشخاص جدد",expect2:"محادثات خاصة",expect3:"صور ولحظات",altMan:"صورة نموذجية لرجل",altWoman:"صورة نموذجية لامرأة"}
+};
+function detectConnectLanguage(){
+ const supported=Object.keys(CONNECT_LANGUAGES);
+ try{const saved=localStorage.getItem("connectLanguage");if(supported.includes(saved))return saved;}catch(e){}
+ const candidates=[...(navigator.languages||[]),navigator.language||"de"];
+ for(const candidate of candidates){const code=String(candidate).toLowerCase().split("-")[0];if(supported.includes(code))return code;}
+ return "de";
+}
+let connectLanguage=detectConnectLanguage();
+function setConnectLanguage(language){
+ if(!CONNECT_LANGUAGES[language])language="de";
+ connectLanguage=language;
+ try{localStorage.setItem("connectLanguage",language);}catch(e){}
+ const t=CONNECT_LANGUAGES[language],rtl=language==="ar";
+ document.documentElement.lang=language;document.document.documentElement.dir=rtl?"rtl":"ltr";
+ const values={welcomeLanguageLabel:t.language,welcomeAlready:t.already,welcomeLoginButton:t.login,welcomeRegisterTopButton:t.register,welcomeEyebrow:t.eyebrow,welcomeQuestion:t.question,welcomeDescription:t.description,welcomeWomanButton:t.woman,welcomeManButton:t.man,welcomeMatchTitle:t.match,welcomeMatchRegisterButton:t.matchRegister,welcomeExpectTitle:t.expect,welcomeExpectOne:t.expect1,welcomeExpectTwo:t.expect2,welcomeExpectThree:t.expect3};
+ Object.entries(values).forEach(([id,value])=>{const el=$(id);if(el)el.textContent=value;});
+ const selector=$("welcomeLanguage");if(selector)selector.value=language;
+ const photo=$("welcomeMatchPhoto");if(photo)photo.alt=t.altWoman;
+}
+function initConnectLanguage(){setConnectLanguage(connectLanguage);}
 function showWelcomeGate(){document.querySelector(".welcome-choice")?.classList.remove("hidden");$("welcomeMatch")?.classList.add("hidden");document.querySelector(".welcome-expect")?.classList.remove("hidden");document.body.classList.add("welcome-gate-active");$("welcomeGate")?.classList.remove("hidden");}
 function hideWelcomeGate(){document.body.classList.remove("welcome-gate-active");$("welcomeGate")?.classList.add("hidden");}
 function selectWelcomeGender(gender){
@@ -660,8 +694,9 @@ function selectWelcomeGender(gender){
  const selected=available[Math.floor(Math.random()*available.length)]||choices[0];
  try{sessionStorage.setItem(key,selected);}catch(e){}
  photo.src=selected;
- photo.alt=gender==="woman"?"Natürliches Beispielporträt eines Mannes":"Natürliches Beispielporträt einer Frau";
- title.textContent="Das könnte dein Match sein.";
+ const labels=CONNECT_LANGUAGES[connectLanguage];
+ photo.alt=gender==="woman"?labels.altMan:labels.altWoman;
+ title.textContent=labels.match;
  document.querySelector(".welcome-choice")?.classList.add("hidden");
  document.querySelector(".welcome-expect")?.classList.add("hidden");
  $("welcomeMatch")?.classList.remove("hidden");
@@ -1012,6 +1047,7 @@ async function publishPost(){
 }
 async function restore(){const {data}=await db.auth.getSession();currentUser=data.session?.user||null;updateAccountNav();if(currentUser){hideWelcomeGate();await ensureProfile();if(!$("resetPassword")?.classList.contains("active"))go(getLastPage());}else{showWelcomeGate();}}
 db.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;updateAccountNav();if(event==="PASSWORD_RECOVERY"){go("resetPassword");setStatus("resetPasswordStatus","Bitte gib jetzt dein neues Passwort ein.");}});
+initConnectLanguage();
 restore();
 </script>
 </body>
