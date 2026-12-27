@@ -418,6 +418,15 @@ footer{border-color:rgba(108,225,255,.3);color:#aabbd4}
 .connect-tarot-promo .btn{flex:0 0 auto;border-color:#f1d18c;background:linear-gradient(110deg,#8c5bb2,#573d91);color:#fff5df}
 @media(max-width:600px){.connect-tarot-promo{align-items:flex-start;flex-direction:column;padding:17px}.connect-tarot-promo-copy{align-items:flex-start}.connect-tarot-promo-symbol{flex-basis:48px;width:48px;height:48px;font-size:27px}.connect-tarot-promo .btn{width:100%}}
 
+
+/* TEMP PHOTO-ONLY MODE 2026-12-27 — remove this block and #connect-photo-hold to restore the full app */
+body{padding:0!important;min-height:100vh!important;background:#08080b!important;overflow:auto!important}
+body>*:not(#connect-photo-hold){display:none!important}
+#connect-photo-hold{position:fixed;inset:0;z-index:2147483000;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr;gap:8px;padding:8px;background:#08080b}
+#connect-photo-hold img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;border:1px solid rgba(232,201,140,.35);background:#111}
+#connect-photo-hold .photo-main{grid-row:1/3;object-fit:contain;background:#050505}
+@media(max-width:600px){#connect-photo-hold{grid-template-columns:1fr 1fr;grid-template-rows:1.2fr 1fr 1fr}#connect-photo-hold .photo-main{grid-column:1/3;grid-row:auto}#connect-photo-hold img{object-fit:cover}}
+
 </style>
 </head>
 <body class="welcome-gate-active">
@@ -1050,5 +1059,13 @@ db.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;upda
 initConnectLanguage();
 restore();
 </script>
+
+<!-- TEMP PHOTO-ONLY MODE 2026-12-27 -->
+<div id="connect-photo-hold" aria-label="Connect Fotopräsentation">
+  <img class="photo-main" src="AKPRO%20CONNECT%20%C3%BCber%20der%20Erde.png" alt="">
+  <img src="Futuristische%20AKPROMEDIA%20Unternehmenswebsite%20(1).png" alt="">
+  <img src="masterlogo.jpg" alt="">
+</div>
+
 </body>
 </html>
