@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080a12">
+<meta name="description" content="Jetzt für Connect by AKPROMEDIA vormerken und das Willkommensgeschenk zum Start am 1. April 2027 sichern.">
+<link rel="canonical" href="https://akdenizorhan33.github.io/AKPRO-Connect/vormerken.html">
+<title>Connect – Jetzt vormerken | by AKPROMEDIA</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{color-scheme:dark;--bg:#080a12;--panel:rgba(15,20,34,.86);--gold:#e8c98c;--cyan:#65dff2;--red:#ed4967;--white:#f7f7fb;--muted:#aeb8c9;--line:rgba(232,201,140,.28);--shadow:0 28px 80px rgba(0,0,0,.48)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 18% 0%,rgba(101,223,242,.12),transparent 34%),radial-gradient(ellipse at 90% 20%,rgba(237,73,103,.13),transparent 30%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+a{color:var(--gold)}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
+header{position:relative;z-index:2;padding:18px 0;border-bottom:1px solid var(--line);background:rgba(8,10,18,.72);backdrop-filter:blur(18px)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px;color:var(--white);text-decoration:none}.brand img{width:52px;height:52px;object-fit:contain;border-radius:12px;filter:drop-shadow(0 0 16px rgba(101,223,242,.18))}.brand strong{display:block;letter-spacing:3px;font-size:17px}.brand small{display:block;margin-top:3px;color:var(--gold);font-size:9px;letter-spacing:3px}.head-note{font-size:11px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1.04fr .96fr;gap:28px;align-items:center;padding:56px 0 44px}.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(42px,6.6vw,78px);line-height:.98;letter-spacing:-2.8px;margin:17px 0 20px;font-weight:800}.hero h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 30px rgba(232,201,140,.22)}.lead{max-width:570px;color:#c3cada;font-size:clamp(15px,1.8vw,18px);line-height:1.75}.hero-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:26px}.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border:1px solid rgba(255,255,255,.25);border-radius:8px;background:linear-gradient(110deg,#f1d99f,#c69a55 55%,#f3d9a1);color:#17131a;text-decoration:none;font-weight:900;letter-spacing:.3px;box-shadow:0 12px 32px rgba(198,154,85,.22);transition:.2s}.cta:hover{transform:translateY(-2px);filter:brightness(1.06)}.hero-note{font-size:11px;color:var(--muted)}
+.visual{position:relative;min-height:470px;border:1px solid rgba(101,223,242,.28);border-radius:18px;overflow:hidden;background:linear-gradient(145deg,rgba(101,223,242,.12),rgba(237,73,103,.08)),#111827;box-shadow:var(--shadow)}.visual:before{content:"";position:absolute;inset:10px;border:1px solid rgba(232,201,140,.25);border-radius:12px;pointer-events:none;z-index:1}.visual img{width:100%;height:100%;min-height:470px;display:block;object-fit:cover;object-position:center}.visual-label{position:absolute;left:28px;right:28px;bottom:25px;padding:17px 19px;border:1px solid rgba(232,201,140,.38);border-radius:10px;background:rgba(7,10,18,.72);backdrop-filter:blur(14px);box-shadow:0 12px 35px rgba(0,0,0,.35)}.visual-label strong{display:block;color:var(--gold);letter-spacing:2px;font-size:12px}.visual-label span{display:block;color:#e4e9f2;font-size:12px;margin-top:6px}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 54px}.benefit{padding:21px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,rgba(22,29,47,.88),rgba(12,15,26,.88));box-shadow:0 14px 35px rgba(0,0,0,.18)}.benefit .num{color:var(--red);font-size:11px;font-weight:900;letter-spacing:2px}.benefit h3{margin:10px 0 7px;font-size:17px}.benefit p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
+.signup-area{display:grid;grid-template-columns:.86fr 1.14fr;gap:24px;align-items:start;padding:30px;border:1px solid rgba(232,201,140,.36);border-radius:18px;background:linear-gradient(135deg,rgba(24,30,48,.94),rgba(12,15,25,.96));box-shadow:var(--shadow);scroll-margin-top:24px}.signup-copy{padding:12px 8px}.signup-copy h2{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:12px 0}.signup-copy p{color:var(--muted);font-size:13px;line-height:1.75}.date-chip{display:inline-flex;align-items:center;gap:9px;margin-top:12px;padding:10px 13px;border:1px solid rgba(101,223,242,.35);border-radius:8px;background:rgba(101,223,242,.07);color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1px}
+form{padding:22px;border:1px solid rgba(101,223,242,.22);border-radius:13px;background:rgba(5,8,15,.62)}.form-title{font-size:19px;font-weight:800;margin:0 0 5px}.form-sub{color:var(--muted);font-size:11px;margin:0 0 20px}.field{margin:0 0 15px}.field label{display:block;color:#e8d8b8;font-size:11px;font-weight:800;margin:0 0 7px;letter-spacing:.5px}.field input{width:100%;height:48px;padding:0 13px;border:1px solid rgba(232,201,140,.28);border-radius:7px;background:#0a0e18;color:white;outline:none}.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,223,242,.1)}.checks{display:grid;gap:11px;margin:17px 0}.check{display:flex;gap:10px;align-items:flex-start;color:#bdc7d7;font-size:11px;line-height:1.55}.check input{accent-color:var(--cyan);margin:2px 0 0;flex:0 0 auto}.check a{color:var(--gold)}.submit{width:100%;height:52px;border:0;border-radius:8px;background:linear-gradient(110deg,#65dff2,#c4f4f8 42%,#e8c98c);color:#081019;font-size:13px;font-weight:950;letter-spacing:.4px;box-shadow:0 10px 28px rgba(101,223,242,.18);cursor:pointer}.submit:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.4)}.status{min-height:22px;margin:12px 0 0;color:var(--cyan);font-size:12px;line-height:1.5}.status.error{color:#ff879b}.smallprint{margin-top:13px;color:#8390a5;font-size:10px;line-height:1.6}
+.privacy{margin:22px 0 54px;padding:18px 20px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(11,14,23,.72)}.privacy h3{font-size:13px;margin:0 0 8px;color:var(--gold)}.privacy p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}.privacy strong{color:#e5e9f0}
+footer{padding:26px 0 35px;border-top:1px solid var(--line);color:#8490a2;font-size:10px;letter-spacing:1.3px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:38px 0 28px;gap:22px}.visual,.visual img{min-height:330px}.benefits{grid-template-columns:1fr;gap:10px;margin-bottom:32px}.benefit{padding:16px}.signup-area{grid-template-columns:1fr;padding:18px;gap:10px}.signup-copy{padding:4px}.signup-copy h2{font-size:34px}.head-note{display:none}}
+@media(max-width:440px){.wrap{width:min(100% - 22px,1160px)}.hero h1{font-size:45px}.visual,.visual img{min-height:280px}.visual-label{left:18px;right:18px;bottom:18px;padding:13px}.signup-area{padding:12px}.signup-area form{padding:16px}.brand img{width:44px;height:44px}.brand strong{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap head"><a class="brand" href="#top"><img src="masterlogo.jpg" alt="AKPROMEDIA Logo"><span><strong>CONNECT</strong><small>BY AKPROMEDIA</small></span></a><span class="head-note">Dein nächstes Kapitel beginnt hier</span></div></header>
+<main id="top" class="wrap">
+<section class="hero">
+<div><div class="eyebrow">Die Connect Community startet</div><h1>Begegnungen, die <em>verbinden.</em></h1><p class="lead">Sei von Anfang an dabei. Trage dich jetzt unverbindlich für Connect ein und sichere dir dein Willkommensgeschenk zum offiziellen Start.</p><div class="hero-actions"><a class="cta" href="#vormerken">Jetzt kostenlos vormerken&nbsp; →</a><span class="hero-note">Kein Passwort. Noch kein offizielles Konto.</span></div></div>
+<div class="visual"><img src="AKPRO CONNECT über der Erde.png" alt="Connect – die Welt der Begegnungen"><div class="visual-label"><strong>CONNECT · BY AKPROMEDIA</strong><span>Neue Menschen kennenlernen. Echte Momente teilen. Zusammenfinden.</span></div></div>
+</section>
+<section class="benefits" aria-label="Deine Vorteile">
+<article class="benefit"><div class="num">01 / VORAB DABEI</div><h3>Deinen Platz sichern</h3><p>Mit deiner Vormerkung gehörst du zu den Ersten, die von Connect erfahren.</p></article>
+<article class="benefit"><div class="num">02 / WILLKOMMEN</div><h3>Geschenk vormerken</h3><p>Dein Willkommensgeschenk wartet zum Start auf dich. Die konkrete Gutschrift erfolgt nach dem offiziellen Start.</p></article>
+<article class="benefit"><div class="num">03 / STARTTERMIN</div><h3>1. April 2027</h3><p>Zum geplanten Start informieren wir dich per E-Mail, wie du zu Connect zurückkehrst und dein Geschenk erhältst.</p></article>
+</section>
+<section class="signup-area" id="vormerken">
+<div class="signup-copy"><div class="eyebrow">Dein früher Zugang</div><h2>Ein kleiner Schritt. Ein neuer Anfang.</h2><p>Fülle das kurze Formular aus. Deine Vormerkung erstellt noch kein Connect-Konto und verpflichtet dich zu nichts. Für dein späteres Konto kannst du dich zum Start ganz normal registrieren.</p><div class="date-chip">✦ OFFIZIELLER START · 01.04.2027</div></div>
+<form id="signupForm" novalidate>
+<p class="form-title">Jetzt unverbindlich vormerken</p><p class="form-sub">Nur zwei Angaben – in weniger als einer Minute erledigt.</p>
+<div class="field"><label for="fullName">DEIN NAME</label><input id="fullName" name="fullName" type="text" minlength="2" maxlength="80" autocomplete="name" placeholder="Wie dürfen wir dich nennen?" required></div>
+<div class="field"><label for="email">DEINE E-MAIL-ADRESSE</label><input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="name@beispiel.de" required></div>
+<div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="checks">
+<label class="check"><input id="adult" type="checkbox" required><span>Ich bestätige, dass ich mindestens 18 Jahre alt bin. Connect ist eine Kennenlern-Plattform für Erwachsene.</span></label>
+<label class="check"><input id="privacyConsent" type="checkbox" required><span>Ich willige ein, dass mein Name und meine E-Mail-Adresse zur Verwaltung meiner Connect-Vormerkung und für Informationen zum Start verarbeitet werden. Ich kann meine Einwilligung jederzeit widerrufen.</span></label>
+</div>
+<button class="submit" id="submitBtn" type="submit" disabled>VORMERKUNG ABSENDEN</button>
+<div class="status" id="formStatus" aria-live="polite">Das Formular wird freigeschaltet, sobald die Datenschutz-Kontaktangabe ergänzt ist.</div>
+<p class="smallprint">Es wird kein Passwort erstellt und kein offizielles Connect-Konto angelegt. Bitte verwende eine E-Mail-Adresse, unter der wir dich zum Start erreichen können.</p>
+</form>
+</section>
+<section class="privacy" id="datenschutz"><h3>Datenschutz bei deiner Vormerkung</h3><p>Verantwortlicher: <strong>AKPROMEDIA</strong> – die genaue rechtliche Kontaktangabe muss vor Aktivierung des Formulars ergänzt werden. Erfasst werden Name, E-Mail-Adresse, Altersbestätigung, Einwilligung und Zeitpunkt der Vormerkung. Zweck ist ausschließlich die Verwaltung der Vormerkung und die Information über den geplanten Connect-Start am 1. April 2027. Die Angaben werden nicht öffentlich angezeigt und nicht für ein Connect-Profil verwendet. Du kannst deine Einwilligung widerrufen und die Löschung deiner Vormerkung verlangen. <strong>Datenschutz-Kontakt:</strong> [BITTE KONTAKT-E-MAIL VOR AKTIVIERUNG EINTRAGEN].</p></section>
+</main>
+<footer><div class="wrap foot"><span>CONNECT · BY AKPROMEDIA</span><span>ECHTE BEGEGNUNGEN BEGINNEN MIT EINEM KONTAKT</span></div></footer>
+<script>
+"use strict";
+const SUPABASE_URL="https://fhcwqnhhspejylolovty.supabase.co";
+const SUPABASE_KEY="sb_publishable_gE1wJssno6h7g62EdpB3AA_KcmUTmmJ";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const form=document.getElementById("signupForm");
+const statusEl=document.getElementById("formStatus");
+const submitBtn=document.getElementById("submitBtn");
+const privacyContactConfigured=false;
+if(privacyContactConfigured){submitBtn.disabled=false;statusEl.textContent="Du kannst deine Vormerkung jetzt absenden.";}
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!privacyContactConfigured){statusEl.className="status error";statusEl.textContent="Die Vormerkung ist vorbereitet. Vor dem Start fehlt noch die offizielle Datenschutz-Kontakt-E-Mail.";return;}
+ const fullName=document.getElementById("fullName").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const adult=document.getElementById("adult").checked;
+ const consent=document.getElementById("privacyConsent").checked;
+ if(document.getElementById("website").value){return;}
+ if(fullName.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!adult||!consent){statusEl.className="status error";statusEl.textContent="Bitte prüfe Name, E-Mail-Adresse und beide Bestätigungen.";return;}
+ submitBtn.disabled=true;statusEl.className="status";statusEl.textContent="Deine Vormerkung wird gespeichert …";
+ const source=new URLSearchParams(location.search).get("source");
+ const allowed=["tiktok","instagram","youtube","other"];
+ const {error}=await db.from("connect_early_access_signups").insert({full_name:fullName,email,adult_confirmed:true,privacy_consent:true,source:allowed.includes(source)?source:"other"});
+ if(error){statusEl.className="status error";statusEl.textContent=error.code==="23505"?"Diese E-Mail-Adresse ist bereits vorgemerkt. Wir freuen uns, dass du dabei bist!":"Das hat gerade nicht geklappt. Bitte versuche es später erneut.";submitBtn.disabled=false;return;}
+ form.reset();statusEl.className="status";statusEl.textContent="Geschafft! Deine Vormerkung ist gespeichert. Wir informieren dich zum geplanten Start am 1. April 2027 per E-Mail.";submitBtn.disabled=false;
+});
+</script>
+</body>
+</html>
