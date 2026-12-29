@@ -24,6 +24,19 @@ footer{padding:26px 0 35px;border-top:1px solid var(--line);color:#8490a2;font-s
 .hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 @media(max-width:820px){.hero{grid-template-columns:1fr;padding:38px 0 28px;gap:22px}.visual,.visual img{min-height:330px}.benefits{grid-template-columns:1fr;gap:10px;margin-bottom:32px}.benefit{padding:16px}.signup-area{grid-template-columns:1fr;padding:18px;gap:10px}.signup-copy{padding:4px}.signup-copy h2{font-size:34px}.head-note{display:none}}
 @media(max-width:440px){.wrap{width:min(100% - 22px,1160px)}.hero h1{font-size:45px}.visual,.visual img{min-height:280px}.visual-label{left:18px;right:18px;bottom:18px;padding:13px}.signup-area{padding:12px}.signup-area form{padding:16px}.brand img{width:44px;height:44px}.brand strong{font-size:15px}}
+
+.creator-program{grid-column:1/-1;position:relative;overflow:hidden;border:1px solid rgba(101,223,242,.5);background:linear-gradient(125deg,rgba(18,34,52,.96),rgba(24,18,37,.96));box-shadow:0 12px 34px rgba(0,0,0,.24)}
+.creator-program:after{content:"";position:absolute;right:-45px;top:-65px;width:210px;height:210px;border:1px solid rgba(101,223,242,.22);border-radius:50%;box-shadow:0 0 0 22px rgba(101,223,242,.035),0 0 0 48px rgba(233,154,203,.035);pointer-events:none}
+.creator-program .num{color:var(--cyan)}
+.creator-program h3{color:#fff;font-size:clamp(22px,3vw,30px)}
+.creator-program p{max-width:760px}
+.creator-note{color:#d8e6f1!important;font-size:12px!important}
+.interest-box{margin:18px 0;padding:16px;border:1px solid rgba(101,223,242,.28);border-radius:10px;background:rgba(101,223,242,.045)}
+.interest-title{display:block;margin-bottom:11px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:1.5px}
+.interest-option{display:flex;gap:10px;align-items:flex-start;padding:11px 9px;border-radius:8px;color:var(--white);font-size:13px;line-height:1.45;cursor:pointer}
+.interest-option:has(input:checked){background:rgba(101,223,242,.10);outline:1px solid rgba(101,223,242,.28)}
+.interest-option input{margin:2px 0 0;accent-color:var(--cyan);flex:0 0 auto}
+.interest-detail{display:block;color:var(--muted);font-size:11px;margin-top:3px}
 </style>
 </head>
 <body>
@@ -34,14 +47,20 @@ footer{padding:26px 0 35px;border-top:1px solid var(--line);color:#8490a2;font-s
 <div class="visual"><img src="AKPRO CONNECT über der Erde.png" alt="Connect – die Welt der Begegnungen"><div class="visual-label"><strong>CONNECT · BY AKPROMEDIA</strong><span>Neue Menschen kennenlernen. Echte Momente teilen. Zusammenfinden.</span></div></div>
 </section>
 <section class="benefits" aria-label="Deine Vorteile">
-<article class="benefit"><div class="num">01 / VORAB DABEI</div><h3>Deinen Platz sichern</h3><p>Mit deiner Vormerkung gehörst du zu den Ersten, die von Connect erfahren.</p></article>
+<article class="benefit"><div class="num">01 / VORAB DABEI</div><h3>Von Anfang an dabei</h3><p>Mit deiner Vormerkung gehörst du zu den Ersten, die von Connect erfahren.</p></article>
 <article class="benefit"><div class="num">02 / WILLKOMMEN</div><h3>Geschenk vormerken</h3><p>Dein Willkommensgeschenk wartet zum Start auf dich. Die konkrete Gutschrift erfolgt nach dem offiziellen Start.</p></article>
-<article class="benefit"><div class="num">03 / STARTTERMIN</div><h3>1. April 2027</h3><p>Zum geplanten Start informieren wir dich per E-Mail, wie du zu Connect zurückkehrst und dein Geschenk erhältst.</p></article>
+<article class="benefit"><div class="num">03 / STARTTERMIN</div><h3>1. April 2027</h3><p>Wir informieren dich rechtzeitig per E-Mail über den geplanten Start und die nächsten Schritte.</p></article>
+<article class="benefit creator-program"><div class="num">✦ CONNECT CREATORINNEN-PROGRAMM</div><h3>Die ersten 1.000 Creatorinnen können Connect von Anfang an mitprägen.</h3><p>Du möchtest Inhalte erstellen, deine Ideen zeigen und Teil der Connect-Community werden? Dann melde jetzt unverbindlich dein Interesse am Creatorinnen-Programm an.</p><p>Für Creatorinnen können – abhängig von den späteren Programmregeln und den jeweiligen Möglichkeiten – auch Verdienstmöglichkeiten vorgesehen sein. In den kommenden Wochen informieren wir Interessierte rechtzeitig über das Programm, mögliche Vorteile, Voraussetzungen und Teilnahmebedingungen.</p><p class="creator-note">Deine Auswahl ist zunächst nur eine Interessenbekundung. Sie ist noch keine Aufnahme ins Programm und verspricht kein bestimmtes Einkommen.</p></article>
 </section>
 <section class="signup-area" id="vormerken">
 <div class="signup-copy"><div class="eyebrow">Dein früher Zugang</div><h2>Ein kleiner Schritt. Ein neuer Anfang.</h2><p>Fülle das kurze Formular aus. Deine Vormerkung erstellt noch kein Connect-Konto und verpflichtet dich zu nichts. Für dein späteres Konto kannst du dich zum Start ganz normal registrieren.</p><div class="date-chip">✦ OFFIZIELLER START · 01.04.2027</div></div>
 <form id="signupForm" novalidate>
-<p class="form-title">Jetzt unverbindlich vormerken</p><p class="form-sub">Nur zwei Angaben – in weniger als einer Minute erledigt.</p>
+<p class="form-title">Jetzt unverbindlich vormerken</p><p class="form-sub">Wähle aus, wofür du dich interessierst. Deine Vormerkung ist kostenlos und erstellt noch kein Connect-Konto.</p>
+<div class="interest-box" role="group" aria-labelledby="interestTitle">
+<span class="interest-title" id="interestTitle">WAS MÖCHTEST DU BEI CONNECT?</span>
+<label class="interest-option"><input type="radio" name="interestType" value="user" checked><span><strong>Ich möchte Connect nutzen</strong><span class="interest-detail">Ich möchte Menschen kennenlernen und Connect zum Start entdecken.</span></span></label>
+<label class="interest-option"><input type="radio" name="interestType" value="creator"><span><strong>Ich möchte Creatorin werden</strong><span class="interest-detail">Ich interessiere mich für das Creatorinnen-Programm und möchte rechtzeitig Informationen zu Möglichkeiten und möglichen Verdienstmodellen erhalten.</span></span></label>
+</div>
 <div class="field"><label for="fullName">DEIN NAME</label><input id="fullName" name="fullName" type="text" minlength="2" maxlength="80" autocomplete="name" placeholder="Wie dürfen wir dich nennen?" required></div>
 <div class="field"><label for="email">DEINE E-MAIL-ADRESSE</label><input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="name@beispiel.de" required></div>
 <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
@@ -74,14 +93,15 @@ form.addEventListener("submit",async event=>{
  const email=document.getElementById("email").value.trim();
  const adult=document.getElementById("adult").checked;
  const consent=document.getElementById("privacyConsent").checked;
+ const interestType=form.querySelector('input[name="interestType"]:checked')?.value==="creator"?"creator":"user";
  if(document.getElementById("website").value){return;}
  if(fullName.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!adult||!consent){statusEl.className="status error";statusEl.textContent="Bitte prüfe Name, E-Mail-Adresse und beide Bestätigungen.";return;}
  submitBtn.disabled=true;statusEl.className="status";statusEl.textContent="Deine Vormerkung wird gespeichert …";
  const source=new URLSearchParams(location.search).get("source");
  const allowed=["tiktok","instagram","youtube","other"];
- const {error}=await db.from("connect_early_access_signups").insert({full_name:fullName,email,adult_confirmed:true,privacy_consent:true,source:allowed.includes(source)?source:"other"});
+ const {error}=await db.from("connect_early_access_signups").insert({full_name:fullName,email,adult_confirmed:true,privacy_consent:true,interest_type:interestType,source:allowed.includes(source)?source:"other"});
  if(error){statusEl.className="status error";statusEl.textContent=error.code==="23505"?"Diese E-Mail-Adresse ist bereits vorgemerkt. Wir freuen uns, dass du dabei bist!":"Das hat gerade nicht geklappt. Bitte versuche es später erneut.";submitBtn.disabled=false;return;}
- form.reset();statusEl.className="status";statusEl.textContent="Geschafft! Deine Vormerkung ist gespeichert. Wir informieren dich zum geplanten Start am 1. April 2027 per E-Mail.";submitBtn.disabled=false;
+ form.reset();statusEl.className="status";statusEl.textContent=interestType==="creator"?"Geschafft! Deine Vormerkung und dein Interesse am Creatorinnen-Programm sind gespeichert. Wir senden dir rechtzeitig weitere Informationen zu Möglichkeiten, Voraussetzungen und Teilnahmebedingungen.":"Geschafft! Deine Vormerkung ist gespeichert. Wir informieren dich rechtzeitig vor dem geplanten Start am 1. April 2027 per E-Mail.";submitBtn.disabled=false;
 });
 </script>
 </body>
