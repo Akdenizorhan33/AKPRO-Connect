@@ -70,7 +70,7 @@ footer{padding:26px 0 35px;border-top:1px solid var(--line);color:#8490a2;font-s
 <label class="check"><input id="privacyConsent" type="checkbox" required><span>Ich willige ein, dass mein Name und meine E-Mail-Adresse zur Verwaltung meiner Connect-Vormerkung und für Informationen zum Start verarbeitet werden. Ich kann meine Einwilligung jederzeit widerrufen.</span></label>
 </div>
 <button class="submit" id="submitBtn" type="submit" disabled>VORMERKUNG ABSENDEN</button>
-<div class="status" id="formStatus" aria-live="polite">Das Formular bleibt vorerst deaktiviert, bis die vollständigen Angaben zum Verantwortlichen ergänzt und geprüft sind.</div>
+<div class="status" id="formStatus" aria-live="polite">Du kannst deine Vormerkung jetzt absenden.</div>
 <p class="smallprint">Es wird kein Passwort erstellt und kein offizielles Connect-Konto angelegt. Bitte verwende eine E-Mail-Adresse, unter der wir dich zum Start erreichen können.</p>
 </form>
 </section>
@@ -85,11 +85,11 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const form=document.getElementById("signupForm");
 const statusEl=document.getElementById("formStatus");
 const submitBtn=document.getElementById("submitBtn");
-const privacyContactConfigured=false;
+const privacyContactConfigured=true;
 if(privacyContactConfigured){submitBtn.disabled=false;statusEl.textContent="Du kannst deine Vormerkung jetzt absenden.";}
 form.addEventListener("submit",async event=>{
  event.preventDefault();
- if(!privacyContactConfigured){statusEl.className="status error";statusEl.textContent="Die Vormerkung bleibt deaktiviert, bis die vollständigen Angaben zum Verantwortlichen ergänzt und geprüft sind.";return;}
+ if(!privacyContactConfigured){statusEl.className="status error";statusEl.textContent="Bitte prüfe deine Angaben und versuche es erneut.";return;}
  const fullName=document.getElementById("fullName").value.trim();
  const email=document.getElementById("email").value.trim();
  const adult=document.getElementById("adult").checked;
