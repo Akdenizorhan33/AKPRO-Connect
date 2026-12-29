@@ -100,9 +100,41 @@ form.addEventListener("submit",async event=>{
  submitBtn.disabled=true;statusEl.className="status";statusEl.textContent="Deine Vormerkung wird gespeichert …";
  const source=new URLSearchParams(location.search).get("source");
  const allowed=["tiktok","instagram","youtube","other"];
- const {error}=await db.from("connect_early_access_signups").insert({full_name:fullName,email,adult_confirmed:true,privacy_consent:true,interest_type:interestType,source:allowed.includes(source)?source:"other"});
- if(error){statusEl.className="status error";statusEl.textContent=error.code==="23505"?"Diese E-Mail-Adresse ist bereits vorgemerkt. Wir freuen uns, dass du dabei bist!":"Das hat gerade nicht geklappt. Bitte versuche es später erneut.";submitBtn.disabled=false;return;}
- form.reset();statusEl.className="status";statusEl.textContent=interestType==="creator"?"Geschafft! Deine Vormerkung und dein Interesse am Creatorinnen-Programm sind gespeichert. Wir senden dir rechtzeitig weitere Informationen zu Möglichkeiten, Voraussetzungen und Teilnahmebedingungen.":"Geschafft! Deine Vormerkung ist gespeichert. Wir informieren dich rechtzeitig vor dem geplanten Start am 1. April 2027 per E-Mail.";submitBtn.disabled=false;
+ const {data,error}=await db.functions.invoke("connect-registration-notifications",{body:{
+  full_name:fullName,
+  email,
+  adult_confirmed:true,
+  privacy_consent:true,
+  interest_type:interestType,
+  source:allowed.includes(source)?source:"other"
+ }});
+ if(error || !data){
+  statusEl.className="status error";
+  statusEl.textContent="Deine Vormerkung konnte gerade nicht verarbeitet werden. Bitte versuche es später erneut.";
+  submitBtn.disabled=false;
+  return;
+ }
+ if(data.error==="already_registered"){
+  statusEl.className="status";
+  statusEl.textContent="Diese E-Mail-Adresse ist bereits vorgemerkt. Wir freuen uns, dass du dabei bist!";
+  submitBtn.disabled=false;
+  return;
+ }
+ if(!data.saved){
+  statusEl.className="status error";
+  statusEl.textContent="Deine Vormerkung konnte nicht gespeichert werden. Bitte versuche es erneut.";
+  submitBtn.disabled=false;
+  return;
+ }
+ form.reset();
+ if(data.email_status?.admin && data.email_status?.visitor){
+  statusEl.className="status";
+  statusEl.textContent=interestType==="creator"?"Geschafft! Deine Vormerkung ist gespeichert. Du erhältst eine Bestätigung per E-Mail; wir informieren dich rechtzeitig über das Creatorinnen-Programm.":"Geschafft! Deine Vormerkung ist gespeichert. Du erhältst eine Bestätigung per E-Mail.";
+ }else{
+  statusEl.className="status error";
+  statusEl.textContent="Deine Vormerkung ist gespeichert, aber eine E-Mail konnte noch nicht versendet werden. Wir prüfen den Versand.";
+ }
+ submitBtn.disabled=false;
 });
 </script>
 </body>
