@@ -276,8 +276,19 @@ fr:{
 const originalTitle=document.title;
 const languageSelect=document.getElementById("languageSelect");
 const supported=["de","en","fr"];
+let currentLanguage="de";
 function applyLanguage(lang){
  const chosen=supported.includes(lang)?lang:"en";
+ const previous=translations[currentLanguage]||{};
+ if(currentLanguage!=="de"){
+   const restore=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+   let oldNode;
+   while(oldNode=restore.nextNode()){
+     const raw=oldNode.nodeValue, trimmed=raw.trim();
+     const entry=Object.entries(previous).find(([,translated])=>translated===trimmed);
+     if(entry) oldNode.nodeValue=raw.replace(trimmed,entry[0]);
+   }
+ }
  const dict=translations[chosen]||{};
  document.documentElement.lang=chosen;
  languageSelect.value=chosen;
@@ -293,6 +304,7 @@ function applyLanguage(lang){
  document.getElementById("email").placeholder=chosen==="de"?"name@beispiel.de":"name@example.com";
  document.querySelector(".brand img").alt=chosen==="de"?"AKPROMEDIA Logo":chosen==="en"?"AKPROMEDIA logo":"Logo AKPROMEDIA";
  document.querySelector(".visual img").alt=chosen==="de"?"Connect – die Welt der Begegnungen":chosen==="en"?"Connect – a world of connections":"Connect – le monde des rencontres";
+ currentLanguage=chosen;
 }
 languageSelect.addEventListener("change",()=>applyLanguage(languageSelect.value));
 const preferred=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"de"]).map(x=>String(x).toLowerCase().split("-")[0]);
