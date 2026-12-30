@@ -289,7 +289,7 @@ function applyLanguage(lang){
    let oldNode;
    while(oldNode=restore.nextNode()){
      const raw=oldNode.nodeValue, trimmed=raw.trim();
-     const entry=Object.entries(previous).find(([,translated])=>translated===trimmed);
+     const entry=Object.entries(previous).find(([,translated])=>String(translated).trim()===trimmed);
      if(entry) oldNode.nodeValue=raw.replace(trimmed,entry[0]);
    }
  }
