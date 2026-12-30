@@ -37,10 +37,14 @@ footer{padding:26px 0 35px;border-top:1px solid var(--line);color:#8490a2;font-s
 .interest-option:has(input:checked){background:rgba(101,223,242,.10);outline:1px solid rgba(101,223,242,.28)}
 .interest-option input{margin:2px 0 0;accent-color:var(--cyan);flex:0 0 auto}
 .interest-detail{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+
+/* Language selector */
+.language-select{min-height:38px;padding:0 30px 0 11px;border:1px solid rgba(232,201,140,.55);border-radius:6px;background:#0a0e18;color:var(--gold);font:700 11px Inter,system-ui,sans-serif;letter-spacing:.5px;cursor:pointer}
+.head-right{display:flex;align-items:center;gap:14px}
 </style>
 </head>
 <body>
-<header><div class="wrap head"><a class="brand" href="#top"><img src="masterlogo.jpg" alt="AKPROMEDIA Logo"><span><strong>CONNECT</strong><small>BY AKPROMEDIA</small></span></a><span class="head-note">Dein nächstes Kapitel beginnt hier</span></div></header>
+<header><div class="wrap head"><a class="brand" href="#top"><img src="masterlogo.jpg" alt="AKPROMEDIA Logo"><span><strong>CONNECT</strong><small>BY AKPROMEDIA</small></span></a><div class="head-right"><span class="head-note">Dein nächstes Kapitel beginnt hier</span><select id="languageSelect" class="language-select" aria-label="Sprache auswählen"><option value="de">Deutsch</option><option value="en">English</option><option value="fr">Français</option></select></div></div></header>
 <main id="top" class="wrap">
 <section class="hero">
 <div><div class="eyebrow">CONNECT · START 01. APRIL 2027</div><h1>Deine Welt. Deine Menschen. <em>Connect.</em></h1><p class="lead">Lerne neue Menschen kennen, zeig dich so, wie du bist, und werde Teil einer neuen Community. Sichere dir jetzt deinen Platz in der Vormerkung – kostenlos und unverbindlich.</p><div class="hero-actions"><a class="cta" href="#vormerken">Jetzt kostenlos vormerken&nbsp; →</a><span class="hero-note">Kein Passwort. Noch kein offizielles Konto.</span></div></div>
@@ -137,5 +141,169 @@ form.addEventListener("submit",async event=>{
  submitBtn.disabled=false;
 });
 </script>
-</body>
+
+<script>
+(function(){
+"use strict";
+const translations={
+en:{
+"Dein nächstes Kapitel beginnt hier":"Your next chapter starts here",
+"CONNECT · START 01. APRIL 2027":"CONNECT · LAUNCH 1 APRIL 2027",
+"Deine Welt. Deine Menschen. ":"Your world. Your people. ",
+"Deine Welt. Deine Menschen. Connect.":"Your world. Your people. Connect.",
+"Lerne neue Menschen kennen, zeig dich so, wie du bist, und werde Teil einer neuen Community. Sichere dir jetzt deinen Platz in der Vormerkung – kostenlos und unverbindlich.":"Meet new people, be yourself, and become part of a new community. Reserve your place now — free of charge and without obligation.",
+"Jetzt kostenlos vormerken  →":"Reserve your place for free  →",
+"Kein Passwort. Noch kein offizielles Konto.":"No password. No official account yet.",
+"Connect – die Welt der Begegnungen":"Connect – a world of connections",
+"Neue Menschen kennenlernen. Echte Momente teilen. Zusammenfinden.":"Meet new people. Share real moments. Connect.",
+"✦ CONNECT CREATORINNEN-PROGRAMM":"✦ CONNECT CREATOR PROGRAM",
+"Die ersten 1.000 Creatorinnen können Connect von Anfang an mitprägen.":"The first 1,000 creators can help shape Connect from the very beginning.",
+"Du möchtest Inhalte erstellen, deine Ideen zeigen und Teil der Connect-Community werden? Dann melde jetzt unverbindlich dein Interesse am Creatorinnen-Programm an.":"Would you like to create content, share your ideas and become part of the Connect community? Register your non-binding interest in the Creator Program.",
+"Für Creatorinnen können – abhängig von den späteren Programmregeln und den jeweiligen Möglichkeiten – auch Verdienstmöglichkeiten vorgesehen sein. In den kommenden Wochen informieren wir Interessierte rechtzeitig über das Programm, mögliche Vorteile, Voraussetzungen und Teilnahmebedingungen.":"Depending on the final program rules and available opportunities, the Creator Program may also offer ways to earn. In the coming weeks, we will inform interested people about the program, potential benefits, requirements and participation terms.",
+"Deine Auswahl ist zunächst nur eine Interessenbekundung. Sie ist noch keine Aufnahme ins Programm und verspricht kein bestimmtes Einkommen.":"Your selection is only an expression of interest. It does not mean you have been accepted into the program and does not guarantee any income.",
+"Deine Vorteile":"Your benefits",
+"01 / VORAB DABEI":"01 / BE THERE EARLY",
+"Von Anfang an dabei":"Be there from the start",
+"Mit deiner Vormerkung gehörst du zu den Ersten, die von Connect erfahren.":"By registering your interest, you will be among the first to hear about Connect.",
+"02 / WILLKOMMEN":"02 / WELCOME",
+"Geschenk vormerken":"Reserve your welcome gift",
+"Dein Willkommensgeschenk wartet zum Start auf dich. Die konkrete Gutschrift erfolgt nach dem offiziellen Start.":"Your welcome gift will be waiting when we launch. The credit will be added after the official launch.",
+"03 / STARTTERMIN":"03 / LAUNCH DATE",
+"1. April 2027":"1 April 2027",
+"Wir informieren dich rechtzeitig per E-Mail über den geplanten Start und die nächsten Schritte.":"We will email you in good time with the planned launch date and next steps.",
+"Dein früher Zugang":"Early access",
+"Ein kleiner Schritt. Ein neuer Anfang.":"One small step. A new beginning.",
+"Nur wenige Angaben – und du bist vorgemerkt. Deine Anmeldung ist kostenlos und unverbindlich. Ein Connect-Konto entsteht erst zum offiziellen Start.":"Just a few details and you're on the list. Registration is free and non-binding. Your Connect account will only be created at the official launch.",
+"✦ OFFIZIELLER START · 01.04.2027":"✦ OFFICIAL LAUNCH · 01.04.2027",
+"Jetzt unverbindlich vormerken":"Register your interest",
+"Wähle aus, wofür du dich interessierst. Deine Vormerkung ist kostenlos und erstellt noch kein Connect-Konto.":"Choose what you're interested in. Registration is free and does not create a Connect account.",
+"WAS MÖCHTEST DU BEI CONNECT?":"WHAT ARE YOU INTERESTED IN AT CONNECT?",
+"Ich möchte Connect nutzen":"I want to use Connect",
+"Ich möchte Menschen kennenlernen und Connect zum Start entdecken.":"I want to meet people and discover Connect at launch.",
+"Ich möchte Creatorin werden":"I am interested in becoming a creator",
+"Ich interessiere mich für das Creatorinnen-Programm und möchte rechtzeitig Informationen zu Möglichkeiten und möglichen Verdienstmodellen erhalten.":"I'm interested in the Creator Program and would like timely information about opportunities and possible ways to earn.",
+"DEIN NAME":"YOUR NAME",
+"Wie dürfen wir dich nennen?":"What should we call you?",
+"DEINE E-MAIL-ADRESSE":"YOUR EMAIL ADDRESS",
+"Ich bestätige, dass ich mindestens 18 Jahre alt bin. Connect ist eine Kennenlern-Plattform für Erwachsene.":"I confirm that I am at least 18 years old. Connect is a social discovery platform for adults.",
+"Ich willige ein, dass mein Name und meine E-Mail-Adresse zur Verwaltung meiner Connect-Vormerkung und für Informationen zum Start verarbeitet werden. Ich kann meine Einwilligung jederzeit widerrufen.":"I consent to my name and email address being processed to manage my Connect registration and send launch information. I can withdraw my consent at any time.",
+"VORMERKUNG ABSENDEN":"SUBMIT REGISTRATION",
+"Du kannst deine Vormerkung jetzt absenden.":"You can submit your registration now.",
+"Es wird kein Passwort erstellt und kein offizielles Connect-Konto angelegt. Bitte verwende eine E-Mail-Adresse, unter der wir dich zum Start erreichen können.":"No password or official Connect account will be created. Please use an email address where we can reach you about the launch.",
+"Deine Angaben werden nur für die Verwaltung deiner Connect-Vormerkung und Informationen zum geplanten Start verwendet. ":"Your details are used only to manage your Connect registration and provide information about the planned launch. ",
+"Datenschutzhinweise anzeigen":"View privacy information",
+"Vollständige Hinweise zur Datenverarbeitung":"Full information about data processing",
+"Datenschutz bei deiner Vormerkung":"Privacy information for your registration",
+"Verantwortlicher: ":"Data controller: ",
+" – die vollständige rechtliche Bezeichnung und ladungsfähige Anschrift müssen vor Aktivierung des Formulars ergänzt werden. Erfasst werden Name, E-Mail-Adresse, Altersbestätigung, Einwilligung und Zeitpunkt der Vormerkung. Zweck ist ausschließlich die Verwaltung der Vormerkung und die Information über den geplanten Connect-Start am 1. April 2027. Die Angaben werden nicht öffentlich angezeigt und nicht für ein Connect-Profil verwendet. Du kannst deine Einwilligung widerrufen und die Löschung deiner Vormerkung verlangen. ":" – the full legal name and postal address must be added before the form is activated. We collect your name, email address, age confirmation, consent and registration time. The data is used solely to manage your registration and provide information about the planned Connect launch on 1 April 2027. Your details are not displayed publicly and are not used to create a Connect profile. You may withdraw your consent and request deletion of your registration. ",
+"Datenschutz-Kontakt: ":"Privacy contact: ",
+"ECHTE BEGEGNUNGEN BEGINNEN MIT EINEM KONTAKT":"REAL CONNECTIONS BEGIN WITH A HELLO",
+"Sprache auswählen":"Select language",
+"Bitte prüfe deine Angaben und versuche es erneut.":"Please check your details and try again.",
+"Deine Vormerkung wird gespeichert …":"Saving your registration …",
+"Bitte prüfe Name, E-Mail-Adresse und beide Bestätigungen.":"Please check your name, email address and both confirmations.",
+"Deine Vormerkung konnte gerade nicht verarbeitet werden. Bitte versuche es später erneut.":"Your registration could not be processed right now. Please try again later.",
+"Diese E-Mail-Adresse ist bereits vorgemerkt. Wir freuen uns, dass du dabei bist!":"This email address is already registered. We're glad you're with us!",
+"Deine Vormerkung konnte nicht gespeichert werden. Bitte versuche es erneut.":"Your registration could not be saved. Please try again.",
+"Geschafft! Deine Vormerkung ist gespeichert. Du erhältst eine Bestätigung per E-Mail; wir informieren dich rechtzeitig über das Creatorinnen-Programm.":"Success! Your registration has been saved. You will receive an email confirmation, and we'll keep you informed about the Creator Program.",
+"Geschafft! Deine Vormerkung ist gespeichert. Du erhältst eine Bestätigung per E-Mail.":"Success! Your registration has been saved. You will receive an email confirmation.",
+"Deine Vormerkung ist gespeichert, aber eine E-Mail konnte noch nicht versendet werden. Wir prüfen den Versand.":"Your registration has been saved, but an email could not be sent yet. We are checking the email service."
+},
+fr:{
+"Dein nächstes Kapitel beginnt hier":"Votre prochain chapitre commence ici",
+"CONNECT · START 01. APRIL 2027":"CONNECT · LANCEMENT LE 1ER AVRIL 2027",
+"Deine Welt. Deine Menschen. ":"Votre monde. Vos rencontres. ",
+"Deine Welt. Deine Menschen. Connect.":"Votre monde. Vos rencontres. Connect.",
+"Lerne neue Menschen kennen, zeig dich so, wie du bist, und werde Teil einer neuen Community. Sichere dir jetzt deinen Platz in der Vormerkung – kostenlos und unverbindlich.":"Faites de nouvelles rencontres, soyez vous-même et rejoignez une nouvelle communauté. Réservez votre place dès maintenant — gratuitement et sans engagement.",
+"Jetzt kostenlos vormerken  →":"Je réserve ma place gratuitement  →",
+"Kein Passwort. Noch kein offizielles Konto.":"Aucun mot de passe. Pas encore de compte officiel.",
+"Connect – die Welt der Begegnungen":"Connect – le monde des rencontres",
+"Neue Menschen kennenlernen. Echte Momente teilen. Zusammenfinden.":"Rencontrer de nouvelles personnes. Partager des moments authentiques. Se retrouver.",
+"✦ CONNECT CREATORINNEN-PROGRAMM":"✦ PROGRAMME CRÉATEURS CONNECT",
+"Die ersten 1.000 Creatorinnen können Connect von Anfang an mitprägen.":"Les 1 000 premiers créateurs pourront contribuer à façonner Connect dès le début.",
+"Du möchtest Inhalte erstellen, deine Ideen zeigen und Teil der Connect-Community werden? Dann melde jetzt unverbindlich dein Interesse am Creatorinnen-Programm an.":"Vous souhaitez créer du contenu, partager vos idées et rejoindre la communauté Connect ? Manifestez dès maintenant votre intérêt, sans engagement, pour le programme des créateurs.",
+"Für Creatorinnen können – abhängig von den späteren Programmregeln und den jeweiligen Möglichkeiten – auch Verdienstmöglichkeiten vorgesehen sein. In den kommenden Wochen informieren wir Interessierte rechtzeitig über das Programm, mögliche Vorteile, Voraussetzungen und Teilnahmebedingungen.":"Selon les règles définitives et les possibilités offertes, le programme pourra également proposer des moyens de rémunération. Dans les prochaines semaines, nous informerons les personnes intéressées sur le programme, ses avantages éventuels, ses conditions et ses modalités de participation.",
+"Deine Auswahl ist zunächst nur eine Interessenbekundung. Sie ist noch keine Aufnahme ins Programm und verspricht kein bestimmtes Einkommen.":"Votre choix constitue uniquement une manifestation d’intérêt. Il ne vaut pas admission au programme et ne garantit aucun revenu.",
+"Deine Vorteile":"Vos avantages",
+"01 / VORAB DABEI":"01 / EN AVANT-PREMIÈRE",
+"Von Anfang an dabei":"Présent dès le début",
+"Mit deiner Vormerkung gehörst du zu den Ersten, die von Connect erfahren.":"En vous inscrivant, vous ferez partie des premières personnes informées de Connect.",
+"02 / WILLKOMMEN":"02 / BIENVENUE",
+"Geschenk vormerken":"Réserver votre cadeau de bienvenue",
+"Dein Willkommensgeschenk wartet zum Start auf dich. Die konkrete Gutschrift erfolgt nach dem offiziellen Start.":"Votre cadeau de bienvenue vous attendra au lancement. Le crédit sera ajouté après le lancement officiel.",
+"03 / STARTTERMIN":"03 / DATE DE LANCEMENT",
+"1. April 2027":"1er avril 2027",
+"Wir informieren dich rechtzeitig per E-Mail über den geplanten Start und die nächsten Schritte.":"Nous vous informerons par e-mail en temps utile de la date de lancement prévue et des prochaines étapes.",
+"Dein früher Zugang":"Accès anticipé",
+"Ein kleiner Schritt. Ein neuer Anfang.":"Un petit pas. Un nouveau départ.",
+"Nur wenige Angaben – und du bist vorgemerkt. Deine Anmeldung ist kostenlos und unverbindlich. Ein Connect-Konto entsteht erst zum offiziellen Start.":"Quelques informations suffisent pour vous inscrire. L’inscription est gratuite et sans engagement. Votre compte Connect ne sera créé qu’au lancement officiel.",
+"✦ OFFIZIELLER START · 01.04.2027":"✦ LANCEMENT OFFICIEL · 01.04.2027",
+"Jetzt unverbindlich vormerken":"S’inscrire sans engagement",
+"Wähle aus, wofür du dich interessierst. Deine Vormerkung ist kostenlos und erstellt noch kein Connect-Konto.":"Choisissez ce qui vous intéresse. L’inscription est gratuite et ne crée pas encore de compte Connect.",
+"WAS MÖCHTEST DU BEI CONNECT?":"QU’EST-CE QUI VOUS INTÉRESSE CHEZ CONNECT ?",
+"Ich möchte Connect nutzen":"Je souhaite utiliser Connect",
+"Ich möchte Menschen kennenlernen und Connect zum Start entdecken.":"Je souhaite faire des rencontres et découvrir Connect dès son lancement.",
+"Ich möchte Creatorin werden":"Je souhaite devenir créateur ou créatrice",
+"Ich interessiere mich für das Creatorinnen-Programm und möchte rechtzeitig Informationen zu Möglichkeiten und möglichen Verdienstmodellen erhalten.":"Le programme des créateurs m’intéresse et je souhaite recevoir des informations en temps utile sur les possibilités et les éventuelles rémunérations.",
+"DEIN NAME":"VOTRE NOM",
+"Wie dürfen wir dich nennen?":"Comment pouvons-nous vous appeler ?",
+"DEINE E-MAIL-ADRESSE":"VOTRE ADRESSE E-MAIL",
+"Ich bestätige, dass ich mindestens 18 Jahre alt bin. Connect ist eine Kennenlern-Plattform für Erwachsene.":"Je confirme avoir au moins 18 ans. Connect est une plateforme de rencontres et d’échanges réservée aux adultes.",
+"Ich willige ein, dass mein Name und meine E-Mail-Adresse zur Verwaltung meiner Connect-Vormerkung und für Informationen zum Start verarbeitet werden. Ich kann meine Einwilligung jederzeit widerrufen.":"J’accepte que mon nom et mon adresse e-mail soient traités pour gérer mon inscription à Connect et m’envoyer des informations sur le lancement. Je peux retirer mon consentement à tout moment.",
+"VORMERKUNG ABSENDEN":"ENVOYER MON INSCRIPTION",
+"Du kannst deine Vormerkung jetzt absenden.":"Vous pouvez envoyer votre inscription.",
+"Es wird kein Passwort erstellt und kein offizielles Connect-Konto angelegt. Bitte verwende eine E-Mail-Adresse, unter der wir dich zum Start erreichen können.":"Aucun mot de passe ni compte Connect officiel ne sera créé. Veuillez utiliser une adresse e-mail à laquelle nous pourrons vous joindre au sujet du lancement.",
+"Deine Angaben werden nur für die Verwaltung deiner Connect-Vormerkung und Informationen zum geplanten Start verwendet. ":"Vos informations servent uniquement à gérer votre inscription à Connect et à vous informer du lancement prévu. ",
+"Datenschutzhinweise anzeigen":"Consulter les informations sur la confidentialité",
+"Vollständige Hinweise zur Datenverarbeitung":"Informations complètes sur le traitement des données",
+"Datenschutz bei deiner Vormerkung":"Protection des données lors de votre inscription",
+"Verantwortlicher: ":"Responsable du traitement : ",
+" – die vollständige rechtliche Bezeichnung und ladungsfähige Anschrift müssen vor Aktivierung des Formulars ergänzt werden. Erfasst werden Name, E-Mail-Adresse, Altersbestätigung, Einwilligung und Zeitpunkt der Vormerkung. Zweck ist ausschließlich die Verwaltung der Vormerkung und die Information über den geplanten Connect-Start am 1. April 2027. Die Angaben werden nicht öffentlich angezeigt und nicht für ein Connect-Profil verwendet. Du kannst deine Einwilligung widerrufen und die Löschung deiner Vormerkung verlangen. ":" – la dénomination juridique complète et l’adresse postale doivent être ajoutées avant l’activation du formulaire. Nous recueillons votre nom, votre adresse e-mail, la confirmation de votre âge, votre consentement et la date d’inscription. Ces données servent uniquement à gérer votre inscription et à vous informer du lancement prévu de Connect le 1er avril 2027. Elles ne sont pas publiées et ne servent pas à créer un profil Connect. Vous pouvez retirer votre consentement et demander la suppression de votre inscription. ",
+"Datenschutz-Kontakt: ":"Contact pour la protection des données : ",
+"ECHTE BEGEGNUNGEN BEGINNEN MIT EINEM KONTAKT":"LES VRAIES RENCONTRES COMMENCENT PAR UN CONTACT",
+"Sprache auswählen":"Choisir la langue",
+"Bitte prüfe deine Angaben und versuche es erneut.":"Veuillez vérifier vos informations et réessayer.",
+"Deine Vormerkung wird gespeichert …":"Enregistrement de votre inscription…",
+"Bitte prüfe Name, E-Mail-Adresse und beide Bestätigungen.":"Veuillez vérifier votre nom, votre adresse e-mail et les deux confirmations.",
+"Deine Vormerkung konnte gerade nicht verarbeitet werden. Bitte versuche es später erneut.":"Votre inscription n’a pas pu être traitée pour le moment. Veuillez réessayer plus tard.",
+"Diese E-Mail-Adresse ist bereits vorgemerkt. Wir freuen uns, dass du dabei bist!":"Cette adresse e-mail est déjà inscrite. Nous sommes ravis de vous compter parmi nous !",
+"Deine Vormerkung konnte nicht gespeichert werden. Bitte versuche es erneut.":"Votre inscription n’a pas pu être enregistrée. Veuillez réessayer.",
+"Geschafft! Deine Vormerkung ist gespeichert. Du erhältst eine Bestätigung per E-Mail; wir informieren dich rechtzeitig über das Creatorinnen-Programm.":"C’est fait ! Votre inscription est enregistrée. Vous recevrez une confirmation par e-mail et nous vous informerons du programme des créateurs.",
+"Geschafft! Deine Vormerkung ist gespeichert. Du erhältst eine Bestätigung per E-Mail.":"C’est fait ! Votre inscription est enregistrée. Vous recevrez une confirmation par e-mail.",
+"Deine Vormerkung ist gespeichert, aber eine E-Mail konnte noch nicht versendet werden. Wir prüfen den Versand.":"Votre inscription est enregistrée, mais l’e-mail n’a pas encore pu être envoyé. Nous vérifions l’envoi."
+}
+};
+const originalTitle=document.title;
+const languageSelect=document.getElementById("languageSelect");
+const supported=["de","en","fr"];
+function applyLanguage(lang){
+ const chosen=supported.includes(lang)?lang:"en";
+ const dict=translations[chosen]||{};
+ document.documentElement.lang=chosen;
+ languageSelect.value=chosen;
+ document.title=chosen==="de"?originalTitle:chosen==="en"?"Connect – Register your interest | by AKPROMEDIA":"Connect – Préinscription | by AKPROMEDIA";
+ document.querySelectorAll("meta[name='description']").forEach(m=>m.content=chosen==="de"?"Jetzt für Connect by AKPROMEDIA vormerken und das Willkommensgeschenk zum Start am 1. April 2027 sichern.":chosen==="en"?"Register your interest in Connect by AKPROMEDIA and reserve your welcome gift for the launch on 1 April 2027.":"Inscrivez-vous à Connect by AKPROMEDIA et réservez votre cadeau de bienvenue pour le lancement du 1er avril 2027.");
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;
+ while(node=walker.nextNode()){
+   const raw=node.nodeValue, trimmed=raw.trim();
+   if(dict[trimmed]) node.nodeValue=raw.replace(trimmed,dict[trimmed]);
+ }
+ document.getElementById("fullName").placeholder=chosen==="de"?"Wie dürfen wir dich nennen?":chosen==="en"?"What should we call you?":"Comment pouvons-nous vous appeler ?";
+ document.getElementById("email").placeholder=chosen==="de"?"name@beispiel.de":"name@example.com";
+ document.querySelector(".brand img").alt=chosen==="de"?"AKPROMEDIA Logo":chosen==="en"?"AKPROMEDIA logo":"Logo AKPROMEDIA";
+ document.querySelector(".visual img").alt=chosen==="de"?"Connect – die Welt der Begegnungen":chosen==="en"?"Connect – a world of connections":"Connect – le monde des rencontres";
+}
+languageSelect.addEventListener("change",()=>applyLanguage(languageSelect.value));
+const preferred=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"de"]).map(x=>String(x).toLowerCase().split("-")[0]);
+const detected=preferred.find(x=>supported.includes(x))||"en";
+applyLanguage(detected);
+const status=document.getElementById("formStatus");
+new MutationObserver(()=>{
+ const lang=languageSelect.value;
+ const dict=translations[lang]||{};
+ if(lang!=="de"&&dict[status.textContent])status.textContent=dict[status.textContent];
+}).observe(status,{childList:true,characterData:true,subtree:true});
+})();
+</script></body>
 </html>
