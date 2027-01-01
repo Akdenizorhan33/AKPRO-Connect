@@ -1424,7 +1424,27 @@ body.welcome-gate-active #welcomeGate .welcome-action{border-radius:0!important;
 .welcome-gender-card .welcome-gender:hover{filter:brightness(1.08);border-color:#fff0c8}
 .welcome-gender-back{margin-top:8px;padding:10px 18px;background:transparent;border:1px solid rgba(240,217,156,.7);color:#f0d99c}
 @media(max-width:520px){.welcome-gender-card .welcome-gender-options{grid-template-columns:1fr}}
-</style></head>
+</style>
+<style id="connect-gender-buttons-gold">
+/* Geschlechtsauswahl im gleichen Gold-Luxus-Stil wie die Registrierungsbuttons. */
+#welcomeGate .welcome-gender-options .welcome-gender{
+ background:linear-gradient(135deg,#f3d991,#c49a4a)!important;
+ border:1px solid #f6e5b7!important;
+ color:#21170b!important;
+ font-weight:800!important;
+ text-shadow:none!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.38)!important;
+ border-radius:0!important;
+}
+#welcomeGate .welcome-gender-options .welcome-gender:hover,
+#welcomeGate .welcome-gender-options .welcome-gender:focus-visible{
+ background:linear-gradient(135deg,#ffe9ae,#d5ad5c)!important;
+ border-color:#fff0c8!important;
+ outline:2px solid rgba(243,217,145,.35)!important;
+}
+</style>
+
+</head>
 <body class="welcome-gate-active">
 
 <section id="welcomeGate" aria-label="Connect willkommen">
