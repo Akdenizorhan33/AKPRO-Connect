@@ -1351,6 +1351,24 @@ body.welcome-gate-active #welcomeGate .welcome-match{
  body.welcome-gate-active #welcomeGate .welcome-intro .welcome-heartline{font-size:12px!important}
 }
 </style>
+<style id="connect-welcome-background-image-correction">
+/* CONNECT Golden Luxury: couple portrait, woman is the clear foreground focus. */
+body.welcome-gate-active #welcomeGate{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#080808!important;
+}
+body.welcome-gate-active #welcomeGate::before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:-2!important;
+ background-image:url('https://images.pexels.com/photos/14106980/pexels-photo-14106980.jpeg?auto=compress&cs=tinysrgb&w=1800')!important;
+ background-size:cover!important;background-position:center 43%!important;background-repeat:no-repeat!important;
+ filter:brightness(.70) saturate(.94)!important;opacity:1!important;
+}
+body.welcome-gate-active #welcomeGate::after{
+ content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+ background:linear-gradient(90deg,rgba(5,5,5,.54),rgba(5,5,5,.10) 55%,rgba(5,5,5,.30)),linear-gradient(0deg,rgba(5,5,5,.66),rgba(5,5,5,.04) 66%)!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-shell{position:relative!important;z-index:1!important}
+body.welcome-gate-active #welcomeGate .welcome-language-control{position:relative!important;z-index:2!important}
+</style>
 </head>
 <body class="welcome-gate-active">
 
@@ -1522,40 +1540,8 @@ async function loadRegistrationFeedPreview(){
   return '<article class="welcome-feed-card">'+media+'<div><strong>'+esc(post.username||"Connect Mitglied")+'</strong><small>'+esc(post.text||"Ein Moment aus dem Connect Feed")+'</small></div></article>';
  }).join("");
 }
-function showWelcomeGate(){document.querySelector(".welcome-choice")?.classList.remove("hidden");$("welcomeGenderStep")?.classList.add("hidden");$("welcomeMatch")?.classList.add("hidden");document.body.classList.add("welcome-gate-active");$("welcomeGate")?.classList.remove("hidden");}
-function showWelcomeGenderStep(){document.querySelector(".welcome-choice")?.classList.add("hidden");$("welcomeMatch")?.classList.add("hidden");$("welcomeGenderStep")?.classList.remove("hidden");}
+function showWelcomeGate(){document.body.classList.add("welcome-gate-active");$("welcomeGate")?.classList.remove("hidden");}
 function hideWelcomeGate(){document.body.classList.remove("welcome-gate-active");$("welcomeGate")?.classList.add("hidden");}
-function selectWelcomeGender(gender){
- const photo=$("welcomeMatchPhoto"),title=$("welcomeMatchTitle");
- if(!photo||!title)return;
- const portraits={
-  woman:[
-   ["35330977","Eine erwachsene Frau in natürlichem Licht."],
-   ["34030495","Eine erwachsene Frau in einem grünen Garten."],
-   ["29975967","Eine erwachsene Frau an einem Baum in der Natur."],
-   ["33503099","Eine erwachsene Frau in einem sonnigen Garten."]
-  ],
-  man:[
-   ["39998098","Ein erwachsener Mann im natürlichen Außenlicht."],
-   ["32819570","Ein erwachsener Mann in einer grünen Naturkulisse."],
-   ["5088236","Ein erwachsener Mann in einem sonnigen Park."],
-   ["35529891","Ein erwachsener Mann inmitten von Grün."]
-  ]
- };
- const group=gender==="man"?"woman":"man";
- const list=portraits[group];
- const key="connect-welcome-last-"+group;
- let last=-1;try{last=Number(sessionStorage.getItem(key)??-1)}catch(e){}
- let index=Math.floor(Math.random()*list.length);
- if(list.length>1&&index===last)index=(index+1+Math.floor(Math.random()*(list.length-1)))%list.length;
- try{sessionStorage.setItem(key,String(index))}catch(e){}
- const [id,description]=list[index];
- photo.src="https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+".jpeg?auto=compress&cs=tinysrgb&w=1800";
- photo.alt=description;
- title.textContent=gender==="man"?"Das könnte deine Partnerin sein.":"Das könnte dein Partner sein.";
- $("welcomeGenderStep")?.classList.add("hidden");
- $("welcomeMatch")?.classList.remove("hidden");
-}
 function openWelcomeRegistration(){hideWelcomeGate();go("register");}
 function openWelcomeLogin(){hideWelcomeGate();go("login");}
 function initWelcomeDiscoveryStrip(){
@@ -2052,20 +2038,4 @@ restore();
 </body>
 </html>
 
-<style id="connect-welcome-background-image-correction">
-/* CONNECT Golden Luxury: replace the unsuitable background with a warm editorial portrait. */
-body.welcome-gate-active #welcomeGate{isolation:isolate!important;background:#080808!important}
-body.welcome-gate-active #welcomeGate::before{
- content:""!important;position:absolute!important;inset:0!important;z-index:-2!important;
- background-image:url('https://images.pexels.com/photos/19378019/pexels-photo-19378019.jpeg?auto=compress&cs=tinysrgb&dpr=1&h=750&w=1260')!important;
- background-size:cover!important;background-position:center 38%!important;background-repeat:no-repeat!important;
- filter:brightness(.62) saturate(.88)!important;opacity:1!important;
-}
-body.welcome-gate-active #welcomeGate::after{
- content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
- background:linear-gradient(90deg,rgba(5,5,5,.62),rgba(5,5,5,.18) 58%,rgba(5,5,5,.42)),linear-gradient(0deg,rgba(5,5,5,.72),rgba(5,5,5,.12) 65%)!important;
-}
-body.welcome-gate-active #welcomeGate:before{border:0!important}
-body.welcome-gate-active #welcomeGate .welcome-shell{position:relative!important;z-index:1!important}
-body.welcome-gate-active #welcomeGate .welcome-language-control{z-index:2!important}
-</style>
+
