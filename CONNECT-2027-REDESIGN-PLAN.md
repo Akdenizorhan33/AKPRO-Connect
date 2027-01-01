@@ -112,3 +112,18 @@ A polished, inclusive social discovery experience built around clearly identifie
 - Explicitly separates real creators from fictional AI personas: AI characters are not real people and do not receive creator payouts; they remain disclosed as fictional AI.
 - No personal data, identity documents, bank details, creator uploads, payment provider, payout integration, Supabase table, Edge Function, or live creator account was connected or changed.
 - Before launch: define the precise revenue attribution and deduction basis, reporting period, payout threshold/date, taxes/invoicing, refunds/chargebacks, contract termination and rights; review German/EU legal, tax, privacy, youth-protection, moderation and payment-provider requirements. Obtain explicit approval before any live integration.
+
+
+## Voice and video call prototype
+- Added `voice-video-preview.html` as a standalone branch-only call-interface prototype.
+- Demonstrates an incoming call request with explicit accept/decline, plus microphone mute, camera toggle and end-call controls. These controls update demo state only; the page does not request device permissions or access the camera/microphone.
+- Clearly labels the sample profile as a fictional AI persona and distinguishes AI personas from real human creators.
+- Documents required safeguards for a real service: authenticated users, short-lived server-generated room tokens, no public/static room IDs, explicit consent, block/report controls, no recording by default, moderation, privacy review and provider/cost testing.
+- No WebRTC session, calling provider, API, device permission, recording, payment, Supabase schema/data, coin wallet or production route was connected or changed.
+- Real calls remain a later implementation phase, subject to provider, privacy, safety, moderation, cost and platform-policy review.
+
+## Payment and AI/API decisions deferred to 20 February 2027
+- The user explicitly deferred selection and setup of payment methods/providers (including Google Play, PayPal, bank-account payments and card payments) until 20 February 2027.
+- AI model/high-capability AI selection, API provider/content and API payment/cost decisions are also deferred until that date.
+- The existing Connect Coin system is to be preserved; no coin rules, balances, transactions or wallet implementation are to be changed as part of this prototype work.
+- Until the user gives explicit approval after the 20 February review, do not connect payment providers, configure paid APIs, enable checkout, collect card/bank details, or alter live payment/coin infrastructure.
