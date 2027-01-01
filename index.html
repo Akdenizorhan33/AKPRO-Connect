@@ -1079,6 +1079,41 @@ body.welcome-gate-active #welcomeGate .welcome-choice:not(.hidden){
 }
 @media(prefers-reduced-motion:reduce){#welcomeGate .welcome-peek-tile img{transition:none}}
 </style>
+<style id="connect-welcome-text-directly-on-photo">
+/* Keep the welcome copy directly on the hero photograph: remove the separate glass/card surface only. */
+body.welcome-gate-active #welcomeGate .welcome-intro{
+ position:relative!important;z-index:2!important;
+ max-width:700px!important;width:100%!important;
+ padding:0!important;margin:0!important;
+ border:0!important;border-radius:0!important;
+ background:transparent!important;background-image:none!important;
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-intro .eyebrow,
+body.welcome-gate-active #welcomeGate .welcome-intro h1,
+body.welcome-gate-active #welcomeGate .welcome-intro p,
+body.welcome-gate-active #welcomeGate .welcome-intro .welcome-heartline{
+ color:#fff8ef!important;
+ text-shadow:0 2px 5px rgba(0,0,0,.98),0 5px 18px rgba(0,0,0,.82)!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-intro .eyebrow{color:#f0d99c!important;letter-spacing:3px}
+body.welcome-gate-active #welcomeGate .welcome-intro h1{max-width:720px}
+body.welcome-gate-active #welcomeGate .welcome-intro p{max-width:500px}
+body.welcome-gate-active #welcomeGate .welcome-intro .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+body.welcome-gate-active #welcomeGate .welcome-intro .hero-actions .btn{
+ position:relative;z-index:3;box-shadow:0 5px 18px rgba(0,0,0,.4)
+}
+body.welcome-gate-active #welcomeGate .welcome-intro .hero-actions .btn.ghost{
+ background:rgba(12,9,13,.42)!important;border-color:rgba(240,217,156,.82)!important;
+ color:#fff8ef!important;backdrop-filter:blur(4px)
+}
+@media(max-width:600px){
+ body.welcome-gate-active #welcomeGate .welcome-intro{padding:0!important;background:transparent!important}
+ body.welcome-gate-active #welcomeGate .welcome-intro h1{font-size:clamp(39px,10.5vw,62px)!important}
+ body.welcome-gate-active #welcomeGate .welcome-intro p{font-size:12px!important;line-height:1.65!important}
+ body.welcome-gate-active #welcomeGate .welcome-intro .hero-actions{gap:8px}
+}
+</style>
 </head>
 <body class="welcome-gate-active">
 
