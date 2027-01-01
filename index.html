@@ -1320,6 +1320,18 @@ body.welcome-gate-active #welcomeGate .welcome-match{
  body.welcome-gate-active #welcomeGate .welcome-intro .welcome-heartline{font-size:12px!important}
 }
 </style>
+
+/* LIVE FEEDS: restrained editorial polish; preserve existing feed and upload behavior */
+.feed-list{border-color:rgba(216,181,107,.48);box-shadow:0 18px 48px rgba(0,0,0,.28)}
+.post{background:linear-gradient(180deg,#171116,#0d0a0e)}
+.post-media-frame{background:#080709}
+.post-media.feed-photo-zoom{cursor:zoom-in;transition:filter .2s ease}
+.post-media.feed-photo-zoom:hover{filter:brightness(1.035)}
+#feedPhotoLightbox{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(4,3,5,.94);backdrop-filter:blur(10px)}
+#feedPhotoLightbox.open{display:flex}
+#feedPhotoLightbox img{display:block;max-width:min(94vw,1100px);max-height:88dvh;object-fit:contain;border:1px solid rgba(216,181,107,.6);box-shadow:0 24px 80px #000b}
+#feedPhotoLightbox .feed-photo-close{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;width:42px;height:42px;border:1px solid var(--gold);background:#171116;color:var(--gold2);font-size:25px;line-height:1}
+@media(max-width:800px){#feedPhotoLightbox{padding:10px}#feedPhotoLightbox img{max-width:96vw;max-height:88dvh}}
 </head>
 <body class="welcome-gate-active">
 
@@ -1444,6 +1456,7 @@ body.welcome-gate-active #welcomeGate .welcome-match{
 <section id="profile" class="page"><div class="panel"><div class="eyebrow">Dein Auftritt</div><div class="profile-top"><img id="profileAvatar" class="avatar" alt="Profilbild" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop"><div><h2 id="profileName">Dein Profil</h2><p id="profileEmail" style="margin:3px 0"></p></div></div><div class="form-grid" style="margin-top:24px"><div class="field"><label>Anzeigename</label><input id="profileUsername" maxlength="40"></div><div class="field"><label>Interessen</label><input id="profileInterests" maxlength="250" placeholder="Musik, Reisen, Sport …"></div></div><div class="field"><label>Über mich</label><textarea id="profileAbout" maxlength="700" placeholder="Erzähl etwas über dich …"></textarea></div><div class="field"><label>Profilfoto</label><input id="profileImage" type="file" accept="image/*"></div><button class="btn red" onclick="saveProfile()">Profil speichern</button><div id="profileStatus" class="status"></div></div></section>
 <section id="inbox" class="page"><div class="section-head"><div><div class="eyebrow">Connect · Chat</div><h2>Deine Nachrichten</h2></div><button class="btn ghost" onclick="loadInbox()">Aktualisieren</button></div><div class="panel" id="inboxList">Deine Gespräche werden geladen …</div></section>
 <section id="chat" class="page"><div class="section-head"><div><div class="eyebrow">Privater Austausch</div><h2 id="chatTitle">Chat</h2></div><button class="btn ghost" onclick="go('inbox')">← Zurück</button></div><div id="chatWindow" class="chat-window"></div><div class="comment-form"><input id="chatInput" placeholder="Nachricht schreiben …" maxlength="5000" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"><button class="btn red" onclick="sendChat()">Senden</button></div><div id="chatStatus" class="status"></div></section>
+<div id="feedPhotoLightbox" role="dialog" aria-modal="true" aria-label="Foto in Großansicht" onclick="if(event.target===this)closeFeedPhoto()"><button type="button" class="feed-photo-close" aria-label="Schließen" onclick="closeFeedPhoto()">×</button><img id="feedPhotoLightboxImage" alt="Connect Foto in Großansicht"></div>
 <section id="feed" class="page">
 <div id="feedBrowse">
 <div class="section-head"><div><div class="eyebrow">Connect · LIVE FEEDS</div><h2>Das bewegt uns</h2><p>Fotos und Videos aus der Connect-Community.</p></div><div class="row"><button class="btn ghost" onclick="loadFeed()">Aktualisieren</button><button class="btn red" onclick="guard('composer')">+ Foto / Video hochladen</button></div></div>
@@ -1661,12 +1674,15 @@ async function loadFeed(){
  if(commentIds.length){const {data:cl,error:clError}=await db.from("feed_comment_likes").select("comment_id,user_id").in("comment_id",commentIds);if(clError){console.error(clError);feedCommentLikes=[];}else feedCommentLikes=cl||[];}else feedCommentLikes=[];const {data:profiles}=await db.from("profiles").select("id,username,avatar_url");const profileById=new Map((profiles||[]).map(p=>[p.id,p]));
  const renderCard=(p,index)=>{
   const profile=profileById.get(p.user_id)||{},liked=likes.some(l=>l.post_id===p.id&&l.user_id===currentUser?.id),pc=comments.filter(c=>c.post_id===p.id);
-  const media=p.media_url?'<div class="post-media-frame">'+(p.media_type==="video"?'<video class="post-media" controls playsinline loop preload="metadata" src="'+esc(p.media_url)+'"></video>':'<img class="post-media" loading="lazy" src="'+esc(p.media_url)+'" alt="Connect Beitrag">')+'</div>':"";
+  const media=p.media_url?'<div class="post-media-frame">'+(p.media_type==="video"?'<video class="post-media" controls playsinline loop preload="metadata" src="'+esc(p.media_url)+'"></video>':'<img class="post-media feed-photo-zoom" loading="lazy" src="'+esc(p.media_url)+'" alt="Connect Beitrag – zum Vergrößern antippen" onclick="openFeedPhoto(this.src)" role="button" tabindex="0" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openFeedPhoto(this.src)}">')+'</div>':"";
   return '<article class="post" data-post-id="'+p.id+'" data-index="'+index+'">'+media+'<div class="post-body"><div class="spread"><strong>'+esc(profile.username||p.username||"Connect Mitglied")+'</strong><small class="muted">'+new Date(p.created_at).toLocaleDateString("de-DE")+'</small></div><p>'+esc(p.text||"")+'</p><div class="post-actions"><button class="like-button" aria-label="Beitrag liken" onclick="toggleLike('+p.id+')">'+(liked?"♥":"♡")+' Gefällt mir · '+likes.filter(l=>l.post_id===p.id).length+'</button><button type="button" onclick="openCommentSheet('+p.id+')">Kommentare '+pc.length+'</button><button type="button" aria-label="Video teilen" onclick="sharePost('+p.id+')">↗ Teilen</button></div></div></article>';
  };
  box.innerHTML=feedPosts.length?feedPosts.map(renderCard).join(""):"<p>Noch keine Beiträge. Teile den ersten Moment!</p>";
  setupFeedSwipe();
 }
+function openFeedPhoto(src){const box=$("feedPhotoLightbox"),img=$("feedPhotoLightboxImage");if(!box||!img||!src)return;img.src=src;box.classList.add("open");document.body.style.overflow="hidden";}
+function closeFeedPhoto(){const box=$("feedPhotoLightbox"),img=$("feedPhotoLightboxImage");if(!box)return;box.classList.remove("open");document.body.style.overflow="";if(img)img.removeAttribute("src");}
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeFeedPhoto();});
 async function sharePost(id){
  const url=window.location.origin+window.location.pathname+"#feed";
  const shareData={title:"Connect",text:"Schau dir diesen Moment auf Connect an.",url};
