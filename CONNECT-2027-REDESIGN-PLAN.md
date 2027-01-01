@@ -76,3 +76,12 @@ A polished, inclusive social discovery experience built around clearly identifie
 - Tapping a feed photo opens a large overlay view; users can close it with the close control, by tapping the backdrop, or with Escape. Keyboard activation is supported on the photo.
 - Video controls and existing upload behavior remain unchanged.
 - This is a branch-only prototype change; it has not been merged or deployed to production.
+
+
+## Persona gallery and profile preview
+- Added `personas-preview.html` as a standalone branch-only prototype with 20 fictional adult AI character concepts, varied roles/interests and a responsive portrait gallery.
+- Added search, women/men filters, and a profile-detail dialog. Every card and detail view clearly identifies the character as fictional AI.
+- Preserved the existing `index.html` AI picker, current six names, chat function, Edge Function call, consent and coin handling. The prototype does not alter or connect to live chat, Supabase, accounts or wallets.
+- Mia, Sevda, Lena, Aylin, Leon and Emir are marked as the six names already present in the current AI chat code. Andreea and the other 13 are concept drafts only; they are not represented as already integrated.
+- Images are temporary Unsplash design references and must be replaced with original or properly licensed assets before public release.
+- Branch-only preview; no production deployment or database changes.
