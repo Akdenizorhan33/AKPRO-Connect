@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09080b">
+<title>CONNECT · Voice & Video Calls – Vorschau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09080b;--panel:#171217;--gold:#d8b56b;--gold2:#f0d99c;--red:#e52d4c;--text:#f8f3ed;--muted:#b7aeb1;--line:rgba(216,181,107,.32)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#40202b 0,transparent 45%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+header{padding:17px clamp(16px,4vw,48px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#09080bf2}.brand{font:700 23px 'Playfair Display';letter-spacing:2px}.brand small{display:block;color:var(--gold);font:700 8px 'DM Sans';letter-spacing:3px;text-align:center}.back{color:var(--gold2);text-decoration:none;border:1px solid var(--line);padding:10px 13px;font-size:11px}
+main{width:min(1080px,calc(100% - 32px));margin:34px auto 70px}.eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--gold);font-weight:800;text-transform:uppercase}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:600}h1{font-size:clamp(38px,6vw,64px);line-height:1.04;margin:12px 0}h1 span{color:var(--gold2)}.lead{max-width:760px;color:#c9bdc2;line-height:1.75;font-size:14px}
+.notice{padding:14px 16px;margin:20px 0;border-left:3px solid var(--red);background:#21151b;color:#e8dfe1;font-size:12px;line-height:1.65}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:22px}.panel{border:1px solid var(--line);background:linear-gradient(145deg,#1d171c,#100d11);padding:22px}.callstage{min-height:420px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 40%,#56313a 0,#21141b 44%,#100d11 80%);position:relative;overflow:hidden}
+.avatar{width:128px;height:128px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#a77b72,#3c2029);font:600 45px 'Playfair Display';color:#fff4df;box-shadow:0 0 42px #d8b56b33;margin:25px auto 14px}
+.callstage h2{font-size:29px;margin:5px 0}.sub{color:#c7b9bf;font-size:12px}.status{color:var(--gold2);font-size:12px;margin-top:12px;min-height:18px}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}.control{min-width:76px;padding:13px 12px;border:1px solid var(--line);background:#211a20;color:var(--text);font-size:11px}.control:disabled{opacity:.45;cursor:not-allowed}.control.end{background:#9e1d35;border-color:#e52d4c}.control.primary{background:#7d5a28;color:#fff4df}.control[aria-pressed=true]{border-color:var(--gold2);background:#45341f}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0 0}.actions button{padding:12px 16px;border:1px solid var(--line);background:#251a20;color:var(--gold2);font-size:11px}.actions .accept{background:#7d5a28;color:#fff4df}.actions .decline{background:#8c1f35;color:#fff}
+h2.section{font-size:23px;margin:0 0 12px}.list{padding-left:18px;color:#c9bdc2;font-size:12px;line-height:1.8}.tag{display:inline-block;border:1px solid var(--line);color:var(--gold2);padding:5px 8px;font-size:10px;margin:3px 4px 3px 0}.small{color:var(--muted);font-size:11px;line-height:1.7}.rule{border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.callstage{min-height:390px}.panel{padding:18px}}
+</style></head>
+<body>
+<header><div class="brand">CONNECT<small>BY AKPROMEDIA</small></div><a class="back" href="personas-preview.html">← Profile</a></header>
+<main>
+<div class="eyebrow">06 · Kommunikation</div>
+<h1>Voice & <span>Video Calls</span></h1>
+<p class="lead">Ein ruhiger, sicherer Gesprächsbereich: erst anfragen, dann bewusst annehmen. Mikrofon, Kamera und Gesprächsende bleiben jederzeit unter Kontrolle der Beteiligten.</p>
+<div class="notice"><strong>Nur Vorschau – keine echte Verbindung.</strong> Diese Demo startet weder Kamera noch Mikrofon, baut keinen WebRTC-Anruf auf und überträgt keine Daten. Provider, API und laufende Kosten werden erst nach deiner gesonderten Freigabe geprüft.</div>
+<div class="layout">
+<section class="panel callstage" aria-label="Demo-Anrufoberfläche">
+<div><span class="tag">DEMO-PROFIL</span><span class="tag">KI-PERSONA · FIKTIV</span><div class="avatar" aria-hidden="true">M</div><h2>Mia</h2><div class="sub">Fiktive KI-Persönlichkeit · Beispielansicht</div><div class="status" id="status" aria-live="polite">Eingehender Gesprächswunsch (Simulation)</div></div>
+<div>
+<div class="actions" id="incoming"><button class="accept" id="accept">Annehmen (Demo)</button><button class="decline" id="decline">Ablehnen</button></div>
+<div class="controls"><button class="control" id="mic" aria-pressed="false" disabled>Mikrofon aus</button><button class="control" id="camera" aria-pressed="false" disabled>Kamera aus</button><button class="control end" id="end" disabled>Gespräch beenden</button></div>
+</div>
+</section>
+<aside class="panel">
+<h2 class="section">Sicherheitsregeln</h2>
+<ul class="list">
+<li>Keine Verbindung ohne ausdrückliche Annahme.</li>
+<li>Mikrofon- und Kamerazugriff erst nach verständlicher Browser-Abfrage.</li>
+<li>Jederzeit stummschalten, Kamera ausschalten oder beenden.</li>
+<li>Blockieren und Melden müssen jederzeit erreichbar sein.</li>
+<li>Aufzeichnung standardmäßig aus; keine heimliche Aufnahme.</li>
+<li>KI-Stimme und KI-Video müssen klar als KI gekennzeichnet sein.</li>
+</ul>
+<div class="rule"></div><h2 class="section">Vor echtem Start erforderlich</h2>
+<ul class="list">
+<li>Authentifizierte Nutzer und kurzlebige, serverseitig erzeugte Raum-Tokens.</li>
+<li>Keine öffentlichen oder dauerhaft gültigen Raum-IDs.</li>
+<li>Datenschutz-, Einwilligungs- und Moderationskonzept.</li>
+<li>Provider- und Kostenvergleich sowie Last-/Verbindungstests.</li>
+<li>Bei echten Creators: Verfügbarkeit, Termin, Vergütung und Abbruchregeln transparent festlegen.</li>
+</ul>
+<p class="small">KI-Personas und echte menschliche Creator sind getrennte Gesprächsarten. Eine KI-Persona darf nicht als tatsächlich anwesender Mensch ausgegeben werden.</p>
+</aside>
+</div>
+<div class="panel" style="margin-top:18px">
+<h2 class="section">Demo-Ablauf</h2>
+<p class="small">Teste die Oberfläche: Annehmen schaltet die Demo-Steuerung frei. Mikrofon und Kamera ändern nur den sichtbaren Demo-Status; sie greifen nicht auf dein Gerät zu.</p>
+</div>
+</main>
+<script>
+const statusEl=document.getElementById('status'),incoming=document.getElementById('incoming'),mic=document.getElementById('mic'),camera=document.getElementById('camera'),end=document.getElementById('end');
+let active=false,muted=false,videoOff=true;
+function setStatus(s){statusEl.textContent=s}
+document.getElementById('accept').addEventListener('click',()=>{active=true;incoming.hidden=true;mic.disabled=false;camera.disabled=false;end.disabled=false;setStatus('Verbunden · Demo-Modus, keine echte Übertragung')});
+document.getElementById('decline').addEventListener('click',()=>{incoming.hidden=true;setStatus('Gespräch abgelehnt · Demo beendet')});
+mic.addEventListener('click',()=>{if(!active)return;muted=!muted;mic.textContent=muted?'Mikrofon an':'Mikrofon aus';mic.setAttribute('aria-pressed',String(muted));setStatus(muted?'Mikrofon in der Demo stummgeschaltet':'Mikrofon in der Demo aktiviert')});
+camera.addEventListener('click',()=>{if(!active)return;videoOff=!videoOff;camera.textContent=videoOff?'Kamera an':'Kamera aus';camera.setAttribute('aria-pressed',String(!videoOff));setStatus(videoOff?'Kamera in der Demo ausgeschaltet':'Kamera in der Demo aktiviert')});
+end.addEventListener('click',()=>{active=false;mic.disabled=true;camera.disabled=true;end.disabled=true;incoming.hidden=true;setStatus('Gespräch beendet · Demo')});
+</script></body></html>
