@@ -85,3 +85,11 @@ A polished, inclusive social discovery experience built around clearly identifie
 - Mia, Sevda, Lena, Aylin, Leon and Emir are marked as the six names already present in the current AI chat code. Andreea and the other 13 are concept drafts only; they are not represented as already integrated.
 - Images are temporary Unsplash design references and must be replaced with original or properly licensed assets before public release.
 - Branch-only preview; no production deployment or database changes.
+
+
+## Detailed persona presentation screens
+- Expanded the existing gallery's profile dialog into a responsive editorial profile presentation for both women and men.
+- Profile view now features a large portrait, name, gender, role, character description, interests and personality summary.
+- Added clearly labelled preview actions: save/bookmark, message, voice call and video call. These show an explanatory not-yet-connected message; they do not save data, start chats, or place calls.
+- Reused the same profile layout for all 20 character concepts; no live account, AI chat, database, wallet or call provider was changed.
+- Remains a branch-only prototype. Production photos must be original or licensed, and each AI character must remain clearly disclosed as fictional.
