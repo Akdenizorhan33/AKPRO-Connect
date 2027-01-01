@@ -893,6 +893,37 @@ body.welcome-gate-active #welcomeGate .welcome-choice{
 .connect-weekly-credit{display:block;margin-top:12px;color:#c9b8bd;font-size:10px;line-height:1.5}
 @media(max-width:700px){.connect-weekly-love{grid-template-columns:minmax(112px,.78fr) minmax(0,1.22fr);gap:14px;padding:14px;margin:18px 0 28px}.connect-weekly-love img{max-height:310px}.connect-weekly-copy h2{font-size:25px}.connect-weekly-copy p{font-size:12px;line-height:1.6}.connect-weekly-copy .btn{padding:10px 12px;font-size:10px}}
 @media(max-width:390px){.connect-weekly-love{grid-template-columns:1fr}.connect-weekly-love img{width:min(100%,230px);margin:0 auto;max-height:300px}.connect-weekly-copy{text-align:center}}
+
+/* Clean first impression: logo, claim and two clear entry points only */
+body.welcome-gate-active{padding:0!important;min-height:100svh;background:#080808}
+body.welcome-gate-active>header,body.welcome-gate-active>main,body.welcome-gate-active>footer{display:none!important}
+body.welcome-gate-active #welcomeGate{position:relative;display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100svh;width:100%;padding:28px 20px;background:radial-gradient(ellipse at 50% 42%,rgba(190,148,75,.13),transparent 34%),linear-gradient(145deg,#090909 0%,#11100e 52%,#050505 100%);overflow:hidden}
+body.welcome-gate-active #welcomeGate:before{content:"";position:absolute;inset:18px;border:1px solid rgba(208,170,99,.24);pointer-events:none}
+body.welcome-gate-active .welcome-language-control{position:absolute;top:28px;right:34px;z-index:2}
+body.welcome-gate-active .welcome-language-control select{background:#111;color:#d9bd82;border:1px solid rgba(208,170,99,.45);padding:8px 11px;font-size:11px;letter-spacing:1px}
+body.welcome-gate-active .welcome-shell{width:min(100%,560px);margin:auto;display:flex;flex-direction:column;align-items:center;gap:0;text-align:center}
+body.welcome-gate-active .welcome-mark{width:92px;height:84px;margin:0 auto 18px}
+body.welcome-gate-active .welcome-mark svg{width:100%;height:100%;fill:none;stroke:#d9b66f;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 12px rgba(217,182,111,.22))}
+body.welcome-gate-active .welcome-brand{font-family:Georgia,serif;font-size:clamp(34px,7vw,48px);font-weight:600;letter-spacing:8px;color:#f6eddb}
+body.welcome-gate-active .welcome-brand-sub{margin-top:8px;color:#c5a15e;font-size:10px;font-weight:700;letter-spacing:5px}
+body.welcome-gate-active .welcome-tagline{margin:28px 0 38px;color:#e8d8b8;font-family:Georgia,serif;font-size:clamp(21px,4vw,28px);font-weight:400;letter-spacing:.3px}
+body.welcome-gate-active .welcome-actions{display:flex;justify-content:center;gap:14px;width:min(100%,430px)}
+body.welcome-gate-active .welcome-action{flex:1;min-height:56px;padding:14px 22px;border:1px solid #c9a45f;border-radius:2px;font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;transition:filter .2s,transform .2s}
+body.welcome-gate-active .welcome-action:hover{filter:brightness(1.12);transform:translateY(-2px)}
+body.welcome-gate-active .welcome-action-primary{background:linear-gradient(135deg,#d9b66f,#a77b38);color:#17120a;box-shadow:0 8px 28px rgba(180,137,63,.18)}
+body.welcome-gate-active .welcome-action-secondary{background:transparent;color:#e8d8b8}
+@media(max-width:520px){
+ body.welcome-gate-active #welcomeGate{padding:24px 18px}
+ body.welcome-gate-active #welcomeGate:before{inset:10px}
+ body.welcome-gate-active .welcome-language-control{top:22px;right:24px}
+ body.welcome-gate-active .welcome-shell{transform:translateY(-10px)}
+ body.welcome-gate-active .welcome-mark{width:80px;height:74px;margin-bottom:16px}
+ body.welcome-gate-active .welcome-brand{letter-spacing:6px}
+ body.welcome-gate-active .welcome-tagline{margin:24px 0 32px}
+ body.welcome-gate-active .welcome-actions{flex-direction:column;gap:10px;max-width:330px}
+ body.welcome-gate-active .welcome-action{min-height:54px}
+}
+
 </style>
 <style id="connect-romantic-green-photo-refresh">
 /* Green romantic photo balance across Connect pages */
@@ -1320,59 +1351,42 @@ body.welcome-gate-active #welcomeGate .welcome-match{
  body.welcome-gate-active #welcomeGate .welcome-intro .welcome-heartline{font-size:12px!important}
 }
 </style>
+<style id="connect-welcome-background-image-correction">
+/* CONNECT Golden Luxury: couple portrait, woman is the clear foreground focus. */
+body.welcome-gate-active #welcomeGate{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#080808!important;
+}
+body.welcome-gate-active #welcomeGate::before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:-2!important;
+ background-image:url('https://images.pexels.com/photos/14106980/pexels-photo-14106980.jpeg?auto=compress&cs=tinysrgb&w=1800')!important;
+ background-size:cover!important;background-position:center 43%!important;background-repeat:no-repeat!important;
+ filter:brightness(.70) saturate(.94)!important;opacity:1!important;
+}
+body.welcome-gate-active #welcomeGate::after{
+ content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+ background:linear-gradient(90deg,rgba(5,5,5,.54),rgba(5,5,5,.10) 55%,rgba(5,5,5,.30)),linear-gradient(0deg,rgba(5,5,5,.66),rgba(5,5,5,.04) 66%)!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-shell{position:relative!important;z-index:1!important}
+body.welcome-gate-active #welcomeGate .welcome-language-control{position:relative!important;z-index:2!important}
+</style>
 </head>
 <body class="welcome-gate-active">
 
 <section id="welcomeGate" aria-label="Connect willkommen">
+ <label class="welcome-language-control"><span class="sr-only">Sprache wählen</span><select class="connect-language-select" aria-label="Sprache wählen" onchange="connectSetLanguage(this.value)"><option value="de">DE</option><option value="en">EN</option><option value="tr">TR</option></select></label>
  <div class="welcome-shell">
-  <div class="welcome-brand">CONNECT<small>BY AKPROMEDIA</small></div>
-  <label class="welcome-language-control"><span data-lang-label>Sprache wählen</span><select class="connect-language-select" aria-label="Sprache wählen" onchange="connectSetLanguage(this.value)"><option value="de">🇩🇪 Deutsch</option><option value="en">🇬🇧 English</option><option value="tr">🇹🇷 Türkçe</option></select></label>
-  <p class="welcome-login welcome-login-top">Schon bei Connect? <button type="button" onclick="openWelcomeLogin()">Jetzt anmelden</button> <span aria-hidden="true">·</span> <button type="button" onclick="openWelcomeRegistration()">Jetzt registrieren</button></p>
-  <div class="welcome-choice">
-   <div class="welcome-intro">
-    <div class="eyebrow">CONNECT · MENSCHEN VERBINDEN</div>
-    <h1>Willkommen bei Connect.</h1>
-    <p>Schön, dass du da bist. Manchmal beginnt etwas Besonderes mit einem einzigen Hallo. Connect bringt erwachsene Menschen zusammen, die neue Nähe, gemeinsame Interessen und echte Gespräche suchen.</p>
-    <p>Zeig dich mit deinen Fotos, erzähle deine Geschichte und entdecke Menschen in deinem eigenen Tempo – offen, respektvoll und ohne Druck. Die Registrierung ist kostenlos. Du entscheidest selbst, was du teilst und wen du kennenlernst.</p>
-    <div class="hero-actions">
-     <button class="btn red" type="button" onclick="showWelcomeGenderStep()">Kostenlos registrieren</button>
-     <button class="btn ghost" type="button" onclick="openWelcomeLogin()">Ich habe schon ein Konto</button>
-    </div>
-    <p class="welcome-heartline">Vielleicht wartet hier ein Mensch, mit dem aus einem ersten Gespräch etwas Wunderschönes wird.</p>
-   </div>
-   <div class="welcome-discovery-teaser" aria-label="Connect Einblicke">
-    <div class="welcome-discovery-heading">
-     <span><strong>CONNECT · EINBLICKE</strong><small>Ein erster Eindruck deiner Connect-Welt</small></span>
-     <span class="welcome-discovery-swipe">WISCHEN <b aria-hidden="true">›</b></span>
-    </div>
-    <div id="welcomeDiscoveryViewport" class="welcome-discovery-viewport" aria-label="Horizontal verschiebbare Vorschau mit Connect-Momenten">
-     <div id="welcomeDiscoveryTrack" class="welcome-discovery-track">
-      <div class="welcome-peek-group">
-       <article class="welcome-peek-tile"><img loading="lazy" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&amp;fit=crop&amp;w=420&amp;q=80" alt=""><span class="welcome-peek-play" aria-hidden="true">▶</span><span class="welcome-peek-caption">Neue Begegnungen</span></article>
-       <article class="welcome-peek-tile"><img loading="lazy" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=420&amp;q=80" alt=""><span class="welcome-peek-play" aria-hidden="true">▶</span><span class="welcome-peek-caption">Deine Präsenz</span></article>
-       <article class="welcome-peek-tile"><img loading="lazy" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=420&amp;q=80" alt=""><span class="welcome-peek-play" aria-hidden="true">▶</span><span class="welcome-peek-caption">Momente teilen</span></article>
-       <article class="welcome-peek-tile"><img loading="lazy" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=420&amp;q=80" alt=""><span class="welcome-peek-play" aria-hidden="true">▶</span><span class="welcome-peek-caption">Vielleicht ein Match</span></article>
-      </div>
-     </div>
-    </div>
-   </div>
+  <div class="welcome-mark" aria-hidden="true">
+   <svg viewBox="0 0 96 88" role="presentation">
+    <path d="M48 77 13 43C-2 28 8 7 27 7c10 0 17 6 21 14C52 13 60 7 70 7c19 0 28 21 13 36L48 77Z" />
+    <path d="M27 43h14l7-14 9 29 7-15h9" />
+   </svg>
   </div>
-  <div id="welcomeGenderStep" class="welcome-match hidden">
-   <h2>Mann oder Frau?</h2>
-   <p class="welcome-match-note">Wie möchtest du dich bei Connect zeigen?</p>
-   <div class="welcome-gender-options">
-    <button class="welcome-gender" type="button" onclick="selectWelcomeGender('woman')">Ich bin eine Frau</button>
-    <button class="welcome-gender" type="button" onclick="selectWelcomeGender('man')">Ich bin ein Mann</button>
-   </div>
-   <button class="btn ghost" type="button" onclick="showWelcomeGate()">Zurück</button>
-  </div>
-  <div id="welcomeMatch" class="welcome-match hidden">
-   <h2>Ein Gefühl von Nähe.</h2>
-   <div class="welcome-match-frame"><img id="welcomeMatchPhoto" class="welcome-match-photo" src="https://images.pexels.com/photos/13840570/pexels-photo-13840570.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Erwachsenes erwachsenes Paar küsst sich innig in einem sonnenbeschienenen Feld."></div>
-   <p id="welcomeMatchTitle" class="welcome-match-title">Vielleicht beginnt hier eure Geschichte.</p>
-   <p class="welcome-match-note">Lerne Menschen kennen, die Nähe, Vertrauen und echte Begegnungen suchen.</p>
-   <button class="btn red welcome-register" type="button" onclick="openWelcomeRegistration()">Jetzt kostenlos registrieren</button>
-   <button class="btn ghost" type="button" onclick="showWelcomeGenderStep()">Zurück</button>
+  <div class="welcome-brand">CONNECT</div>
+  <div class="welcome-brand-sub">BY AKPROMEDIA</div>
+  <h1 class="welcome-tagline">Mehr als nur ein Chat.</h1>
+  <div class="welcome-actions">
+   <button class="welcome-action welcome-action-primary" type="button" onclick="openWelcomeRegistration()">Registrieren</button>
+   <button class="welcome-action welcome-action-secondary" type="button" onclick="openWelcomeLogin()">Anmelden</button>
   </div>
  </div>
 </section>
@@ -1526,40 +1540,8 @@ async function loadRegistrationFeedPreview(){
   return '<article class="welcome-feed-card">'+media+'<div><strong>'+esc(post.username||"Connect Mitglied")+'</strong><small>'+esc(post.text||"Ein Moment aus dem Connect Feed")+'</small></div></article>';
  }).join("");
 }
-function showWelcomeGate(){document.querySelector(".welcome-choice")?.classList.remove("hidden");$("welcomeGenderStep")?.classList.add("hidden");$("welcomeMatch")?.classList.add("hidden");document.body.classList.add("welcome-gate-active");$("welcomeGate")?.classList.remove("hidden");}
-function showWelcomeGenderStep(){document.querySelector(".welcome-choice")?.classList.add("hidden");$("welcomeMatch")?.classList.add("hidden");$("welcomeGenderStep")?.classList.remove("hidden");}
+function showWelcomeGate(){document.body.classList.add("welcome-gate-active");$("welcomeGate")?.classList.remove("hidden");}
 function hideWelcomeGate(){document.body.classList.remove("welcome-gate-active");$("welcomeGate")?.classList.add("hidden");}
-function selectWelcomeGender(gender){
- const photo=$("welcomeMatchPhoto"),title=$("welcomeMatchTitle");
- if(!photo||!title)return;
- const portraits={
-  woman:[
-   ["35330977","Eine erwachsene Frau in natürlichem Licht."],
-   ["34030495","Eine erwachsene Frau in einem grünen Garten."],
-   ["29975967","Eine erwachsene Frau an einem Baum in der Natur."],
-   ["33503099","Eine erwachsene Frau in einem sonnigen Garten."]
-  ],
-  man:[
-   ["39998098","Ein erwachsener Mann im natürlichen Außenlicht."],
-   ["32819570","Ein erwachsener Mann in einer grünen Naturkulisse."],
-   ["5088236","Ein erwachsener Mann in einem sonnigen Park."],
-   ["35529891","Ein erwachsener Mann inmitten von Grün."]
-  ]
- };
- const group=gender==="man"?"woman":"man";
- const list=portraits[group];
- const key="connect-welcome-last-"+group;
- let last=-1;try{last=Number(sessionStorage.getItem(key)??-1)}catch(e){}
- let index=Math.floor(Math.random()*list.length);
- if(list.length>1&&index===last)index=(index+1+Math.floor(Math.random()*(list.length-1)))%list.length;
- try{sessionStorage.setItem(key,String(index))}catch(e){}
- const [id,description]=list[index];
- photo.src="https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+".jpeg?auto=compress&cs=tinysrgb&w=1800";
- photo.alt=description;
- title.textContent=gender==="man"?"Das könnte deine Partnerin sein.":"Das könnte dein Partner sein.";
- $("welcomeGenderStep")?.classList.add("hidden");
- $("welcomeMatch")?.classList.remove("hidden");
-}
 function openWelcomeRegistration(){hideWelcomeGate();go("register");}
 function openWelcomeLogin(){hideWelcomeGate();go("login");}
 function initWelcomeDiscoveryStrip(){
@@ -2055,3 +2037,5 @@ restore();
 
 </body>
 </html>
+
+
