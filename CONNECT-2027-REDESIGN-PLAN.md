@@ -1,0 +1,62 @@
+# CONNECT 2027 – Redesign & Monetization Blueprint
+
+**Status:** planning baseline committed on an isolated branch; production `main` is unchanged.  
+**Branch:** `connect-2027-redesign`  
+**Product:** CONNECT by AKPROMEDIA
+
+## Product direction
+A polished, inclusive social discovery experience built around clearly identified AI personas, optional creator participation, stories, and transparent premium features. The experience should invite users in without misleading them about whether a profile is AI-generated or operated by a real creator.
+
+## Visual system
+- Keep the existing dark foundation with restrained gold details and clear red rectangular primary actions.
+- Remove the currently disliked family/group-style background from the home discovery backdrop; make the first visual focus one attractive adult woman persona, with a warm, natural, editorial presentation.
+- Use varied adult women and men across the wider product: different ages (18+), body types, styles, ethnic backgrounds, and everyday environments. Avoid reducing characters to stereotypes or presenting poverty/vulnerability as a sexual sales tactic.
+- Adult-oriented visuals may be sensual and fashion/editorial in tone (short skirts, crop tops, tasteful lingerie styling) but remain non-explicit. Use original/licensed assets and document rights.
+- Every page gets a background and layout appropriate to its own content; do not apply one global wallpaper everywhere.
+- Avoid excessive scroll. Scroll only where content genuinely needs it: persona gallery, story catalogue, and long story reading. Keep landing, profile overview, and checkout focused.
+- Preserve the existing responsive header/navigation and current functional routes unless a separately reviewed change is necessary.
+
+## Page map
+1. **Home / discovery:** persona-led hero; immediate human focal point; concise calls to action; no distracting unrelated background.
+2. **Persona gallery:** large portraits, clear AI/real-creator labels, filters and optional random selection.
+3. **Persona profile:** large presentation first; save/bookmark, chat, voice, and (later) video actions. Tapping a portrait must not immediately launch a chat.
+4. **CONNECT Stories:** dedicated catalogue page; story cards; focused reading view with scroll only for long text; sponsorship slots clearly labelled as advertising.
+5. **Adult Premium:** separate opt-in 18+ area with age/eligibility controls, clear previews and accurate content descriptions.
+6. **Creator area:** onboarding, consent and identity/age verification, creator dashboard, earnings ledger, payout history, moderation and reporting.
+7. **Voice/video:** later phase after cost, safety, provider and policy review.
+
+## Commercial model – hypotheses to validate
+- Adult Premium: proposed €9.99/month; not final until payment provider and applicable platform rules are checked.
+- Story pack: proposed €4.99 one-off test; show exact contents before purchase.
+- Creator revenue share: proposed 50% of a clearly defined distributable amount for eligible creator-generated revenue. Contracts must define deductions, refunds, chargebacks, taxes, attribution, payout threshold and timing. Do not promise 50% of gross revenue until the accounting basis is settled.
+- Ads: only providers and direct advertisers whose policies permit the relevant content category. Clearly label sponsored placements; no misleading claims or disguised ads.
+
+## AI and real creator separation
+- AI personas must be visibly labelled as fictional AI characters. Do not imply that an AI persona is a real woman, is personally waiting at a hotel, or has physically met the user.
+- Real creators are separate accounts with informed consent, rights to their likeness/content, identity and age checks, clear compensation terms, moderation and withdrawal/reporting processes.
+- All romantic/adult scenarios involve fictional consenting adults. No minors or youth-coded characters in adult areas.
+
+## Technical implementation order
+1. Inventory all existing routes, assets, Supabase tables, Edge Functions, auth and payment-related code.
+2. Create and review a backup/rollback plan; do not alter or delete existing user, message, wallet, coin or registration data.
+3. Produce a visual prototype for Home and the page-specific backgrounds on this branch.
+4. Implement persona data model and gallery/profile experience.
+5. Build Stories catalogue and reading view.
+6. Add 18+ access checks and payment entitlement only after provider approval and security review.
+7. Add creator onboarding, earnings ledger and payout workflow.
+8. Add ad integrations only after provider policy checks.
+9. Add voice/video only after cost, privacy, moderation and provider review.
+10. Test mobile layouts, navigation, auth, data isolation, payments, cancellations, refunds and accessibility.
+
+## Non-negotiable safeguards
+- No production deployment from this branch without explicit review and approval.
+- No changes to Supabase schema or data until the current schema and dependencies have been inspected and a migration/rollback plan is approved.
+- Never store payment card data directly; use a compliant payment provider.
+- Server-side entitlement verification; never unlock Premium based only on client-side state.
+- GDPR/privacy notices, consumer cancellation/refund information, age protection, moderation and provider/platform policy review before launch.
+
+## Current repository observations
+- `index.html` contains a hero photo and a separate home discovery backdrop image. These are the first visual targets for the redesign.
+- `magazin-preview.html` is an existing visual concept and should be reviewed as a reference, not blindly copied into production.
+- `vormerken.html` redirects to the home page; preserve this behavior until the registration flow is deliberately redesigned.
+- Existing Supabase integration is present in `index.html` and `supabase/functions/connect-ai/index.ts`; protect it during visual work.
