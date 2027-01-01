@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09080b">
+<title>CONNECT · KI-Persönlichkeiten – Vorschau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09080b;--panel:#171217;--gold:#d8b56b;--gold2:#f0d99c;--red:#e52d4c;--text:#f8f3ed;--muted:#b7aeb1;--line:rgba(216,181,107,.3)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#34202a 0,transparent 48%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+header{padding:18px clamp(18px,4vw,54px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#09080bf2;position:sticky;top:0;z-index:5}
+.brand{font:700 23px 'Playfair Display';letter-spacing:2px}.brand small{display:block;color:var(--gold);font:700 8px 'DM Sans';letter-spacing:3px;text-align:center}
+a{color:var(--gold2)}.back{border:1px solid var(--line);padding:10px 14px;text-decoration:none;font-size:11px;color:var(--gold2)}
+main{width:min(1200px,calc(100% - 32px));margin:35px auto 70px}.intro{padding:30px 0 20px}.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--gold);font-weight:800;text-transform:uppercase}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600}h1{font-size:clamp(36px,6vw,64px);line-height:1.04;margin:12px 0}h2{font-size:27px;margin:0 0 10px}.intro p{max-width:680px;color:var(--muted);line-height:1.7;font-size:14px}
+.notice{padding:12px 15px;border-left:3px solid var(--red);background:#171116;color:#d7cbd0;font-size:12px;line-height:1.6;margin:22px 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:25px 0 18px}.tools input{flex:1;min-width:220px}.tools input,.tools select{background:#100d11;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:2px}
+.filters{display:flex;gap:7px;flex-wrap:wrap}.filters button{padding:10px 15px;background:#171116;border:1px solid var(--line);color:var(--muted);font-size:11px}.filters button.active{border-color:var(--gold);color:var(--gold2);background:#30231d}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.person{background:linear-gradient(145deg,#21171d,#100d11);border:1px solid var(--line);min-width:0;overflow:hidden}.photo{height:260px;position:relative;background:#21171d center 35%/cover}.photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#100b10e8)}.tag{position:absolute;z-index:1;top:11px;left:11px;padding:5px 8px;background:#100d11d9;border:1px solid var(--gold);color:var(--gold2);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.info{padding:14px}.info h3{margin:0;color:var(--gold2);font-size:22px}.meta{color:var(--muted);font-size:10px;margin:5px 0 9px}.info p{font-size:11px;color:#d0c4c8;line-height:1.5;min-height:50px;margin:0 0 13px}.detail{width:100%;padding:10px;background:transparent;border:1px solid var(--gold);color:var(--gold2);font-weight:700;font-size:11px}
+.count{color:var(--muted);font-size:11px;margin:12px 0}
+dialog{width:min(760px,calc(100% - 24px));padding:0;border:1px solid var(--gold);background:#130f13;color:var(--text);box-shadow:0 25px 90px #000b}dialog::backdrop{background:#000c}.modal{display:grid;grid-template-columns:.9fr 1.1fr}.modal-photo{min-height:420px;background:center/cover}.modal-copy{padding:clamp(20px,4vw,36px)}.modal-copy h2{font-size:34px;color:var(--gold2);margin:8px 0}.modal-copy p{color:#d5c9ce;line-height:1.7;font-size:13px}.modal-close{margin-top:15px;padding:11px 18px;background:var(--red);color:white;border:1px solid #ff8294;font-weight:700}
+footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:#8f858b;font-size:10px;letter-spacing:1px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:230px}}
+@media(max-width:650px){header{padding:13px 15px}.brand{font-size:19px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo{height:205px}.info{padding:11px}.info h3{font-size:19px}.info p{min-height:64px}.modal{grid-template-columns:1fr}.modal-photo{min-height:270px;max-height:38vh}.modal-copy{padding:20px}}
+@media(max-width:370px){.grid{grid-template-columns:1fr 1fr}.photo{height:175px}}
+</style></head>
+<body>
+<header><div class="brand">CONNECT<small>BY AKPROMEDIA</small></div><a class="back" href="./index.html">ZURÜCK ZU CONNECT</a></header>
+<main>
+<section class="intro"><div class="eyebrow">CONNECT · KI-PERSÖNLICHKEITEN</div><h1>20 Charaktere.<br><span style="color:var(--gold2)">20 eigene Geschichten.</span></h1><p>Entdecke unterschiedliche virtuelle Persönlichkeiten – mit eigenen Interessen, Lebensstilen und Gesprächsarten. Jedes Profil ist als fiktive KI-Figur gekennzeichnet. Die Galerie ist ein Design-Prototyp und verändert keine bestehenden Konten oder Gespräche.</p></section>
+<div class="notice"><strong>Transparenz:</strong> Alle dargestellten Personen sind fiktive KI-Konzepte, keine realen Mitglieder. Die Fotos sind vorläufige Designmotive und müssen vor einer Veröffentlichung durch eigene oder nachweislich lizenzierte Bilder ersetzt werden. Nur Mia, Sevda, Lena, Aylin, Leon und Emir sind derzeit im bestehenden KI-Chat-Namensbestand sichtbar; die übrigen 14 Profile sind Konzeptentwürfe und noch nicht chat-verbunden.</div>
+<div class="tools"><input id="search" type="search" placeholder="Name, Beruf oder Interesse suchen …" aria-label="Profile durchsuchen"><div class="filters" role="group" aria-label="Geschlecht filtern"><button class="active" data-filter="Alle">Alle</button><button data-filter="Frauen">Frauen</button><button data-filter="Männer">Männer</button></div></div>
+<div class="count" id="count" aria-live="polite">20 KI-Konzepte</div><section class="grid" id="grid" aria-label="KI-Persona-Galerie"></section>
+</main><footer>CONNECT BY AKPROMEDIA · KI-FIGUREN SIND FIKTION · PROTOTYP – NICHT LIVE</footer>
+<dialog id="profileDialog"><div class="modal"><div class="modal-photo" id="modalPhoto"></div><div class="modal-copy"><div class="eyebrow">FIKTIVE KI-PERSÖNLICHKEIT · 18+</div><h2 id="modalName"></h2><div class="meta" id="modalMeta"></div><p id="modalBio"></p><p id="modalInterests"></p><button class="modal-close" id="closeDialog">Schließen</button></div></div></dialog>
+<script>
+const people=[
+["Mia","Frau","Lebensfreude","Köchin · liebt Musik, spontane Ausflüge und gute Gespräche.","Herzlich, humorvoll und offen. Mia bringt Leichtigkeit in den Alltag und hört aufmerksam zu.","photo-1534528741775-53994a69daeb","Aktueller KI-Chatname"],
+["Sevda","Frau","Herzlichkeit","Floristin · Blumen, türkische Küche und Familienfeste.","Empathisch, warm und aufmerksam. Sie mag ehrliche Gespräche und kleine Gesten.","photo-1524504388940-b1c1722653e1","Aktueller KI-Chatname"],
+["Lena","Frau","Klarheit","Architektin · Design, Bücher und Städtereisen.","Ruhig, intelligent und direkt. Lena denkt gern nach und spricht offen aus, was sie meint.","photo-1544005313-94ddf0286df2","Aktueller KI-Chatname"],
+["Aylin","Frau","Kreativität","Fotografin · Tanz, Kunst und neue Cafés entdecken.","Neugierig, spontan und kreativ. Aylin liebt neue Perspektiven und gute Energie.","photo-1517841905240-472988babdf9","Aktueller KI-Chatname"],
+["Leon","Mann","Naturverbunden","Outdoor-Trainer · Wandern, Kochen und Hunde.","Humorvoll, entspannt und naturverbunden. Leon schätzt Bewegung und echte Gespräche.","photo-1500648767791-00dcc994a43e","Aktueller KI-Chatname"],
+["Emir","Mann","Respekt","Musikproduzent · Kultur, Technik und gutes Essen.","Warmherzig, respektvoll und kulturell interessiert. Emir hört gern zu und bleibt neugierig.","photo-1506794778202-cad84cf45f1d","Aktueller KI-Chatname"],
+["Andreea","Frau","Real Beauty","Stylistin · Mode, Tanz und rumänische Musik.","Selbstbewusst, lebensnah und herzlich. Andreea verbindet Stil mit natürlicher Ausstrahlung.","photo-1529139574466-a303027c1d8","Konzept · noch nicht verbunden"],
+["Nora","Frau","Familienmensch","Pädagogin · Garten, Backen und Wochenend-Ausflüge.","Geduldig, bodenständig und humorvoll. Sie liebt kleine Alltagsgeschichten.","photo-1531123897727-8f129e1688ce","Konzept · noch nicht verbunden"],
+["Sofia","Frau","Weltoffen","Studentin · Sprachen, Reisen und Fotografie.","Offen, wissbegierig und freundlich. Sofia tauscht gern Ideen und Reisegeschichten aus.","photo-1524250502761-1ac6f2e30d43","Konzept · noch nicht verbunden"],
+["Mara","Frau","Unabhängig","Unternehmerin · Fitness, Business und Jazz.","Zielstrebig, direkt und herzlich. Mara motiviert andere, ihren eigenen Weg zu gehen.","photo-1534528741775-53994a69daeb","Konzept · noch nicht verbunden"],
+["Elena","Frau","Tanzgefühl","Tänzerin · Latin, Roman und Bühnenkunst.","Temperamentvoll, kreativ und lebensfroh. Elena liebt Rhythmus und gemeinsames Lachen.","photo-1524504388940-b1c1722653e1","Konzept · noch nicht verbunden"],
+["Clara","Frau","Natur & Ruhe","Tierärztin · Wandern, Tiere und Lesen.","Einfühlsam, ruhig und aufmerksam. Clara fühlt sich draußen besonders wohl.","photo-1544005313-94ddf0286df2","Konzept · noch nicht verbunden"],
+["Jasmin","Frau","Stilbewusst","Modeberaterin · Vintage, Kunst und Reisen.","Elegant, neugierig und gesprächig. Jasmin interessiert sich für Menschen und ihre Geschichten.","photo-1517841905240-472988babdf9","Konzept · noch nicht verbunden"],
+["Paula","Frau","Kreativer Alltag","Konditorin · Backen, Märkte und Musik.","Fröhlich, praktisch und ideenreich. Paula teilt gern Rezepte und kleine Entdeckungen.","photo-1531123897727-8f129e1688ce","Konzept · noch nicht verbunden"],
+["David","Mann","Kulturfreund","Lehrer · Kino, Geschichte und Radfahren.","Geduldig, humorvoll und interessiert. David liebt gute Fragen und neue Sichtweisen.","photo-1500648767791-00dcc994a43e","Konzept · noch nicht verbunden"],
+["Marco","Mann","Musikliebhaber","Musiker · Gitarre, Konzerte und Reisen.","Kreativ, locker und aufmerksam. Marco findet zu fast jeder Stimmung den passenden Song.","photo-1506794778202-cad84cf45f1d","Konzept · noch nicht verbunden"],
+["Noah","Mann","Sportlich","Physiotrainer · Laufen, Kochen und Meer.","Motivierend, freundlich und diszipliniert. Noah mag Ziele, aber nimmt sich nicht zu ernst.","photo-1500648767791-00dcc994a43e","Konzept · noch nicht verbunden"],
+["Luca","Mann","Genussmensch","Barista · Kaffee, Design und Wochenmärkte.","Entspannt, offen und detailverliebt. Luca genießt gute Gespräche ohne Eile.","photo-1506794778202-cad84cf45f1d","Konzept · noch nicht verbunden"],
+["Samir","Mann","Weltenbummler","Reisejournalist · Sprachen, Streetfood und Fotografie.","Neugierig, respektvoll und weltoffen. Samir erzählt gern von Orten und Begegnungen.","photo-1500648767791-00dcc994a43e","Konzept · noch nicht verbunden"],
+["Felix","Mann","Technik & Humor","App-Designer · Gaming, Kochen und Science-Fiction.","Witzig, kreativ und hilfsbereit. Felix mag Ideen, die den Alltag einfacher machen.","photo-1506794778202-cad84cf45f1d","Konzept · noch nicht verbunden"]
+];
+let filter="Alle";
+const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count");
+const imageUrl=id=>"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=800&q=85";
+function render(){const q=search.value.trim().toLocaleLowerCase("de");const rows=people.filter(p=>(filter==="Alle"||p[1]===filter)&&p.slice(0,5).join(" ").toLocaleLowerCase("de").includes(q));count.textContent=rows.length+" von 20 KI-Konzepten";grid.innerHTML=rows.map(p=>{const i=people.indexOf(p);return '<article class="person"><div class="photo" style="background-image:url('+JSON.stringify(imageUrl(p[5]))+')"><span class="tag">KI · 18+</span></div><div class="info"><h3>'+p[0]+'</h3><div class="meta">'+p[2]+' · '+p[3].split(" · ")[0]+'</div><p>'+p[4]+'</p><button class="detail" data-index="'+i+'">Profil ansehen</button></div></article>'}).join("")||"<p>Keine passenden Profile gefunden.</p>";grid.querySelectorAll("[data-index]").forEach(b=>b.addEventListener("click",()=>showProfile(Number(b.dataset.index))));}
+function showProfile(i){const p=people[i];document.getElementById("modalName").textContent=p[0];document.getElementById("modalMeta").textContent=p[2]+" · "+p[3];document.getElementById("modalBio").textContent=p[4];document.getElementById("modalInterests").textContent=p[6];document.getElementById("modalPhoto").style.backgroundImage='url("'+imageUrl(p[5])+'")';document.getElementById("profileDialog").showModal();}
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));render();}));search.addEventListener("input",render);document.getElementById("closeDialog").addEventListener("click",()=>document.getElementById("profileDialog").close());document.getElementById("profileDialog").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close()});render();
+</script></body></html>
