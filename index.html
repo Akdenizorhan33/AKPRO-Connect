@@ -1444,6 +1444,56 @@ body.welcome-gate-active #welcomeGate .welcome-action{border-radius:0!important;
 }
 </style>
 
+
+<style id="connect-gender-full-photo-stage">
+/* Geschlechtsauswahl: eigenes neues Foto als Vollbild, Inhalt direkt auf dem Foto. */
+#welcomeGate #welcomeGenderStep{
+ position:fixed!important;inset:0!important;z-index:99999!important;
+ width:100vw!important;height:100svh!important;min-height:100svh!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:clamp(20px,5vw,56px)!important;
+ background-image:linear-gradient(180deg,rgba(5,5,8,.28),rgba(5,5,8,.56)),url("https://images.pexels.com/photos/20610720/pexels-photo-20610720.jpeg?auto=compress&cs=tinysrgb&w=2000")!important;
+ background-size:cover!important;background-position:center 38%!important;background-repeat:no-repeat!important;
+ backdrop-filter:none!important;
+}
+#welcomeGate #welcomeGenderStep.hidden{display:none!important}
+#welcomeGate #welcomeGenderStep .welcome-gender-card{
+ width:min(100%,650px)!important;padding:0!important;margin:0 auto!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;
+ text-align:center!important;backdrop-filter:none!important;
+}
+#welcomeGate #welcomeGenderStep .welcome-gender-card .eyebrow{
+ color:#f3d991!important;text-shadow:0 2px 12px #000!important;letter-spacing:3px!important;
+}
+#welcomeGate #welcomeGenderStep .welcome-gender-card h2{
+ color:#fff8ed!important;text-shadow:0 3px 18px rgba(0,0,0,.95)!important;
+ font-size:clamp(30px,6vw,48px)!important;margin:14px 0!important;
+}
+#welcomeGate #welcomeGenderStep .welcome-gender-card p{
+ color:#fff!important;text-shadow:0 2px 12px #000!important;
+ font-size:15px!important;line-height:1.55!important;
+}
+#welcomeGate #welcomeGenderStep .welcome-gender-options{
+ width:min(100%,520px)!important;margin:26px auto 12px!important;
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;
+}
+#welcomeGate #welcomeGenderStep .welcome-gender{
+ min-height:58px!important;background:linear-gradient(135deg,#f3d991,#c49a4a)!important;
+ border:1px solid #f6e5b7!important;color:#21170b!important;border-radius:0!important;
+ box-shadow:0 8px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.4)!important;
+ font-weight:800!important;text-shadow:none!important;
+}
+#welcomeGate #welcomeGenderStep .welcome-gender-back{
+ margin-top:12px!important;padding:9px 16px!important;background:transparent!important;
+ border:0!important;color:#fff1c8!important;text-decoration:underline!important;
+ text-shadow:0 2px 10px #000!important;
+}
+@media(max-width:520px){
+ #welcomeGate #welcomeGenderStep{background-position:54% center!important;padding:22px!important}
+ #welcomeGate #welcomeGenderStep .welcome-gender-options{grid-template-columns:1fr!important;max-width:330px!important}
+}
+</style>
+
 </head>
 <body class="welcome-gate-active">
 
