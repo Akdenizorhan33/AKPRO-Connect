@@ -2051,3 +2051,21 @@ restore();
 
 </body>
 </html>
+
+<style id="connect-welcome-background-image-correction">
+/* CONNECT Golden Luxury: replace the unsuitable background with a warm editorial portrait. */
+body.welcome-gate-active #welcomeGate{isolation:isolate!important;background:#080808!important}
+body.welcome-gate-active #welcomeGate::before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:-2!important;
+ background-image:url('https://images.pexels.com/photos/19378019/pexels-photo-19378019/free-photo-of-portrait-of-brunette-woman-in-sunlight.jpeg?auto=compress&cs=tinysrgb&dpr=1&h=1200&w=1800')!important;
+ background-size:cover!important;background-position:center 38%!important;background-repeat:no-repeat!important;
+ filter:brightness(.62) saturate(.88)!important;opacity:1!important;
+}
+body.welcome-gate-active #welcomeGate::after{
+ content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+ background:linear-gradient(90deg,rgba(5,5,5,.62),rgba(5,5,5,.18) 58%,rgba(5,5,5,.42)),linear-gradient(0deg,rgba(5,5,5,.72),rgba(5,5,5,.12) 65%)!important;
+}
+body.welcome-gate-active #welcomeGate:before{border:0!important}
+body.welcome-gate-active #welcomeGate .welcome-shell{position:relative!important;z-index:1!important}
+body.welcome-gate-active #welcomeGate .welcome-language-control{z-index:2!important}
+</style>
