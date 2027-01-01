@@ -893,6 +893,110 @@ body.welcome-gate-active #welcomeGate .welcome-choice{
 .connect-weekly-credit{display:block;margin-top:12px;color:#c9b8bd;font-size:10px;line-height:1.5}
 @media(max-width:700px){.connect-weekly-love{grid-template-columns:minmax(112px,.78fr) minmax(0,1.22fr);gap:14px;padding:14px;margin:18px 0 28px}.connect-weekly-love img{max-height:310px}.connect-weekly-copy h2{font-size:25px}.connect-weekly-copy p{font-size:12px;line-height:1.6}.connect-weekly-copy .btn{padding:10px 12px;font-size:10px}}
 @media(max-width:390px){.connect-weekly-love{grid-template-columns:1fr}.connect-weekly-love img{width:min(100%,230px);margin:0 auto;max-height:300px}.connect-weekly-copy{text-align:center}}
+
+/* CONNECT 2027 — readable, photo-led welcome screen.
+   Visual-only overrides: existing IDs, buttons, and registration handlers stay intact. */
+body.welcome-gate-active{padding-top:0!important;background:#08070a!important}
+body.welcome-gate-active #welcomeGate{
+  min-height:100svh;padding:18px clamp(14px,3vw,34px) 28px!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(130,76,61,.2),transparent 48%),#08070a!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-shell{width:min(100%,1120px)!important;gap:14px!important}
+body.welcome-gate-active #welcomeGate .welcome-brand{font-size:clamp(25px,3vw,32px)!important;letter-spacing:5px!important}
+body.welcome-gate-active #welcomeGate .welcome-brand small{font-size:11px!important;letter-spacing:3.2px!important}
+body.welcome-gate-active #welcomeGate .welcome-language-control{font-size:14px!important}
+body.welcome-gate-active #welcomeGate .welcome-login{font-size:14px!important;line-height:1.6!important}
+body.welcome-gate-active #welcomeGate .welcome-login button{font-size:14px!important}
+body.welcome-gate-active #welcomeGate .welcome-choice{
+  width:100%!important;min-height:0!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(390px,.98fr)!important;
+  align-items:center!important;gap:clamp(18px,3vw,34px)!important;
+  padding:clamp(18px,3vw,34px)!important;
+  background:linear-gradient(112deg,rgba(8,6,10,.97) 0%,rgba(14,9,13,.94) 47%,rgba(8,6,10,.35) 100%),url('https://images.pexels.com/photos/13840570/pexels-photo-13840570.jpeg?auto=compress&cs=tinysrgb&w=1800') center/cover no-repeat!important;
+  border:1px solid rgba(240,217,156,.72)!important;
+  box-shadow:0 22px 58px rgba(0,0,0,.5)!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-intro{text-align:left!important;margin:0!important}
+body.welcome-gate-active #welcomeGate .welcome-intro .eyebrow{font-size:13px!important;letter-spacing:2.4px!important}
+body.welcome-gate-active #welcomeGate .welcome-intro h1{
+  font-size:clamp(38px,5vw,62px)!important;line-height:1.04!important;
+  margin:12px 0 16px!important;text-align:left!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-intro p{
+  max-width:620px!important;margin:0 0 13px!important;
+  font-size:clamp(16px,1.45vw,19px)!important;line-height:1.55!important;
+  color:#fff8f1!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-intro p:nth-of-type(2){display:none!important}
+body.welcome-gate-active #welcomeGate .welcome-intro .hero-actions{gap:12px!important;margin-top:22px!important}
+body.welcome-gate-active #welcomeGate .welcome-intro .hero-actions .btn{
+  min-height:58px!important;padding:15px 22px!important;font-size:16px!important;font-weight:900!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-intro .welcome-heartline{
+  margin:18px 0 0!important;padding-left:13px!important;
+  font-size:17px!important;line-height:1.5!important;color:#ffe7b5!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-discovery-teaser{
+  width:100%!important;min-width:0!important;padding:14px!important;
+  background:rgba(9,7,10,.78)!important;border:1px solid rgba(240,217,156,.62)!important;
+  box-shadow:0 14px 36px rgba(0,0,0,.42)!important;backdrop-filter:blur(8px)!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-discovery-heading{margin:0 0 12px!important}
+body.welcome-gate-active #welcomeGate .welcome-discovery-heading strong{font-size:16px!important;letter-spacing:1.5px!important}
+body.welcome-gate-active #welcomeGate .welcome-discovery-heading small{font-size:13px!important;line-height:1.4!important}
+body.welcome-gate-active #welcomeGate .welcome-discovery-swipe{font-size:12px!important}
+body.welcome-gate-active #welcomeGate .welcome-discovery-viewport{overflow:visible!important}
+body.welcome-gate-active #welcomeGate .welcome-discovery-track{width:100%!important;overflow:visible!important}
+body.welcome-gate-active #welcomeGate .welcome-peek-group{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;width:100%!important;transform:none!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-peek-tile{
+  position:relative!important;height:clamp(145px,19vw,225px)!important;
+  min-width:0!important;overflow:hidden!important;border:1px solid rgba(240,217,156,.58)!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.3)!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-peek-tile img{
+  width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-peek-caption{
+  font-size:15px!important;line-height:1.25!important;font-weight:800!important;
+  padding:10px 9px!important;text-shadow:0 2px 8px #000!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-peek-play{width:34px!important;height:34px!important;font-size:14px!important}
+body.welcome-gate-active #welcomeGate .welcome-match{
+  width:min(100%,720px)!important;padding:22px!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-match h2{font-size:clamp(30px,4vw,42px)!important}
+body.welcome-gate-active #welcomeGate .welcome-match-note{font-size:16px!important;line-height:1.55!important}
+body.welcome-gate-active #welcomeGate .welcome-gender-options{width:100%!important;max-width:620px!important;gap:14px!important}
+body.welcome-gate-active #welcomeGate .welcome-gender{
+  min-height:68px!important;font-size:18px!important;padding:16px!important;
+}
+body.welcome-gate-active #welcomeGate .welcome-register{min-height:60px!important;font-size:17px!important}
+@media(max-width:760px){
+  body.welcome-gate-active #welcomeGate{padding:12px 12px 24px!important}
+  body.welcome-gate-active #welcomeGate .welcome-shell{gap:11px!important}
+  body.welcome-gate-active #welcomeGate .welcome-choice{
+    grid-template-columns:1fr!important;gap:16px!important;padding:17px!important;
+    background:linear-gradient(180deg,rgba(8,6,10,.92),rgba(8,6,10,.84)),url('https://images.pexels.com/photos/13840570/pexels-photo-13840570.jpeg?auto=compress&cs=tinysrgb&w=1400') center/cover no-repeat!important;
+  }
+  body.welcome-gate-active #welcomeGate .welcome-intro h1{font-size:clamp(34px,9vw,46px)!important;margin:8px 0 12px!important}
+  body.welcome-gate-active #welcomeGate .welcome-intro p{font-size:16px!important;line-height:1.52!important}
+  body.welcome-gate-active #welcomeGate .welcome-intro .hero-actions{margin-top:16px!important}
+  body.welcome-gate-active #welcomeGate .welcome-intro .hero-actions .btn{width:100%!important;min-height:56px!important;font-size:16px!important}
+  body.welcome-gate-active #welcomeGate .welcome-intro .welcome-heartline{font-size:15px!important;margin-top:13px!important}
+  body.welcome-gate-active #welcomeGate .welcome-discovery-teaser{padding:10px!important}
+  body.welcome-gate-active #welcomeGate .welcome-peek-tile{height:clamp(138px,43vw,185px)!important}
+  body.welcome-gate-active #welcomeGate .welcome-peek-caption{font-size:13px!important}
+  body.welcome-gate-active #welcomeGate .welcome-login{font-size:13px!important}
+}
+@media(max-width:360px){
+  body.welcome-gate-active #welcomeGate .welcome-intro h1{font-size:32px!important}
+  body.welcome-gate-active #welcomeGate .welcome-peek-tile{height:132px!important}
+  body.welcome-gate-active #welcomeGate .welcome-peek-caption{font-size:12px!important}
+}
+
 </style>
 <style id="connect-romantic-green-photo-refresh">
 /* Green romantic photo balance across Connect pages */
