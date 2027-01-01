@@ -102,3 +102,13 @@ A polished, inclusive social discovery experience built around clearly identifie
 - Documented the intended secure flow: approved age-verification provider; hosted payment checkout; server-verified signed webhooks; server-side entitlement checks; expiry/cancellation/refund/chargeback handling.
 - No payment provider, checkout, subscription, age-verification provider, Supabase table, Edge Function, or live app route was connected or changed. No card/ID data is collected. Buttons only display explanatory prototype messages.
 - Before implementation: confirm provider acceptance for the exact content and business model; review youth protection/age assurance, GDPR/data minimization, consumer/subscription rules, app-store rules, moderation and complaints; obtain explicit approval before connecting any provider.
+
+
+## Creator Program / 50% revenue-share concept
+- Added `creator-program-preview.html` as a standalone branch-only prototype.
+- Presents the proposed 50% share as 50% of a contractually defined distributable amount attributed to a real creator, not 50% of gross turnover.
+- Added an interactive example calculator with clearly editable sample income, refunds/chargebacks, payment fees and other contractually agreed deductions. It is illustrative only, not a settlement or payout promise.
+- Explains that real creators must be adults and participate voluntarily, with identity/age checks, written consent, content/image/voice rights, contract terms, moderation and a secure payout process.
+- Explicitly separates real creators from fictional AI personas: AI characters are not real people and do not receive creator payouts; they remain disclosed as fictional AI.
+- No personal data, identity documents, bank details, creator uploads, payment provider, payout integration, Supabase table, Edge Function, or live creator account was connected or changed.
+- Before launch: define the precise revenue attribution and deduction basis, reporting period, payout threshold/date, taxes/invoicing, refunds/chargebacks, contract termination and rights; review German/EU legal, tax, privacy, youth-protection, moderation and payment-provider requirements. Obtain explicit approval before any live integration.
