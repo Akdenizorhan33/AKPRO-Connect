@@ -68,3 +68,11 @@ A polished, inclusive social discovery experience built around clearly identifie
 - Added `stories.html`, a responsive Stories reading prototype with three fictional romantic story samples, a focused scrollable reader, and a clearly marked inactive sponsor placeholder.
 - These are prototype visuals and sample copy only. The external Unsplash images are temporary design references; before public launch, replace them with original or appropriately licensed assets and record the rights.
 - No production branch deployment, Supabase schema change, user-data migration, payment activation, creator payout, or advertising integration has been performed.
+
+
+## LIVE FEEDS refinement
+- Kept the existing feed data query and post structure, including likes, comments, sharing, upload flow, and live-room placeholder.
+- Added a subtle gold-edged editorial finish without replacing the existing feed layout.
+- Tapping a feed photo opens a large overlay view; users can close it with the close control, by tapping the backdrop, or with Escape. Keyboard activation is supported on the photo.
+- Video controls and existing upload behavior remain unchanged.
+- This is a branch-only prototype change; it has not been merged or deployed to production.
