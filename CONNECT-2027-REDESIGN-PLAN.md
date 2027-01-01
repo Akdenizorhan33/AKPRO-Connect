@@ -60,3 +60,11 @@ A polished, inclusive social discovery experience built around clearly identifie
 - `magazin-preview.html` is an existing visual concept and should be reviewed as a reference, not blindly copied into production.
 - `vormerken.html` redirects to the home page; preserve this behavior until the registration flow is deliberately redesigned.
 - Existing Supabase integration is present in `index.html` and `supabase/functions/connect-ai/index.ts`; protect it during visual work.
+
+
+## Work completed on the isolated redesign branch
+- Added a Stories navigation link to the main app.
+- Replaced all 15 occurrences of the previously disliked family/group backdrop image with an adult portrait-style editorial image; the primary home discovery backdrop now uses a separate portrait image and a more focused overlay.
+- Added `stories.html`, a responsive Stories reading prototype with three fictional romantic story samples, a focused scrollable reader, and a clearly marked inactive sponsor placeholder.
+- These are prototype visuals and sample copy only. The external Unsplash images are temporary design references; before public launch, replace them with original or appropriately licensed assets and record the rights.
+- No production branch deployment, Supabase schema change, user-data migration, payment activation, creator payout, or advertising integration has been performed.
