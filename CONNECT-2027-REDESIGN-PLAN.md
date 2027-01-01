@@ -93,3 +93,12 @@ A polished, inclusive social discovery experience built around clearly identifie
 - Added clearly labelled preview actions: save/bookmark, message, voice call and video call. These show an explanatory not-yet-connected message; they do not save data, start chats, or place calls.
 - Reused the same profile layout for all 20 character concepts; no live account, AI chat, database, wallet or call provider was changed.
 - Remains a branch-only prototype. Production photos must be original or licensed, and each AI character must remain clearly disclosed as fictional.
+
+
+## Adult Premium access and payment concept
+- Added `adult-premium-preview.html` as a standalone branch-only prototype for a separate, optional adult area.
+- Included a demo-only 18+ acknowledgement and rules acknowledgement. The page explicitly warns that a checkbox/self-declaration is not a sufficient real age-verification method and does not unlock live content.
+- Presented the previously discussed €9.99/month as a proposed, not final, price; subscription duration, renewal, cancellation, tax, withdrawal/refund terms must be settled and disclosed before any sale.
+- Documented the intended secure flow: approved age-verification provider; hosted payment checkout; server-verified signed webhooks; server-side entitlement checks; expiry/cancellation/refund/chargeback handling.
+- No payment provider, checkout, subscription, age-verification provider, Supabase table, Edge Function, or live app route was connected or changed. No card/ID data is collected. Buttons only display explanatory prototype messages.
+- Before implementation: confirm provider acceptance for the exact content and business model; review youth protection/age assurance, GDPR/data minimization, consumer/subscription rules, app-store rules, moderation and complaints; obtain explicit approval before connecting any provider.
