@@ -1038,6 +1038,47 @@ body.welcome-gate-active #welcomeGate .welcome-choice:not(.hidden){
  display:flex!important;
 }
 </style>
+<style id="connect-welcome-bottom-discovery-strip">
+/* First welcome screen: the image stays the stage; a slim, swipeable teaser sits on the photo. */
+#welcomeGate .welcome-choice{
+ position:relative!important;
+ min-height:min(88svh,900px)!important;
+ padding-bottom:clamp(150px,19vh,178px)!important;
+}
+#welcomeGate .welcome-discovery-teaser{
+ position:absolute;z-index:5;left:clamp(14px,5vw,68px);right:clamp(14px,5vw,68px);bottom:14px;
+ padding:8px 0 0;background:linear-gradient(90deg,rgba(8,7,10,.54),rgba(8,7,10,.12) 88%);
+}
+#welcomeGate .welcome-discovery-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 7px;
+ color:#fff8ef;text-shadow:0 2px 8px #000;
+}
+#welcomeGate .welcome-discovery-heading strong{display:block;color:#f0d99c;font-size:9px;letter-spacing:2.4px}
+#welcomeGate .welcome-discovery-heading small{display:block;margin-top:3px;color:#fff4e8;font-size:10px}
+#welcomeGate .welcome-discovery-swipe{flex:0 0 auto;color:#f0d99c;font-size:9px;letter-spacing:1.6px}
+#welcomeGate .welcome-discovery-swipe b{display:inline-block;margin-left:5px;font-size:18px;vertical-align:-2px}
+#welcomeGate .welcome-discovery-viewport{width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#welcomeGate .welcome-discovery-viewport::-webkit-scrollbar{display:none}
+#welcomeGate .welcome-discovery-track{display:flex;align-items:stretch;gap:10px;width:max-content}
+#welcomeGate .welcome-peek-group{display:flex;gap:10px;flex:0 0 auto}
+#welcomeGate .welcome-peek-tile{
+ position:relative;isolation:isolate;display:block;flex:0 0 clamp(112px,14vw,154px);width:clamp(112px,14vw,154px);height:78px;
+ overflow:hidden;border:1px solid rgba(240,217,156,.72);background:#171116;box-shadow:0 5px 16px rgba(0,0,0,.32);
+}
+#welcomeGate .welcome-peek-tile img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.88);transition:transform .35s ease}
+#welcomeGate .welcome-peek-tile:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(0deg,rgba(5,5,8,.88),rgba(5,5,8,.02) 76%)}
+#welcomeGate .welcome-peek-play{position:absolute;z-index:1;top:7px;right:7px;width:19px;height:19px;display:grid;place-items:center;border:1px solid rgba(240,217,156,.85);background:rgba(143,20,42,.86);color:#fff;font-size:8px}
+#welcomeGate .welcome-peek-caption{position:absolute;z-index:1;left:8px;right:6px;bottom:7px;color:#fff8ef;font-size:10px;font-weight:700;line-height:1.15;text-shadow:0 2px 7px #000}
+@media(max-width:600px){
+ #welcomeGate .welcome-choice{min-height:91svh!important;padding:118px 18px 150px!important}
+ #welcomeGate .welcome-discovery-teaser{left:12px;right:12px;bottom:12px}
+ #welcomeGate .welcome-discovery-heading strong{font-size:8px;letter-spacing:1.8px}
+ #welcomeGate .welcome-discovery-heading small{font-size:9px}
+ #welcomeGate .welcome-peek-tile{flex-basis:112px;width:112px;height:72px}
+ #welcomeGate .welcome-discovery-track,#welcomeGate .welcome-peek-group{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){#welcomeGate .welcome-peek-tile img{transition:none}}
+</style>
 </head>
 <body class="welcome-gate-active">
 
@@ -1057,6 +1098,22 @@ body.welcome-gate-active #welcomeGate .welcome-choice:not(.hidden){
      <button class="btn ghost" type="button" onclick="openWelcomeLogin()">Ich habe schon ein Konto</button>
     </div>
     <p class="welcome-heartline">Vielleicht wartet hier ein Mensch, mit dem aus einem ersten Gespräch etwas Wunderschönes wird.</p>
+   </div>
+   <div class="welcome-discovery-teaser" aria-label="Connect Einblicke">
+    <div class="welcome-discovery-heading">
+     <span><strong>CONNECT · EINBLICKE</strong><small>Ein erster Eindruck deiner Connect-Welt</small></span>
+     <span class="welcome-discovery-swipe">WISCHEN <b aria-hidden="true">›</b></span>
+    </div>
+    <div id="welcomeDiscoveryViewport" class="welcome-discovery-viewport" aria-label="Horizontal verschiebbare Vorschau mit Connect-Momenten">
+     <div id="welcomeDiscoveryTrack" class="welcome-discovery-track">
+      <div class="welcome-peek-group">
+       <article class="welcome-peek-tile"><img loading="lazy" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&amp;fit=crop&amp;w=420&amp;q=80" alt=""><span class="welcome-peek-play" aria-hidden="true">▶</span><span class="welcome-peek-caption">Neue Begegnungen</span></article>
+       <article class="welcome-peek-tile"><img loading="lazy" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=420&amp;q=80" alt=""><span class="welcome-peek-play" aria-hidden="true">▶</span><span class="welcome-peek-caption">Deine Präsenz</span></article>
+       <article class="welcome-peek-tile"><img loading="lazy" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=420&amp;q=80" alt=""><span class="welcome-peek-play" aria-hidden="true">▶</span><span class="welcome-peek-caption">Momente teilen</span></article>
+       <article class="welcome-peek-tile"><img loading="lazy" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=420&amp;q=80" alt=""><span class="welcome-peek-play" aria-hidden="true">▶</span><span class="welcome-peek-caption">Vielleicht ein Match</span></article>
+      </div>
+     </div>
+    </div>
    </div>
   </div>
   <div id="welcomeGenderStep" class="welcome-match hidden">
@@ -1264,6 +1321,31 @@ function selectWelcomeGender(gender){
 }
 function openWelcomeRegistration(){hideWelcomeGate();go("register");}
 function openWelcomeLogin(){hideWelcomeGate();go("login");}
+function initWelcomeDiscoveryStrip(){
+ const viewport=$("welcomeDiscoveryViewport"),track=$("welcomeDiscoveryTrack");
+ if(!viewport||!track||viewport.dataset.ready==="1")return;
+ const firstGroup=track.querySelector(".welcome-peek-group");
+ if(!firstGroup)return;
+ const copy=firstGroup.cloneNode(true);copy.setAttribute("aria-hidden","true");track.appendChild(copy);
+ viewport.dataset.ready="1";
+ let pauseUntil=0,hoverPaused=false;
+ const pauseForTouch=()=>{pauseUntil=Date.now()+6500;};
+ viewport.addEventListener("pointerdown",pauseForTouch,{passive:true});
+ viewport.addEventListener("pointerup",pauseForTouch,{passive:true});
+ viewport.addEventListener("pointercancel",pauseForTouch,{passive:true});
+ viewport.addEventListener("mouseenter",()=>{hoverPaused=true;});
+ viewport.addEventListener("mouseleave",()=>{hoverPaused=false;pauseUntil=Date.now()+900;});
+ viewport.addEventListener("focusin",()=>{hoverPaused=true;});
+ viewport.addEventListener("focusout",()=>{hoverPaused=false;pauseUntil=Date.now()+900;});
+ window.setInterval(()=>{
+  if(!document.body.classList.contains("welcome-gate-active")||$("welcomeGate")?.classList.contains("hidden"))return;
+  if(hoverPaused||Date.now()<pauseUntil||document.hidden)return;
+  viewport.scrollLeft+=0.48;
+  const loopWidth=firstGroup.getBoundingClientRect().width+10;
+  if(loopWidth>10&&viewport.scrollLeft>=loopWidth)viewport.scrollLeft-=loopWidth;
+ },35);
+}
+initWelcomeDiscoveryStrip();
 
 function go(id){if(!currentUser&&!["login","register","resetPassword"].includes(id)){showWelcomeGate();return;}if(id!=="chat")closeChatChannel();document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="meet")loadMeet();if(id==="profile")loadProfile();if(id==="inbox")loadInbox();if(id==="feed")loadFeed();if(id==="wallet")loadWallet();if(id==="settings")loadCompanionPrefs();if(id==="register")loadRegistrationFeedPreview();window.scrollTo({top:0,behavior:"smooth"});}
 function guard(id){if(!currentUser){go("login");return;}if(id==="composer"){go("feed");openUploadWelcome();return;}go(id);}
