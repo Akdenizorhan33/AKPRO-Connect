@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09080b">
+<title>CONNECT · Adult Premium – Konzept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09080b;--panel:#171217;--gold:#d8b56b;--gold2:#f0d99c;--red:#e52d4c;--text:#f8f3ed;--muted:#b7aeb1;--line:rgba(216,181,107,.32)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#40202b 0,transparent 45%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+header{padding:17px clamp(16px,4vw,48px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#09080bf2}.brand{font:700 23px 'Playfair Display';letter-spacing:2px}.brand small{display:block;color:var(--gold);font:700 8px 'DM Sans';letter-spacing:3px;text-align:center}.back{color:var(--gold2);text-decoration:none;border:1px solid var(--line);padding:10px 13px;font-size:11px}
+main{width:min(1060px,calc(100% - 32px));margin:35px auto 70px}.eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--gold);font-weight:800;text-transform:uppercase}
+.hero{padding:34px clamp(18px,4vw,44px);border:1px solid var(--line);background:linear-gradient(115deg,#24151d,#100c10 70%);position:relative;overflow:hidden}.hero:after{content:"18+";position:absolute;right:4%;top:12%;font:700 clamp(80px,17vw,190px) 'Playfair Display';color:#d8b56b12}.hero h1{font:600 clamp(38px,6vw,66px)/1.04 'Playfair Display';margin:12px 0}.hero h1 span{color:var(--gold2)}.hero p{max-width:680px;color:#c9bdc2;font-size:14px;line-height:1.75;position:relative;z-index:1}
+.notice{margin:18px 0;padding:14px 16px;border-left:3px solid var(--red);background:#191116;color:#d9cbd0;font-size:12px;line-height:1.65}
+.layout{display:grid;grid-template-columns:1fr .9fr;gap:16px;margin-top:18px}.panel{padding:22px;border:1px solid var(--line);background:linear-gradient(145deg,#21171d,#100d11)}h2{font:600 25px 'Playfair Display';margin:0 0 12px;color:var(--gold2)}h3{font:600 19px 'Playfair Display';margin:0 0 8px}.muted{color:var(--muted);font-size:12px;line-height:1.65}
+.field{display:flex;gap:11px;align-items:flex-start;margin:15px 0;color:#e3d8dc;font-size:12px;line-height:1.55}.field input{accent-color:var(--gold);width:17px;height:17px;flex:none;margin-top:1px}
+button{cursor:pointer;font:700 11px 'DM Sans';letter-spacing:.3px;padding:12px 15px;border:1px solid var(--gold);background:#241920;color:var(--gold2)}button.primary{background:var(--red);border-color:#ff8294;color:white}button:disabled{opacity:.42;cursor:not-allowed}
+.status{min-height:35px;color:var(--gold2);font-size:11px;line-height:1.5;margin-top:12px}
+.price{font:600 42px 'Playfair Display';color:var(--gold2);margin:14px 0 2px}.price small{font:500 12px 'DM Sans';color:var(--muted)}.features{list-style:none;padding:0;margin:20px 0}.features li{padding:10px 0;border-bottom:1px solid #ffffff12;color:#e4d9dd;font-size:12px}.features li:before{content:"✦";color:var(--gold);margin-right:10px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.step{padding:14px;border:1px solid var(--line);background:#130f13}.step b{display:block;color:var(--gold);font-size:10px;letter-spacing:1px;margin-bottom:8px}.step strong{font:600 15px 'Playfair Display'}.step p{font-size:11px;color:var(--muted);line-height:1.5}
+footer{padding:24px;text-align:center;border-top:1px solid var(--line);color:#8f858b;font-size:10px;letter-spacing:1px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.hero{padding:26px 20px}}
+@media(max-width:390px){.steps{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="brand">CONNECT<small>BY AKPROMEDIA</small></div><a class="back" href="./index.html">ZURÜCK ZU CONNECT</a></header>
+<main>
+<section class="hero"><div class="eyebrow">CONNECT · SEPARATER ERWACHSENENBEREICH</div><h1>Adult <span>Premium</span></h1><p>Ein freiwilliger, klar abgegrenzter Bereich für erwachsene Nutzerinnen und Nutzer. Zugang erst nach geeigneter Altersprüfung, Zustimmung zu den Regeln und erfolgreicher Freischaltung. Respekt, Einvernehmlichkeit, Datenschutz und transparente Preise stehen an erster Stelle.</p></section>
+<div class="notice"><strong>Nur Konzept – keine Freischaltung:</strong> Diese Seite ist ein Prototyp. Die Checkbox „Ich bin 18+“ ist nur eine Demo und keine rechtlich ausreichende Altersverifikation. Es werden keine Ausweisdaten erhoben, keine Zahlung verarbeitet und keine Mitgliedschaft angelegt.</div>
+<div class="layout">
+<section class="panel"><div class="eyebrow">01 · ZUGANGSPRÜFUNG</div><h2>Bevor du eintrittst</h2><p class="muted">Ein späterer Live-Zugang soll mehrere getrennte Schritte haben. Eine einfache Selbstauskunft allein reicht nicht als Altersprüfung.</p>
+<label class="field"><input type="checkbox" id="age"><span>Ich bestätige für diese Vorschau, dass ich mindestens 18 Jahre alt bin.</span></label>
+<label class="field"><input type="checkbox" id="rules"><span>Ich habe verstanden, dass der Bereich nur für Erwachsene gedacht ist und respektvolle, einvernehmliche Kommunikation voraussetzt.</span></label>
+<button id="verify" class="primary" disabled>Altersprüfung ansehen</button><div class="status" id="gateStatus" aria-live="polite">Demo: Für die Vorschau beide Kästchen markieren.</div>
+</section>
+<section class="panel"><div class="eyebrow">02 · PREMIUM-MODELL</div><h2>Ein klarer Mitgliedspreis</h2><div class="price">9,99 € <small>/ Monat · vorgeschlagener Preis</small></div><p class="muted">Preisidee aus der bisherigen Planung, noch nicht final freigegeben. Endpreis, Laufzeit, Verlängerung, Kündigung, Steuern und Widerruf müssen vor Verkauf eindeutig festgelegt und angezeigt werden.</p><ul class="features"><li>Separater, freiwilliger Adult-Premium-Zugang</li><li>Alters- und Regelprüfung vor Freischaltung</li><li>Klare Informationen zu Laufzeit und Kündigung</li><li>Kein automatischer Kauf durch bloßes Anklicken</li></ul><button id="subscribe" class="primary">Premium ansehen – nicht kaufen</button><div class="status" id="payStatus" aria-live="polite">Zahlung und Abo sind in diesem Prototyp deaktiviert.</div></section>
+</div>
+<section class="panel" style="margin-top:16px"><div class="eyebrow">03 · TECHNISCHER ABLAUF VOR LIVE-START</div><h2>So muss die echte Freischaltung funktionieren</h2><div class="steps">
+<div class="step"><b>01 · ALTER</b><strong>Externe Prüfung</strong><p>Geeigneter Altersprüfungsdienst; nur erforderliches Prüfergebnis speichern, nicht unnötig Ausweiskopien.</p></div>
+<div class="step"><b>02 · ZAHLUNG</b><strong>Gehosteter Checkout</strong><p>Freigegebener Zahlungsanbieter, klare Preis- und Abo-Informationen. Keine Kartendaten in Connect speichern.</p></div>
+<div class="step"><b>03 · BESTÄTIGUNG</b><strong>Signierter Webhook</strong><p>Server prüft Zahlungsereignis, Betrag, Währung und Abo-Status. Browser-Rückkehr allein schaltet nichts frei.</p></div>
+<div class="step"><b>04 · ZUGANG</b><strong>Serverseitige Rechte</strong><p>Premium-Berechtigung wird serverseitig geprüft; Ablauf, Kündigung, Rückerstattung und Chargeback sperren korrekt.</p></div>
+</div><div class="notice" style="margin-bottom:0"><strong>Vor einer echten Integration zu klären:</strong> Anbieterfreigabe für die konkrete Adult-Funktion, Altersprüfung und Jugendschutz, Datenschutz/GDPR, Verbraucher- und Abo-Recht, App-Store-Regeln, Moderation und Beschwerdeverfahren. Keine Zahlungsintegration wird ohne separate Freigabe und getesteten Rückweg eingebaut.</div></section>
+</main><footer>CONNECT BY AKPROMEDIA · ADULT PREMIUM KONZEPT · KEINE ECHTE ALTERSPRÜFUNG · KEINE ZAHLUNG · NICHT LIVE</footer>
+<script>
+const age=document.getElementById("age"),rules=document.getElementById("rules"),verify=document.getElementById("verify");
+function update(){verify.disabled=!(age.checked&&rules.checked)}
+age.addEventListener("change",update);rules.addEventListener("change",update);
+verify.addEventListener("click",()=>{document.getElementById("gateStatus").textContent="Demo abgeschlossen. Für den Live-Betrieb ist ein geeigneter externer Altersprüfungsdienst erforderlich; diese Checkbox gewährt keinen echten Zugang.";});
+document.getElementById("subscribe").addEventListener("click",()=>{document.getElementById("payStatus").textContent="Noch kein Kauf möglich: erst Anbieterfreigabe, finale Abo-Bedingungen, Altersprüfung und sichere Server-Webhooks umsetzen.";});
+</script></body></html>
