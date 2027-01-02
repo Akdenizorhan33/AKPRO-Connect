@@ -314,23 +314,22 @@ nav button:hover,nav button.active{border-color:#69eaff;color:#fff;background:rg
 .welcome-expect strong{color:#8ceeff}
 .welcome-expect span{border:1px solid rgba(111,225,255,.36);border-radius:20px;background:rgba(22,54,91,.5)}
 /* Photo-led welcome panels for sign-in, registration and password recovery */
-#login .panel,#resetPassword .panel,#register>.panel{
+#resetPassword .panel,#register>.panel{
  position:relative;isolation:isolate;overflow:hidden;padding:clamp(18px,3vw,30px);
  padding-top:clamp(190px,29vw,245px);
  border:1px solid rgba(110,226,255,.7);border-radius:21px;
  background:linear-gradient(180deg,rgba(8,19,42,.12) 0,rgba(8,19,42,.88) 185px,rgba(12,24,49,.97) 250px);
  box-shadow:0 18px 48px rgba(0,0,0,.42),0 0 24px rgba(71,200,255,.16)
 }
-#login .panel:before,#resetPassword .panel:before,#register>.panel:before{
+#resetPassword .panel:before,#register>.panel:before{
  content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:220px;
  background-position:center 35%;background-size:cover;
  border-bottom:1px solid rgba(113,228,255,.58)
 }
-#login .panel:before{background-image:linear-gradient(0deg,rgba(7,19,42,.22),rgba(7,19,42,.05)),url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=90')}
 #resetPassword .panel:before{background-image:linear-gradient(0deg,rgba(7,19,42,.25),rgba(7,19,42,.05)),url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=2200&q=90')}
 #register>.panel:before{background-image:linear-gradient(0deg,rgba(7,19,42,.22),rgba(7,19,42,.05)),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=90')}
-#login .panel>.eyebrow,#resetPassword .panel>.eyebrow,#register>.panel>.eyebrow{color:#8ceeff}
-#login .panel h2,#resetPassword .panel h2,#register>.panel h2{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.65)}
+#resetPassword .panel>.eyebrow,#register>.panel>.eyebrow{color:#8ceeff}
+#resetPassword .panel h2,#register>.panel h2{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.65)}
 #register .welcome-gift-notice{border:1px solid rgba(255,131,213,.58);border-radius:16px;background:linear-gradient(135deg,rgba(28,32,75,.94),rgba(75,23,75,.9))}
 #register .welcome-gift-notice strong{color:#ff9bdc}
 #register .welcome-feed-preview{margin-top:16px}
@@ -340,8 +339,8 @@ footer{border-color:rgba(108,225,255,.3);color:#aabbd4}
  .hero{grid-template-columns:1fr;min-height:0}
  .hero-copy{padding:24px 20px}
  .hero-photo{min-height:300px;border-left:0;border-top:1px solid rgba(114,227,255,.45)}
- #login .panel,#resetPassword .panel,#register>.panel{padding-top:190px}
- #login .panel:before,#resetPassword .panel:before,#register>.panel:before{height:175px}
+ #resetPassword .panel,#register>.panel{padding-top:190px}
+ #resetPassword .panel:before,#register>.panel:before{height:175px}
  .welcome-feed-card img{height:104px}
 }
 
@@ -461,7 +460,7 @@ nav button.active,nav button:hover{border-color:rgba(229,194,123,.62);background
 #meet #meetGrid .card-body h3{font:500 25px 'Playfair Display',Georgia,serif;color:#fff5e9}
 #meet #meetGrid .card-body .eyebrow{color:#e5c27b}
 #ai .service-preview{min-height:240px;background:linear-gradient(90deg,rgba(18,10,17,.9),rgba(18,10,17,.36)),url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=88') center 35%/cover}
-#login>.panel,#register>.panel,#resetPassword>.panel{background:linear-gradient(90deg,rgba(18,11,18,.94),rgba(18,11,18,.75)),url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=2200&q=90') center/cover}
+#register>.panel,#resetPassword>.panel{background:linear-gradient(90deg,rgba(18,11,18,.94),rgba(18,11,18,.75)),url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=2200&q=90') center/cover}
 #login h2,#register h2,#resetPassword h2,#wallet h2,#profile h2{font:500 clamp(32px,5vw,48px) 'Playfair Display',Georgia,serif;color:#fff5e9}
 #inboxList{min-height:180px}
 #chatWindow{border:1px solid rgba(229,194,123,.4);background:linear-gradient(145deg,#241722,#120d13)}
@@ -509,8 +508,8 @@ nav button.active,nav button:hover{background:rgba(181,30,56,.2)!important;borde
 #meet #meetGrid .card{border-radius:2px!important}
 #meet #meetGrid .card-body{background:linear-gradient(0deg,rgba(17,12,16,.98),rgba(40,25,34,.82))!important}
 #meet #meetGrid .person-photo{border-radius:0!important}
-#login>.panel,#register>.panel,#resetPassword>.panel{background:linear-gradient(90deg,rgba(18,11,18,.92),rgba(18,11,18,.72)),url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=2200&q=90') center 42%/cover!important;border:1px solid #d8b56b!important;border-radius:2px!important}
-#login .panel:before,#register .panel:before,#resetPassword .panel:before{display:none!important}
+#register>.panel,#resetPassword>.panel{background:linear-gradient(90deg,rgba(18,11,18,.92),rgba(18,11,18,.72)),url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=2200&q=90') center 42%/cover!important;border:1px solid #d8b56b!important;border-radius:2px!important}
+#register .panel:before,#resetPassword .panel:before{display:none!important}
 #register .welcome-gift-notice{border:1px solid #d8b56b!important;border-radius:2px!important;background:rgba(29,18,25,.92)!important}
 #register .welcome-gift-notice strong{color:#f0d99c!important}
 #chatWindow,.chat-window,.ai-chat-messages{border:1px solid #d8b56b77!important;border-radius:2px!important;background:linear-gradient(145deg,#241821,#120d12)!important}
@@ -859,7 +858,7 @@ body.welcome-gate-active #welcomeGate .welcome-choice{
 
 /* CONNECT ROMANTIC PHOTO ATMOSPHERE — scoped page backgrounds only */
 #home.page{background-image:linear-gradient(180deg,rgba(9,8,11,.62),rgba(9,8,11,.82)),url('https://images.pexels.com/photos/19120156/pexels-photo-19120156/free-photo-of-elderly-couple-in-a-garden.jpeg?auto=compress&dpr=1&h=750&w=1260');background-position:center top;background-size:cover;background-repeat:no-repeat}
-#login.page,#register.page,#resetPassword.page{background-image:linear-gradient(180deg,rgba(9,8,11,.72),rgba(9,8,11,.86)),url('https://images.pexels.com/photos/30318143/pexels-photo-30318143/free-photo-of-romantic-couple-with-coffee-in-vancouver-cafe.jpeg?auto=compress&dpr=1&h=750&w=1260');background-position:center 35%;background-size:cover;background-repeat:no-repeat}
+#register.page,#resetPassword.page{background-image:linear-gradient(180deg,rgba(9,8,11,.72),rgba(9,8,11,.86)),url('https://images.pexels.com/photos/30318143/pexels-photo-30318143/free-photo-of-romantic-couple-with-coffee-in-vancouver-cafe.jpeg?auto=compress&dpr=1&h=750&w=1260');background-position:center 35%;background-size:cover;background-repeat:no-repeat}
 #meet.page{background-image:linear-gradient(180deg,rgba(9,8,11,.62),rgba(9,8,11,.84)),url('https://images.pexels.com/photos/34299858/pexels-photo-34299858/free-photo-of-romantic-couple-strolling-in-lush-garden.jpeg?auto=compress&dpr=1&h=750&w=1260');background-position:center 30%;background-size:cover;background-repeat:no-repeat}
 #ai.page{background-image:linear-gradient(180deg,rgba(9,8,11,.68),rgba(9,8,11,.88)),url('https://images.pexels.com/photos/4839779/pexels-photo-4839779.jpeg?auto=compress&dpr=1&h=750&w=1260');background-position:center 40%;background-size:cover;background-repeat:no-repeat}
 #profile.page{background-image:linear-gradient(180deg,rgba(9,8,11,.68),rgba(9,8,11,.88)),url('https://images.pexels.com/photos/36483777/pexels-photo-36483777/free-photo-of-romantic-couple-stroll-in-vibrant-garden.jpeg?auto=compress&dpr=1&h=750&w=1260');background-position:center 35%;background-size:cover;background-repeat:no-repeat}
@@ -868,7 +867,7 @@ body.welcome-gate-active #welcomeGate .welcome-choice{
 #wallet.page{background-image:linear-gradient(180deg,rgba(9,8,11,.7),rgba(9,8,11,.9)),url('https://images.pexels.com/photos/4839779/pexels-photo-4839779.jpeg?auto=compress&dpr=1&h=750&w=1260');background-position:center 40%;background-size:cover;background-repeat:no-repeat}
 #feed.page{background-image:linear-gradient(180deg,rgba(9,8,11,.7),rgba(9,8,11,.9)),url('https://images.pexels.com/photos/19120156/pexels-photo-19120156/free-photo-of-elderly-couple-in-a-garden.jpeg?auto=compress&dpr=1&h=750&w=1260');background-position:center top;background-size:cover;background-repeat:no-repeat}
 #home.page>.hero,#home.page>.home-discovery-backdrop{position:relative}
-#login.page .panel,#register.page .panel,#resetPassword.page .panel,
+#register.page .panel,#resetPassword.page .panel,
 #meet.page .card,#ai.page .panel,#ai.page .ai-persona,#profile.page .panel,
 #inbox.page .panel,#chat.page .chat-window,#settings.page .panel,#wallet.page .panel{
  background-color:rgba(18,13,18,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(216,181,107,.48)
@@ -934,7 +933,7 @@ body.welcome-gate-active .welcome-action-secondary{background:transparent;color:
  background-image:linear-gradient(180deg,rgba(9,8,11,.48),rgba(9,8,11,.78)),url('https://images.pexels.com/photos/36305352/pexels-photo-36305352/free-photo-of-romantic-couple-in-garden-at-sunset.jpeg?auto=compress&dpr=1&h=750&w=1260')!important;
  background-position:center 35%!important;background-size:cover!important;background-repeat:no-repeat!important;
 }
-#login.page,#register.page,#resetPassword.page,#profile.page{
+#register.page,#resetPassword.page,#profile.page{
  background-image:linear-gradient(180deg,rgba(9,8,11,.46),rgba(9,8,11,.78)),url('https://images.pexels.com/photos/19378019/pexels-photo-19378019/free-photo-of-portrait-of-brunette-woman-in-sunlight.jpeg?auto=compress&cs=tinysrgb&dpr=1&h=750&w=1260')!important;
  background-position:center 35%!important;background-size:cover!important;background-repeat:no-repeat!important;
 }
@@ -1599,48 +1598,27 @@ body:has(#login.active)>main{width:100%!important;max-width:none!important;margi
 </style>
 
 
-<style id="connect-login-remove-brown-panel">
-/* Let the login sit directly on the partnership photo; no brown card behind it. */
-#login.active.page > .panel{
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
-}
-
-<style id="connect-login-final-seamless-fix">
-/* Alte Login-Karte samt altem Foto-Banner vollständig neutralisieren. */
-#login.active.page > .panel{
-  position:relative!important;
-  isolation:auto!important;
-  overflow:visible!important;
-  width:min(100%,460px)!important;
-  margin:0 auto!important;
-  padding:clamp(12px,3vw,24px)!important;
-  padding-top:clamp(12px,3vw,24px)!important;
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
-}
-#login.active.page > .panel::before,
-#login.active.page > .panel:before,
-#login.active.page > .panel::after,
-#login.active.page > .panel:after{
-  content:none!important;
-  display:none!important;
-  background:none!important;
-  border:0!important;
-  box-shadow:none!important;
-}
+<style id="connect-login-partnership-design">
+body:has(#login.active){overflow:hidden!important;padding-top:0!important}
+body:has(#login.active)>header,body:has(#login.active)>footer{display:none!important}
+body:has(#login.active)>main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+#login{position:fixed!important;inset:0!important;z-index:100!important;width:100vw!important;height:100svh!important;min-height:100svh!important;margin:0!important;padding:clamp(16px,4vh,34px) 16px!important;display:none;align-items:center!important;justify-content:center!important;overflow:auto!important;isolation:isolate!important}
+#login.active{display:flex!important}
+#login:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(180deg,rgba(5,5,8,.34),rgba(5,5,8,.54)),url("https://images.pexels.com/photos/35501145/pexels-photo-35501145/free-photo-of-romantic-couple-embracing-outdoors.jpeg?auto=compress&dpr=1&h=2200&w=1600");background-size:cover;background-position:center 38%;background-repeat:no-repeat}
+#login.active.page > .panel{position:relative!important;isolation:auto!important;overflow:visible!important;width:min(100%,460px)!important;max-width:460px!important;margin:0 auto!important;padding:clamp(12px,3vw,24px)!important;background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#fff8ef}
+#login.active.page > .panel:before,#login.active.page > .panel:after{content:none!important;display:none!important;background:none!important;border:0!important;box-shadow:none!important}
+#login .eyebrow{color:#f3d991!important;text-align:center;letter-spacing:2.4px;text-shadow:0 2px 9px #000}
+#login h2{margin:9px 0 23px!important;text-align:center;color:#fff8ed!important;font:600 clamp(30px,5vw,39px)/1.1 'Playfair Display',Georgia,serif!important;text-shadow:0 2px 16px rgba(0,0,0,.95)}
+#login .field{margin:0 0 15px!important}
+#login .field label{display:block;color:#fff5e6!important;font-size:12px!important;font-weight:700;margin-bottom:7px!important;text-shadow:0 1px 5px #000}
+#login .field input{height:48px!important;padding:11px 13px!important;border:1px solid rgba(243,217,145,.78)!important;border-radius:0!important;background:rgba(8,7,9,.48)!important;color:#fff!important;font-size:15px;backdrop-filter:blur(2px)}
+#login .field input::placeholder{color:#c6bdba}
+#login .btn{min-height:46px;padding:12px 17px!important;border-radius:0!important}
+#login .btn.red{background:linear-gradient(135deg,#e8c879,#b58a43)!important;border-color:#f3d991!important;color:#17100a!important;box-shadow:0 8px 24px rgba(0,0,0,.28)!important}
+#login .btn.ghost{background:rgba(18,13,17,.62)!important;border-color:rgba(243,217,145,.58)!important;color:#fff4df!important}
+#login p{color:#fff0df!important;text-align:center}
+#login .status{color:#ffe7a9!important;text-align:center;text-shadow:0 1px 6px #000}
+@media(max-width:520px){#login{padding:16px!important}#login.active.page > .panel{padding:12px!important}#login .panel>.btn{display:inline-flex;align-items:center;justify-content:center}}
 </style>
 </style>
 </head>
@@ -1725,7 +1703,7 @@ body:has(#login.active)>main{width:100%!important;max-width:none!important;margi
  </section>
 </section>
 <section id="login" class="page">
-  <div class="panel" style="max-width:560px;margin:30px auto"><div class="eyebrow">Willkommen zurück</div><h2>Anmelden</h2><div class="field"><label>E-Mail</label><input id="loginEmail" type="email" autocomplete="email" placeholder="name@email.de"></div><div class="field"><label>Passwort</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Passwort"></div><button class="btn red" onclick="login()">Anmelden</button> <button class="btn ghost" onclick="go('register')">Konto erstellen</button><p style="margin:14px 0 0"><button class="btn ghost small" type="button" onclick="sendPasswordReset()">Passwort vergessen?</button></p><div id="loginStatus" class="status" aria-live="polite"></div></div>
+  <div class="panel"><div class="eyebrow">Willkommen zurück</div><h2>Anmelden</h2><div class="field"><label>E-Mail</label><input id="loginEmail" type="email" autocomplete="email" placeholder="name@email.de"></div><div class="field"><label>Passwort</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Passwort"></div><button class="btn red" onclick="login()">Anmelden</button> <button class="btn ghost" onclick="go('register')">Konto erstellen</button><p style="margin:14px 0 0"><button class="btn ghost small" type="button" onclick="sendPasswordReset()">Passwort vergessen?</button></p><div id="loginStatus" class="status" aria-live="polite"></div></div>
  </section>
  <section id="resetPassword" class="page">
   <div class="panel" style="max-width:560px;margin:30px auto"><div class="eyebrow">Connect · Kontosicherheit</div><h2>Neues Passwort festlegen</h2><p>Vergib ein neues Passwort für dein Connect-Konto.</p><div class="field"><label>Neues Passwort (mindestens 8 Zeichen)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Neues Passwort"></div><div class="field"><label>Neues Passwort wiederholen</label><input id="newPasswordConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Passwort wiederholen"></div><button class="btn red" type="button" onclick="saveNewPassword()">Passwort speichern</button><div id="resetPasswordStatus" class="status" aria-live="polite"></div></div>
