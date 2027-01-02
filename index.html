@@ -1643,6 +1643,60 @@ header{gap:12px;align-items:center}
 @media(max-width:800px){header{gap:7px}#mainNav{width:100%;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;overscroll-behavior-x:contain}#mainNav::-webkit-scrollbar{display:none}#mainNav>button{flex:0 0 auto;padding:9px 11px;font-size:11px}#mainNav .menu-wrap{position:sticky;right:0;flex:0 0 40px;margin-left:auto}#mainNav .more-menu{top:104px}}
 @media(min-width:801px) and (max-width:1120px){#mainNav>button{padding:8px 7px;font-size:11px}}
 </style>
+
+<style id="connect-home-final-design">
+main{margin:12px auto 56px}
+#home.connect-home-final{padding-top:0}
+.home-hero-final{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);min-height:390px;max-height:470px;overflow:hidden;border:1px solid rgba(216,181,107,.46);background:linear-gradient(120deg,#171116 0%,#21151b 54%,#120f13 100%);box-shadow:0 16px 42px rgba(0,0,0,.32)}
+.home-hero-copy-final{padding:clamp(22px,3.8vw,46px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.home-hero-copy-final h1{font-size:clamp(38px,5vw,62px);margin:12px 0}
+.home-hero-copy-final p{max-width:430px;margin:0;font-size:14px;line-height:1.6}
+.home-hero-copy-final .hero-actions{margin-top:20px}
+.home-hero-foot{margin-top:20px;padding-left:12px;border-left:2px solid var(--red);font-family:'Playfair Display',Georgia,serif;color:#e8cf9b;font-size:14px}
+.home-hero-art-final{min-height:390px;overflow:hidden;background:#24171d}
+.home-hero-art-final svg{display:block;width:100%;height:100%;min-height:390px;object-fit:cover}
+.feed-preview-final{margin:22px 0 0;padding:20px 22px 22px;border:1px solid rgba(216,181,107,.36);background:linear-gradient(145deg,#171217,#0e0c10)}
+.feed-preview-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:16px}
+.feed-preview-heading h2{margin:5px 0;font-size:clamp(24px,3vw,34px)}
+.feed-preview-heading p{margin:0;font-size:12px}
+.feed-preview-art{display:grid;grid-template-columns:1.15fr .85fr .85fr;gap:12px;min-height:190px}
+.feed-preview-tile{min-width:0;overflow:hidden;border:1px solid rgba(216,181,107,.35);background:#20171d}
+.tile-scene{position:relative;height:145px;overflow:hidden;background:linear-gradient(145deg,#6a3d45,#20141e)}
+.tile-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;color:#f5e5c4}
+.tile-meta b{font-size:12px}.tile-meta small{font-size:8px;letter-spacing:1px;color:#d2b778;white-space:nowrap}
+.tile-one .tile-scene{background:linear-gradient(155deg,#d9a66e 0%,#9c5860 46%,#382334 100%)}
+.scene-sun{position:absolute;width:72px;height:72px;right:17%;top:16px;background:#f2d29a;box-shadow:0 0 38px #f2d29a88}
+.scene-horizon{position:absolute;left:-5%;right:-5%;bottom:-30px;height:90px;background:#34232e;transform:rotate(-5deg)}
+.scene-person{position:absolute;z-index:2;bottom:14px;width:62px;height:92px;background:#27202a;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+.scene-person:before{content:"";position:absolute;left:15px;top:-23px;width:33px;height:36px;background:#b97858}
+.scene-person-a{left:28%}.scene-person-b{left:52%;height:106px;background:#5a293a}
+.tile-two .tile-scene{background:radial-gradient(ellipse at 50% 15%,#9b4c6c,#301c36 55%,#120f18)}
+.scene-neon{position:absolute;top:15px;left:0;right:0;text-align:center;color:#f4d99a;font:600 19px Georgia;letter-spacing:4px;text-shadow:0 0 16px #f2b86b}
+.scene-dancer{position:absolute;left:43%;top:48px;width:44px;height:82px;background:#d8a66c;clip-path:polygon(35% 0,68% 0,78% 20%,100% 35%,75% 48%,91% 100%,5% 100%,25% 48%,0 35%,25% 20%)}
+.scene-floor{position:absolute;bottom:-32px;left:-10%;width:120%;height:65px;background:#100d15;transform:rotate(-4deg)}
+.tile-three .tile-scene{background:linear-gradient(135deg,#455d55,#1a2929 60%,#17151c)}
+.scene-window{position:absolute;inset:13px 15px 20px;border:5px solid #d6b77d;background:linear-gradient(160deg,#d9b17a,#6d8580 62%,#263d3c)}
+.scene-couple{position:absolute;left:33%;bottom:8px;width:95px;height:82px;background:linear-gradient(90deg,#4b2935 0 48%,#b77b55 49% 100%);clip-path:polygon(20% 20%,35% 0,50% 20%,65% 0,80% 20%,100% 100%,0 100%)}
+.scene-table{position:absolute;bottom:0;left:10%;width:80%;height:12px;background:#b78a54}
+@media(max-width:800px){
+ main{width:calc(100% - 20px);margin:10px auto 38px}
+ .home-hero-final{grid-template-columns:1fr;max-height:none;min-height:0}
+ .home-hero-copy-final{padding:22px 20px 18px}
+ .home-hero-copy-final h1{font-size:42px;margin:8px 0}
+ .home-hero-copy-final p{font-size:13px}
+ .home-hero-art-final{min-height:210px;height:210px}
+ .home-hero-art-final svg{min-height:210px}
+ .home-hero-foot{margin-top:14px;font-size:12px}
+ .feed-preview-final{margin-top:14px;padding:16px 12px}
+ .feed-preview-heading{align-items:flex-start;flex-direction:column;gap:10px}
+ .feed-preview-heading .btn{width:100%}
+ .feed-preview-art{grid-template-columns:1fr 1fr;gap:8px}
+ .feed-preview-tile:first-child{grid-column:1/-1}
+ .tile-scene{height:120px}
+ .tile-meta{padding:8px}.tile-meta b{font-size:11px}.tile-meta small{font-size:7px}
+}
+@media(max-width:390px){.home-hero-copy-final h1{font-size:36px}.feed-preview-art{grid-template-columns:1fr}.feed-preview-tile:first-child{grid-column:auto}.tile-scene{height:135px}}
+</style>
 </head>
 <body class="welcome-gate-active">
 
@@ -1693,33 +1747,71 @@ header{gap:12px;align-items:center}
  </nav>
 </header>
 <main>
-<section id="home" class="page active">
- <div class="hero">
-  <div class="hero-copy">
-   <div class="eyebrow">CONNECT · MENSCHEN VERBINDEN</div>
-   <h1>Willkommen bei<br><span class="gold">Connect.</span></h1>
-   <p>Schön, dass du da bist. Manchmal beginnt etwas Besonderes mit einem einzigen Hallo. Connect bringt erwachsene Menschen zusammen, die neue Nähe, gemeinsame Interessen und echte Gespräche suchen.</p>
-   <p>Zeig dich mit deinen Fotos, erzähle deine Geschichte und entdecke Menschen in deinem eigenen Tempo – offen, respektvoll und ohne Druck. Die Registrierung ist kostenlos. Du entscheidest selbst, was du teilst und wen du kennenlernst.</p>
+<section id="home" class="page active connect-home-final">
+ <section class="home-hero-final" aria-label="Connect Startseite">
+  <div class="home-hero-copy-final">
+   <div class="eyebrow">CONNECT · BY AKPROMEDIA</div>
+   <h1>Mehr als nur<br><span class="gold">ein Chat.</span></h1>
+   <p>Triff echte Menschen, chatte mit deiner KI und teile besondere Momente – an einem Ort.</p>
    <div class="hero-actions">
-    <button class="btn red" onclick="go('register')">Kostenlos registrieren</button>
+    <button class="btn red" onclick="go('register')">Jetzt registrieren</button>
     <button class="btn ghost" onclick="guard('meet')">Real Chat</button>
    </div>
-   <p class="hero-welcome-note">Vielleicht wartet hier ein Mensch, mit dem aus einem ersten Gespräch etwas Wunderschönes wird.</p>
+   <div class="home-hero-foot">Echte Begegnungen. Neue Gespräche. Deine Welt.</div>
   </div>
-  <div class="hero-photo" role="img" aria-label="Ein verliebtes Paar umarmt sich innig in einem blühenden grünen Garten"></div>
- </div>
- <a class="connect-live-feeds-banner" href="#feed" onclick="go('feed');return false" aria-label="Connect Live Feeds öffnen">
-  <span class="connect-live-feeds-banner-copy"><span class="eyebrow">CONNECT · LIVE FEEDS</span><strong>Momente, die Menschen verbinden.</strong><small>Entdecke Fotos, Videos und neue Begegnungen.</small></span>
-  <span class="connect-live-feeds-banner-cta">LIVE FEEDS ANSEHEN <b>→</b></span>
- </a>
- <section class="connect-weekly-love" aria-label="Romantisches Bild der Woche">
-  <img src="https://images.pexels.com/photos/30871558/pexels-photo-30871558/free-photo-of-romantic-couple-embracing-nature-sunset.jpeg?auto=compress&dpr=1&h=1200&w=800" alt="Ein Paar hält sich bei Sonnenuntergang in einer grünen Landschaft an den Händen">
-  <div class="connect-weekly-copy">
-   <div class="eyebrow">CONNECT · EIN MOMENT FÜRS HERZ</div>
-   <h2>Ein Bild für dein Herz.</h2>
-   <p>Manchmal sagt ein einziger Augenblick mehr als tausend Worte. Lass dich inspirieren, träume ein wenig und entdecke, was Nähe und gemeinsame Momente so besonders macht.</p>
-   <a class="btn red" href="https://www.pexels.com/photo/romantic-couple-embracing-nature-sunset-30871558/" target="_blank" rel="noopener noreferrer">Foto ansehen &amp; herunterladen</a>
-   <small class="connect-weekly-credit">Foto: Alexander Mass · Pexels. Der Download erfolgt auf der Fotografen-Seite.</small>
+  <div class="home-hero-art-final" role="img" aria-label="Illustration von drei Erwachsenen, die sich in einer stilvollen Lounge begegnen">
+   <svg viewBox="0 0 640 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+     <linearGradient id="loungeBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#56333a"/><stop offset="1" stop-color="#171117"/></linearGradient>
+     <linearGradient id="goldGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d99a"/><stop offset="1" stop-color="#b98645"/></linearGradient>
+     <linearGradient id="dressA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c65b65"/><stop offset="1" stop-color="#6e263b"/></linearGradient>
+     <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0b66f"/><stop offset="1" stop-color="#8b603c"/></linearGradient>
+    </defs>
+    <rect width="640" height="520" fill="url(#loungeBg)"/>
+    <path d="M0 370Q160 290 320 365T640 340V520H0Z" fill="#100d12"/>
+    <path d="M42 0V520M598 0V520" stroke="#d8b56b" stroke-opacity=".22" stroke-width="2"/>
+    <path d="M70 90H570M70 104H570" stroke="#f0d99c" stroke-opacity=".2"/>
+    <rect x="92" y="126" width="456" height="242" fill="#211820" stroke="#d8b56b" stroke-opacity=".5"/>
+    <path d="M110 345Q320 270 530 345" fill="none" stroke="#d8b56b" stroke-opacity=".28" stroke-width="3"/>
+    <path d="M155 370Q320 326 485 370L520 470H120Z" fill="#39242d"/>
+    <path d="M164 370L145 500M476 370L495 500" stroke="#c89d60" stroke-width="9"/>
+    <g transform="translate(95 75)">
+     <path d="M54 122Q10 143 7 260L20 364H155L148 238Q142 143 96 122Z" fill="url(#dressA)"/>
+     <path d="M48 75Q42 22 91 19Q140 22 133 83L124 129Q94 158 57 128Z" fill="#b87858"/>
+     <path d="M45 75Q20 5 92 0Q151 5 143 78L128 56Q94 73 58 54Z" fill="#26171a"/>
+     <path d="M56 96Q90 116 126 94" fill="none" stroke="#5d302b" stroke-width="5"/>
+     <path d="M64 130L90 169L119 130" fill="#f1d8c0"/>
+     <path d="M65 170L91 184L118 170" fill="none" stroke="#e9b9a2" stroke-width="3"/>
+    </g>
+    <g transform="translate(360 67)">
+     <path d="M36 135Q-2 156 0 280L15 378H168L155 248Q146 151 105 132Z" fill="url(#jacket)"/>
+     <path d="M49 73Q47 16 98 15Q147 19 141 82L130 133Q95 158 59 130Z" fill="#d39a72"/>
+     <path d="M45 73Q35 5 99 0Q151 4 150 74L132 51Q96 63 58 52Z" fill="#34201b"/>
+     <path d="M59 96Q96 117 132 95" fill="none" stroke="#70402d" stroke-width="5"/>
+     <path d="M63 139L96 188L128 139" fill="#171218"/>
+     <path d="M80 184L96 206L112 184" fill="none" stroke="#f0d99c" stroke-width="3"/>
+    </g>
+    <g transform="translate(255 190)">
+     <path d="M38 85Q8 102 4 190L12 280H124L130 190Q126 104 94 85Z" fill="#263e3c"/>
+     <path d="M40 48Q40 3 73 0Q111 2 110 50L101 90Q74 112 47 88Z" fill="#a96e50"/>
+     <path d="M39 47Q31 0 75 0Q119 0 115 50L101 34Q77 48 48 36Z" fill="#171316"/>
+     <path d="M47 64Q74 83 103 64" fill="none" stroke="#59352e" stroke-width="4"/>
+     <path d="M47 97L74 136L102 97" fill="#e7d0b2"/>
+    </g>
+    <g fill="url(#goldGlow)" opacity=".9"><path d="M320 45l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M535 160l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M82 220l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
+    <text x="320" y="490" text-anchor="middle" fill="#f0d99c" font-family="Arial,sans-serif" font-size="12" letter-spacing="4">MEET · TALK · CONNECT</text>
+   </svg>
+  </div>
+ </section>
+ <section class="feed-preview-final" aria-label="Vorschau auf Connect Live Feeds">
+  <div class="feed-preview-heading">
+   <div><div class="eyebrow">DEIN CONNECT · DEIN FEED</div><h2>Momente, die verbinden.</h2><p>Fotos, Videos und echte Augenblicke aus der Connect-Community.</p></div>
+   <button class="btn red" onclick="go('feed')">Feed ansehen <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="feed-preview-art" role="img" aria-label="Grafische Vorschau mit drei stilisierten Feed-Beiträgen">
+   <div class="feed-preview-tile tile-one"><div class="tile-scene"><span class="scene-sun"></span><span class="scene-person scene-person-a"></span><span class="scene-person scene-person-b"></span><span class="scene-horizon"></span></div><div class="tile-meta"><b>Ein schöner Moment</b><small>FOTO · COMMUNITY</small></div></div>
+   <div class="feed-preview-tile tile-two"><div class="tile-scene"><span class="scene-neon">CONNECT</span><span class="scene-dancer"></span><span class="scene-floor"></span></div><div class="tile-meta"><b>Musik verbindet</b><small>VIDEO · MOMENTE</small></div></div>
+   <div class="feed-preview-tile tile-three"><div class="tile-scene"><span class="scene-window"></span><span class="scene-couple"></span><span class="scene-table"></span></div><div class="tile-meta"><b>Zusammen lachen</b><small>STORY · ALLTAG</small></div></div>
   </div>
  </section>
 </section>
