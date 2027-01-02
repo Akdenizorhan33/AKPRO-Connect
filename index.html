@@ -2253,7 +2253,7 @@ async function publishPost(){
 async function restore(){const {data}=await db.auth.getSession();currentUser=data.session?.user||null;updateAccountNav();if(currentUser){hideWelcomeGate();await ensureProfile();if(!$("resetPassword")?.classList.contains("active")){if(pendingAICharacter){const selected=pendingAICharacter;pendingAICharacter=null;go("ai");openAIChat(selected);}else{go("home");}}}else if(pendingAICharacter){hideWelcomeGate();go("login");setStatus("loginStatus","Bitte melde dich an. Danach öffnet sich deine ausgewählte KI-Persönlichkeit direkt.");}else{showWelcomeGate();}}
 db.auth.onAuthStateChange((event,session)=>{currentUser=session?.user||null;updateAccountNav();if(event==="PASSWORD_RECOVERY"){go("resetPassword");setStatus("resetPasswordStatus","Bitte gib jetzt dein neues Passwort ein.");}});
 try{const savedGender=localStorage.getItem("connectRegistrationGender");if(["Frau","Mann"].includes(savedGender)&&$("regGender"))$("regGender").value=savedGender;}catch(_){}
-restore();
+restore().then(()=>{if(window.location.hash==="#feed"&&currentUser)go("feed");});
 </script>
 
 <script>
