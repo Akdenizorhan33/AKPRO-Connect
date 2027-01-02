@@ -1602,11 +1602,13 @@ body:has(#login.active)>main{width:100%!important;max-width:none!important;margi
 
 
 <style id="connect-final-photo-only-login-registration">
-/* Put the photograph on the page itself, not on a negative-z pseudo-element. */
+/* The old global .page:not(#home):not(#feed) .panel selector has two ID-level
+   specificity points and was overriding the earlier transparent login panel.
+   This selector deliberately outranks it. */
 #login.active,
 #register.connect-register-stage.active{
  background-color:#09080b!important;
- background-image:linear-gradient(180deg,rgba(5,5,8,.28),rgba(5,5,8,.56)),url("https://images.pexels.com/photos/35501145/pexels-photo-35501145/free-photo-of-romantic-couple-embracing-outdoors.jpeg?auto=compress&dpr=1&h=2200&w=1600")!important;
+ background-image:linear-gradient(180deg,rgba(5,5,8,.18),rgba(5,5,8,.34)),url("https://images.pexels.com/photos/35501145/pexels-photo-35501145/free-photo-of-romantic-couple-embracing-outdoors.jpeg?auto=compress&dpr=1&h=2200&w=1600")!important;
  background-size:cover!important;
  background-position:center 38%!important;
  background-repeat:no-repeat!important;
@@ -1614,11 +1616,28 @@ body:has(#login.active)>main{width:100%!important;max-width:none!important;margi
  box-shadow:none!important;
 }
 #login.active:before,
-#register.connect-register-stage.active:before{
+#register.connect-register-stage.active:before{content:none!important;display:none!important}
+/* High-specificity reset defeats the older brown .panel rules. */
+body #login.active.page:not(#home):not(#feed) > .panel{
+ position:relative!important;
+ background:transparent!important;
+ background-color:transparent!important;
+ background-image:none!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+ overflow:visible!important;
+}
+body #login.active.page:not(#home):not(#feed) > .panel:before,
+body #login.active.page:not(#home):not(#feed) > .panel:after{
  content:none!important;
  display:none!important;
+ background:none!important;
+ border:0!important;
+ box-shadow:none!important;
 }
-#login.active>.panel,
 #register .reg-wizard,
 #register .reg-wizard-top,
 #register .reg-wizard-card{
@@ -1631,21 +1650,10 @@ body:has(#login.active)>main{width:100%!important;max-width:none!important;margi
  backdrop-filter:none!important;
  -webkit-backdrop-filter:none!important;
 }
-#login.active>.panel:before,#login.active>.panel:after,
 #register .reg-wizard-card:before,#register .reg-wizard-card:after{
- content:none!important;
- display:none!important;
- background:none!important;
- border:0!important;
- box-shadow:none!important;
+ content:none!important;display:none!important;background:none!important;border:0!important;box-shadow:none!important;
 }
-#register .reg-consent{
- background:transparent!important;
- border:0!important;
- box-shadow:none!important;
- padding-left:0!important;
- padding-right:0!important;
-}
+#register .reg-consent{background:transparent!important;border:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
 </style>
 
 </head>
