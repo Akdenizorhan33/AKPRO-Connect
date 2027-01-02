@@ -1881,6 +1881,35 @@ main:has(.page.active:not(#feed):not(#home)){height:calc(100svh - var(--header-h
 }
 @media(max-width:380px){.connect-discover-grid{grid-template-columns:1fr}.connect-chat-person img{width:50px;height:50px}}
 </style>
+
+<style id="connect-welcome-scroll-photo">
+body.welcome-gate-active{padding:0!important;overflow-x:hidden!important;overflow-y:auto!important;background:#f8f6f1!important}
+body.welcome-gate-active #welcomeGate{position:relative!important;display:block!important;min-height:100svh!important;height:auto!important;overflow:visible!important;padding:0!important;background:#f8f6f1!important}
+body.welcome-gate-active #welcomeGate:before{content:"";position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;inset:0 0 auto!important;width:100%!important;height:100svh!important;z-index:0!important;border:0!important;background-image:linear-gradient(90deg,rgba(18,19,17,.48),rgba(18,19,17,.12) 72%),linear-gradient(0deg,rgba(12,12,12,.26),transparent 55%),var(--connect-love-photo)!important;background-size:cover!important;background-position:center 45%!important;background-repeat:no-repeat!important;filter:none!important;pointer-events:none}
+body.welcome-gate-active #welcomeGate:after{content:"";position:absolute!important;top:0!important;left:0!important;right:0!important;height:100svh!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(180deg,rgba(0,0,0,.10),transparent 48%,rgba(0,0,0,.28))!important}
+body.welcome-gate-active #welcomeGate .welcome-shell{position:relative!important;z-index:2!important;width:100%!important;max-width:none!important;min-height:100svh!important;height:auto!important;margin:0!important;padding:clamp(115px,18vh,180px) clamp(20px,7vw,100px) 65px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:12px!important;text-align:left!important}
+body.welcome-gate-active #welcomeGate .welcome-mark{width:74px!important;height:68px!important;margin:0 0 12px!important}
+body.welcome-gate-active #welcomeGate .welcome-mark svg{stroke:#fff0ce!important;filter:drop-shadow(0 2px 12px #000)!important}
+body.welcome-gate-active #welcomeGate .welcome-brand{position:relative!important;top:auto!important;left:auto!important;margin:0!important;color:#fff!important;font-size:clamp(38px,7vw,58px)!important;letter-spacing:7px!important;text-shadow:0 3px 18px #000!important}
+body.welcome-gate-active #welcomeGate .welcome-brand-sub{color:#fff0ce!important;text-shadow:0 2px 10px #000!important}
+body.welcome-gate-active #welcomeGate .welcome-tagline{max-width:680px;margin:20px 0 24px!important;color:#fff!important;text-align:left!important;font:600 clamp(28px,5vw,48px)/1.12 'Playfair Display',Georgia,serif!important;text-shadow:0 3px 18px #000!important}
+body.welcome-gate-active #welcomeGate .welcome-actions{width:min(100%,440px)!important;justify-content:flex-start!important}
+body.welcome-gate-active #welcomeGate .welcome-action{min-height:52px!important}
+body.welcome-gate-active #welcomeGate .welcome-language-control{position:absolute!important;top:24px!important;right:clamp(18px,4vw,48px)!important;z-index:4!important}
+body.welcome-gate-active #welcomeGate .welcome-discover{position:relative;z-index:2;background:#f8f6f1;color:#30292a;padding:clamp(34px,6vw,72px) clamp(16px,5vw,64px) 58px;border-top:1px solid #e0d5c7}
+.welcome-discover-inner{max-width:1220px;margin:0 auto}
+.welcome-discover-inner>.eyebrow{color:#9a6b36}
+.welcome-discover-inner>h2{margin:10px 0;color:#30292a;font:600 clamp(30px,4.5vw,48px)/1.1 'Playfair Display',Georgia,serif}
+.welcome-discover-inner>p{max-width:650px;color:#655e5a;line-height:1.65}
+.welcome-discover-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:25px 0}
+.welcome-discover-grid article{padding:20px;background:#fff;border:1px solid #e0d5c7;box-shadow:0 10px 25px rgba(57,43,29,.06)}
+.welcome-discover-grid article>span{color:#a47742;font-size:10px;letter-spacing:2px}
+.welcome-discover-grid h3{margin:10px 0 7px;color:#30292a;font:600 23px 'Playfair Display',Georgia,serif}
+.welcome-discover-grid p{margin:0;color:#655e5a;font-size:12px;line-height:1.55}
+.welcome-discover-inner>.btn{margin-top:5px}
+@media(max-width:760px){body.welcome-gate-active #welcomeGate .welcome-shell{padding:110px 20px 54px!important;min-height:92svh!important}body.welcome-gate-active #welcomeGate .welcome-brand{font-size:38px!important}body.welcome-gate-active #welcomeGate .welcome-tagline{font-size:34px!important}.welcome-discover-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome-discover-grid article{padding:15px}}
+@media(max-width:420px){.welcome-discover-grid{grid-template-columns:1fr}.welcome-discover-grid article{padding:18px}}
+</style>
 </head>
 <body class="welcome-gate-active">
 
@@ -1901,6 +1930,20 @@ main:has(.page.active:not(#feed):not(#home)){height:calc(100svh - var(--header-h
    <button class="welcome-action welcome-action-secondary" type="button" onclick="openWelcomeLogin()">Anmelden</button>
   </div>
  </div>
+ <section class="welcome-discover" aria-label="Connect entdecken">
+  <div class="welcome-discover-inner">
+   <div class="eyebrow">CONNECT · MEHR ZU ENTDECKEN</div>
+   <h2>Deine Welt voller Begegnungen.</h2>
+   <p>Bei Connect findest du neue Menschen, persönliche Gespräche und gemeinsame Momente.</p>
+   <div class="welcome-discover-grid">
+    <article><span>01</span><h3>Real Chat</h3><p>Lerne echte Mitglieder kennen und entscheide selbst, wie ihr Kontakt aufnehmt.</p></article>
+    <article><span>02</span><h3>KI Chat</h3><p>Entdecke virtuelle Persönlichkeiten für persönliche Unterhaltungen.</p></article>
+    <article><span>03</span><h3>Räume</h3><p>Gemeinsame Themenräume für Gespräche mit mehreren Mitgliedern.</p></article>
+    <article><span>04</span><h3>Momente</h3><p>Fotos, Videos und Geschichten aus der Connect-Community.</p></article>
+   </div>
+   <button class="btn red" type="button" onclick="openWelcomeRegistration()">Jetzt Connect entdecken</button>
+  </div>
+ </section>
  <div id="welcomeGenderStep" class="welcome-gender-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeGenderTitle">
   <div class="welcome-gender-card">
    <div class="eyebrow">CONNECT · REGISTRIERUNG</div>
