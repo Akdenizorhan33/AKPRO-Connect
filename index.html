@@ -1542,6 +1542,24 @@ body:has(#register.active)>main{padding:0!important;margin:0!important;max-width
 </style>
 
 <style id="connect-partnership-background-global">html{background:#09080b!important}body:not(.welcome-gate-active){background-image:linear-gradient(rgba(7,6,9,.84),rgba(7,6,9,.88)),url("https://images.pexels.com/photos/35501145/pexels-photo-35501145/free-photo-of-romantic-couple-embracing-outdoors.jpeg?auto=compress&dpr=1&h=2200&w=1600")!important;background-size:cover!important;background-position:center 36%!important;background-attachment:fixed!important;background-repeat:no-repeat!important}</style>
+
+<style id="connect-feed-private-chat-overlay">
+.feed-private-chat{position:fixed;inset:0;z-index:10050;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:rgba(0,0,0,.66)}
+.feed-private-chat.hidden{display:none!important}
+.feed-private-chat-panel{width:min(100%,620px);height:min(76svh,680px);display:flex;flex-direction:column;background:rgba(12,10,13,.97);border:1px solid rgba(240,217,156,.72);box-shadow:0 20px 70px rgba(0,0,0,.65)}
+.feed-private-chat-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid rgba(216,181,107,.3)}
+.feed-private-chat-head strong{display:block;color:#fff4e3;margin-top:3px}
+.feed-private-chat-head button{width:38px;height:38px;background:transparent;border:1px solid rgba(240,217,156,.55);color:#f3d991;font-size:23px}
+.feed-private-chat-messages{flex:1;min-height:0;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;color:#f8f3ed;font-size:13px}
+.feed-private-chat-message{max-width:84%;padding:9px 12px;background:rgba(255,255,255,.09);border:1px solid rgba(216,181,107,.2);align-self:flex-start;overflow-wrap:anywhere}
+.feed-private-chat-message.mine{align-self:flex-end;background:rgba(196,154,74,.22);border-color:rgba(240,217,156,.42)}
+.feed-private-chat-message small{display:block;margin-top:5px;color:#cbbd9e;font-size:9px}
+.feed-private-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(216,181,107,.25)}
+.feed-private-chat-form input{flex:1;min-width:0;height:44px;padding:10px;background:#171217;border:1px solid rgba(240,217,156,.45);color:#fff}
+.feed-private-chat-form .btn{border-radius:0}
+@media(min-width:700px){.feed-private-chat{align-items:center}.feed-private-chat-panel{height:min(70vh,680px)}}
+</style>
+
 </head>
 <body class="welcome-gate-active">
 
@@ -1691,6 +1709,16 @@ body:has(#register.active)>main{padding:0!important;margin:0!important;max-width
 <section id="wallet" class="page"><div class="panel"><div class="eyebrow">Connect Coins</div><h2>Dein Wallet</h2><div id="coinBalance" class="balance">— CC</div><p>Dein aktueller Connect-Coins-Kontostand.</p><div class="section-head"><div><div class="eyebrow">Coin-Pakete</div><h3>Wähle dein Guthaben</h3><p>1 Connect Coin = 0,01 €. Eine KI-Antwort kostet nach den 3 Gratis-Antworten 10 Coins.</p></div></div><div class="coin-packages"><article class="coin-package"><strong>Starter</strong><div class="coin-package-price">5 €</div><b>500 Coins</b><small>50 KI-Antworten</small><button class="btn small" onclick="showPackageInfo(5)">Paket auswählen</button></article><article class="coin-package"><strong>Plus</strong><div class="coin-package-price">10 €</div><b>1.000 Coins</b><small>100 KI-Antworten</small><button class="btn small" onclick="showPackageInfo(10)">Paket auswählen</button></article><article class="coin-package"><strong>Premium</strong><div class="coin-package-price">20 €</div><b>2.000 Coins</b><small>200 KI-Antworten</small><button class="btn small" onclick="showPackageInfo(20)">Paket auswählen</button></article><article class="coin-package"><strong>Max</strong><div class="coin-package-price">50 €</div><b>5.000 Coins</b><small>500 KI-Antworten</small><button class="btn small" onclick="showPackageInfo(50)">Paket auswählen</button></article></div><div id="packageStatus" class="status">Paketkäufe werden nach der Einrichtung des Zahlungsanbieters freigeschaltet. Es wird aktuell nichts abgebucht.</div><div class="ledger" id="coinLedger">Buchungen werden geladen …</div></div></section>
 </main>
 <section id="feedImageViewer" class="feed-image-viewer" role="dialog" aria-modal="true" aria-label="Beitragsbild groß ansehen" onclick="if(event.target===this)closeFeedImageViewer()"><button class="feed-image-close" type="button" aria-label="Schließen" onclick="closeFeedImageViewer()">×</button><figure><img id="feedImageViewerImg" alt="Connect Beitrag groß"><figcaption id="feedImageViewerCaption"></figcaption></figure></section>
+
+<section id="feedPrivateChat" class="feed-private-chat hidden" role="dialog" aria-modal="true" aria-label="Privater Connect-Chat">
+ <div class="feed-private-chat-panel">
+  <div class="feed-private-chat-head"><div><div class="eyebrow">CONNECT · PRIVAT</div><strong id="feedPrivateChatName">Nachricht</strong></div><button type="button" aria-label="Chat schließen" onclick="closeFeedPrivateChat()">×</button></div>
+  <div id="feedPrivateChatMessages" class="feed-private-chat-messages">Lade Nachrichten …</div>
+  <form class="feed-private-chat-form" onsubmit="sendFeedPrivateMessage(event)"><input id="feedPrivateChatInput" maxlength="5000" placeholder="Nachricht schreiben …" aria-label="Private Nachricht"><button class="btn" type="submit">Senden</button></form>
+  <div id="feedPrivateChatStatus" class="status"></div>
+ </div>
+</section>
+
 <div id="commentBackdrop" class="comment-backdrop hidden" onclick="closeCommentSheet()"></div>
 <section id="commentSheet" class="comment-sheet hidden" role="dialog" aria-modal="true" aria-label="Kommentare">
  <div class="comment-sheet-grip" onpointerdown="handleCommentDragStart(event)" onpointerup="handleCommentDragEnd(event)" onpointercancel="handleCommentDragEnd(event)"><span></span></div>
@@ -1854,7 +1882,7 @@ async function loadFeed(){
  const renderCard=(p,index)=>{
   const profile=profileById.get(p.user_id)||{},liked=likes.some(l=>l.post_id===p.id&&l.user_id===currentUser?.id),pc=comments.filter(c=>c.post_id===p.id);
   const media=p.media_url?'<div class="post-media-frame">'+(p.media_type==="video"?'<video class="post-media" controls playsinline loop preload="metadata" src="'+esc(p.media_url)+'"></video>':'<img class="post-media" loading="lazy" src="'+esc(p.media_url)+'" alt="Connect Beitrag">')+'</div>':"";
-  return '<article class="post" data-post-id="'+p.id+'" data-index="'+index+'">'+media+'<div class="post-body"><div class="spread"><strong>'+esc(profile.username||p.username||"Connect Mitglied")+'</strong><small class="muted">'+new Date(p.created_at).toLocaleDateString("de-DE")+'</small></div><p>'+esc(p.text||"")+'</p><div class="post-actions"><button class="like-button" aria-label="Beitrag liken" onclick="toggleLike('+p.id+')">'+(liked?"♥":"♡")+' Gefällt mir · '+likes.filter(l=>l.post_id===p.id).length+'</button><button type="button" onclick="openCommentSheet('+p.id+')">Kommentare '+pc.length+'</button><button type="button" aria-label="Video teilen" onclick="sharePost('+p.id+')">↗ Teilen</button></div></div></article>';
+  return '<article class="post" data-post-id="'+p.id+'" data-index="'+index+'">'+media+'<div class="post-body"><div class="spread"><strong>'+esc(profile.username||p.username||"Connect Mitglied")+'</strong><small class="muted">'+new Date(p.created_at).toLocaleDateString("de-DE")+'</small></div><p>'+esc(p.text||"")+'</p><div class="post-actions"><button class="like-button" aria-label="Beitrag liken" onclick="toggleLike('+p.id+')">'+(liked?"♥":"♡")+' Gefällt mir · '+likes.filter(l=>l.post_id===p.id).length+'</button><button type="button" onclick="openCommentSheet('+p.id+')">Kommentare '+pc.length+'</button><button type="button" onclick="openFeedPrivateChat('+JSON.stringify(p.user_id)+')">Nachricht</button><button type="button" aria-label="Video teilen" onclick="sharePost('+p.id+')">↗ Teilen</button></div></div></article>';
  };
  box.innerHTML=feedPosts.length?feedPosts.map(renderCard).join(""):"<p class='feed-empty-state'>Noch keine Beiträge. Teile den ersten Moment!</p>";
  setupFeedSwipe();
@@ -2275,6 +2303,51 @@ function nextRegStep(){
  }
 }
 function prevRegStep(){showRegStep(connectRegStep-1);}
+</script>
+
+
+<script id="connect-feed-private-chat-logic">
+let feedPrivateChatUserId=null;
+async function openFeedPrivateChat(userId){
+ if(!currentUser){go("login");return;}
+ if(!userId||userId===currentUser.id){setStatus("feedPrivateChatStatus","Du kannst dir selbst keine Nachricht senden.");return;}
+ feedPrivateChatUserId=userId;
+ $("feedPrivateChatName").textContent="Lade Profil …";
+ $("feedPrivateChatMessages").textContent="Lade Nachrichten …";
+ $("feedPrivateChat").classList.remove("hidden");
+ const {data:profile,error:profileError}=await db.from("profiles").select("username").eq("id",userId).maybeSingle();
+ $("feedPrivateChatName").textContent=profile?.username||"Connect Mitglied";
+ if(profileError){$("feedPrivateChatStatus").textContent="Profilname konnte nicht geladen werden.";}
+ await loadFeedPrivateMessages();
+ $("feedPrivateChatInput").focus();
+}
+async function loadFeedPrivateMessages(){
+ if(!feedPrivateChatUserId||!currentUser)return;
+ const uid=currentUser.id,other=feedPrivateChatUserId;
+ const {data,error}=await db.from("messages").select("id,sender_id,recipient_id,content,created_at").or("and(sender_id.eq."+uid+",recipient_id.eq."+other+"),and(sender_id.eq."+other+",recipient_id.eq."+uid+")").order("created_at",{ascending:true}).limit(200);
+ if(error){$("feedPrivateChatMessages").textContent=error.message;return;}
+ const rows=data||[];
+ $("feedPrivateChatMessages").innerHTML=rows.map(m=>'<div class="feed-private-chat-message '+(m.sender_id===uid?"mine":"")+'">'+esc(m.content)+'<small>'+new Date(m.created_at).toLocaleString("de-DE")+'</small></div>').join("")||'<p>Noch keine Nachrichten. Sag Hallo!</p>';
+ $("feedPrivateChatMessages").scrollTop=$("feedPrivateChatMessages").scrollHeight;
+}
+async function sendFeedPrivateMessage(event){
+ event.preventDefault();
+ const content=$("feedPrivateChatInput").value.trim();
+ if(!content||!feedPrivateChatUserId||!currentUser)return;
+ const button=$("feedPrivateChat").querySelector("button[type=submit]");
+ button.disabled=true;
+ const {error}=await db.from("messages").insert({sender_id:currentUser.id,recipient_id:feedPrivateChatUserId,content});
+ button.disabled=false;
+ if(error){$("feedPrivateChatStatus").textContent=error.message;return;}
+ $("feedPrivateChatInput").value="";
+ $("feedPrivateChatStatus").textContent="Gesendet.";
+ await loadFeedPrivateMessages();
+}
+function closeFeedPrivateChat(){
+ $("feedPrivateChat").classList.add("hidden");
+ feedPrivateChatUserId=null;
+ $("feedPrivateChatInput").value="";
+}
 </script>
 
 </body>
