@@ -1560,6 +1560,20 @@ body:has(#register.active)>main{padding:0!important;margin:0!important;max-width
 @media(min-width:700px){.feed-private-chat{align-items:center}.feed-private-chat-panel{height:min(70vh,680px)}}
 </style>
 
+
+<style id="connect-live-feeds-home-banner">
+.connect-live-feeds-banner{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:96px;margin:0 auto 22px;padding:17px clamp(18px,4vw,36px);width:min(100%,1440px);border-top:1px solid rgba(240,217,156,.72);border-bottom:1px solid rgba(240,217,156,.72);color:#fff8ed;text-decoration:none;overflow:hidden;background:#0d0a0d}
+.connect-live-feeds-banner:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,7,9,.9),rgba(8,7,9,.62) 62%,rgba(8,7,9,.8)),url("https://images.pexels.com/photos/30871558/pexels-photo-30871558/free-photo-of-romantic-couple-embracing-nature-sunset.jpeg?auto=compress&dpr=1&h=900&w=1600") center 42%/cover no-repeat}
+.connect-live-feeds-banner-copy{display:flex;flex-direction:column;gap:4px}
+.connect-live-feeds-banner-copy .eyebrow{color:#f3d991;font-size:9px;letter-spacing:2px}
+.connect-live-feeds-banner-copy strong{font:600 clamp(17px,2.4vw,24px)/1.2 'Playfair Display',Georgia,serif;color:#fff8ed}
+.connect-live-feeds-banner-copy small{color:#f1e7db;font-size:11px}
+.connect-live-feeds-banner-cta{flex:0 0 auto;color:#f3d991;font-size:10px;font-weight:800;letter-spacing:1.2px;white-space:nowrap}
+.connect-live-feeds-banner-cta b{font-size:19px;margin-left:9px}
+.connect-live-feeds-banner:focus-visible{outline:2px solid #f3d991;outline-offset:3px}
+@media(max-width:560px){.connect-live-feeds-banner{min-height:92px;gap:10px;padding:14px}.connect-live-feeds-banner-copy small{max-width:225px;font-size:10px}.connect-live-feeds-banner-cta{font-size:8px;letter-spacing:.6px}.connect-live-feeds-banner-cta b{margin-left:3px}}
+</style>
+
 </head>
 <body class="welcome-gate-active">
 
@@ -1626,6 +1640,10 @@ body:has(#register.active)>main{padding:0!important;margin:0!important;max-width
   </div>
   <div class="hero-photo" role="img" aria-label="Ein verliebtes Paar umarmt sich innig in einem blühenden grünen Garten"></div>
  </div>
+ <a class="connect-live-feeds-banner" href="#feed" onclick="go('feed');return false" aria-label="Connect Live Feeds öffnen">
+  <span class="connect-live-feeds-banner-copy"><span class="eyebrow">CONNECT · LIVE FEEDS</span><strong>Momente, die Menschen verbinden.</strong><small>Entdecke Fotos, Videos und neue Begegnungen.</small></span>
+  <span class="connect-live-feeds-banner-cta">LIVE FEEDS ANSEHEN <b>→</b></span>
+ </a>
  <section class="connect-weekly-love" aria-label="Romantisches Bild der Woche">
   <img src="https://images.pexels.com/photos/30871558/pexels-photo-30871558/free-photo-of-romantic-couple-embracing-nature-sunset.jpeg?auto=compress&dpr=1&h=1200&w=800" alt="Ein Paar hält sich bei Sonnenuntergang in einer grünen Landschaft an den Händen">
   <div class="connect-weekly-copy">
