@@ -1503,7 +1503,7 @@ body.welcome-gate-active #welcomeGate .welcome-action{border-radius:0!important;
 #welcomeGate #welcomeGenderStep{background-image:linear-gradient(180deg,rgba(5,5,8,.34),rgba(5,5,8,.62)),var(--connect-partnership-photo)!important;background-size:cover!important;background-position:center 36%!important;background-repeat:no-repeat!important}
 #welcomeGate #welcomeGenderStep .welcome-gender-card{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
 body:has(#register.active){overflow:hidden!important}
-body:has(#register.active)>header{display:none!important}
+body:has(#register.active)>header,body:has(#register.active)>footer{display:none!important}
 body:has(#register.active)>main{padding:0!important;margin:0!important;max-width:none!important}
 #register.connect-register-stage{position:fixed!important;inset:0!important;z-index:100!important;width:100vw!important;height:100svh!important;min-height:100svh!important;margin:0!important;padding:clamp(12px,3vh,28px) 16px!important;display:none;align-items:center!important;justify-content:center!important;overflow:hidden!important;background:#09080b!important;isolation:isolate!important}
 #register.connect-register-stage.active{display:flex!important}
@@ -1541,6 +1541,7 @@ body:has(#register.active)>main{padding:0!important;margin:0!important;max-width
 @media(max-width:420px){#register.connect-register-stage{padding:10px!important}#register .reg-wizard-card{padding:16px 14px}#register .reg-step-actions{grid-template-columns:1fr 1.3fr}}
 </style>
 
+<style id="connect-partnership-background-global">html{background:#09080b!important}body:not(.welcome-gate-active){background-image:linear-gradient(rgba(7,6,9,.84),rgba(7,6,9,.88)),url("https://images.pexels.com/photos/35501145/pexels-photo-35501145/free-photo-of-romantic-couple-embracing-outdoors.jpeg?auto=compress&dpr=1&h=2200&w=1600")!important;background-size:cover!important;background-position:center 36%!important;background-attachment:fixed!important;background-repeat:no-repeat!important}</style>
 </head>
 <body class="welcome-gate-active">
 
@@ -1647,8 +1648,8 @@ body:has(#register.active)>main{padding:0!important;margin:0!important;max-width
   <div class="reg-wizard-card hidden" data-reg-step="2">
    <div class="reg-step-kicker">SCHRITT 3 VON 3</div><h2>Fast geschafft</h2><p class="reg-step-intro">Bitte bestätige noch die Voraussetzungen.</p>
    <label class="reg-consent"><input id="regAdultConfirm" type="checkbox" required><span>Ich bestätige, dass ich mindestens 18 Jahre alt bin.</span></label>
-   <label class="reg-consent"><input id="regTermsConfirm" type="checkbox" required><span>Ich akzeptiere die <a href="agb.html" target="_blank" rel="noopener">Allgemeinen Geschäftsbedingungen (AGB)</a>.</span></label>
-   <label class="reg-consent"><input id="regPrivacyConfirm" type="checkbox" required><span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> zur Kenntnis genommen.</span></label>
+   <label class="reg-consent"><input id="regTermsConfirm" type="checkbox" required><span>Ich akzeptiere die Allgemeinen Geschäftsbedingungen (AGB).</span></label>
+   <label class="reg-consent"><input id="regPrivacyConfirm" type="checkbox" required><span>Ich habe die Datenschutzerklärung zur Kenntnis genommen.</span></label>
    <div class="reg-step-error" id="regStepError2" aria-live="polite"></div><div class="reg-step-actions"><button class="reg-previous" type="button" onclick="prevRegStep()">Zurück</button><button class="reg-next" type="button" onclick="register()">Registrieren</button></div>
    <div id="registerStatus" class="status" aria-live="polite"></div>
   </div>
@@ -1783,7 +1784,7 @@ function initWelcomeDiscoveryStrip(){
 }
 initWelcomeDiscoveryStrip();
 
-function go(id){if(id==="register"&&!currentUser){let selectedGender="";try{selectedGender=localStorage.getItem("connectRegistrationGender")||"";}catch(_){}if(!["Frau","Mann"].includes(selectedGender)){showWelcomeGenderStep();return;}}if(!currentUser&&!["login","register","resetPassword"].includes(id)){showWelcomeGate();return;}if(id!=="chat")closeChatChannel();document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="meet")loadMeet();if(id==="profile")loadProfile();if(id==="inbox")loadInbox();if(id==="feed")loadFeed();if(id==="wallet")loadWallet();if(id==="settings")loadCompanionPrefs();if(id==="register")loadRegistrationFeedPreview();if(id==="register"){showRegStep(0);document.body.classList.add("connect-register-open");}else{document.body.classList.remove("connect-register-open");window.scrollTo({top:0,behavior:"instant"});}}
+function go(id){if(id==="register"&&!currentUser){let selectedGender="";try{selectedGender=localStorage.getItem("connectRegistrationGender")||"";}catch(_){}if(!["Frau","Mann"].includes(selectedGender)){showWelcomeGenderStep();return;}}if(!currentUser&&!["login","register","resetPassword"].includes(id)){showWelcomeGate();return;}if(id!=="chat")closeChatChannel();document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id)?.classList.add("active");document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="meet")loadMeet();if(id==="profile")loadProfile();if(id==="inbox")loadInbox();if(id==="feed")loadFeed();if(id==="wallet")loadWallet();if(id==="settings")loadCompanionPrefs();if(id==="register"){showRegStep(0);document.body.classList.add("connect-register-open");}else{document.body.classList.remove("connect-register-open");window.scrollTo({top:0,behavior:"instant"});}}
 function guard(id){if(!currentUser){go("login");return;}if(id==="composer"){go("feed");openUploadWelcome();return;}go(id);}
 function openUploadWelcome(){$("feedBrowse").classList.add("hidden");$("uploadStudio").classList.add("hidden");$("uploadWelcome").classList.remove("hidden");}
 function openUploadStudio(){ $("uploadWelcome").classList.add("hidden");$("uploadStudio").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
