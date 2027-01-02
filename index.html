@@ -1697,6 +1697,7 @@ body #login.active.page:not(#home):not(#feed) > .panel:after{
   <button class="active" data-page="home" onclick="go('home')">Start</button>
   <button data-page="meet" onclick="guard('meet')">Kennenlernen</button>
   <button data-page="feed" onclick="go('feed')">LIVE FEEDS</button>
+  <button type="button" onclick="window.location.href='personas.html'">KI-Personas</button>
   <button type="button" onclick="window.location.href='tarot.html'">Tarot</button>
   <button data-page="ai" onclick="guard('ai')">KI-Chat</button>
   <button data-page="inbox" onclick="guard('inbox')">Real Chat <span id="inboxUnreadBadge" class="unread-badge hidden">0</span></button>
@@ -1787,7 +1788,8 @@ body #login.active.page:not(#home):not(#feed) > .panel:after{
 <div id="feedBrowse">
 <div class="section-head"><div><div class="eyebrow">Connect · LIVE FEEDS</div><h2>Das bewegt uns</h2><p>Fotos und Videos aus der Connect-Community.</p></div><div class="row"><button class="btn ghost" onclick="loadFeed()">Aktualisieren</button><button class="btn red" onclick="guard('composer')">+ Foto / Video hochladen</button></div></div>
 <section class="feed-editorial-hero" aria-label="Connect Magazin">
- <div class="feed-editorial-copy"><div class="eyebrow">CONNECT · MOMENTE &amp; BEGEGNUNGEN</div><h2>Geschichten, die verbinden.</h2><p>Entdecke Menschen, ihre Leidenschaften und Augenblicke, die in Erinnerung bleiben.</p><a class="btn ghost" href="personas.html">KI-Personas entdecken</a></div>
+ <div class="feed-editorial-copy"><div class="eyebrow">CONNECT · MOMENTE &amp; BEGEGNUNGEN</div><h2>Geschichten, die verbinden.</h2><p>Entdecke Menschen, ihre Leidenschaften und Augenblicke, die in Erinnerung bleiben.</p><a class="btn ghost" href="personas.html">KI-Personas entdecken</a>
+ <a class="btn ghost" href="live-feeds.html">Magazin entdecken</a></div>
 </section>
 <div class="live-strip panel" aria-label="Connect Live"><div class="live-strip-head"><div><div class="eyebrow">Connect · Live</div><h3>Jetzt live</h3></div><span class="live-soon">LIVE</span></div><div id="liveRooms" class="live-rooms"><div class="live-empty"><span class="live-empty-icon">✦</span><div><strong>Dein nächster Moment live.</strong><small>Live-Räume erscheinen hier automatisch, sobald die Übertragung verbunden ist.</small></div></div></div></div>
 <div id="feedList" class="feed-list"><p>Feed wird geladen …</p></div>
