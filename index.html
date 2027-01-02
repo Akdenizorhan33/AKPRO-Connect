@@ -2126,7 +2126,7 @@ body.welcome-gate-active #welcomeGate .welcome-discover{position:relative!import
 <div class="section-head"><div><div class="eyebrow">Connect · LIVE FEEDS</div><h2>Das bewegt uns</h2><p>Fotos und Videos aus der Connect-Community.</p></div><div class="row"><button class="btn ghost" onclick="loadFeed()">Aktualisieren</button><button class="btn red" onclick="guard('composer')">+ Foto / Video hochladen</button></div></div>
 
 <div class="live-strip panel" aria-label="Connect Live"><div class="live-strip-head"><div><div class="eyebrow">Connect · Live</div><h3>Jetzt live</h3></div><span class="live-soon">LIVE</span></div><div id="liveRooms" class="live-rooms"><div class="live-empty"><span class="live-empty-icon">✦</span><div><strong>Dein nächster Moment live.</strong><small>Live-Räume erscheinen hier automatisch, sobald die Übertragung verbunden ist.</small></div></div></div></div>
-<div id="feedList" class="feed-list"><p>Feed wird geladen …</p></div>
+<button id="feedSoundToggle" class="feed-sound-toggle" type="button" aria-label="Feed-Ton umschalten" aria-pressed="true" onclick="toggleFeedSound()">🔊 Ton an</button><div id="feedList" class="feed-list"><p>Feed wird geladen …</p></div>
 </div>
 <section id="uploadWelcome" class="upload-welcome hidden" aria-label="Connect Video Upload Willkommen">
 <div class="upload-welcome-photo" role="img" aria-label="Zwei Erwachsene begegnen sich in einem romantischen Garten"></div>
@@ -2289,7 +2289,7 @@ function renderMeet(list){meetVisibleProfiles=list||[];meetCurrentIndex=0;showMe
 function showMeetCard(){const grid=$("meetGrid");if(!grid)return;const total=meetVisibleProfiles.length;if(!total){grid.innerHTML="<p class='meet-empty'>Keine passenden Profile gefunden.</p>";return;}const p=meetVisibleProfiles[meetCurrentIndex];const photo=typeof p.avatar_url==="string"&&/^https:\/\//i.test(p.avatar_url)?p.avatar_url:"";const name=esc(p.username||"Connect Mitglied");const about=esc(p.about||"Noch keine Vorstellung geschrieben.");const interests=esc(p.interests||p.role||"Interessen noch nicht angegeben.");const photoBlock=photo?'<div class="meet-profile-photo"><img src="'+esc(photo)+'" alt="Profilfoto von '+name+'" loading="lazy" onerror="this.parentElement.classList.add(\'no-photo\');this.remove()"><div class="meet-photo-caption"><span>CONNECT · REAL CHAT</span><h3>'+name+'</h3></div></div>':'<div class="meet-profile-photo no-photo"><span>CONNECT · REAL CHAT</span><strong>Schön, dich kennenzulernen.</strong></div>';const contact=p.is_ai?'<button class="btn red" onclick="openAIChat(&quot;'+esc(p.username)+'&quot;)">Chat starten</button>':'<button class="btn ghost small" onclick="followUser(&quot;'+esc(p.id)+'&quot;,this)">Folgen</button>';const giftNudge=p.is_ai?"":'<div class="meet-gift-nudge">🎁 Eine kleine Aufmerksamkeit macht auf dich aufmerksam.'+(p.giftWishes?.length?'<br><small>Wünscht sich: '+esc(p.giftWishes.join(", "))+'</small>':"")+'</div>';grid.innerHTML='<article class="meet-profile-card">'+photoBlock+'<div class="meet-profile-info"><div class="eyebrow">CONNECT · '+(p.is_ai?'KI-PERSONA':'REAL CHAT')+'</div><h3>'+name+(p.age?' · '+esc(p.age):'')+'</h3><p>'+about+'</p><div class="meet-profile-detail"><span class="eyebrow">HOBBYS & INTERESSEN</span><p>'+interests+'</p></div><div class="meet-profile-actions"><button class="btn meet-gold-cta" onclick="openMeetProfile(&quot;'+esc(p.id)+'&quot;)">Ich möchte sie kennenlernen</button>'+contact+'<button class="btn ghost small" onclick="advanceMeetCard()">Weiter entdecken →</button></div>'+giftNudge+'<div class="meet-profile-count">'+(meetCurrentIndex+1)+' / '+total+' · Weitere Profile entdecken</div></div></article>';}
 function closeMeetProfile(){const modal=$("meetProfileModal");if(modal)modal.remove();}
 function moveMeetProfile(step){if(!meetVisibleProfiles.length)return;meetCurrentIndex=(meetCurrentIndex+step+meetVisibleProfiles.length)%meetVisibleProfiles.length;closeMeetProfile();showMeetCard();}
-function openMeetProfile(id){const p=meetVisibleProfiles.find(x=>x.id===id)||meetProfiles.find(x=>x.id===id);if(!p)return;closeMeetProfile();const photo=typeof p.avatar_url==="string"&&/^https:\/\//i.test(p.avatar_url)?'<img class="meet-detail-photo" src="'+esc(p.avatar_url)+'" alt="Profilfoto von '+esc(p.username||"Mitglied")+'">':'<div class="meet-detail-photo meet-detail-no-photo">CONNECT · REAL CHAT</div>';const modal=document.createElement("div");modal.id="meetProfileModal";modal.className="meet-profile-modal";modal.innerHTML='<section class="meet-profile-detail-panel" role="dialog" aria-modal="true" aria-label="Mitgliedsprofil"><button class="meet-detail-close" type="button" onclick="closeMeetProfile()" aria-label="Schließen">×</button>'+photo+'<div class="meet-detail-content"><div class="eyebrow">CONNECT · REAL CHAT</div><h2>'+esc(p.username||"Connect Mitglied")+'</h2><p>'+esc(p.about||"Noch keine Vorstellung geschrieben.")+'</p><div class="meet-detail-interests"><strong>Hobbys & Interessen</strong><p>'+esc(p.interests||p.role||"Noch nicht angegeben.")+'</p></div><div class="meet-detail-actions"><button class="btn meet-gold-cta" type="button" onclick="followUser(&quot;'+esc(p.id)+'&quot;,this)">Gefällt mir</button><button class="btn ghost" type="button" onclick="closeMeetProfile();openChat(&quot;'+esc(p.id)+'&quot;)">Nachricht schreiben</button><button class="btn ghost" type="button" onclick="sendCallRequest(&quot;'+esc(p.id)+'&quot;,&quot;video&quot;)">Videochat anfragen</button><button class="btn ghost" type="button" onclick="closeMeetProfile();openGiftModal(&quot;'+esc(p.id)+'&quot;)">🎁 Geschenk senden</button><button class="btn ghost" type="button" onclick="closeMeetProfile();go(&quot;feed&quot;)">Auf Feed ansehen</button></div><div class="meet-gift-nudge">Eine kleine Aufmerksamkeit macht auf dich aufmerksam. Hier erhältst du mehr Möglichkeiten, mit ihr in Kontakt zu kommen.</div><div class="meet-detail-switch"><button class="btn ghost small" type="button" onclick="moveMeetProfile(-1)">← Zurück</button><span>'+(meetCurrentIndex+1)+' / '+meetVisibleProfiles.length+'</span><button class="btn ghost small" type="button" onclick="moveMeetProfile(1)">Weiter →</button></div><p id="meetProfileStatus" class="status" aria-live="polite"></p></div></section>';modal.addEventListener("click",e=>{if(e.target===modal)closeMeetProfile();});let startX=0;modal.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;},{passive:true});modal.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>65)moveMeetProfile(dx<0?1:-1);},{passive:true});document.body.appendChild(modal);}
+function openMeetProfile(id){const p=meetVisibleProfiles.find(x=>x.id===id)||meetProfiles.find(x=>x.id===id);if(!p)return;closeMeetProfile();const photo=typeof p.avatar_url==="string"&&/^https:\/\//i.test(p.avatar_url)?'<img class="meet-detail-photo" src="'+esc(p.avatar_url)+'" alt="Profilfoto von '+esc(p.username||"Mitglied")+'">':'<div class="meet-detail-photo meet-detail-no-photo">CONNECT · REAL CHAT</div>';const modal=document.createElement("div");modal.id="meetProfileModal";modal.className="meet-profile-modal";modal.innerHTML='<section class="meet-profile-detail-panel" role="dialog" aria-modal="true" aria-label="Mitgliedsprofil"><button class="meet-detail-close" type="button" onclick="closeMeetProfile()" aria-label="Schließen">×</button>'+photo+'<div class="meet-detail-content"><div class="eyebrow">CONNECT · REAL CHAT</div><h2>'+esc(p.username||"Connect Mitglied")+'</h2><p>'+esc(p.about||"Noch keine Vorstellung geschrieben.")+'</p><div class="meet-detail-interests"><strong>Hobbys & Interessen</strong><p>'+esc(p.interests||p.role||"Noch nicht angegeben.")+'</p></div><div class="meet-detail-actions"><button class="btn meet-gold-cta" type="button" onclick="followUser(&quot;'+esc(p.id)+'&quot;,this)">Ich möchte sie kennenlernen</button><button class="btn ghost" type="button" onclick="closeMeetProfile();openChat(&quot;'+esc(p.id)+'&quot;)">Nachricht schreiben</button><button class="btn ghost" type="button" onclick="sendCallRequest(&quot;'+esc(p.id)+'&quot;,&quot;video&quot;)">Videochat anfragen</button><button class="btn ghost" type="button" onclick="closeMeetProfile();openGiftModal(&quot;'+esc(p.id)+'&quot;)">🎁 Geschenk senden</button><button class="btn ghost" type="button" onclick="closeMeetProfile();go(&quot;feed&quot;)">Auf Feed ansehen</button></div><div class="meet-gift-nudge">Eine kleine Aufmerksamkeit macht auf dich aufmerksam. Hier erhältst du mehr Möglichkeiten, mit ihr in Kontakt zu kommen.</div><div class="meet-detail-switch"><button class="btn ghost small" type="button" onclick="moveMeetProfile(-1)">← Zurück</button><span>'+(meetCurrentIndex+1)+' / '+meetVisibleProfiles.length+'</span><button class="btn ghost small" type="button" onclick="moveMeetProfile(1)">Weiter →</button></div><p id="meetProfileStatus" class="status" aria-live="polite"></p></div></section>';modal.addEventListener("click",e=>{if(e.target===modal)closeMeetProfile();});let startX=0;modal.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;},{passive:true});modal.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>65)moveMeetProfile(dx<0?1:-1);},{passive:true});document.body.appendChild(modal);}
 let giftCatalog=[];
 async function loadGiftCatalog(){const {data,error}=await db.from("connect_gift_catalog").select("id,title,coin_cost,icon").eq("is_active",true).order("sort_order");if(error){console.error("Geschenkkatalog:",error);giftCatalog=[];return;}giftCatalog=data||[];}
 async function loadGiftWishSettings(){if(!currentUser)return;await loadGiftCatalog();const box=$("giftWishChoices");if(!box)return;const {data,error}=await db.from("connect_gift_wishes").select("gift_id").eq("user_id",currentUser.id);if(error){box.textContent="Wunschliste konnte nicht geladen werden.";return;}const selected=new Set((data||[]).map(x=>x.gift_id));box.innerHTML=giftCatalog.map(g=>'<label class="gift-wish-choice"><input type="checkbox" value="'+esc(g.id)+'" '+(selected.has(g.id)?"checked":"")+'><span>'+esc(g.icon)+' '+esc(g.title)+' <small>· '+g.coin_cost+' Coins</small></span></label>').join("")||"Noch keine Geschenke verfügbar.";}
@@ -2351,6 +2351,26 @@ async function loadInbox(){
 function showPackageInfo(euro){setStatus("packageStatus","Das "+euro+"-€-Paket ist ausgewählt. Der echte Kauf wird erst aktiviert, sobald Connects Zahlungsanbieter verbunden ist. Es wurde nichts abgebucht.");}
 async function loadWallet(){if(!currentUser)return;const {data,error}=await db.from("coin_wallets").select("balance").eq("user_id",currentUser.id).maybeSingle();$("coinBalance").textContent=error?"Nicht verfügbar":(data?.balance??0)+" CC";const ledger=$("coinLedger");const tx=await db.from("coin_transactions").select("transaction_no,created_at,amount,type,description").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(30);if(tx.error){ledger.textContent=tx.error.message;return;}ledger.innerHTML=(tx.data||[]).length?tx.data.map(t=>'<div class="ledger-row"><span>'+esc(t.description||t.type||"Connect Coins")+'<br><small>'+new Date(t.created_at).toLocaleString("de-DE")+'</small></span><strong style="color:'+(t.amount>=0?"#f0d99c":"#ff7186")+'">'+(t.amount>0?"+":"")+t.amount+' CC</strong></div>').join(""):"<p>Noch keine Coin-Bewegungen vorhanden.</p>";}
 let feedVideoObserver=null;
+let feedSoundEnabled=true;
+try{const savedFeedSound=localStorage.getItem("connect-feed-sound");if(savedFeedSound!==null)feedSoundEnabled=savedFeedSound==="on";}catch(_){}
+function updateFeedSoundButton(){
+ const button=$("feedSoundToggle");if(!button)return;
+ button.textContent=feedSoundEnabled?"🔊 Ton an":"🔇 Ton aus";
+ button.setAttribute("aria-pressed",feedSoundEnabled?"true":"false");
+}
+function applyFeedSound(){
+ document.querySelectorAll("#feedList video.post-media").forEach(video=>{
+  video.muted=!feedSoundEnabled;video.defaultMuted=!feedSoundEnabled;
+ });
+ updateFeedSoundButton();
+}
+function toggleFeedSound(){
+ feedSoundEnabled=!feedSoundEnabled;
+ try{localStorage.setItem("connect-feed-sound",feedSoundEnabled?"on":"off");}catch(_){}
+ applyFeedSound();
+ const active=$("feedList")?.querySelector(".post");
+ if(feedSoundEnabled&&active){const video=active.querySelector("video.post-media");if(video){video.muted=false;video.defaultMuted=false;const attempt=video.play();if(attempt&&typeof attempt.catch==="function")attempt.catch(()=>{});}}
+}
 async function loadFeed(){
  const box=$("feedList");if(!box)return;box.innerHTML="<p>Feed wird geladen …</p>";
  const {data,error}=await db.from("feed_posts").select("id,created_at,user_id,username,text,media_url,media_type,likes_count,is_public").eq("is_public",true).order("created_at",{ascending:false}).limit(1000);
@@ -2362,10 +2382,11 @@ async function loadFeed(){
  if(commentIds.length){const {data:cl,error:clError}=await db.from("feed_comment_likes").select("comment_id,user_id").in("comment_id",commentIds);if(clError){console.error(clError);feedCommentLikes=[];}else feedCommentLikes=cl||[];}else feedCommentLikes=[];const {data:profiles}=await db.from("profiles").select("id,username,avatar_url");const profileById=new Map((profiles||[]).map(p=>[p.id,p]));
  const renderCard=(p,index)=>{
   const profile=profileById.get(p.user_id)||{},liked=likes.some(l=>l.post_id===p.id&&l.user_id===currentUser?.id),pc=comments.filter(c=>c.post_id===p.id);
-  const media=p.media_url?'<div class="post-media-frame">'+(p.media_type==="video"?'<video class="post-media" controls playsinline loop muted preload="metadata" src="'+esc(p.media_url)+'"></video>':'<img class="post-media" loading="lazy" src="'+esc(p.media_url)+'" alt="Connect Beitrag">')+'</div>':"";
+  const media=p.media_url?'<div class="post-media-frame">'+(p.media_type==="video"?'<video class="post-media" controls playsinline loop preload="metadata" src="'+esc(p.media_url)+'"></video>':'<img class="post-media" loading="lazy" src="'+esc(p.media_url)+'" alt="Connect Beitrag">')+'</div>':"";
   return '<article class="post" data-post-id="'+p.id+'" data-index="'+index+'">'+media+'<div class="post-body"><div class="spread"><strong>'+esc(profile.username||p.username||"Connect Mitglied")+'</strong><small class="muted">'+new Date(p.created_at).toLocaleDateString("de-DE")+'</small></div><p>'+esc(p.text||"")+'</p><div class="post-actions"><button class="like-button" aria-label="Beitrag liken" onclick="toggleLike('+p.id+')">'+(liked?"♥":"♡")+' Gefällt mir · '+likes.filter(l=>l.post_id===p.id).length+'</button><button type="button" onclick="openCommentSheet('+p.id+')">Kommentare '+pc.length+'</button><button type="button" onclick="openFeedPrivateChat('+JSON.stringify(p.user_id)+')">Nachricht</button><button type="button" aria-label="Video teilen" onclick="sharePost('+p.id+')">↗ Teilen</button></div></div></article>';
  };
  box.innerHTML=feedPosts.length?feedPosts.map(renderCard).join(""):"<p class='feed-empty-state'>Noch keine Beiträge. Teile den ersten Moment!</p>";
+ applyFeedSound();
  setupFeedSwipe();
 }
 function openFeedImageViewer(image,caption){$("feedImageViewerImg").src=image;$("feedImageViewerCaption").textContent=caption||"CONNECT · MOMENTE & BEGEGNUNGEN";$("feedImageViewer").classList.add("open");document.body.style.overflow="hidden";}
@@ -2430,14 +2451,14 @@ function handleCommentDragEnd(event){
 function playFeedVideo(video){
  if(!video||!video.isConnected)return;
  document.querySelectorAll("#feedList video.post-media").forEach(other=>{if(other!==video)other.pause();});
- video.muted=true;video.defaultMuted=true;video.playsInline=true;const attempt=video.play();
+ video.muted=!feedSoundEnabled;video.defaultMuted=!feedSoundEnabled;video.playsInline=true;const attempt=video.play();
  if(attempt&&typeof attempt.catch==="function")attempt.catch(()=>{});
 }
 function activateFeedCard(card){
  if(!card)return;
  const video=card.querySelector("video.post-media");
  document.querySelectorAll("#feedList video.post-media").forEach(other=>{if(other!==video)other.pause();});
- if(video&&video.paused)playFeedVideo(video);
+ if(video){video.muted=!feedSoundEnabled;video.defaultMuted=!feedSoundEnabled;if(video.paused)playFeedVideo(video);}
 }
 function setupFeedSwipe(){
  const box=$("feedList");if(!box)return;
@@ -2996,6 +3017,20 @@ main:has(#chat.active){width:100%!important;max-width:none!important;height:calc
 }
 </style>
 
+<style id="connect-feed-sound-default-on">
+/* Feed-Ton ist standardmäßig aktiv; der Nutzer kann ihn global umschalten. */
+#feed .feed-sound-toggle{
+ position:fixed!important;top:calc(var(--header-height,76px) + 12px)!important;right:14px!important;z-index:45!important;
+ min-height:40px!important;padding:9px 13px!important;border:1px solid rgba(240,217,156,.9)!important;
+ border-radius:2px!important;background:rgba(12,9,10,.88)!important;color:#ffe7b0!important;
+ font-size:12px!important;font-weight:800!important;box-shadow:0 5px 18px rgba(0,0,0,.4)!important;
+ backdrop-filter:blur(8px)!important;
+}
+#feed .feed-sound-toggle:focus-visible{outline:2px solid #fff0c8!important;outline-offset:3px!important}
+#feed:not(.active) .feed-sound-toggle{display:none!important}
+#feed.active #feedList .post-media{muted:false}
+@media(max-width:600px){#feed .feed-sound-toggle{top:calc(var(--header-height,76px) + 8px)!important;right:9px!important;min-height:36px!important;padding:7px 10px!important}}
+</style>
 </body>
 </html>
 
