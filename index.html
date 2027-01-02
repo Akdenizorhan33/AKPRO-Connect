@@ -2330,11 +2330,12 @@ function prevRegStep(){showRegStep(connectRegStep-1);}
 
 
 <script id="connect-feed-private-chat-logic">
-let feedPrivateChatUserId=null;
+let feedPrivateChatUserId=null,feedPrivateChatChannel=null;
 async function openFeedPrivateChat(userId){
  if(!currentUser){go("login");return;}
  if(!userId||userId===currentUser.id){setStatus("feedPrivateChatStatus","Du kannst dir selbst keine Nachricht senden.");return;}
  feedPrivateChatUserId=userId;
+ if(feedPrivateChatChannel){db.removeChannel(feedPrivateChatChannel);feedPrivateChatChannel=null;}
  $("feedPrivateChatName").textContent="Lade Profil …";
  $("feedPrivateChatMessages").textContent="Lade Nachrichten …";
  $("feedPrivateChat").classList.remove("hidden");
@@ -2342,6 +2343,7 @@ async function openFeedPrivateChat(userId){
  $("feedPrivateChatName").textContent=profile?.username||"Connect Mitglied";
  if(profileError){$("feedPrivateChatStatus").textContent="Profilname konnte nicht geladen werden.";}
  await loadFeedPrivateMessages();
+ feedPrivateChatChannel=db.channel("feed-private-"+currentUser.id+"-"+userId).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},payload=>{const m=payload.new;if(m&&m.sender_id===userId&&m.recipient_id===currentUser.id&&feedPrivateChatUserId===userId)loadFeedPrivateMessages();}).subscribe();
  $("feedPrivateChatInput").focus();
 }
 async function loadFeedPrivateMessages(){
@@ -2367,6 +2369,7 @@ async function sendFeedPrivateMessage(event){
  await loadFeedPrivateMessages();
 }
 function closeFeedPrivateChat(){
+ if(feedPrivateChatChannel){db.removeChannel(feedPrivateChatChannel);feedPrivateChatChannel=null;}
  $("feedPrivateChat").classList.add("hidden");
  feedPrivateChatUserId=null;
  $("feedPrivateChatInput").value="";
