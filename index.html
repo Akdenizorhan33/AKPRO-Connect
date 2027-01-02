@@ -1766,7 +1766,7 @@ main:has(.page.active:not(#feed):not(#home)){height:calc(100svh - var(--header-h
 </style>
 
 <style id="connect-romantic-bright-refresh">
-:root{--connect-love-photo:url("https://images.unsplash.com/photo-1724713044232-6c3e7bbc7079?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=85&w=2200")}
+:root{--connect-love-photo:url("https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=2200&q=88")}
 #home.connect-home-final{padding:0!important;background:#f7f4ee!important;color:#29252a!important}
 .connect-love-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(520px,72vh,760px);margin:0;overflow:hidden;background-image:linear-gradient(90deg,rgba(18,19,17,.64),rgba(18,19,17,.22) 56%,rgba(18,19,17,.04)),linear-gradient(0deg,rgba(12,12,12,.46),transparent 54%),var(--connect-love-photo);background-position:center 46%;background-size:cover}
 .connect-love-copy{position:relative;z-index:1;width:min(760px,100%);padding:clamp(26px,6vw,78px);padding-bottom:clamp(68px,9vw,100px);color:#fff}
@@ -1910,6 +1910,36 @@ body.welcome-gate-active #welcomeGate .welcome-discover{position:relative;z-inde
 @media(max-width:760px){body.welcome-gate-active #welcomeGate .welcome-shell{padding:110px 20px 54px!important;min-height:92svh!important}body.welcome-gate-active #welcomeGate .welcome-brand{font-size:38px!important}body.welcome-gate-active #welcomeGate .welcome-tagline{font-size:34px!important}.welcome-discover-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome-discover-grid article{padding:15px}}
 @media(max-width:420px){.welcome-discover-grid{grid-template-columns:1fr}.welcome-discover-grid article{padding:18px}}
 </style>
+
+<style id="connect-welcome-actual-fix">
+body.welcome-gate-active{overflow-y:auto!important;overflow-x:hidden!important;background:#f8f6f1!important}
+body.welcome-gate-active #welcomeGate{display:block!important;position:relative!important;min-height:100svh!important;height:auto!important;padding:0!important;overflow:visible!important;background:#f8f6f1!important;color:#fff!important}
+body.welcome-gate-active #welcomeGate:before{content:"";position:absolute!important;inset:0 0 auto!important;height:100svh!important;z-index:0!important;background-image:linear-gradient(90deg,rgba(18,19,17,.18),rgba(18,19,17,.03) 72%),linear-gradient(0deg,rgba(18,19,17,.13),transparent 52%),var(--connect-love-photo)!important;background-position:center 42%!important;background-size:cover!important;background-repeat:no-repeat!important;filter:none!important;pointer-events:none}
+body.welcome-gate-active #welcomeGate:after{content:"";position:absolute!important;inset:0 0 auto!important;height:100svh!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 40%,rgba(0,0,0,.12))!important}
+body.welcome-gate-active #welcomeGate>.welcome-shell{position:relative!important;z-index:2!important;width:min(100%,1200px)!important;max-width:1200px!important;min-height:100svh!important;height:auto!important;margin:0 auto!important;padding:clamp(125px,20vh,190px) clamp(22px,7vw,100px) 72px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:12px!important;text-align:left!important}
+body.welcome-gate-active #welcomeGate .welcome-mark{width:64px!important;height:60px!important;margin:0 0 8px!important}
+body.welcome-gate-active #welcomeGate .welcome-mark svg{stroke:#fff!important;filter:drop-shadow(0 2px 8px #42301e)!important}
+body.welcome-gate-active #welcomeGate .welcome-brand{margin:0!important;color:#fff!important;text-align:left!important;font-size:clamp(42px,7vw,64px)!important;letter-spacing:7px!important;text-shadow:0 2px 12px rgba(34,28,23,.55)!important}
+body.welcome-gate-active #welcomeGate .welcome-brand-sub{color:#fff!important;text-shadow:0 2px 8px rgba(34,28,23,.65)!important}
+body.welcome-gate-active #welcomeGate .welcome-tagline{max-width:720px!important;margin:17px 0 24px!important;color:#fff!important;text-align:left!important;font:600 clamp(32px,5vw,54px)/1.1 'Playfair Display',Georgia,serif!important;text-shadow:0 2px 14px rgba(34,28,23,.65)!important}
+body.welcome-gate-active #welcomeGate .welcome-actions{width:min(100%,440px)!important;display:flex!important;justify-content:flex-start!important;gap:12px!important}
+body.welcome-gate-active #welcomeGate .welcome-action{min-height:52px!important;box-shadow:0 5px 18px rgba(0,0,0,.14)!important}
+body.welcome-gate-active #welcomeGate .welcome-language-control{position:absolute!important;top:24px!important;right:clamp(18px,4vw,48px)!important;z-index:5!important}
+body.welcome-gate-active #welcomeGate .welcome-discover{position:relative!important;z-index:2!important;display:block!important;width:100%!important;margin:0!important;padding:clamp(36px,6vw,72px) clamp(16px,5vw,64px) 58px!important;background:#f8f6f1!important;color:#30292a!important;border-top:1px solid #e0d5c7!important}
+.welcome-discover-inner{max-width:1220px!important;margin:0 auto!important}
+.welcome-discover-inner>.eyebrow{color:#9a6b36!important}
+.welcome-discover-inner>h2{margin:10px 0!important;color:#30292a!important;font:600 clamp(30px,4.5vw,48px)/1.1 'Playfair Display',Georgia,serif!important}
+.welcome-discover-inner>p{max-width:650px!important;color:#655e5a!important;line-height:1.65!important}
+.welcome-discover-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:13px!important;margin:25px 0!important}
+.welcome-discover-link{display:flex!important;min-width:0!important;min-height:205px!important;flex-direction:column!important;align-items:flex-start!important;gap:9px!important;padding:20px!important;text-align:left!important;cursor:pointer!important;background:#fff!important;border:1px solid #e0d5c7!important;color:#30292a!important;box-shadow:0 10px 25px rgba(57,43,29,.06)!important;transition:transform .18s,border-color .18s!important}
+.welcome-discover-link:hover,.welcome-discover-link:focus-visible{transform:translateY(-3px)!important;border-color:#b78a54!important;outline:2px solid rgba(183,138,84,.25)!important}
+.welcome-discover-link>span{color:#a47742!important;font-size:10px!important;letter-spacing:2px!important}
+.welcome-discover-link h3{margin:4px 0!important;color:#30292a!important;font:600 23px 'Playfair Display',Georgia,serif!important}
+.welcome-discover-link p{margin:0!important;color:#655e5a!important;font-size:12px!important;line-height:1.55!important}
+.welcome-discover-link b{margin-top:auto!important;color:#a52a40!important;font-size:11px!important}
+@media(max-width:760px){body.welcome-gate-active #welcomeGate>.welcome-shell{min-height:92svh!important;padding:112px 20px 55px!important}body.welcome-gate-active #welcomeGate .welcome-brand{font-size:43px!important}body.welcome-gate-active #welcomeGate .welcome-tagline{font-size:35px!important}.welcome-discover-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.welcome-discover-link{min-height:180px!important;padding:16px!important}}
+@media(max-width:420px){.welcome-discover-grid{grid-template-columns:1fr!important}.welcome-discover-link{min-height:145px!important}}
+</style>
 </head>
 <body class="welcome-gate-active">
 
@@ -1936,10 +1966,10 @@ body.welcome-gate-active #welcomeGate .welcome-discover{position:relative;z-inde
    <h2>Deine Welt voller Begegnungen.</h2>
    <p>Bei Connect findest du neue Menschen, persönliche Gespräche und gemeinsame Momente.</p>
    <div class="welcome-discover-grid">
-    <article><span>01</span><h3>Real Chat</h3><p>Lerne echte Mitglieder kennen und entscheide selbst, wie ihr Kontakt aufnehmt.</p></article>
-    <article><span>02</span><h3>KI Chat</h3><p>Entdecke virtuelle Persönlichkeiten für persönliche Unterhaltungen.</p></article>
-    <article><span>03</span><h3>Räume</h3><p>Gemeinsame Themenräume für Gespräche mit mehreren Mitgliedern.</p></article>
-    <article><span>04</span><h3>Momente</h3><p>Fotos, Videos und Geschichten aus der Connect-Community.</p></article>
+    <button class="welcome-discover-link" type="button" onclick="openWelcomeRegistration()"><span>01</span><h3>Real Chat</h3><p>Lerne echte Mitglieder kennen und entscheide selbst, wie ihr Kontakt aufnehmt.</p><b>Jetzt entdecken →</b></button>
+    <button class="welcome-discover-link" type="button" onclick="openWelcomeRegistration()"><span>02</span><h3>KI Chat</h3><p>Entdecke virtuelle Persönlichkeiten für persönliche Unterhaltungen.</p><b>Jetzt entdecken →</b></button>
+    <button class="welcome-discover-link" type="button" onclick="openWelcomeRegistration()"><span>03</span><h3>Räume</h3><p>Gemeinsame Themenräume für Gespräche mit mehreren Mitgliedern.</p><b>Jetzt entdecken →</b></button>
+    <button class="welcome-discover-link" type="button" onclick="openWelcomeRegistration()"><span>04</span><h3>Momente</h3><p>Fotos, Videos und Geschichten aus der Connect-Community.</p><b>Jetzt entdecken →</b></button>
    </div>
    <button class="btn red" type="button" onclick="openWelcomeRegistration()">Jetzt Connect entdecken</button>
   </div>
