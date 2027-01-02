@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09080b">
-<meta name="description" content="Connect by AKPROMEDIA – Menschen kennenlernen, Profile entdecken und Momente teilen.">
+<meta name="description" content="Connect by AKPROMEDIA – Real Chat, Profile entdecken und Momente teilen.">
 <link rel="canonical" href="https://akdenizorhan33.github.io/AKPRO-Connect/">
 <title>Connect – by AKPROMEDIA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1704,7 +1704,7 @@ body #login.active.page:not(#home):not(#feed) > .panel:after{
   <button data-page="wallet" onclick="guard('wallet')">Wallet</button>
   <button data-page="profile" onclick="guard('profile')">Profil</button>
   <button id="accountNav" class="nav-cta" onclick="go(currentUser?'profile':'login')">Anmelden</button>
-  <div class="menu-wrap"><button id="moreMenuBtn" class="more-menu-btn" aria-label="Weitere Optionen" aria-expanded="false" onclick="toggleMoreMenu()">⋮</button><div id="moreMenu" class="more-menu hidden"><button onclick="goFromMenu('settings')">Einstellungen</button><button onclick="goFromMenu('ai')">KI-Service &amp; Pakete</button><button onclick="goFromMenu('inbox')">Real Chat</button><button onclick="logout()">Abmelden</button></div></div>
+  <div class="menu-wrap"><button id="moreMenuBtn" class="more-menu-btn" aria-label="Weitere Optionen" aria-expanded="false" onclick="toggleMoreMenu()">⋮</button><div id="moreMenu" class="more-menu hidden"><button onclick="goFromMenu('settings')">Einstellungen</button><button onclick="goFromMenu('ai')">KI-Service &amp; Pakete</button><button onclick="goFromMenu('inbox')">Nachrichten</button><button onclick="logout()">Abmelden</button></div></div>
  </nav>
 </header>
 <main>
@@ -1717,7 +1717,7 @@ body #login.active.page:not(#home):not(#feed) > .panel:after{
    <p>Zeig dich mit deinen Fotos, erzähle deine Geschichte und entdecke Menschen in deinem eigenen Tempo – offen, respektvoll und ohne Druck. Die Registrierung ist kostenlos. Du entscheidest selbst, was du teilst und wen du kennenlernst.</p>
    <div class="hero-actions">
     <button class="btn red" onclick="go('register')">Kostenlos registrieren</button>
-    <button class="btn ghost" onclick="guard('meet')">Menschen kennenlernen</button>
+    <button class="btn ghost" onclick="guard('meet')">Real Chat</button>
    </div>
    <p class="hero-welcome-note">Vielleicht wartet hier ein Mensch, mit dem aus einem ersten Gespräch etwas Wunderschönes wird.</p>
   </div>
@@ -1969,7 +1969,7 @@ async function loadInbox(){
  rows.forEach(m=>{const other=m.sender_id===currentUser.id?m.recipient_id:m.sender_id;if(!latest.has(other))latest.set(other,m);if(m.recipient_id===currentUser.id&&m.sender_id!==currentUser.id&&!m.read_at)unreadByUser.set(other,(unreadByUser.get(other)||0)+1);});
  const unreadTotal=[...unreadByUser.values()].reduce((a,b)=>a+b,0);updateUnreadBadge(unreadTotal);
  const ids=[...latest.keys()];
- if(!ids.length){box.innerHTML="<p>Noch keine Gespräche. Entdecke Menschen im Bereich Kennenlernen.</p>";return;}
+ if(!ids.length){box.innerHTML="<p>Noch keine Gespräche. Entdecke Mitglieder im Real Chat.</p>";return;}
  const {data:profiles}=await db.from("profiles").select("id,username,avatar_url").in("id",ids);
  const byId=new Map((profiles||[]).map(p=>[p.id,p]));
  box.innerHTML=ids.map(id=>{const m=latest.get(id),p=byId.get(id)||{},unread=unreadByUser.get(id)||0;return '<div class="inbox-item '+(unread?"unread":"")+'" data-user="'+esc(id)+'"><img class="avatar" src="'+esc(p.avatar_url||"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100")+'"><div class="grow"><strong>'+esc(p.username||"Connect Mitglied")+'</strong><p>'+esc(m.content.slice(0,90))+'</p></div><small>'+(unread?'<span class="unread-count">'+unread+'</span> ':"")+new Date(m.created_at).toLocaleDateString("de-DE")+'</small></div>';}).join("");
