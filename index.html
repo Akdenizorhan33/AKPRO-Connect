@@ -2961,6 +2961,41 @@ body:not(:has(#feed.active)) a:focus-visible{outline:2px solid #f0d99c!important
 @media(max-width:600px){.profile-hub-head{padding:16px}.profile-hub-tabs{gap:5px}.profile-hub-tabs button{padding:9px 11px;font-size:11px}.profile-tab-panel{padding:16px}.profile-moment-row{align-items:flex-start}}
 </style>
 
+<style id="connect-modern-fullscreen-chat-v2">
+main:has(#chat.active){width:100%!important;max-width:none!important;height:calc(100dvh - var(--header-height,76px))!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+#chat.page.active.connect-chat-page{display:flex!important;flex-direction:column;width:100%;height:100%;min-height:0;max-height:none;margin:0!important;padding:0!important;overflow:hidden!important;color:#24242a!important;background:#f7f8fa!important;background-image:linear-gradient(180deg,#fff 0%,#f7f8fa 100%)!important;background-attachment:fixed!important}
+#chat .connect-chat-topbar{flex:0 0 auto;min-height:78px;margin:0;padding:12px clamp(14px,3vw,34px);background:rgba(255,255,255,.97);border-bottom:1px solid #e8e9ed;box-shadow:0 2px 12px rgba(20,25,35,.045)}
+#chat .connect-chat-topbar>.btn{background:#fff!important;color:#55515a!important;border:1px solid #e3e3e8!important}
+#chat .connect-chat-person img{width:48px;height:48px;border-radius:50%!important;border:2px solid #d8b56b;background:#f0f0f2}
+#chat .connect-chat-person h2{font:650 19px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#202127;margin:0}
+#chat .connect-chat-person .eyebrow{font:700 9px system-ui,sans-serif;letter-spacing:1.2px;color:#98713c}
+#chat .connect-chat-person small{color:#777984;font-size:11px}
+#chat .connect-chat-status{padding:5px 9px;border-radius:20px;background:#eef8f1;color:#348454;font-size:10px}
+#chatWindow,#chat .chat-window{flex:1 1 auto!important;width:100%;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:clamp(16px,3vw,30px) clamp(14px,5vw,7vw)!important;overflow-y:auto!important;overscroll-behavior:contain;background:#f7f8fa!important;background-image:linear-gradient(180deg,#f8f9fb,#f3f4f7)!important;border:0!important;border-radius:0!important;box-shadow:none!important;scroll-behavior:smooth}
+#chat .bubble{width:fit-content;max-width:min(76%,620px);padding:11px 15px;margin:7px 0;background:#fff!important;border:1px solid #e7e8ed!important;border-radius:18px 18px 18px 5px!important;color:#292a31!important;box-shadow:0 2px 7px rgba(30,35,45,.045);font:400 14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere;white-space:pre-wrap}
+#chat .bubble.mine{margin-left:auto;background:#f3e7d0!important;border:1px solid #e6d3ad!important;border-radius:18px 18px 5px 18px!important;color:#342b20!important}
+#chat .bubble small{display:block;margin-top:5px;color:#8a8b94!important;font-size:10px}
+#chat .connect-chat-compose{flex:0 0 auto;position:sticky;bottom:0;z-index:2;gap:10px;margin:0;padding:12px clamp(12px,3vw,30px) max(12px,env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border:0;border-top:1px solid #e6e7eb;box-shadow:0 -4px 16px rgba(25,30,40,.045)}
+#chat .connect-chat-compose input{flex:1;min-width:0;min-height:48px;padding:12px 16px;background:#f3f4f6!important;border:1px solid #e1e2e7!important;border-radius:24px!important;color:#25262c!important;font:400 14px system-ui,-apple-system,"Segoe UI",sans-serif}
+#chat .connect-chat-compose input:focus{background:#fff!important;border-color:#c5a46b!important;box-shadow:0 0 0 3px rgba(197,164,107,.13)!important}
+#chat .connect-chat-compose .btn{min-width:94px;min-height:46px;border-radius:24px!important;background:#a91d35!important;color:#fff!important;border:1px solid #a91d35!important;font-weight:700}
+#chat #chatStatus{flex:0 0 auto;margin:0;padding:0 18px 4px;background:#fff;color:#6d6870!important}
+@media(max-width:600px){
+ main:has(#chat.active){height:calc(100dvh - var(--header-height,64px))!important}
+ #chat .connect-chat-topbar{min-height:68px;padding:8px 10px;gap:8px;flex-wrap:nowrap}
+ #chat .connect-chat-topbar>.btn{font-size:10px;padding:8px 9px!important;white-space:nowrap}
+ #chat .connect-chat-person{flex:1 1 auto;min-width:0}
+ #chat .connect-chat-person img{width:42px;height:42px;flex:0 0 42px}
+ #chat .connect-chat-person h2{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #chat .connect-chat-status{font-size:9px;padding:4px 7px}
+ #chatWindow,#chat .chat-window{padding:14px 12px!important}
+ #chat .bubble{max-width:86%;font-size:14px;padding:10px 13px}
+ #chat .connect-chat-compose{gap:7px;padding:9px 9px max(9px,env(safe-area-inset-bottom))}
+ #chat .connect-chat-compose input{min-height:46px;padding:10px 14px;font-size:14px}
+ #chat .connect-chat-compose .btn{min-width:74px;padding:10px 13px!important;font-size:12px}
+}
+</style>
+
 </body>
 </html>
 
