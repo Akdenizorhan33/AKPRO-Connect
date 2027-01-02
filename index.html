@@ -1697,6 +1697,52 @@ main{margin:12px auto 56px}
 }
 @media(max-width:390px){.home-hero-copy-final h1{font-size:36px}.feed-preview-art{grid-template-columns:1fr}.feed-preview-tile:first-child{grid-column:auto}.tile-scene{height:135px}}
 </style>
+
+<style id="connect-fixed-screen-pages">
+/* Kompakte Bildschirmansicht für Connect-Seiten; LIVE FEEDS bleibt unberührt. */
+body:has(.page.active:not(#feed):not(#home)){overflow:hidden!important}
+main:has(.page.active:not(#feed):not(#home)){height:calc(100svh - var(--header-height,76px));min-height:0;margin:0 auto!important;padding:10px 0 12px;overflow:hidden!important}
+.page.active:not(#feed):not(#home){height:100%;min-height:0;max-height:100%;overflow:hidden!important;margin:0;padding:0;animation:none}
+.page.active:not(#feed):not(#home)>.section-head{margin:0 0 10px;padding:0 0 9px;gap:8px;align-items:center}
+.page.active:not(#feed):not(#home)>.section-head h2{font-size:clamp(22px,3vw,30px);margin:3px 0}
+.page.active:not(#feed):not(#home)>.section-head p{font-size:11px;line-height:1.35;margin:0}
+.page.active:not(#feed):not(#home)>.panel,.page.active:not(#feed):not(#home)>.reg-wizard{max-height:100%;margin:0 auto;padding:clamp(12px,2.2vw,22px);box-shadow:0 12px 34px rgba(0,0,0,.28)}
+#meet .section-head{display:flex;flex-direction:row;align-items:center}
+#meet .section-head>div p{display:none}
+#meet .field{margin:0 0 9px}
+#meet .field input{padding:10px 12px}
+#meet #meetGrid{max-width:680px;margin:0 auto;overflow:hidden}
+#meet .meet-profile-card{border:1px solid var(--line);background:rgba(16,12,16,.88);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+#meet .meet-profile-photo{display:none!important}
+#meet .meet-profile-info{padding:clamp(14px,2.4vw,24px)}
+#meet .meet-profile-info h3{font-size:clamp(22px,3vw,30px);margin:5px 0 7px}
+#meet .meet-profile-info p{font-size:12px;line-height:1.45;margin:0 0 8px}
+#meet .meet-profile-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#meet .meet-profile-actions button{flex:1 1 105px;min-height:38px;padding:8px 10px;font-size:11px}
+#meet .meet-profile-photo:not(.hidden){display:block!important;position:relative;width:min(100%,260px);height:clamp(120px,24svh,190px);min-height:0;margin:12px 0 0;background:#100d10;border:1px solid var(--line)}
+#meet .meet-profile-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 30%}
+#meet .meet-profile-count{margin-top:8px}
+#ai>.section-head{margin-bottom:10px}
+#ai #aiCharacterPicker{padding:clamp(14px,2.5vw,24px)!important}
+#ai #aiCharacterPicker h3{font-size:clamp(20px,3vw,27px);margin:4px 0}
+#ai #aiCharacterPicker p{font-size:12px;margin:6px 0 14px}
+#ai #aiChatPanel{max-height:calc(100% - 72px);overflow:hidden}
+#ai .ai-chat-messages{height:34svh;min-height:120px;margin:8px 0}
+#login .panel,#resetPassword .panel{width:min(100%,560px);max-height:100%;overflow:hidden}
+#register .reg-wizard{max-height:100%;overflow:hidden}
+#register .reg-wizard-card{padding:clamp(12px,2vw,20px)}
+#register .field{margin-bottom:8px}
+#register .field input,#register .field select{padding:10px 12px}
+#profile>.panel,#settings>.panel,#wallet>.panel,#rooms>.panel,#inbox>.panel,#chat>.panel{max-height:100%;overflow:hidden}
+@media(max-width:700px){
+ main:has(.page.active:not(#feed):not(#home)){width:calc(100% - 20px)!important;padding:8px 0 10px}
+ #meet .section-head>button{padding:8px 10px;font-size:10px}
+ #meet .meet-profile-info{padding:12px}
+ #meet .meet-profile-actions button{flex:1 1 calc(50% - 7px);min-height:36px}
+ #ai .section-head p{display:none}
+ #ai #aiChatPanel{padding:12px!important}
+}
+</style>
 </head>
 <body class="welcome-gate-active">
 
@@ -2021,7 +2067,8 @@ function renderConnectPersonaAccount(){const el=$("connectPersonaAccount");if(!e
 async function loadMeet(){if(!currentUser){go("login");return;}const grid=$("meetGrid");grid.innerHTML="<p>Mitglieder werden geladen …</p>";const {data,error}=await db.from("profiles").select("id,username,about,interests,avatar_url").neq("id",currentUser.id).order("created_at",{ascending:false}).limit(60);if(error){grid.textContent=error.message;return;}meetProfiles=(data||[]).map(p=>({...p,is_ai:false}));renderMeet(meetProfiles);}
 let meetVisibleProfiles=[],meetCurrentIndex=0;
 function renderMeet(list){meetVisibleProfiles=list||[];meetCurrentIndex=0;showMeetCard();}
-function showMeetCard(){const grid=$("meetGrid");if(!grid)return;const total=meetVisibleProfiles.length;if(!total){grid.innerHTML="<p class='meet-empty'>Keine passenden Profile gefunden.</p>";return;}const p=meetVisibleProfiles[meetCurrentIndex];const photo=esc(p.avatar_url||"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85");const name=esc(p.username||"Connect Mitglied");const about=esc(p.about||"Noch keine Vorstellung geschrieben.");const interests=esc(p.interests||p.role||"Connect Mitglied");const tag=p.is_ai?'<span class="ai-member-tag">KI</span>':"";const contact=p.is_ai?'<button class="btn red" onclick="openAIChat(&quot;'+esc(p.username)+'&quot;)">KI-Chat öffnen</button>':'<button class="btn red" onclick="openChat(&quot;'+esc(p.id)+'&quot;)">Nachricht</button><button class="btn ghost" onclick="followUser(&quot;'+esc(p.id)+'&quot;,this)">Folgen</button>';grid.innerHTML='<article class="meet-profile-card"><div class="meet-profile-photo" style="background-image:url(&quot;'+photo+'&quot;)">'+tag+'<div class="meet-photo-caption"><span>CONNECT · '+(p.is_ai?'PERSONA':'REAL CHAT')+'</span><h3>'+name+(p.age?' · '+esc(p.age):'')+'</h3></div></div><div class="meet-profile-info"><p>'+about+'</p><div class="eyebrow">'+interests+'</div><div class="meet-profile-actions"><button class="meet-choice" onclick="advanceMeetCard()">Gefällt mir</button><button class="meet-choice secondary" onclick="advanceMeetCard()">Gefällt mir nicht</button>'+contact+'</div><div class="meet-profile-count">'+(meetCurrentIndex+1)+' / '+total+'</div></div></article>';}
+function showMeetCard(){const grid=$("meetGrid");if(!grid)return;const total=meetVisibleProfiles.length;if(!total){grid.innerHTML="<p class='meet-empty'>Keine passenden Profile gefunden.</p>";return;}const p=meetVisibleProfiles[meetCurrentIndex];const photo=typeof p.avatar_url==="string"&&/^https:\/\//i.test(p.avatar_url)?p.avatar_url:"";const name=esc(p.username||"Connect Mitglied");const about=esc(p.about||"Noch keine Vorstellung geschrieben.");const interests=esc(p.interests||p.role||"Connect Mitglied");const reveal=photo?'<button id="meetPhotoReveal" class="btn ghost small" type="button" onclick="toggleMeetPhoto()">Foto ansehen</button><div id="meetProfilePhoto" class="meet-profile-photo hidden"><img src="'+esc(photo)+'" alt="Profilfoto von '+name+'" loading="lazy" onerror="this.closest(\'.meet-profile-photo\').classList.add(\'hidden\');document.getElementById(\'meetPhotoReveal\')?.classList.add(\'hidden\')"></div>':"";const contact=p.is_ai?'<button class="btn red" onclick="openAIChat(&quot;'+esc(p.username)+'&quot;)">KI-Chat öffnen</button>':'<button class="btn red" onclick="openChat(&quot;'+esc(p.id)+'&quot;)">Nachricht</button><button class="btn ghost" onclick="followUser(&quot;'+esc(p.id)+'&quot;,this)">Folgen</button>';grid.innerHTML='<article class="meet-profile-card"><div class="meet-profile-info"><div class="eyebrow">CONNECT · '+(p.is_ai?'KI-PERSONA':'REAL CHAT')+'</div><h3>'+name+(p.age?' · '+esc(p.age):'')+'</h3><p>'+about+'</p><div class="eyebrow">'+interests+'</div><div class="meet-profile-actions"><button class="meet-choice" onclick="advanceMeetCard()">Gefällt mir</button><button class="meet-choice secondary" onclick="advanceMeetCard()">Gefällt mir nicht</button>'+contact+reveal+'</div><div class="meet-profile-count">'+(meetCurrentIndex+1)+' / '+total+'</div></div></article>';}
+function toggleMeetPhoto(){const photo=$("meetProfilePhoto"),button=$("meetPhotoReveal");if(!photo||!button)return;const opening=photo.classList.contains("hidden");photo.classList.toggle("hidden",!opening);button.textContent=opening?"Foto schließen":"Foto ansehen";}
 function advanceMeetCard(){if(!meetVisibleProfiles.length)return;meetCurrentIndex=(meetCurrentIndex+1)%meetVisibleProfiles.length;showMeetCard();}
 function filterMeet(){const q=$("meetSearch").value.toLowerCase().trim();renderMeet(meetProfiles.filter(p=>(p.username+" "+(p.about||"")+" "+(p.interests||"")+" "+(p.role||"")+" "+(p.personality||"")).toLowerCase().includes(q)));}
 function setupFeedSwipe(){/* Native scrolling and CSS scroll-snap handle feed movement. */}
